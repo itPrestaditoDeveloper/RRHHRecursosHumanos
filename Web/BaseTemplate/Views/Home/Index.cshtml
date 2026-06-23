@@ -1,0 +1,551 @@
+﻿
+
+<center class="text-center" style="margin-top:150px; width:100%;">
+    <img src="~/img/LOGOREC.png" class="img-responsive center-block" alt="logo" style="opacity:0.1; width:50%;" />
+</center>
+
+
+
+
+
+@*<button type="button" class="btn btn-primary" onclick="CrearNotificacionInbox()">Crear Notificaciones</button>
+    @section Scripts{
+        <script>
+            function CrearNotificacionInbox() {
+                $.ajax({
+                    url: "/Notificaciones/CrearNotificacion",
+                    type: "GET",
+                    success: function (partialView) {
+                        if (partialView) ShowboxSuccess("Notificacion creada", "Exito");
+                        else ShowboxError("Notificacion NO creada", "Error");
+                    }
+                });
+            }
+
+        </script>
+    }*@
+
+
+@*<style>
+        .img-hcf {
+            background-image: url("../img/logoCentradoOpacity.png");
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: 40%;
+        }
+
+        .main {
+            padding: 0;
+            padding-bottom: 52px;
+            min-height: 900px;
+            position: relative;
+        }
+
+        .jarvismetro-tile.big-cubes {
+            width: 180px;
+            height: 180px;
+        }
+
+        .jarvismetro-tile.double {
+            width: 249px;
+        }
+
+        .jarvismetro-tile:active {
+            top: 1px;
+            left: 1px;
+        }
+
+        .jarvismetro-tile .iconbox {
+            text-align: center;
+        }
+
+            .jarvismetro-tile .iconbox i {
+                display: block;
+                margin: 15px auto 0;
+                height: 75px;
+            }
+
+            .jarvismetro-tile .iconbox span {
+                display: block;
+                text-align: center;
+            }
+
+                .jarvismetro-tile .iconbox span > span {
+                    position: absolute;
+                    right: -3px;
+                    bottom: -3px;
+                    border-radius: 50%;
+                    padding: 5px;
+                    border: 1px solid #fff;
+                }
+
+        .jarvismetro-tile {
+            float: left;
+            display: block;
+            background-color: #fff;
+            width: 100px;
+            height: 70px;
+            cursor: pointer;
+            box-shadow: inset 0 0 1px #FFC;
+            border: 1px dotted #C5C5C5;
+            text-decoration: none;
+            color: #fff;
+            font-weight: 300;
+            font-smooth: always;
+            margin: 0 10px 20px 0;
+            padding: 5px;
+            position: relative;
+        }
+
+            .jarvismetro-tile:hover {
+                z-index: 10;
+                -webkit-transform: scale(1.07);
+                -moz-transform: scale(1.07);
+                color: #ffffff;
+                background-color: #dc1b26 !important;
+            }
+
+        .bg-color-coffee {
+            background-color: #434953 !important;
+        }
+
+        .selectedclick {
+            z-index: 10;
+            -webkit-transform: scale(1.07);
+            -moz-transform: scale(1.07);
+            color: #ffffff;
+            background-color: #dc1b26 !important;
+        }
+    </style>
+
+    <div class="hidden-sm hidden-xs">
+
+        <div id="MenuContent" class="col-lg-12">
+
+            <button id="btnMenuReclutamiento" class="jarvismetro-tile big-cubes bg-color-coffee text-center">
+                <h5>
+                    <span class="iconbox">
+                        <i class="fa fa-users fa-4x"></i><br />
+
+                        <b><span>Reclutamiento y seleccion</span></b>
+                    </span>
+                </h5>
+            </button>
+
+            <button id="btnMenuAdministracionCapitalHumano" class="jarvismetro-tile big-cubes bg-color-coffee text-center">
+                <h5>
+                    <span class="iconbox">
+                        <i class="fa fa-address-book fa-4x"></i><br />
+                        <b><span> Administracion de capital humano </span></b>
+                    </span>
+                </h5>
+            </button>
+
+            <button id="btnMenuMantenimientos" class="jarvismetro-tile big-cubes bg-color-coffee text-center">
+                <h5>
+                    <span class="iconbox">
+                        <i class="fa fa-cogs fa-4x"></i><br />
+                        <b><span>  Mantenimientos</span></b>
+                    </span>
+                </h5>
+            </button>
+
+            <a href="#" class="jarvismetro-tile big-cubes bg-color-coffee text-center">
+                <h5>
+                    <span class="iconbox">
+                        <i class="fa fa-clipboard-list fa-4x"></i><br />
+                        <b><span>Calculo de nomina </span></b>
+                    </span>
+                </h5>
+            </a>
+
+            <a href="#" class="jarvismetro-tile big-cubes bg-color-coffee text-center">
+                <h5>
+                    <span class="iconbox">
+                        <i class="fa fa-chart-bar fa-4x"></i><br />
+                        <b><span>Reporteria </span></b>
+                    </span>
+                </h5>
+            </a>
+
+
+        </div>
+
+        <div id="SubMenuContentReclutamiento" class="col-lg-12" style="display:none;">
+            <legend><b>Administracion de candidatos</b></legend>
+
+
+
+            <a href="@Url.Action("CreateCandidato","Persona")" class="jarvismetro-tile big-cubes bg-color-coffee text-center">
+                <h5>
+                    <span class="iconbox">
+                        <i class="fa fa-user-plus fa-4x"></i><br />
+                        <b><span>Agregar candidato</span></b>
+                    </span>
+                </h5>
+            </a>
+
+            <a href="@Url.Action("IndexCandidatos","Persona")" class="jarvismetro-tile big-cubes bg-color-coffee text-center">
+                <h5>
+                    <span class="iconbox">
+                        <i class="fa fa-address-card fa-4x"></i><br />
+                        <b><span>Candidatos</span></b>
+                    </span>
+                </h5>
+            </a>
+
+        </div>
+
+        <div id="SubMenuContentAdministracionCapitalHumano" class="col-lg-12" style="display:none;">
+            <legend><b>Administración de Capital Humano</b></legend>
+            <a href="@Url.Action("Index","Persona")" class="jarvismetro-tile big-cubes bg-color-coffee text-center">
+                <h5>
+                    <span class="iconbox">
+                        <i class="fa fa-list fa-4x"></i><br />
+                        <b><span>Listado de personal</span></b>
+                    </span>
+                </h5>
+            </a>
+            <a href="@Url.Action("Create","Persona")" class="jarvismetro-tile big-cubes bg-color-coffee text-center">
+                <h5>
+                    <span class="iconbox">
+                        <i class="fa fa-user fa-4x"></i><br />
+                        <b><span>Crear Persona / Empleado</span></b>
+                    </span>
+                </h5>
+            </a>
+
+            <a href="@Url.Action("Index","Deducciones")" class="jarvismetro-tile big-cubes bg-color-coffee text-center">
+                <h5>
+                    <span class="iconbox">
+                        <i class="fa fa-level-down-alt fa-4x"></i><br />
+                        <b><span>Deducciones</span></b>
+                    </span>
+                </h5>
+            </a>
+
+            <a href="@Url.Action("Index","Ingresos")" class="jarvismetro-tile big-cubes bg-color-coffee text-center">
+                <h5>
+                    <span class="iconbox">
+                        <i class="fa fa-level-up-alt fa-4x"></i><br />
+                        <b><span>Ingresos </span></b>
+                    </span>
+                </h5>
+            </a>
+
+
+
+
+
+
+
+        </div>
+
+        <div id="SubMenuContentMantenimientos" class="col-lg-12" style="display: none;">
+            <legend><b>Configuracion y mantenimientos</b></legend>
+            <a href="@Url.Action("Index", "Area")" class="jarvismetro-tile big-cubes bg-color-coffee text-center">
+                <h5>
+                    <span class="iconbox">
+                        <i class="fa fa-map-marker-alt fa-4x"></i><br />
+                        <b><span>Areas</span></b>
+                    </span>
+                </h5>
+            </a>
+
+
+            <a href="@Url.Action("Index", "BancoRRHH")" class="jarvismetro-tile big-cubes bg-color-coffee text-center">
+                <h5>
+                    <span class="iconbox">
+                        <i class="fa fa-building fa-4x"></i><br />
+                        <b><span>Bancos</span></b>
+                    </span>
+                </h5>
+            </a>
+
+            <a href="@Url.Action("Index", "Biometrico")" class="jarvismetro-tile big-cubes bg-color-coffee text-center">
+                <h5>
+                    <span class="iconbox">
+                        <i class="fa fa-fax fa-4x"></i><br />
+                        <b><span>Biometrico</span></b>
+                    </span>
+                </h5>
+            </a>
+
+
+
+            <a href="@Url.Action("Index", "CargoLaboral")" class="jarvismetro-tile big-cubes bg-color-coffee text-center">
+                <h5>
+                    <span class="iconbox">
+                        <i class="fa fa-user-tie fa-4x"></i><br />
+                        <b><span>Cargo laboral</span></b>
+                    </span>
+                </h5>
+            </a>
+            <a href="@Url.Action("Index", "CentroEducativo")" class="jarvismetro-tile big-cubes bg-color-coffee text-center">
+                <h5>
+                    <span class="iconbox">
+                        <i class="fa fa-graduation-cap fa-4x"></i><br />
+                        <b><span>Centro Educativo</span></b>
+                    </span>
+                </h5>
+            </a>
+
+            <a href="@Url.Action("Index", "Compania")" class="jarvismetro-tile big-cubes bg-color-coffee text-center">
+                <h5>
+                    <span class="iconbox">
+                        <i class="fa fa-building fa-4x"></i><br />
+                        <b><span>Compañia</span></b>
+                    </span>
+                </h5>
+            </a>
+            <a href="@Url.Action("Index", "ConfiguracionHorasExtras")" class="jarvismetro-tile big-cubes bg-color-coffee text-center">
+                <h5>
+                    <span class="iconbox">
+                        <i class="fa fa-clock fa-4x"></i><br />
+                        <b><span>Configuracion horas extras </span></b>
+                    </span>
+                </h5>
+            </a>
+            <a href="@Url.Action("Index", "Departamento")" class="jarvismetro-tile big-cubes bg-color-coffee text-center">
+                <h5>
+                    <span class="iconbox">
+                        <i class="fa fa-building fa-4x"></i><br />
+                        <b><span>Departamentos</span></b>
+                    </span>
+                </h5>
+            </a>
+            <a href="@Url.Action("Index", "Dias")" class="jarvismetro-tile big-cubes bg-color-coffee text-center">
+                <h5>
+                    <span class="iconbox">
+                        <i class="fa fa-calendar-alt fa-4x"></i><br />
+                        <b><span>Dias</span></b>
+                    </span>
+                </h5>
+            </a>
+            <a href="@Url.Action("Index", "Documentos")" class="jarvismetro-tile big-cubes bg-color-coffee text-center">
+                <h5>
+                    <span class="iconbox">
+                        <i class="fa fa-file fa-4x"></i><br />
+                        <b><span>Documentos</span></b>
+                    </span>
+                </h5>
+            </a>
+            <a href="@Url.Action("Index", "EstadoCivil")" class="jarvismetro-tile big-cubes bg-color-coffee text-center">
+                <h5>
+                    <span class="iconbox">
+                        <i class="fa fa-user fa-4x"></i><br />
+                        <b><span>Estado Civil</span></b>
+                    </span>
+                </h5>
+            </a>
+            <a href="@Url.Action("Index", "Idiomas")" class="jarvismetro-tile big-cubes bg-color-coffee text-center">
+                <h5>
+                    <span class="iconbox">
+                        <i class="fa fa-globe fa-4x"></i><br />
+                        <b><span>Idiomas</span></b>
+                    </span>
+                </h5>
+            </a>
+            <a href="@Url.Action("Index", "Nacionalidad")" class="jarvismetro-tile big-cubes bg-color-coffee text-center">
+                <h5>
+                    <span class="iconbox">
+                        <i class="fa fa-flag fa-4x"></i><br />
+                        <b><span>Nacionalidad</span></b>
+                    </span>
+                </h5>
+            </a>
+            <a href="@Url.Action("Index", "NivelEducativo")" class="jarvismetro-tile big-cubes bg-color-coffee text-center">
+                <h5>
+                    <span class="iconbox">
+                        <i class="fa fa-graduation-cap fa-4x"></i><br />
+                        <b><span>Nivel educativo</span></b>
+                    </span>
+                </h5>
+            </a>
+            <a href="@Url.Action("Index", "Profesiones")" class="jarvismetro-tile big-cubes bg-color-coffee text-center">
+                <h5>
+                    <span class="iconbox">
+                        <i class="fa fa-user-md fa-4x"></i><br />
+                        <b><span>Profesiones</span></b>
+                    </span>
+                </h5>
+            </a>
+            <a href="@Url.Action("Index", "TipoAccionPersonal")" class="jarvismetro-tile big-cubes bg-color-coffee text-center">
+                <h5>
+                    <span class="iconbox">
+                        <i class="fa fa-address-book fa-4x"></i><br />
+                        <b><span>Tipo de acciones de personal</span></b>
+                    </span>
+                </h5>
+            </a>
+            <a href="@Url.Action("Index", "TipoMotivoRetiro")" class="jarvismetro-tile big-cubes bg-color-coffee text-center">
+                <h5>
+                    <span class="iconbox">
+                        <i class="fa fa-sign-out-alt fa-4x"></i><br />
+                        <b><span>Tipo Motivos de retiro</span></b>
+                    </span>
+                </h5>
+            </a>
+            <a href="@Url.Action("Index", "TipoContrato")" class="jarvismetro-tile big-cubes bg-color-coffee text-center">
+                <h5>
+                    <span class="iconbox">
+                        <i class="fa fa-file-alt fa-4x"></i><br />
+                        <b><span>Tipos de contrato</span></b>
+                    </span>
+                </h5>
+            </a>
+            <a href="@Url.Action("Index", "TipoIndice")" class="jarvismetro-tile big-cubes bg-color-coffee text-center">
+                <h5>
+                    <span class="iconbox">
+                        <i class="fa fa-hand-point-up fa-4x"></i><br />
+                        <b><span>Tipo Indice</span></b>
+                    </span>
+                </h5>
+            </a>
+            <a href="@Url.Action("Index", "TipoParentesco")" class="jarvismetro-tile big-cubes bg-color-coffee text-center">
+                <h5>
+                    <span class="iconbox">
+                        <i class="fa fa-users fa-4x"></i><br />
+                        <b><span>Tipos de parentesco</span></b>
+                    </span>
+                </h5>
+            </a>
+            <a href="@Url.Action("Index", "TipoPersona")" class="jarvismetro-tile big-cubes bg-color-coffee text-center">
+                <h5>
+                    <span class="iconbox">
+                        <i class="fa fa-address-card fa-4x"></i><br />
+                        <b><span>Tipo de persona</span></b>
+                    </span>
+                </h5>
+            </a>
+
+            <a href="@Url.Action("Index", "TipoGenero")" class="jarvismetro-tile big-cubes bg-color-coffee text-center">
+                <h5>
+                    <span class="iconbox">
+                        <i class="fa fa-user fa-4x"></i><br />
+                        <b><span>Tipo de Genero</span></b>
+                    </span>
+                </h5>
+            </a>
+            <a href="@Url.Action("Index", "TipoEmpresa")" class="jarvismetro-tile big-cubes bg-color-coffee text-center">
+                <h5>
+                    <span class="iconbox">
+                        <i class="fa fa-building fa-4x"></i><br />
+                        <b><span>Tipo de Empresa</span></b>
+                    </span>
+                </h5>
+            </a>
+
+            <a href="@Url.Action("Index", "TipoPlanilla")" class="jarvismetro-tile big-cubes bg-color-coffee text-center">
+                <h5>
+                    <span class="iconbox">
+                        <i class="fa fa-file-alt fa-4x"></i><br />
+                        <b><span>Tipo de Planilla</span></b>
+                    </span>
+                </h5>
+            </a>
+            <a href="@Url.Action("IndexTurno", "Turno")" class="jarvismetro-tile big-cubes bg-color-coffee text-center">
+                <h5>
+                    <span class="iconbox">
+                        <i class="fa fa-clock fa-4x"></i><br />
+                        <b><span>Turnos</span></b>
+                    </span>
+                </h5>
+            </a>
+
+            <a href="@Url.Action("Index", "EstadoGeneral")" class="jarvismetro-tile big-cubes bg-color-coffee text-center">
+                <h5>
+                    <span class="iconbox">
+                        <i class="fa fa-file-alt fa-4x"></i><br />
+                        <b><span>Estado General</span></b>
+                    </span>
+                </h5>
+            </a>
+
+        </div>
+    </div>*@
+
+
+@*@section Scripts{
+
+        <script>
+            let ListaMenu = [];
+
+            $(document).ready(function () {
+                LlenarMenu();
+            });
+
+            function CrearNotificacionInbox() {
+                $.ajax({
+                    url: "/Notificaciones/CrearNotificacion",
+                    type: "GET",
+                    success: function (partialView) {
+                        if (partialView) ShowboxSuccess("Notificacion creada", "Exito");
+                        else ShowboxError("Notificacion NO creada", "Error");
+                    }
+                });
+            }
+
+
+            $("#btnMenuReclutamiento").on("click", function () {
+                $(".jarvismetro-tile").removeClass("selectedclick");
+                $(this).addClass("selectedclick");
+                ShowOrHideSubMenu($(this).attr("id"));
+            });
+
+            $("#btnMenuAdministracionCapitalHumano").on("click", function () {
+                $(".jarvismetro-tile").removeClass("selectedclick");
+                $(this).addClass("selectedclick");
+                ShowOrHideSubMenu($(this).attr("id"));
+            });
+
+            $("#btnMenuMantenimientos").on("click", function () {
+                $(".jarvismetro-tile").removeClass("selectedclick");
+                $(this).addClass("selectedclick");
+                ShowOrHideSubMenu($(this).attr("id"));
+            });
+
+            function Menu(descripcion, idItem, idBtn) {
+                this.Descripcion = descripcion;
+                this.IdItemMenu = idItem;
+                this.IdBtn = idBtn;
+            }
+
+            function ShowOrHideSubMenu(Btn) {
+                var objetoSeleccionado = ListaMenu.filter(function (obj) { if (obj.IdBtn === Btn) return obj; });
+                $.each(ListaMenu,
+                    function (idx, dt) {
+                        if (dt.IdItemMenu === objetoSeleccionado[0].IdItemMenu) {
+                        } else {
+                            $("#" + dt.IdItemMenu).hide();
+                        }
+                    });
+                if ($("#" + objetoSeleccionado[0].IdItemMenu).is(":hidden")) {
+                    $("#" + objetoSeleccionado[0].IdItemMenu).show("drop");
+                } else {
+                    $("#" + objetoSeleccionado[0].IdItemMenu).hide("drop");
+                }
+            }
+
+            function LlenarMenu() {
+                var menuReclutamientoYSeleccion = new Menu();
+                menuReclutamientoYSeleccion.Descripcion = "Reclutamiento y Selección";
+                menuReclutamientoYSeleccion.IdItemMenu = "SubMenuContentReclutamiento";
+                menuReclutamientoYSeleccion.IdBtn = "btnMenuReclutamiento";
+                ListaMenu.push(menuReclutamientoYSeleccion);
+                var menuAdministracionCapitalHumano = new Menu();
+                menuAdministracionCapitalHumano.Descripcion = "Administración de Capital Humano";
+                menuAdministracionCapitalHumano.IdItemMenu = "SubMenuContentAdministracionCapitalHumano";
+                menuAdministracionCapitalHumano.IdBtn = "btnMenuAdministracionCapitalHumano";
+                ListaMenu.push(menuAdministracionCapitalHumano);
+                var menuMantenimientos = new Menu();
+                menuMantenimientos.Descripcion = "Mantenimientos";
+                menuMantenimientos.IdItemMenu = "SubMenuContentMantenimientos";
+                menuMantenimientos.IdBtn = "btnMenuMantenimientos";
+                ListaMenu.push(menuMantenimientos);
+
+            }
+
+        </script>
+
+    }*@

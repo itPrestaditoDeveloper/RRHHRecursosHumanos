@@ -1,0 +1,31 @@
+﻿
+<form class="smart-form" id="frmIdiomas">
+    <fieldset>
+        <section class="col col-4">
+            <div class="form-group">
+                @Html.Label("Idiomas", htmlAttributes: new { @class = "control-label" })  <button class="pull-right btn btn-link" type="button" onclick="VerModalCrearParaSelect('CrearIdioma','IdiomasPersona')"><i class="fa fa-plus"></i></button>
+                <label class="input">
+                    @Html.DropDownList("IdiomasPersona", new SelectList(ViewBag.SelectIdioma, "Value", "Text"), "", new { @class = "form-control", @style = "width:100%;" })
+                </label>
+            </div>
+        </section>
+        <section class="col col-lg-12">
+            <a href="javascript:void(0);" id="addIdioma" class="btn pull-right btn-info btn-sm"><i class="glyphicon glyphicon-plus"></i> Agregar </a>
+        </section>
+    </fieldset>
+</form>
+
+
+<table class="table table-responsive table-hover table-bordered" style="width:100%;" id="tablaIdiomasPorPersona">
+    <thead>
+        <tr>
+            <th>Idioma</th>
+            <th></th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody></tbody>
+</table>
+
+
+<div class="clearfix"></div>

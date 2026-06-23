@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.Mantenimientos.Biometrico" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.Mantenimientos.Biometrico" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:complexType name="EditarBiometricoWs">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:CrearBiometricoWs">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="EstadoBiometrico" type="xs:boolean" />
+          <xs:element minOccurs="0" name="FechaModificacion" type="xs:dateTime" />
+          <xs:element minOccurs="0" name="ModificadoPor" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="Pk_IdBiometrico" type="xs:int" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="EditarBiometricoWs" nillable="true" type="tns:EditarBiometricoWs" />
+  <xs:complexType name="CrearBiometricoWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CodigoBiometrico" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Descripcion" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Ip" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="MacAddres" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="NumeroPuerto" type="xs:int" />
+      <xs:element minOccurs="0" name="Usuario" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CrearBiometricoWs" nillable="true" type="tns:CrearBiometricoWs" />
+  <xs:complexType name="EditarBiometricoResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Editado" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Mensaje" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Titulo" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="EditarBiometricoResponse" nillable="true" type="tns:EditarBiometricoResponse" />
+  <xs:complexType name="ListarBiometricoWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CodigoBiometrico" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Descripcion" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="EstadoBiometrico" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Ip" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="MacAddres" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="NumeroPuerto" type="xs:int" />
+      <xs:element minOccurs="0" name="Pk_IdBiometrico" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ListarBiometricoWs" nillable="true" type="tns:ListarBiometricoWs" />
+  <xs:complexType name="CrearBiometricoResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Creado" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Mensaje" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Titulo" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CrearBiometricoResponse" nillable="true" type="tns:CrearBiometricoResponse" />
+  <xs:complexType name="ArrayOfListarBiometricoWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="ListarBiometricoWs" nillable="true" type="tns:ListarBiometricoWs" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfListarBiometricoWs" nillable="true" type="tns:ArrayOfListarBiometricoWs" />
+  <xs:complexType name="CambiarEstadoBiometricoWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Cambiado" type="xs:boolean" />
+      <xs:element minOccurs="0" name="CodigoBiometrico" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Mensaje" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Titulo" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CambiarEstadoBiometricoWs" nillable="true" type="tns:CambiarEstadoBiometricoWs" />
+</xs:schema>

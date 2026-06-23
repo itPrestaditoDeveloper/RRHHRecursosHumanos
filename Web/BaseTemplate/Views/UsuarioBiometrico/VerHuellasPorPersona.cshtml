@@ -1,0 +1,103 @@
+﻿@model BaseTemplate.Models.Persona.ListarPersonaViewModel
+
+<div class="note">
+    <div class="pull-left">
+        <i class="fa fa-fax fa-fw"></i>   Biometrico:  @Model.InfoBiometrico
+
+    </div>
+    <div class="pull-right">
+        <i class="fa fa-user fa-fw"></i>  Empleado:  @Model.Nombre
+    </div>
+
+</div><br />
+<hr />
+
+<table class="table table-responsive table-hover" style="width:100%;" id="TablaRegistroHuella-@Model.IdPersona">
+    <thead>
+        <tr>
+            <th>Huella</th>
+            <th>Descripcion</th>
+            <th>Indice</th>
+            <th></th>
+            
+        </tr>
+    </thead>
+    <tbody></tbody>
+</table>
+<hr />
+<div class="row">
+    <button class="btn btn-default pull-right" onclick="CerrarModal()"><i class="fa fa-times fa-fw"></i> Cerrar</button>
+
+</div>
+
+<script>
+
+    function RegistrarHuellaExistenteEnBiometrico(id) {
+              $.ajax({
+               url: "/UsuarioBiometrico/RegistrarHuellaExistenteEnBiometrico",
+                type: 'Get',
+                data: { IdHuella: id },
+                success: function (data) {
+                    if (data) {
+                        ShowboxSuccess("Guardado Exitosamente", "Ingresar Huella en Biometrico");
+                    } else {
+                        ShowboxError("Error al guardar", "Ingresar Huella en Biometrico");
+                    }
+                 
+
+                }
+            });
+    }
+
+        $("#TablaRegistroHuella-@Model.IdPersona").dataTable({
+            ajax: {
+                url: "@Url.Action("CargarListaHuellasPorPersona", "UsuarioBiometrico")",
+                data: { idPersona : '@Model.IdPersona'},
+                dataSrc: function (data) {
+                    return data;
+                }
+            },
+            "pageLength": 100,
+            "sDom": "<'dt-toolbar'<'col-xs-12 col-sm-6 hidden-xs'f><'col-sm-6 col-xs-12 hidden-xs'<'toolbar'>>>" +
+                    "t" +
+                    "<'dt-toolbar-footer'<'col-sm-6 col-xs-12 hidden-xs'i><'col-xs-12 col-sm-6'p>>",
+            "autoWidth": true,
+            "language": {
+                "emptyTable": "No se encontraron resultados.",
+                "search": '<div class="icon-addon addon-md"><label for="search" class="glyphicon glyphicon-search"></label>',
+                "paginate": {
+                    first: "Primero",
+                    previous: "Anterior",
+                    next: "Siguiente",
+                    last: "Ultimo"
+                },
+                "lengthMenu": " _MENU_ ",
+                "info": "Mostrando registros del _START_ al _END_ de _TOTAL_ registros totales.",
+                "infoEmpty": "No hay registros para mostrar.",
+            },
+            columns: [
+                {
+                    data: null,
+                    render: function (data) {
+
+                        return '<img id="preViewImgHuella" src="' + data.UrlImagen + '" class="img-responsive img-thumbnail" style="width:60px;" />';
+                    }
+                },
+                {
+                    data: "Descripcion"
+                },
+                {
+                    data: "Indice"
+                },
+                {
+                    data: null,
+                    render: function (data) {
+                        var registro = '<a title="Registrar en Biometrico" href="#" onclick="RegistrarHuellaExistenteEnBiometrico(' + data.Id+')" class="btn btn-link btn-xs"><i class="fa fa-fax fa-fw"></i> Guardar en Biometrico</a>';
+                        return registro;
+                    }
+                },
+
+            ]
+        });
+
+</script>

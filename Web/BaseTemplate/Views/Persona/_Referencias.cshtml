@@ -1,0 +1,55 @@
+﻿<form class="smart-form" id="frmReferenciasPersonales">
+    <fieldset>
+        <section class="col col-4">
+            <div class="form-group">
+                @Html.Label("Nombre", htmlAttributes: new { @class = "control-label" })
+                <label class="input">
+                    @Html.Editor("NombreReferencia", new { htmlAttributes = new { @class = "form-control" } })
+                </label>
+            </div>
+        </section>
+        <section class="col col-4">
+            <div class="form-group">
+                @Html.Label("Apeliido", htmlAttributes: new { @class = "control-label" })
+                <label class="input">
+                    @Html.Editor("ApellidoReferencia", new { htmlAttributes = new { @class = "form-control" } })
+                </label>
+            </div>
+        </section>
+        <section class="col col-4">
+            <div class="form-group">
+                @Html.Label("Telefono", htmlAttributes: new { @class = "control-label" })
+                <label class="input">
+                    @Html.Editor("TelefonoReferencia", new { htmlAttributes = new { @class = "form-control" } })
+                </label>
+            </div>
+        </section>
+        <section class="col col-lg-12">
+            <div class="form-group">
+                @Html.Label("Direccion", htmlAttributes: new { @class = "control-label col-md-2" })
+                <label class="textarea">
+                    @Html.TextArea("DireccionReferencia", new { @class = "form-control", @rows = "3" })
+                </label>
+            </div>
+        </section>
+        <section class="col col-lg-12">
+            <a href="javascript:void(0);" id="addReferenciaLaborales" class="btn pull-right btn-info btn-sm"><i class="glyphicon glyphicon-plus"></i> Agregar </a>
+        </section>
+    </fieldset>
+</form>
+
+<table class="table table-responsive table-hover table-bordered" style="width:100%;" id="tablaReferenciaPorPersona">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Apellido</th>
+            <th>Telefono</th>
+            <th>Direccion</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody></tbody>
+</table>
+
+
+<div class="clearfix"></div>

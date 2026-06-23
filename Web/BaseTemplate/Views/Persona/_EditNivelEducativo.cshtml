@@ -1,0 +1,133 @@
+﻿@model BaseTemplate.Models.Persona.NivelEducativoPorPersonaViewModel
+
+
+<div class="jarviswidget jarviswidget-color-darken">
+    <header role="heading">
+        <h2>
+            <span class="fa fa-edit"></span>
+            Editar Nivel Educativo
+        </h2>
+        <div class="jarviswidget-ctrls" role="menu">
+            <a href="javascript:void(0);" class="button-icon jarviswidget-delete-btn" rel="tooltip" title="" data-placement="bottom" data-original-title="Delete" aria-describedby="tooltip705740" data-dismiss="modal"><i class="fa fa-times"></i></a>
+        </div>
+    </header>
+    <div>
+        <div class="widget-body">
+            <fieldset>
+                <form id="frmEditNivelEducativo" class="smart-form">
+                    <fieldset>
+                        <section class="col col-6">
+                            <div class="form-group">
+                                @Html.Label("Nivel Educativo", htmlAttributes: new { @class = "control-label" })
+                                <label class="input">
+                                    @Html.DropDownListFor(model => model.IdNivelEducativo, new SelectList(ViewBag.SelectNivelEducativo, "Value", "Text"), "", new { @class = "form-control", @style = "width:100%;" })
+                                    @Html.HiddenFor(model => model.IdNivelEducativoPorPersona)
+                                </label>
+                            </div>
+                        </section>
+                        <section class="col col-6">
+                            <div class="form-group">
+                                @Html.Label("Profesión", htmlAttributes: new { @class = "control-label" })
+                                <label class="input">
+                                    @Html.DropDownListFor(model => model.IdProfesion, new SelectList(ViewBag.SelectProfesiones, "Value", "Text"), "", new { @class = "form-control", @style = "width:100%;" })
+                                    @*@Html.Editor("Profesion", new { htmlAttributes = new { @class = "form-control" } })*@
+                                </label>
+                            </div>
+                        </section>
+                        <section class="col col-6">
+                            <div class="form-group">
+                                @Html.Label("Centro Educativo", htmlAttributes: new { @class = "control-label" })
+                                <label class="input">
+                                    @Html.DropDownListFor(model => model.IdCentroEducativo, new SelectList(ViewBag.SelectCentroEducativo, "Value", "Text"), "", new { @class = "form-control", @style = "width:100%;" })
+                                    @*@Html.Editor("Profesion", new { htmlAttributes = new { @class = "form-control" } })*@
+                                </label>
+                            </div>
+                        </section>
+                    </fieldset>
+                </form>
+            </fieldset>
+            <div class="widget-footer">
+                <button class="btn btn-primary" type="button" id="editNivelEducativo"> <span class="fa fa-edit"></span> Guardar</button>
+                <button class="btn btn-default" type="button" data-dismiss="modal"> <span class="fa fa-trash" id="Cancelar"></span> Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+
+    $("#frmEditNivelEducativo #IdCentroEducativo").select2({dropdownParent: $("#Modal")});
+    
+    $("#frmEditNivelEducativo #IdNivelEducativo").select2({dropdownParent: $("#Modal")});
+
+    $("#frmEditNivelEducativo #IdProfesion").select2({dropdownParent: $("#Modal")});
+
+    @*$(document).ready(function () {
+        GetProfesionesByIdNivelEducativo("@Model.IdNivelEducativo");
+        $("#IdProfesion").val("@Model.IdProfesion").change();
+    });*@
+
+    $("#IdNivelEducativo").on("change", function () {
+        GetProfesionesByIdNivelEducativo(this.value);
+    });
+
+    function GetProfesionesByIdNivelEducativo(value) {
+        $.ajax({
+            url: "/Persona/GetProfesionesByIdNivelEducativo",
+            type: 'GET',
+            data: { id: value },
+            cache: false,
+            async: false,
+            beforeSend: function () {
+                LoadWaitNotification();
+            },
+            success: function (data) {
+                $("#IdProfesion").val("").trigger("change");
+                $("#IdProfesion").html('').select2({ data: data.ListaProfesiones });
+
+                $("#IdCentroEducativo").val("").trigger("change");
+                $("#IdCentroEducativo").html('').select2({ data: data.ListaCentros });
+
+               
+            }, complete: function () {
+                UnloadWaitNotification();
+            }
+        });
+    }
+
+    $("#editNivelEducativo").on("click", function () {
+        var model = {
+            IdNivelEducativoPorPersona: @Model.IdNivelEducativoPorPersona,
+            IdNivelEducativo: $("#IdNivelEducativo option:selected").val(),
+            IdProfesion: $("#IdProfesion option:selected").val(),
+            IdCentroEducativo: $("#IdCentroEducativo option:selected").val()
+
+        }
+
+        modelSeleccion.data.IdNivelEducativo = model.IdNivelEducativo;
+        modelSeleccion.data.IdProfesion = model.IdProfesion;
+        modelSeleccion.data.IdCentroEducativo = model.IdCentroEducativo;
+        modelSeleccion.data.NivelEducativo = $("#IdNivelEducativo option:selected").text();
+        modelSeleccion.data.Profesion = $("#IdProfesion option:selected").text();
+        modelSeleccion.data.CentroEducativo = $("#IdCentroEducativo option:selected").text();
+
+
+        modelSeleccion.tabla.row(modelSeleccion.row).data(modelSeleccion.data).draw(false);
+        $("#Modal").modal("toggle");
+        /*$.ajax({
+            url:"/Persona/EditNivelEducativo",
+            type: "POST",
+            data: { model: model},
+            success: function (data) {
+                if (data.Estado) {
+                    ShowSucces("Nivel Educativo", "Nivel Educativo editado exitosamente");
+                } else {
+                
+                }
+            }
+        });*/
+    });
+
+
+
+</script>

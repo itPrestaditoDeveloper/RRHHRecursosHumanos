@@ -1,0 +1,352 @@
+﻿@model IEnumerable<BaseTemplate.Models.RoleViewModel>
+
+<br />
+<div class="col-xs-12 col-sm-12 col-md-6 col-lg-6">
+    <div class="jarviswidget jarviswidget-color-darken jarviswidget-sortable" data-widget-editbutton="true" id="wid">
+        <header role="heading">
+            <span class="widget-icon"> <i class="fa fa-user"></i> </span>
+            <h2><strong>Roles</strong></h2>
+            <div class="widget-toolbar" role="menu">
+                <a class="btn btn-primary" onclick="ShowModalCreateRole()">New Role</a>
+                @*<a class="btn btn-primary" onclick="ShowCreateRole()">New Role</a>*@
+            </div>
+        </header>
+        <!-- widget div-->
+        <div role="content">
+
+
+            @*<div class="widget-body-toolbar">
+                    <div class="row">
+                        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                            <button class="btn btn-success"><i class="fa fa-plus"></i> <span class="hidden-mobile">Add New Row</span></button>
+                            <button type="button" class="btn btn-link dropdown-toggle no-padding" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"> <strong style="color: #3276b1;"><i class="fa fa-print fa-lg"></i>  Imprimir</strong>  <span class="caret"></span></button>
+                            <ul class="dropdown-menu">
+                                <li><a href="#" onclick="PrintSelected('#tableRole', 'ImprimirRoles', 'User', 1)"><i class="fa fa-file-pdf-o fa-fw"></i>  PDF</a></li>
+                                <li><a href="#" onclick="PrintSelected('#tableRole', 'ImprimirRoles', 'User', 2)"><i class="fa fa-file-excel-o fa-fw"></i> EXCEL</a></li>
+                            </ul>
+
+                            <button class="btn btn-link" onclick="ShowDesactivarSeleccion('#tableRole', 'DesactivarRoles', 'User')"><strong style="color: #3276b1;"><i class="fa fa-ban fa-lg"></i>  Desactivar</strong></button>
+
+                        </div>
+                    </div>
+                </div>*@
+            <div class="widget-body no-padding">
+                <div class="tab-pane active">
+                    <ul class="nav nav-tabs">
+                        <li>
+                            <button type="button" class="btn btn-link dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"> <strong style="color: #3276b1;"><i class="fa fa-print fa-lg"></i>  Imprimir</strong>  <span class="caret"></span></button>
+                            <ul class="dropdown-menu">
+                                <li>
+                                    <a href="javascript:void(0);" onclick="PrintSelected('#tableRole', 'ImprimirRoles', 'User', 2, 'GetReporteRoles')" class=""><i class="fa fa-file-excel-o fa-fw"></i>  Excel</a>
+                                <li>
+                                    <a href="javascript:void(0);" onclick="PrintSelected('#tableRole', 'ImprimirRoles', 'User', 1, 'GetReporteRoles')" class=""><i class="fa fa-file-pdf-o fa-fw"></i> Pdf</a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li><a href="#" id="" onclick="ShowDesactivarSeleccion('#tableRole', 'DesactivarRoles', 'User')" type="button"><strong style="color: #3276b1;"><i class="fa fa-ban fa-lg"></i> Desactivar </strong></a></li>
+                    </ul>
+                </div>
+
+                <div class="tab-content">
+                    <div class="tab-pane active" id="panelTableRoles">
+                        <table class="table table-bordered table-responsive table-hover" id="tableRole" width="100%">
+
+                            <thead>
+                                <tr>
+                                    <td class="no-sort"><form class="smart-form"><label class="checkbox"><input id="SelectAllCheckBoxRole" type="checkbox" name="checkbox"><i></i> </label></form></td>
+                                    @*<th>
+                                            @Html.DisplayNameFor(model => model.Id)
+                                        </th>*@
+                                    <th>
+                                        @Html.DisplayNameFor(model => model.Name)
+                                    </th>
+                                    <th>
+                                        @Html.DisplayNameFor(model => model.Description)
+                                    </th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (Model != null)
+                                {
+                                    foreach (var item in Model)
+                                    {
+                                        <tr id="@item.Id">
+                                            <td>
+                                                <div class="smart-form"> <label class="checkbox"><input class="check" type="checkbox" name="checkboxItem"><i></i></label></div>
+                                            </td>
+                                            @*<td>
+                                                    @Html.DisplayFor(modelItem => item.Id)
+                                                </td>*@
+                                            <td>
+                                                @Html.DisplayFor(modelItem => item.Name)
+                                            </td>
+                                            <td>
+                                                @Html.DisplayFor(modelItem => item.Description)
+                                            </td>
+                                            <td>
+                                                @if (item.Active)
+                                                {<span class="center-block padding-5 label label-success">Activo</span> }
+                                                else
+                                                {<span class="center-block padding-5 label label-danger">Desactivado</span>
+                                                }
+                                            </td>
+
+                                            <td>
+                                                <div class="btn-group btn-sm no-padding">
+                                                    <button type="button" class="btn btn-link dropdown-toggle no-padding" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Action  <span class="caret"></span></button>
+                                                    <ul class="dropdown-menu pull-right">
+                                                        <li><a href="#" onclick="ShowModalPrivilege(@item.Id)">Ver Privilegios</a></li>
+                                                        <li><a href="#" onclick="ShowModalEditRole(@item.Id)">Editar</a></li>
+                                                        <li><a href="#" onclick="ShowDesactivarUnElemento(@item.Id, 'DesactivarRoles', 'User')">Desactivar</a></li>
+                                                        @*k  <li>@Html.ActionLink("Delete", "DeleteRole", "User", new { id = item.Id }, null)</li>*@
+                                                    </ul>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    }
+                                }
+
+                            </tbody>
+
+                        </table>
+                    </div>
+                </div>
+
+
+            </div>
+            <!-- end widget content -->
+        </div>
+        <!-- end widget div -->
+    </div>
+
+</div>
+
+@{ Html.RenderAction("ListPrivilege", "User"); }
+
+
+
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script>
+        $(document).ready(function () {
+
+            AplicarDataTable("tableRole");
+            $("#tableRole_length").html('<label><select  id="SelectOnly" name="DataTables_Table_0_length" aria-controls="DataTables_Table_0" class="form-control input-sm"><option value="1">' + 'Todos' + '</option><option value="2">' + 'Activo' + '</option><option value="3">' + 'Desactivo' + '</option></select></label>');
+            $(".no-sort").attr('class', 'no-sort');
+            $("#SelectOnly").change(function () {
+                var option = $("#SelectOnly option:selected").val();
+                var table = new $.fn.dataTable.Api('#tableRole');
+                table.search('').columns().search('');
+                if (option == 1) table.draw(); //All
+                if (option == 2) table.column(3).search("Activo", true).draw(); //
+                if (option == 3) table.column(3).search("Desactivado", true).draw(); //
+            });
+            AplicarDataTable("tablePriv");
+            $("#tablePriv_length").html('<label><select  id="SelectOnly" name="DataTables_Table_0_length" aria-controls="DataTables_Table_0" class="form-control input-sm"><option value="1">' + 'Todos' + '</option><option value="2">' + 'Activo' + '</option><option value="3">' + 'Desactivo' + '</option></select></label>');
+            $(".no-sort").attr('class', 'no-sort');
+            $("#SelectOnly").change(function () {
+                var option = $("#SelectOnly option:selected").val();
+                var table = new $.fn.dataTable.Api('#tablePriv');
+                table.search('').columns().search('');
+                if (option == 1) table.draw(); //All
+                if (option == 2) table.column(3).search("Activo", true).draw(); //
+                if (option == 3) table.column(3).search("Desactivado", true).draw(); //
+            });
+
+            //$("#tableRole").dataTable({
+            //    "scrollX": true,
+            //    "autoWidth": true,
+            //    columnDefs: [{ targets: 'no-sort', orderable: false }]
+            //});
+            //$("#tablePriv").dataTable({
+            //    "scrollX": true,
+            //    "autoWidth": true,
+            //    columnDefs: [{ targets: 'no-sort', orderable: false }]
+            //});
+            $(".no-sort").attr('class', 'no-sort');
+
+            $('#SelectAllCheckBoxRole').change(function () {
+                var table = new $.fn.dataTable.Api('#tableRole');
+                var rows = table.rows({ search: 'applied' }).nodes();
+                $('input[name="checkboxItem"]', rows).prop('checked', this.checked);
+            });
+
+            $('#SelectAllCheckBoxPrivilege').change(function () {
+                var table = new $.fn.dataTable.Api('#tablePriv');
+                var rows = table.rows({ search: 'applied' }).nodes();
+                $('input[name="checkboxItem"]', rows).prop('checked', this.checked);
+            });
+        });
+
+
+        function CloseCreate() {
+            $("#containerrole").hide();
+            $("#containerpriv").hide();
+        }
+
+        function ShowCreateRole() {
+            $("#containerrole").show();
+        }
+
+        function ShowCreatePrivilege() {
+            $("#containerpriv").show();
+        }
+
+        function ShowModalEditRole(id) {
+            $.ajax({
+                url: "@Url.Action("EditRole", "User")",
+                type: "GET",
+                data: { id: id },
+                success: function (data) {
+                    $("#MyModalBodyClean").html(data);
+                    $("#MyModalClean").modal("show");
+                },
+                error: function (data) {
+                    alert("error");
+                }
+            });
+        }
+
+        function ShowModalEditPrivilege(id, idapp) {
+            $.ajax({
+                url: "@Url.Action("EditPrivilege", "User")",
+                type: "GET",
+                data: { id: id, idApp: idapp },
+                success: function (data) {
+                    $("#MyModalBodyClean").html(data);
+                    $("#MyModalClean").modal("show");
+                    $("#IdApp").select2();
+                },
+                error: function (data) {
+                    alert("error");
+                }
+            });
+        }
+
+
+        function ShowModalPrivilege(id) {
+            $.ajax({
+                url: "@Url.Action("GetPrivilegeRole", "User")",
+                type: "GET",
+                data: { id: id },
+                success: function (data) {
+                    $("#MyModalTitle").html("<b>Check Privileges to Role</b>");
+                    $("#MyModalBody").html(data);
+                    $("#MyModal").modal("show");
+                    // AplicarDataTable("tablePrivilegeRole");
+                    var table1 = $("#tablePrivilegeRole").dataTable();
+                    $('input[type="checkbox"]').change(function () {
+                        var checked = $(this).prop('checked');
+                        //if (checked) $(this).parents("tr").addClass('success');
+                        //else $(this).parents("tr").removeClass('success');
+                    });
+
+                    $('#SelectAllPrivilegeRole').change(function () {
+                        var table = new $.fn.dataTable.Api('#tablePrivilegeRole');
+                        var rows = table.rows({ search: 'applied' }).nodes();
+                        $('input[type="checkbox"]', rows).prop('checked', this.checked);
+                    });
+
+
+                },
+                error: function (data) {
+                    alert("error");
+
+                }
+            });
+        }
+
+        function SaveListPrivilegeToRole(idUser) {
+            var listcheckedrows = [];
+            var table = new $.fn.dataTable.Api("#tablePrivilegeRole");
+            table.rows().every(function (rowIdx, tableLoop, rowLoop) {
+                var nodo = this.node();
+                if ($(nodo).find('input').is(':checked')) listcheckedrows.push($(nodo).attr("id"));
+            });
+
+            $.ajax({
+                url: "/User/SetPrivilegeToRole",
+                type: "POST",
+                data: { PrivilegeList: listcheckedrows, IdRole: idUser },
+                success: function (data) {
+
+                    if (data.response) {
+                        $("#MyModal").modal("hide");
+                        ShowboxSuccess("Se guardo Satisfactoriamente", "Check Privilege")
+                    }
+                    else ShowboxError("Error", "Check Privilege");
+                },
+                error: function (data) {
+                    console.log("error");
+                }
+            });
+
+        }
+
+
+        function ShowModalCreateRole() {
+            $.ajax({
+                url: "@Url.Action("CreateRole", "User")",
+                type: "GET",
+                success: function (data) {
+                    $("#MyModalBodyClean").html(data);
+                    $("#MyModalClean").modal("show");
+
+                    $("#FormCreateRole").submit(function (event) {
+                        var table = $('#tableRole').DataTable();
+                        var NameRole = $("#Name").val();
+                        var array = table.column(1).data();
+
+                        if ($.inArray(NameRole.trim(), array) > -1) {
+                            ShowboxError("El Role ya existe", "Create Role")
+                            event.preventDefault();
+                        }
+                    });
+
+                },
+                error: function (data) {
+                    alert("error");
+                }
+            });
+        }
+
+        function ShowModalCreatePrivilege() {
+            $.ajax({
+                url: "@Url.Action("CreatePrivilege", "User")",
+                type: "GET",
+                success: function (data) {
+                    $("#MyModalBodyClean").html(data);
+                    $("#MyModalClean").modal("show");
+                    $("#IdApp").select2({ placeholder: "--Select Application--" });
+                    $("#FormCreatePrivilege").submit(function (event) {
+                        var table = $('#tablePriv').DataTable();
+                        var Name = $("#Name").val();
+                        var array = table.column(1).data();
+
+                        if ($.inArray(Name.trim(), array) > -1) {
+                            ShowboxError("El Privilegio ya existe", "Crear Privilegio")
+                            event.preventDefault();
+                        }
+
+                        if ($("#IdApp option:selected").val() == "") {
+                            $("span[data-valmsg-for='IdApp']").html("Select a Application");
+                            event.preventDefault();
+                        }
+                    });
+                },
+                error: function (data) {
+                    console.log(data);
+                    alert("error");
+                }
+            });
+        }
+
+
+
+
+    </script>
+
+}

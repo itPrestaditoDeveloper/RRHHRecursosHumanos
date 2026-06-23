@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses.Roles" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses.Roles" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://center.middlewarehn.com/Services/Authentication.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses" />
+  <xs:complexType name="ArrayOfRoleModel">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="RoleModel" nillable="true" type="tns:RoleModel" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfRoleModel" nillable="true" type="tns:ArrayOfRoleModel" />
+  <xs:complexType name="RoleModel">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q1="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses" base="q1:BaseResponse">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Description" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="Id" type="xs:int" />
+          <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="State" type="xs:boolean" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="RoleModel" nillable="true" type="tns:RoleModel" />
+  <xs:complexType name="ArrayOfRoleOwnerModel">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="RoleOwnerModel" nillable="true" type="tns:RoleOwnerModel" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfRoleOwnerModel" nillable="true" type="tns:ArrayOfRoleOwnerModel" />
+  <xs:complexType name="RoleOwnerModel">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:RoleModel">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="IsOwner" type="xs:boolean" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="RoleOwnerModel" nillable="true" type="tns:RoleOwnerModel" />
+</xs:schema>

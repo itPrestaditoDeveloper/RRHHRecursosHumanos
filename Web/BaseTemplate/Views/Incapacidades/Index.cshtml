@@ -1,0 +1,560 @@
+﻿<div class="">
+    <div class="jarviswidget jarviswidget-color-blueDark">
+        <header role="heading">
+            <h2> <span class="fa fa-list"></span>  Lista de Incapacidades </h2>
+            <div class="widget-toolbar" role="menu">
+                <a href="/Incapacidades/Crear" class="btn btn-primary"><i class="fa fa-calendar-plus fa-fw"></i><span class="hidden-mobile"> Crear Nueva Incapacidad</span> </a>
+            </div>
+        </header>
+        <div>
+            <div class="widget-body no-padding">
+                <div class="widget-body-toolbar">
+                    <div class="row">
+                        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                            <button class="btn btn-default" type="button" id="btnImprimir"><i class="fa fa-file-pdf"></i> Exportar PDF</button>
+                            <button class="btn btn-default" type="button" id="btnImprimirExcel"><i class="fa fa-file-excel"></i> Exportar Excel</button>
+                            <button class="btn btn-default" type="button" id="btnFiltros"><i class="fa fa-search-plus" id="iconFiltro"></i> Filtros</button>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-12">
+                    <fieldset id="ContainerFiltros" style="display:none;">
+                        <br />
+                        <form class="smart-form">
+                            <section>
+                                <div class="row">
+                                    <section class="col col-4">
+                                        <label class="control-label">Empleado</label>
+                                        <label class="input">
+                                            @Html.DropDownList("SelectEmpleados", new SelectList(ViewBag.Empleados, "Value", "Text"), "--Todos--", new { @class = "form-control select2", @style = "width:100%;" })
+                                        </label>
+                                    </section>
+                                    <section class="col col-4">
+                                        <label class="control-label">Fecha Inicial</label>
+                                        <label class="input">
+                                            <input type="text" id="FechaInicio" class="form-control" readonly />
+                                        </label>
+                                    </section>
+                                    <section class="col col-4">
+                                        <label class="control-label">Fecha Final</label>
+                                        <label class="input">
+                                            <input type="text" id="FechaFinal" class="form-control" readonly />
+                                        </label>
+                                    </section>
+                                </div>
+                                <div class="row">
+                                    <section class="col col-4">
+                                        <label class="control-label">Dias de Incapacidad</label>
+                                        <label class="input">
+                                            <input type="number" id="DiasDeIncapacidad" class="form-control" />
+                                        </label>
+                                    </section>
+                                    <section class="col col-4">
+                                        <label class="control-label">Lugar Extendida</label>
+                                        <label class="input">
+                                            @Html.DropDownList("SelectTipoInstitucionesMedicas", new SelectList(ViewBag.TiposInstitucionesMedicas, "Value", "Text"), "--Todos--", new { @class = "form-control select2", @style = "width:100%;" })
+                                        </label>
+                                    </section>
+                                    <section class="col col-4">
+                                        <label class="control-label">Presuncion de Riesgo</label>
+                                        <label class="input">
+                                            @Html.DropDownList("SelectTipoPresuncionDeRiesgos", new SelectList(ViewBag.TipoPresuncionDeRiesgos, "Value", "Text"), "--Todos--", new { @class = "form-control select2", @style = "width:100%;" })
+                                        </label>
+                                    </section>
+                                </div>
+                                <div class="row">
+                                    <section class="col col-8">
+                                        <label class="control-label">Motivo</label>
+                                        <label class="input">
+                                            <textarea rows="4" id="Motivo" class="form-control" style="resize:none;"></textarea>
+                                        </label>
+                                    </section>
+                                    <section class="col col-4">
+                                        <label class="control-label">Estado</label>
+                                        <label class="input">
+                                            <select id="SelectEstados" class="form-control select2" style="width:100%;">
+                                                <option value="">--Todos--</option>
+                                                <option value="_Activo_">Activo</option>
+                                                <option value="Inactivo">Inactivo</option>
+                                            </select>
+                                        </label>
+                                    </section>
+                                </div>
+
+                            </section>
+                            <section></section>
+                        </form>
+                        <div class="row">
+                            <div class="col-lg-12" style="margin-bottom:20px;">
+                                <div class="">
+
+                                    <button class="btn btn-primary" type="button" id="btnAplicarFiltros"><i class="fa fa-magic"></i> Aplicar Filtro</button>
+                                    <button class="btn btn-default" type="button" id="btnLimpiarFiltros"><i class="fa fa-eraser"></i> Limpiar Filtro</button>
+                                </div>
+                            </div>
+                        </div>
+
+                    </fieldset>
+
+                </div>
+                <table class="table table-responsive table-bordered table-hover" id="tableIncapacidades" style="width:100%;">
+                    <thead>
+                        <tr>
+                            <th></th>
+                            <th><button id="btnLimpiarFiltrosRow" class="btn btn-default" title="Limpiar Filtros"><i class="fa fa-eraser fa-fw"></i> Filtros</button></th>
+                            <th><input type="text" class="form-control" placeholder="Cod"></th>
+                            <th><input type="text" class="form-control" placeholder="Empleado"></th>
+                            <th><input type="text" class="form-control" placeholder="InstitucionMedica" /></th>
+                            <th><input type="text" class="form-control" placeholder="PresuncionRiesgo" /></th>
+                            <th><input type="text" class="form-control" placeholder="CantidadDias" /></th>
+                            <th><input type="text" class="form-control fecha" readonly /></th>
+                            <th><input type="text" class="form-control fecha" readonly /></th>
+                            <th><input type="text" class="form-control fecha" readonly /></th>
+                            <th><input type="text" class="form-control" /></th>
+                            <th><input type="text" class="form-control" /></th>
+                            <th></th>
+                        </tr>
+                        <tr>
+                            <th>
+                                <form class="smart-form">
+                                    <label class="checkbox">
+                                        <input id="selectall" type="checkbox" name="checkbox"><i></i>
+                                    </label>
+                                </form>
+                            </th>
+                            <th>
+                            </th>
+                            <th>
+                                Cod Empleado
+                            </th>
+                            <th>
+                                Nombre
+                            </th>
+                            <th data-hide="phone,tablet">
+                                Institucion Medica
+                            </th>
+                            <th data-hide="phone,tablet">
+                                Presuncion de Riesgo
+                            </th>
+                            <th>
+                                Cantidad de Dias
+                            </th>
+                            <th data-hide="phone">
+                                Fecha Inicio
+                            </th>
+                            <th data-hide="phone">
+                                Fecha Final
+                            </th>
+                            <th data-hide="phone">
+                                Fecha de Regreso
+                            </th>
+                            <th>
+                                Motivo
+                            </th>
+                            <th>
+                                Estado General
+                            </th>
+                            <th>
+                                Estado
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        var tableIncapacidades = "#tableIncapacidades";
+        var rowIncapacidades;
+
+        $(".select2").select2();
+
+        $("#btnFiltros").click(function () {
+            $("#ContainerFiltros").slideToggle("fast");
+            $("#iconFiltro").toggleClass("fa-search-plus fa-search-minus");
+        });
+
+        $("#btnLimpiarFiltrosRow").click(function () {
+            var $row = $(this).closest("tr");
+            $row.find('input').val('').trigger('change');
+        });
+
+        $("#tableIncapacidades thead").on('keyup change', "tr input[type=text]", function () {
+            var tabla = new $.fn.dataTable.Api("#tableIncapacidades");
+            tabla.column($(this).parent().index() + ':visible').search(this.value).draw();
+        });
+
+        $("#tableIncapacidades").DataTable({
+            sDom: "<'dt-toolbar'<'col-xs-12 col-sm-6 toolboton'f><'col-sm-6 col-xs-12 hidden-xs'l<'toolbar'>>r>" +
+                "t" +
+                "<'dt-toolbar-footer'<'col-sm-6 col-xs-12 hidden-xs'i><'col-xs-12 col-sm-6'p>>",
+            autoWidth: true,
+            scrollX: true,
+            language: TablaLenguaje,
+            ajax: {
+                url: '@Url.Action("GetListIncapacidades","Incapacidades")',
+                method: "Get",
+                dataSrc: function (data) {
+                    return data;
+                }
+            },
+            columns: [
+                {
+                    data: null,
+                    render: function (data) {
+                        return '<div class="smart-form"> <label class="checkbox"><input type="checkbox" name="checkboxItem"><i></i></label></div>';
+                    }
+                },
+                {
+                    data: null,
+                    render: function (data)
+                    {
+                        var opciones = '<div class="btn-group"> <button class="btn btn-info btn-xs dropdown-toggle" data-toggle="dropdown" aria-expanded="false" ' + (!data.EstadoIncapacidad || data.EsEstadoCancelado  ? 'disabled' : "") + '> Acciones <i class="fa fa-caret-down fa-lg"></i> </button>';
+                        opciones += '<ul class="dropdown-menu">';
+                           opciones += '<li><a href="@Url.Action("VerInformacion","Incapacidades")?idIncapacidades=' + data.IdIncapacidades +'" name="editar">Ver Incapacidad</a></li>';
+                        if (data.EsEstadoAprobado) {
+                            opciones += '<li><a href="javascript:void(0);" name="cancelar">Cancelar Incapacidad</a></li>';
+                        } else {
+                            opciones += '<li><a href="@Url.Action("Editar","Incapacidades")?idIncapacidades=' + data.IdIncapacidades +'" name="editar">Editar</a></li>';
+                            opciones += '<li><a href="javascript:void(0);" name="deshabilitar"> Deshabilitar </a></li>';
+                            if (str2bool('@User.IsInRole("rrhh_Incapacidad_AccesoConfirmacion")')){
+                                opciones += '<li><a href="javascript:void(0);" name="autorizar">Aprobar Incapacidad</a></li>';
+                            }
+                           
+
+                        }
+                        
+                        opciones += '</ul></div>';
+                        return opciones;
+                    }
+                },
+                { data: "CodigoEmpleado" },
+                { data: "NombreEmpleado" },
+                { data: "InstitucionMedica" },
+                { data: "PresuncionDeRiesgos" },
+                { data: "CantidadDias" },
+                {
+                    data: null,
+                    render: function (data) {
+                        return moment(data.FechaInicio).format("DD/MM/YYYY");
+                    }
+                },
+                {
+                    data: null,
+                    render: function (data) {
+                        return moment(data.FechaFinal).format("DD/MM/YYYY");
+                    }
+                },
+
+                {
+                    data: null,
+                    render: function (data) {
+                        return moment(data.FechaRegreso).format("DD/MM/YYYY");
+                    }
+                },
+                {
+                    data: "Motivo"
+                },
+                { data: "EstadoGeneral" },
+                {
+                    data: null,
+                    render: function (data) {
+                        return (!data.EstadoIncapacidad ? '<span class="center-block padding-5 label label-danger">Inactivo</span>' : '<span class="center-block padding-5 label label-success">_Activo_</span>');
+                    }
+                }
+            ]
+        });
+
+
+        $("#tableIncapacidades tbody").on("click", "tr a[name=deshabilitar]", function () {
+            var tabla = $.fn.DataTable.Api("#tableIncapacidades");
+            var row = $(this).closest("tr");
+            var data = tabla.row(row).data();
+
+            $.SmartMessageBox({
+                title: "<i class='fa fa-ban fa-lg text-danger'></i> ¿Esta seguro en deshbilitar la incapacidad?",
+                content: "",
+                buttons: '[No][Si]'
+            },
+                function (ButtonPressed) {
+                    if (ButtonPressed == "No") {
+                    }
+                    if (ButtonPressed == "Si") {
+                        $.ajax({
+                            url: "/Incapacidades/DeshabilitarIncapacidad",
+                            type: 'Post',
+                            //cache: false,
+                            data: { model: data },
+                            beforeSend: function ()
+                            {
+                                LoadWaitNotification();
+                            },
+                            success: function (resp) {
+                                if (resp.Estado) {
+
+                                    data.EstadoIncapacidad = false;
+                                    tabla.row(row).data(data).draw(false);
+
+                                    ShowboxSuccess(resp.Message, "Vacaciones");
+                                }
+                                else {
+                                    ShowboxError("Error", resp.Message);
+                                }
+                            },
+                            complete: function () {
+                                UnloadWaitNotification();
+                            }
+                        });
+                    }
+
+                }
+            );
+        });
+
+        $("#tableIncapacidades tbody").on("click", "tr a[name=autorizar]", function () {
+            rowIncapacidades = $(this).closest("tr");
+            var tabla = $.fn.DataTable.Api("#tableIncapacidades");
+            var data = tabla.row(rowIncapacidades).data();
+
+
+            $.ajax({
+                url: "/Incapacidades/AutorizacionIncapacidad",
+                method: "Post",
+                data: { model: data },
+                success: function (resp) {
+                    ShowModal("Autorizacion de Incapacidad", resp);
+                }
+            });
+        });
+
+
+        $("#tableIncapacidades tbody").on("click", "tr a[name=cancelar]", function () {
+            var tabla = $.fn.DataTable.Api("#tableIncapacidades");
+            var row = $(this).closest("tr");
+            var data = tabla.row(row).data();
+
+            $.SmartMessageBox({
+                title: "<i class='fa fa-ban fa-lg text-danger'></i> ¿Esta seguro en cancelar la incapacidad?",
+                content: "",
+                buttons: '[No][Si]'
+            },
+                function (ButtonPressed) {
+                    if (ButtonPressed == "No") {
+                    }
+                    if (ButtonPressed == "Si") {
+                        $.ajax({
+                            url: "/Incapacidades/CancelarIncapacidad",
+                            type: 'Post',
+                            //cache: false,
+                            data: { model: data },
+                            beforeSend: function () {
+                                LoadWaitNotification();
+                            },
+                            success: function (resp) {
+                                if (resp.Estado) {
+
+                                    data.EstadoGeneral = "Cancelado";
+                                    data.EsEstadoCancelado = true;
+                                    tabla.row(row).data(data).draw(false);
+
+                                    ShowboxSuccess(resp.Message, "Incapacidad");
+                                }
+                                else {
+                                    ShowboxError(resp.Message,"Error");
+                                }
+                            },
+                            complete: function () {
+                                UnloadWaitNotification();
+                            }
+                        });
+                    }
+
+                }
+            );
+        });
+
+
+
+        $(".fecha").datepicker({
+            dateFormat: 'dd/mm/yy',
+            changeMonth: true,
+            changeYear: true,
+            prevText: '<i class="fa fa-chevron-left"></i>',
+            nextText: '<i class="fa fa-chevron-right"></i>',
+            onSelect: function (dateText) {
+                var tabla = new $.fn.dataTable.Api("#tableIncapacidades");
+                tabla.column($(this).parent().index() + ':visible').search(this.value).draw();
+            }
+        });
+
+        $("#FechaInicio").datepicker({
+            dateFormat: 'dd/mm/yy',
+            changeMonth: true,
+            changeYear: true,
+            prevText: '<i class="fa fa-chevron-left"></i>',
+            nextText: '<i class="fa fa-chevron-right"></i>',
+
+        });
+        $("#FechaFinal").datepicker({
+            dateFormat: 'dd/mm/yy',
+            changeMonth: true,
+            changeYear: true,
+            prevText: '<i class="fa fa-chevron-left"></i>',
+            nextText: '<i class="fa fa-chevron-right"></i>',
+        });
+
+
+        $("#btnAplicarFiltros").on("click", function () {
+            var tabla = new $.fn.dataTable.Api("#tableIncapacidades");
+            if (!$("#SelectEmpleados").val()) {
+                tabla.column(2).search("", true, false).draw();
+            } else {
+                tabla.column(2).search($("#SelectEmpleados").val(), true, false).draw();
+            }
+
+            if ($("#FechaInicio").val() == "") {
+                tabla.column(7).search("", true, false).draw();
+            } else {
+                tabla.column(7).search($("#FechaInicio").val(), true, false).draw();
+            }
+
+            if ($("#FechaFinal").val() == "") {
+                tabla.column(8).search("", true, false).draw();
+            } else {
+                tabla.column(8).search($("#FechaFinal").val(), true, false).draw();
+            }
+
+
+            if ($("#DiasDeIncapacidad").val() == "") {
+                tabla.column(6).search("", true, false).draw();
+            } else {
+                tabla.column(6).search($("#DiasDeIncapacidad").val(), true, false).draw();
+            }
+
+            if (!$("#SelectTipoInstitucionesMedicas").val()) {
+                tabla.column(4).search("", true, false).draw();
+            } else {
+                tabla.column(4).search($("#SelectTipoInstitucionesMedicas option:selected").text(), true, false).draw();
+            }
+
+            //SelectTipoPresuncionDeRiesgos
+
+            if (!$("#SelectTipoPresuncionDeRiesgos").val()) {
+                tabla.column(5).search("", true, false).draw();
+            } else {
+                tabla.column(5).search($("#SelectTipoPresuncionDeRiesgos option:selected").text(), true, false).draw();
+            }
+
+            if ($("#Motivo").val() == "") {
+                tabla.column(10).search("", true, false).draw();
+            } else {
+                tabla.column(10).search($("#Motivo").val(), true, false).draw();
+            }
+
+            if ($("#SelectEstados").val() == "") {
+                tabla.column(12).search("", true, false).draw();
+            } else {
+                tabla.column(12).search($("#SelectEstados").val(), true, false).draw();
+                console.log($("#SelectEstados").val());
+            }
+        });
+
+
+        $("#btnLimpiarFiltros").on("click", function () {
+            var tabla = new $.fn.dataTable.Api("#tableIncapacidades");
+            tabla.column(2).search("", true, false).draw();
+            tabla.column(7).search("", true, false).draw();
+            tabla.column(8).search("", true, false).draw();
+            tabla.column(6).search("", true, false).draw();
+            tabla.column(4).search("", true, false).draw();
+            tabla.column(5).search("", true, false).draw();
+            tabla.column(10).search("", true, false).draw();
+            tabla.column(12).search("", true, false).draw();
+        });
+
+        $('#selectall').change(function () {
+            var table = new $.fn.dataTable.Api('#tableIncapacidades');
+            var rows = table.rows({ search: 'applied' }).nodes();
+            var data = table.rows(rows).data().toArray();
+            $('input[name="checkboxItem"]', rows).prop('checked', this.checked);
+
+            for (let item of data) {
+                item.Seleccionado = $(this).prop("checked");
+            }
+        });
+
+        $("#tableIncapacidades tbody").on("click", "tr input[name=checkboxItem]", function () {
+            var tabla = new $.fn.dataTable.Api("#tableIncapacidades");
+            var row = $(this).closest("tr");
+            var data = tabla.row(row).data();
+
+            data.Seleccionado = $(this).prop("checked");
+        });
+
+
+        $("#btnImprimir").click(function () {
+            var tabla = new $.fn.dataTable.Api("#tableIncapacidades");
+            var data = tabla.rows().data().toArray();
+            var listaIncapacidades = data.filter(i => i.Seleccionado);
+            if (listaIncapacidades.length > 0) {
+                for (let item of listaIncapacidades) {
+                    item.FechaInicio = moment(item.FechaInicio).format("YYYY-MM-DD");
+                    item.FechaFinal = moment(item.FechaFinal).format("YYYY-MM-DD");
+                }
+                $.ajax({
+                    url: "@Url.Action("GetReporteIncapacidades", "Incapacidades")",
+                    type: "POST",
+                    data: {
+                        List: data.filter(i => i.Seleccionado)
+                    },
+                    success: function (resp) {
+                        if (resp.Estado) {
+                            window.open("@Url.Action("GetReportePdf","Base")");
+                        } else {
+                            ShowboxError(resp.Message, "Error");
+                        }
+                    }
+                });
+            } else {
+                ShowboxError('Seleccionar Incapacidades para Imprimir', 'Seleccion Vacia');
+            }
+        });
+
+
+        $("#btnImprimirExcel").click(function () {
+            var tabla = new $.fn.dataTable.Api("#tableIncapacidades");
+            var data = tabla.rows().data().toArray();
+            var listaIncapacidades = data.filter(i => i.Seleccionado);
+            if (listaIncapacidades.length > 0) {
+                for (let item of listaIncapacidades) {
+                    item.FechaInicio = moment(item.FechaInicio).format("YYYY-MM-DD");
+                    item.FechaFinal = moment(item.FechaFinal).format("YYYY-MM-DD");
+                }
+                $.ajax({
+                    url: "@Url.Action("GetReporteIncapacidadesExcel", "Incapacidades")",
+                    type: "POST",
+                    data: {
+                        List: data.filter(i => i.Seleccionado)
+                    },
+                    success: function (resp) {
+                        if (resp.Estado) {
+                            window.open("@Url.Action("GetReporteExcel", "Base")");
+                        } else {
+                            ShowboxError(resp.Message, "Error");
+                        }
+                    }
+                });
+            } else {
+                ShowboxError('Seleccionar Incapacidades para Imprimir', 'Seleccion Vacia');
+            }
+        });
+
+        //btnImprimirExcel
+
+    </script>
+}

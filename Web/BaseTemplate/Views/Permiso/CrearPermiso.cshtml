@@ -1,0 +1,370 @@
+﻿@model BaseTemplate.Models.Permisos.CrearPermisoViewModel
+
+@{
+    ViewBag.Title = "CrearPermiso";
+}
+
+
+<div class="col-lg-12" id="">
+    <div class="jarviswidget jarviswidget-color-darken">
+        <header role="heading">
+
+            @if (Model.EsEditar)
+            {
+                <h2><span class="fa fa-clock-o"></span> Editar Permiso</h2>
+            }
+            else
+            { <h2><span class="fa fa-clock-o"></span> Crear Permiso</h2> }
+
+
+            <div class="widget-toolbar" role="menu">
+                <a class="btn btn-primary" href="/Permiso/Index">Regresar a Lista</a>
+            </div>
+        </header>
+        <div role="content" class="widget-body">
+
+            <form class="smart-form" id="FormCrear">
+                <div class="row" style="padding:10px;">
+                    <div class="col-lg-4 col-md-4">
+
+                        <fieldset  style="border-right:1px dashed rgba(0,0,0,.2);">
+
+                                    <legend><i class="fa fa-user fa-fw text-muted"></i> Informacion </legend> 
+                                    <section>
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.FechaSolicitud, htmlAttributes: new { @class = "control-label" })
+                                            <label class="input">
+                                                @Html.EditorFor(model => model.FechaSolicitud, new { htmlAttributes = new { @class = "form-control ", @Value = Model.FechaSolicitud.ToString("dd/MMMM/yyyy"), @readonly = "readonly" } })
+                                                @Html.ValidationMessageFor(model => model.FechaSolicitud, "", new { @class = "text-danger" })
+                                            </label>
+                                        </div>
+                                    </section>
+                                    @*<section class="col col-lg-12">
+                                            <h4 class=""><i class="fa fa-calendar-alt fa-fw text-muted"></i> Fecha Solicitud : <b>@Model.FechaSolicitud.ToString("dd/MMMM/yyyy")</b></h4>
+                                        </section>*@
+                           
+                                    <section>
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.Fk_IdEmpleado, htmlAttributes: new { @class = "control-label" })
+                                            <label class="input">
+                                                @Html.DropDownListFor(model => model.Fk_IdEmpleado, new SelectList(ViewBag.ListaEmpleados, "Value", "Text"), "", new { @class = "form-control", @style = "width:100%;" })
+                                                @Html.ValidationMessageFor(model => model.Fk_IdEmpleado, "", new { @class = "text-danger" })
+                                            </label>
+                                        </div>
+                                    </section>
+
+
+                                    <section>
+                                        <section id="InfoEmpleado"></section>
+
+                                    </section>
+
+
+                        
+
+
+                        </fieldset>
+
+                    </div>
+                    <div class="col-lg-8 col-md-8">
+
+                        <fieldset>
+
+                                    <legend><i class="fa fa-calendar-alt fa-fw text-muted"></i> Permiso</legend>
+                            <div class="row">
+                            
+                                <section class="col col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.Fk_IdTipoPermiso, htmlAttributes: new { @class = "control-label" })
+                                        <label class="input">
+                                            @Html.DropDownListFor(model => model.Fk_IdTipoPermiso, new SelectList(ViewBag.ListaTipoPermiso, "Value", "Text"), null, new { @class = "form-control", @style = "width:100%;" })
+                                            @Html.ValidationMessageFor(model => model.Fk_IdTipoPermiso, "", new { @class = "text-danger" })
+                                        </label>
+                                    </div>
+                                </section>
+                             
+                            </div>
+                                    <div class="row">
+                                        <section class="col col-6">
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.FechaHoraSalida, htmlAttributes: new { @class = "control-label" })
+                                                <label class="input">
+                                                    <i class="icon-append fa fa-calendar-alt"></i>
+                                                    @Html.EditorFor(model => model.FechaHoraSalida, new { htmlAttributes = new { @class = "form-control", @Value = Model.FechaHoraSalida.ToString("dd/MMMM/yyyy"), @readonly = "readonly" } })
+                                                    @Html.ValidationMessageFor(model => model.FechaHoraSalida, "", new { @class = "text-danger" })
+                                                </label>
+                                            </div>
+                                        </section>
+                                        <section class="col col-6" id="ContainerFechaRegreso">
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.FechaHoraRegreso, htmlAttributes: new { @class = "control-label" })
+                                                <label class="input">
+                                                    <i class="icon-append fa fa-calendar-alt"></i>
+                                                    @Html.EditorFor(model => model.FechaHoraRegreso, new { htmlAttributes = new { @class = "form-control", @Value = Model.FechaHoraRegreso.ToString("dd/MMMM/yyyy"), @readonly = "readonly" } })
+                                                    @Html.ValidationMessageFor(model => model.FechaHoraRegreso, "", new { @class = "text-danger" })
+                                                </label>
+                                            </div>
+                                        </section>
+                                        <div id="ContainerHoras">
+                                            <section class="col col-3">
+                                                <div class="form-group">
+                                                    @Html.LabelFor(model => model.HoraSalida, htmlAttributes: new { @class = "control-label" })
+                                                    <label class="input">
+                                                        <i class="icon-append fa fa-clock"></i>
+                                                        @Html.EditorFor(model => model.HoraSalida, new { htmlAttributes = new { @class = "form-control" } })
+                                                        @Html.ValidationMessageFor(model => model.HoraSalida, "", new { @class = "text-danger" })
+                                                    </label>
+                                                </div>
+                                            </section>
+                                            <section class="col col-3">
+                                                <div class="form-group">
+                                                    @Html.LabelFor(model => model.HoraRegreso, htmlAttributes: new { @class = "control-label" })
+                                                    <label class="input">
+                                                        <i class="icon-append fa fa-clock"></i>
+                                                        @Html.EditorFor(model => model.HoraRegreso, new { htmlAttributes = new { @class = "form-control" } })
+                                                        @Html.ValidationMessageFor(model => model.HoraRegreso, "", new { @class = "text-danger" })
+                                                    </label>
+                                                </div>
+                                            </section>
+                                        </div>
+
+                            
+
+                                    </div>       
+                                    <div class="row">
+                                        <section class="col col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.Motivo, htmlAttributes: new { @class = "control-label" })
+                                                <label class="textarea">
+                                                    @Html.TextAreaFor(model => model.Motivo, new { @class = "form-control", @rows = "5" })
+                                                    @Html.ValidationMessageFor(model => model.Motivo, "", new { @class = "text-danger" })
+                                                </label>
+                                            </div>
+
+                                        </section>
+                                        <section class="col col-lg-12 col-md-12">
+                                  
+                                            <label class="pull-right" id="ContenedorConGoceDeSalario">
+                                                @Html.DisplayNameFor(model => model.ConGoceDeSalario)
+                                                @Html.EditorFor(model => model.ConGoceDeSalario)
+                                               
+                                            </label>
+                                        </section>
+
+                                    </div>
+
+                        </fieldset>
+                    </div>
+
+                </div>
+
+
+                <div class="widget-footer" style="border-top:1px solid #ddd; margin:0px; background-color:white; ">
+                    <a type="button" href="@Url.Action("Index","Permiso")" class="btn btn-default btn-lg">
+                        <i class="fa fa-arrow-circle-o-left"></i>
+                        Cancelar
+                    </a>
+                    <button type="submit" class="btn btn-success btn-lg"> Guardar</button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script>
+        var DiasVacacionesDisponibles = 0;
+        $("select").select2();
+
+        $('#FechaHoraSalida').datepicker({
+            dateFormat: 'dd/MM/yy',
+            changeMonth: true,
+            prevText: '<i class="fa fa-chevron-left"></i>',
+            nextText: '<i class="fa fa-chevron-right"></i>',
+            onSelect: function (selectedDate) {
+                $('#FechaHoraRegreso').datepicker('option', 'minDate', selectedDate);
+            }
+        });
+        $('#FechaHoraRegreso').datepicker({
+            dateFormat: 'dd/MM/yy',
+            changeMonth: true,
+            prevText: '<i class="fa fa-chevron-left"></i>',
+            nextText: '<i class="fa fa-chevron-right"></i>',
+            onSelect: function (selectedDate) {
+                $('#FechaHoraSalida').datepicker('option', 'maxDate', selectedDate);
+            }
+        });
+
+
+
+        $('#Fk_IdEmpleado').on('select2:select', function (e) {
+            var data = e.params.data;
+            console.log(data);
+            if (data.id == '') {
+                $("#InfoEmpleado").html('');
+            } else {
+                VerInfoEmpleado(data.id);
+            }
+        });
+
+        function VerInfoEmpleado(Id) {
+            $.ajax({
+                url: "/Permiso/VerInfoEmpleadoParaPermiso",
+                method: "get",
+                data: { id: Id },
+                success: function (resp) {
+                    $("#InfoEmpleado").html(resp);
+                }
+            });
+        }
+
+        $('#Fk_IdTipoPermiso').on('select2:select', function (e) {
+            var data = e.params.data;
+            if (data.id == '') {
+
+            } else {
+                VerCamposHoras(data.id);
+            }
+        });
+
+        function VerCamposHoras(Id) {
+            $.ajax({
+                url: "/Permiso/EsTipoPermisoDia",
+                method: "get",
+                data: { id: Id },
+                success: function (resp) {
+                    if (resp) {
+                        $("#ContainerHoras").hide();
+
+                        $("#ContainerFechaRegreso").show();
+                        $("#ContenedorConGoceDeSalario").show();
+                        
+                    }
+                    else {
+                        $("#ContainerHoras").show();
+                        $("#ContainerFechaRegreso").hide();
+                        $("#ContenedorConGoceDeSalario").hide();
+                    }
+
+                }
+            });
+        }
+
+        $(document).ready(function () {
+            VerCamposHoras($('#Fk_IdTipoPermiso').val());
+            if (str2bool('@Model.EsEditar')) {
+                VerInfoEmpleado(@Model.Fk_IdEmpleado);
+            }
+
+
+        })
+
+   $("#FormCrear").submit(function (event)
+    {
+       event.preventDefault();
+        if (!$("#FormCrear").valid()) {
+            ShowboxError("Campos Requeridos", "Revisar campos");
+            return false;
+        }
+
+        var model = {
+            Pk_IdPermisos: @Model.Pk_IdPermisos,
+            Fk_IdEmpleado: $("#Fk_IdEmpleado").val(),
+            Fk_IdTipoPermiso: $("#Fk_IdTipoPermiso").val(),
+            FechaSolicitud: $("#FechaSolicitud").val(),
+            FechaHoraSalida: $("#FechaHoraSalida").val(),
+            FechaHoraRegreso: $("#FechaHoraRegreso").val(),
+            HoraSalida: $("#HoraSalida").val(),
+            HoraRegreso: $("#HoraRegreso").val(),
+            Motivo: $("#Motivo").val(),
+            ConGoceDeSalario: $("#ConGoceDeSalario").is(':checked')
+        };
+
+        //if (model.CuentaComoVacacion && DiasVacacionesDisponibles<1) {
+        //    ShowboxError("No tiene suficientes dias de vacaciones disponibles", "No es posible Crear Permiso");
+        //    return false;
+        //}
+
+        var url = '/Permiso/CrearPermiso';
+        var urlRetorno = "/Permiso/Index"
+
+        if (str2bool('@Model.EsEditar')) {
+            url = '/Permiso/EditarPermiso';
+        }
+
+
+        $.ajax({
+            url: url,
+            type: 'POST',
+            data: JSON.stringify({ model: model }),
+            contentType: "application/json; charset=utf-8",
+            success: function (data) {
+                AlertaCrear(data, urlRetorno);
+            },
+            error: function (data) {
+                AlertaError();
+            },
+        });
+
+
+
+        });
+
+
+        $validatorFrm = $("#FormCrear").validate({
+            ignore: [],
+            rules: {
+                FechaSolicitud: {
+                    required: true
+                },
+                Fk_IdEmpleado: {
+                    required: true
+                },
+                Fk_IdTipoPermiso: {
+                    required: true
+                },
+                FechaHoraSalida: {
+                    required: true
+                },
+                FechaHoraRegreso: {
+                    required: true
+                },
+                HoraSalida: {
+                    required: true
+                },
+                HoraRegreso: {
+                    required: true
+                },
+                Motivo: {
+                    required: true,
+                }
+            },
+            messages: {
+                FechaSolicitud: { required: "Campo es obligatorio." },
+                Fk_IdEmpleado: { required: "Campo es obligatorio." },
+                Fk_IdTipoPermiso: { required: "Campo es obligatorio." },
+                FechaHoraSalida: { required: "Campo es obligatorio." },
+                FechaHoraRegreso: { required: "Campo es obligatorio." },
+                HoraSalida: { required: "Campo es obligatorio." },
+                HoraRegreso: { required: "Campo es obligatorio." },
+                Motivo: { required: "Campo es obligatorio." }
+            },
+            highlight: function (element) {
+                $(element).closest('.form-group').removeClass('has-success').addClass('has-error');
+            },
+            unhighlight: function (element) {
+                $(element).closest('.form-group').removeClass('has-error').addClass('has-success');
+            },
+            errorElement: 'span',
+            errorClass: 'help-block',
+            errorPlacement: function (error, element) {
+                $(element).closest('.form-group').find(".field-validation-valid").html(error);
+            }
+        });
+
+    </script>
+}
+

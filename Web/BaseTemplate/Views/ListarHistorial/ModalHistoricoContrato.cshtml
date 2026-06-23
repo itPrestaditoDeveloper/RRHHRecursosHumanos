@@ -1,0 +1,98 @@
+﻿@model int
+<h5 class="todo-group-title">  <i class="glyphicon glyphicon-folder-open" style="margin: 10px;">  </i>Historico contrato</h5>
+<table class="table table-responsive table-hover" style="width:100%;" id="tablaDetalleIngresos">
+    <thead>
+        <tr>
+            <th>Fecha de creacion</th>
+            <th>Estado</th>
+            <th>Tipo de contrato</th>
+            <th>Fecha Inicio</th>
+            <th>Fecha Final</th>
+
+            <th>Fecha de modificacion</th>
+        </tr>
+    </thead>
+    <tbody></tbody>
+</table>
+<div class="modal-footer">
+
+    <button type="button" data-dismiss="modal" class="btn btn-default pull-rigt">Cerrar</button>
+</div>
+
+<script>
+    $("#tablaDetalleIngresos").dataTable({
+        ajax: {
+            url: "@Url.Action("GetListHistoricoContrato", "ListarHistorial")",
+            data: { IdPersona: @Model },
+            dataSrc: function (data) {
+                return data;
+            }
+        },
+         "order": [[ 0, "desc" ]],
+        "sDom": "<'dt-toolbar'<'col-xs-12 col-sm-6 hidden-xs'f><'col-sm-6 col-xs-12 hidden-xs'<'toolbar'>>r>" +
+                "t" +
+                "<'dt-toolbar-footer'<'col-sm-6 col-xs-12 hidden-xs'i><'col-xs-12 col-sm-6'p>>",
+        "autoWidth": true,
+        "language": {
+            "emptyTable": "No se encontraron resultados.",
+            "search": '<div class="icon-addon addon-md"><label for="search" class="glyphicon glyphicon-search"></label>',
+            "paginate": {
+                first: "Primero",
+                previous: "Anterior",
+                next: "Siguiente",
+                last: "Ultimo"
+            },
+            "lengthMenu": " _MENU_ ",
+            "info": "Mostrando registros del _START_ al _END_ de _TOTAL_ registros totales.",
+            "infoEmpty": "No hay registros para mostrar.",
+        },
+        "scrollX": true,
+        columns: [
+           {
+                visible: false,
+                data: null,
+                render: function (data) {
+                    return moment(data.FechaCreacion);
+                }
+            },
+            {
+                data: null,
+                render: function (data) {
+                    if (data.EstadoHistoricoContratoPorPersona) {
+                        return '<span class="padding-5 label label-success">Activo</span>'
+                    } else {
+                        return '<span class="padding-5 label label-danger">Inactivo</span>'
+                    }
+
+                }
+            },
+            {
+                data: "TipoContrato"
+            },
+             {
+                data: null,
+                render: function (data) {
+                    if (data.FechaInicio)
+                        return moment(data.FechaInicio).format("DD MMMM YYYY").toUpperCase();
+                    else return "";
+                }
+            },
+              {
+                data: null,
+                  render: function (data) {
+                      if (data.FechaFinal)
+                          return moment(data.FechaFinal).format("DD MMMM YYYY").toUpperCase();
+                      else return "";
+                }
+            },
+
+            {
+                data: null,
+                render: function (data) {
+                    return moment(data.FechaModificacion).format("DD MMMM YYYY, h:mm:ss a").toUpperCase();
+                }
+            }
+        ]
+    });
+</script>
+

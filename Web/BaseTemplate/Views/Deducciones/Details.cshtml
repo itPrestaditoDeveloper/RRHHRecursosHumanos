@@ -1,0 +1,67 @@
+﻿@model BaseTemplate.Models.Deducciones.ListarDetalleDeduccionesViewModel
+
+
+<h5 class="todo-group-title">  <i class="glyphicon glyphicon-folder-open" style="margin: 10px;">  </i>   Detalle Deducción</h5>
+<table class="table table-responsive table-hover" style="width:100%;" id="tablaDetalleDeducciones-@ViewBag.Id">
+    <thead>
+        <tr>
+            <th>Descripción</th>
+            <th>Porcentaje</th>
+            <th>Monto</th>
+            <th>
+                Estado
+            </th>
+            @*<th>
+            </th>*@
+        </tr>
+    </thead>
+    <tbody></tbody>
+</table>
+
+<script>
+    $("#tablaDetalleDeducciones-@ViewBag.Id").dataTable({
+        ajax: {
+            url: "@Url.Action("GetListaDetalleDeducciones", "Deducciones")",
+            data: { id: '@ViewBag.Id' },
+            dataSrc: function (data) {
+                return data;
+            }
+        },
+        "sDom": "<'dt-toolbar'<'col-xs-12 col-sm-6 hidden-xs'f><'col-sm-6 col-xs-12 hidden-xs'<'toolbar'>>r>" +
+                "t" +
+                "<'dt-toolbar-footer'<'col-sm-6 col-xs-12 hidden-xs'i><'col-xs-12 col-sm-6'p>>",
+        "autoWidth": true,
+        "language": {
+            "emptyTable": "No se encontraron resultados.",
+            "search": '<div class="icon-addon addon-md"><label for="search" class="glyphicon glyphicon-search"></label>',
+            "paginate": {
+                first: "Primero",
+                previous: "Anterior",
+                next: "Siguiente",
+                last: "Ultimo"
+            },
+            "lengthMenu": " _MENU_ ",
+            "info": "Mostrando registros del _START_ al _END_ de _TOTAL_ registros totales.",
+            "infoEmpty": "No hay registros para mostrar.",
+        },
+        columns: [
+            {
+                data: "Descripcion"
+            },
+            {
+                data: "Porcentaje"
+            },
+            {
+                data: "Monto"
+            },
+            {
+                data: null,
+                render: function (data) {
+                    var registro = !data.Estado ? '<span class="fa fa-times text-danger" align="center"></span>' : '<span class="fa fa-check text-success" align="center"></span>';
+                    return registro;
+                }
+            }
+        ]
+    });
+
+</script>

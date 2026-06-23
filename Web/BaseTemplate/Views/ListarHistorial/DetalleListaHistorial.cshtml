@@ -1,0 +1,41 @@
+﻿@model int 
+@{
+    ViewBag.Title = "DetalleListaHistorial";
+}
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Solapas con JQuery</title>
+    <link rel="stylesheet" href="//code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+    @*<script src="https://code.jquery.com/jquery-1.12.4.js"></script>
+    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>*@
+    <script>
+        $(function () {
+            $("#grupoTablas").tabs();
+        });
+    </script>
+</head>
+<body>
+
+    <div id="grupoTablas">
+        <ul>
+            <li><a href="@Url.Action("Index", "ListarHistorial")?id=@Model">Sueldo</a></li>
+            <li><a href="@Url.Action("ListarHistorialTurno", "ListarHistorial")?id=@Model">Turno</a></li>
+            <li><a href="@Url.Action("Puesto", "ListarHistorial")?id=@Model">Puesto<</a></li>
+            <li><a href="@Url.Action("TipoContrato", "ListarHistorial")?id=@Model">Contrato</a></li>
+
+        </ul>
+        @*<div id="tab-1">
+            <p>Contenido </p>
+        </div>
+        <div id="tab-2">
+            <p>Contenido 2.</p>
+        </div>
+        <div id="tab-3">
+            <p>Contenido 3.</p>
+        </div>*@
+    </div>
+
+</body>
+</html>

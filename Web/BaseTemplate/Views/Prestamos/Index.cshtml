@@ -1,0 +1,350 @@
+﻿
+@{
+    ViewBag.Title = "Prestamos";
+}
+
+
+
+
+<div class="col-lg-12 col-md-12">
+
+    <div class="jarviswidget jarviswidget-color-blueDark">
+        <header role="heading">
+            <span class="widget-icon"> <i class="fa fa-money-bill-alt"></i> </span>
+            <h2><strong>Lista de Prestamos</strong></h2>
+            <div class="widget-toolbar" role="menu">
+                <a type="button" class="btn btn-primary" href="/Prestamos/CrearPrestamo">Crear Nuevo Prestamo</a>
+            </div>
+        </header>
+        <div style="display: block;">
+            <div class="widget-body no-padding">
+
+                <table class="table table-responsive table-bordered table-hover" style="width:100%;" id="TablaPrincipal">
+                    <thead>
+    
+                        <tr>
+                            <th></th>
+                            <th></th>
+                            <th>Cod Empleado</th> 
+                            <th>Nombre Empleado</th>
+                            <th>Razon</th>
+                            <th>Fecha Solicitud</th>
+                            <th>Monto Solicitado Lps.</th>
+                            <th>Saldo Pendiente Lps.</th>
+                            <th>Cantidad de Cuotas</th>
+                            <th>Cuota Planilla</th>
+                            <th>Observaciones</th>
+                            <th>Estado General</th>
+                            <th>Estado</th>
+                            <th>Aprobado por</th>
+                            <th>Fecha Aprobacion</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+
+
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+@section Scripts {
+
+    <script>
+              var table=  $('#TablaPrincipal').DataTable({
+            sDom: "<'dt-toolbar'<'col-xs-12 col-sm-6 toolboton'f><'col-sm-6 col-xs-12 hidden-xs'l<'toolbar'>>r>" +
+                "t" +
+                "<'dt-toolbar-footer'<'col-sm-6 col-xs-12 hidden-xs'i><'col-xs-12 col-sm-6'p>>",
+            autoWidth: true,
+            scrollX: true,
+            language: {
+                "emptyTable": "No se encontraron resultados.",
+                "search": '<div class="icon-addon addon-md"><label for="search" class="glyphicon glyphicon-search"></label>',
+                "paginate": {
+                    first: "Primero",
+                    previous: "Anterior",
+                    next: "Siguiente",
+                    last: "Ultimo"
+                },
+                "lengthMenu": " _MENU_ ",
+                "info": "Mostrando registros del _START_ al _END_ de _TOTAL_ registros totales.",
+                "infoEmpty": "No hay registros para mostrar.",
+            },
+
+            order: [[2, "asc"]],
+            ajax: {
+                url: '@Url.Action("CargarListaPrestamos", "Prestamos")',
+                method: "Get",
+                dataSrc: function (data) {
+                    return data;
+                }
+            },
+
+            columns: [
+            {
+                "className": 'details-control',
+                "orderable": false,
+                "data": null,
+                "defaultContent": ''
+            },
+            {
+                data: null,
+                render: function (data) {
+                    var opciones = '<div class="btn-group"> <button class="btn btn-info btn-xs dropdown-toggle" data-toggle="dropdown" aria-expanded="false" ' + (!data.Estado ? 'disabled' : "") + '> Acciones <i class="fa fa-caret-down fa-lg"></i> </button>';
+                    opciones += '<ul class="dropdown-menu">';
+                    opciones += data.Fk_IdEstadoGeneral == @ViewBag.IdEstadoPendiente?'<li><a href="#" name="ImprimirSolicitud"> Imprimir Solicitud Prestamo</a></li>' : '';
+                    opciones += data.Fk_IdEstadoGeneral == @ViewBag.IdEstadoPendiente?'<li><a href="#" name="ImprimirSolicitudFormaDos"> Imprimir Solicitud Prestamo Forma Dos</a></li>' : '';
+                    opciones += data.Fk_IdEstadoGeneral == @ViewBag.IdEstadoAprobado? '<li><a href="#" name="AbonarPrestamo"> Abonar Prestamo</a></li>' : '';
+                    opciones += data.Fk_IdEstadoGeneral == @ViewBag.IdEstadoAprobado?'<li><a href="#" name="RecalcularPrestamo"> Recalcular Cuota Prestamo</a></li>':'';
+                    opciones += data.Fk_IdEstadoGeneral == @ViewBag.IdEstadoPendiente?'<li><a href="#" name="AprobarPrestamo"> Aprobar Prestamo</a></li>':'';
+                    opciones += data.Fk_IdEstadoGeneral == @ViewBag.IdEstadoAprobado?'<li><a href="#" name="CancelarPrestamo"> Cancelar Prestamo</a></li>':'';
+                    opciones += data.Fk_IdEstadoGeneral == @ViewBag.IdEstadoPendiente?'<li><a href="/Prestamos/EditarPrestamo/' + data.Pk_IdPrestamo + '" > Editar Prestamo</a></li>' :'';
+                    opciones += data.Fk_IdEstadoGeneral == @ViewBag.IdEstadoPendiente? '<li><a href="javascript:void(0)" onclick="ShowDeshabilitar(' + data.Pk_IdPrestamo + ',this)"> Deshabilitar </a></li>' : '';
+                    opciones += data.Fk_IdEstadoGeneral == @ViewBag.IdEstadoAprobado || data.Fk_IdEstadoGeneral == @ViewBag.IdEstadoCompletado ?'<li><a href="#" name="ImprimirEstadoPrestamo"> Imprimir Estado de Prestamo</a></li>' : '';
+                    //opciones += data.Fk_IdEstadoGeneral == @ViewBag.IdEstadoAprobado? '<li><a href="#" name="finiquito">Finiquito de Solvencia</a></li>' : '';
+                    
+                    opciones += '</ul></div>';
+                    return opciones;
+                }
+            },  
+            {
+                data: 'CodEmpleado'
+            },
+            {
+                data: 'NombrePersona'
+            },
+            {
+                data: 'Razon'
+            },
+            {
+                data: null,
+                render: function (data) {
+                    return moment(data.FechaSolicitud).format("DD/MM/YYYY");
+
+                }
+            },
+
+            {
+                data: null,
+                render: function (data) {
+                    return ConvertirDecimal(data.MontoTotalAPagar);
+
+                }
+            },
+            {
+                data: null,
+                render: function (data) {
+                    return ConvertirDecimal(data.Saldo);
+
+                }
+            },
+            {
+                data: 'NumeroDeCuotas'
+            },
+
+            {
+                data: null,
+                render: function (data) {
+                    return ConvertirDecimal(data.MontoDeCuota);
+
+                }
+            },
+            {
+                data: 'Observaciones'
+            },
+            {
+                data: null,
+                render: function (data) {
+
+                    return '<span class="padding-5 label label-warning">' + data.EstadoGeneral+'</span>'
+
+
+                }
+            },
+            {
+                data: null,
+                render: function (data) {
+                    if (data.Estado) {
+                        return '<span class="padding-5 label label-success">_Activo_</span>'
+                    } else {
+                        return '<span class="padding-5 label label-danger">Inactivo</span>'
+                    }
+
+                }
+            },
+            {
+                data: 'AprobadoPor'
+            },
+            {
+                data: null,
+                render: function (data) {
+                    return moment(data.FechaAprobacion).format("DD/MM/YYYY");
+
+                }
+            },
+
+            ]
+
+        });
+
+
+
+        $('#TablaPrincipal tbody').on('click', 'td.details-control', function () {
+            var tr = $(this).closest('tr');
+            var row = table.row(tr);
+            if (row.child.isShown()) {
+                row.child.hide();
+                tr.removeClass('shown');
+            } else {
+                tr.addClass('shown');
+                tr.removeClass("blink");
+                CargarListaDetalle(row);
+            }
+        });
+
+
+
+
+        function CargarListaDetalle(row) {
+
+            var load = ' <center style="margin:50px;"><i class="fa fa-spinner fa-spin fa-2x fa-fw text-muted"></i></center>';
+            row.child(load).show();
+            $.ajax({
+                url: "/Prestamos/VerDetallePrestamo",
+                method: "GET",
+                global: false,
+                data: { idPrestamo: row.data().Pk_IdPrestamo },
+                success: function (data) {
+                    row.child(data).show();
+                },
+                error: function (data) {
+                    row.child("Error").show();
+                }
+            });
+
+        }
+
+
+
+        function ShowDeshabilitar(Id, boton) {
+            DeshabilitarRegistro(Id, boton, '/Prestamos/DeshabilitarPrestamo');
+
+
+        }
+
+
+        $("#TablaPrincipal tbody").on("click", "tr a[name=AprobarPrestamo]", function () {
+            var tabla = $.fn.DataTable.Api("#TablaPrincipal");
+            var row = $(this).closest("tr");
+            var dataRow = tabla.row(row).data();
+            $.ajax({
+                url: "/Prestamos/AprobarPrestamo",
+                method: "get",
+                data: { id: dataRow.Pk_IdPrestamo },
+                success: function (resp) {
+                    ShowModal("Aprobar Prestamo", resp);
+                }
+            });
+        });
+
+        $("#TablaPrincipal tbody").on("click", "tr a[name=CancelarPrestamo]", function () {
+            var tabla = $.fn.DataTable.Api("#TablaPrincipal");
+            var row = $(this).closest("tr");
+            var dataRow = tabla.row(row).data();
+            $.ajax({
+                url: "/Prestamos/CancelarPrestamo",
+                method: "get",
+                data: { id: dataRow.Pk_IdPrestamo },
+                success: function (resp) {
+                    ShowModal("Cancelar Prestamo", resp);
+                }
+            });
+        });
+
+        $("#TablaPrincipal tbody").on("click", "tr a[name=AbonarPrestamo]", function () {
+            var tabla = $.fn.DataTable.Api("#TablaPrincipal");
+            var row = $(this).closest("tr");
+            var dataRow = tabla.row(row).data();
+            $.ajax({
+                url: "/Prestamos/AbonarPrestamo",
+                method: "get",
+                data: { id: dataRow.Pk_IdPrestamo },
+                success: function (resp) {
+                    ShowModal("Abonar a Prestamo", resp);
+                }
+            });
+        });
+
+        $("#TablaPrincipal tbody").on("click", "tr a[name=RecalcularPrestamo]", function () {
+            var tabla = $.fn.DataTable.Api("#TablaPrincipal");
+            var row = $(this).closest("tr");
+            var dataRow = tabla.row(row).data();
+            $.ajax({
+                url: "/Prestamos/RecalcularCuotaPrestamo",
+                method: "get",
+                data: { id: dataRow.Pk_IdPrestamo },
+                success: function (resp) {
+                    ShowModal("Recalcular Cuotas de Prestamo", resp);
+                }
+            });
+        });
+
+        $("#TablaPrincipal tbody").on("click", "tr a[name=ImprimirSolicitud]", function () {
+            var tabla = $.fn.DataTable.Api("#TablaPrincipal");
+            var row = $(this).closest("tr");
+            var dataRow = tabla.row(row).data();
+             $.ajax({
+                    url: "@Url.Action("ImprimirSolicitudPrestamo", "Prestamos")",
+                    type: "POST",
+                    data: {id: dataRow.Pk_IdPrestamo},
+                    success: function(data) {
+                        if (data) {
+                            window.open("@Url.Action("GetReportePdf","Base")", "_blank");
+                        }
+                    }
+             });
+
+        });
+
+        $("#TablaPrincipal tbody").on("click", "tr a[name=ImprimirSolicitudFormaDos]", function () {
+            var tabla = $.fn.DataTable.Api("#TablaPrincipal");
+            var row = $(this).closest("tr");
+            var dataRow = tabla.row(row).data();
+             $.ajax({
+                    url: "@Url.Action("ImprimirSolicitudPrestamoFormaDos", "Prestamos")",
+                    type: "POST",
+                    data: {id: dataRow.Pk_IdPrestamo},
+                    success: function(data) {
+                        if (data) {
+                            window.open("@Url.Action("GetReportePdf","Base")", "_blank");
+                        }
+                    }
+             });
+
+        });
+
+     
+
+        //ImprimirEstadoPrestamo
+        $("#TablaPrincipal tbody").on("click", "tr a[name=ImprimirEstadoPrestamo]", function () {
+            var tabla = $.fn.DataTable.Api("#TablaPrincipal");
+            var row = $(this).closest("tr");
+            var dataRow = tabla.row(row).data();
+             $.ajax({
+                    url: "@Url.Action("ImprimirEstadoPrestamo", "Prestamos")",
+                    type: "POST",
+                    data: {id: dataRow.Pk_IdPrestamo},
+                    success: function(data) {
+                        if (data) {
+                            window.open("@Url.Action("GetReportePdf","Base")", "_blank");
+                        }
+                    }
+             });
+
+        });
+    </script>
+}
+

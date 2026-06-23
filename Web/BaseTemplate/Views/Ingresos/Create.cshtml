@@ -1,0 +1,626 @@
+﻿@model BaseTemplate.Models.Ingresos.CrearIngresosViewModel
+<div class="col-lg-12 col-md-12">
+    <div class="row">
+        <div class="jarviswidget jarviswidget-color-darken">
+            <header>
+                <h2>
+                    <span class="fa fa-file-o"></span>
+                    @Model.TituloVentana
+                </h2>
+                <div class="widget-toolbar" role="menu">
+                    <a href="@(Model.EsIngreso ? "/Ingresos/Index" : "/Deducciones/Index")" class="btn btn-primary"><i class="fa fa-list"></i> Listar @(Model.EsIngreso ? "Ingresos" : "Deducciones")</a>
+                </div>
+            </header>
+            <div>
+                <div class="widget-body no-padding">
+                    <form class="smart-form" id="frm-Crear-Ingresos">
+                        <fieldset>
+                            <section class="col col-4 form-group">
+                                @Html.LabelFor(x => x.Descripcion, htmlAttributes: new { @class = "control-label" })
+                                <label class="input">
+                                    @Html.EditorFor(model => model.Descripcion, new { htmlAttributes = new { @class = "form-control" } })
+                                </label>
+                                @Html.ValidationMessageFor(model => model.Descripcion, "", new { @class = "text-danger" })
+                            </section>
+                            <section class="col col-4 form-group">
+                                @Html.LabelFor(x => x.Leyenda, htmlAttributes: new { @class = "control-label" })
+                                <label class="input">
+                                    @Html.EditorFor(model => model.Leyenda, new { htmlAttributes = new { @class = "form-control" } })
+                                </label>
+                                @Html.ValidationMessageFor(model => model.Leyenda, "", new { @class = "text-danger" })
+                            </section>
+                            <section class="col col-4 form-group">
+                                @Html.LabelFor(x => x.IdTipoCalculo, htmlAttributes: new { @class = "control-label" })
+                                <label class="input">
+                                    @Html.DropDownListFor(model => model.IdTipoCalculo, new SelectList(ViewBag.SelectTipoCalculo, "Value", "Text"), "", new { @class = "form-control", @style = "width:100%;", @Id = "TipoCalculo" })
+                                </label>
+                                @Html.ValidationMessageFor(model => model.IdTipoCalculo, "", new { @class = "text-danger" })
+                            </section>
+
+
+                            <section class="col col-4 form-group">
+                                @Html.LabelFor(x => x.Fk_IdCuentasContablePorPlanilla, htmlAttributes: new { @class = "control-label" })
+                                <label class="input">
+                                    @Html.DropDownListFor(model => model.Fk_IdCuentasContablePorPlanilla, new SelectList(ViewBag.SelectCuentaContable, "Value", "Text"), "", new { @class = "form-control", @style = "width:100%;"})
+                                </label>
+                                @Html.ValidationMessageFor(model => model.Fk_IdCuentasContablePorPlanilla, "", new { @class = "text-danger" })
+                            </section>
+
+
+                            <section class="col col-2 form-group">
+                                <br />
+                                <label class="checkbox">
+                                    @Html.CheckBoxFor(model => model.AsignacionAutomaticaAEmpleado)
+                                    @*<input type="checkbox" name="copy" id="copy">*@
+                                    <i></i>Asignacion Automatica a Empleado
+                                </label>
+                            </section>
+                            <section class="col col-2 form-group">
+                                <br />
+                                <label class="checkbox"><input type="checkbox" id="chkAfectaPlanilla" @(Model.AfectaPlanilla ? "checked" : "") /><i></i> Afecta Planilla</label>
+                            </section>
+
+                            @if (Model.EsIngreso)
+                            {
+                                <section class="col col-2 form-group">
+                                    <br />
+                                    <label class="checkbox">
+                                        @Html.CheckBoxFor(model => model.AfectaPrestacion)
+                                        @*<input type="checkbox" name="copy" id="copy">*@
+                                        <i></i>Afecta Prestaciones
+                                    </label>
+                                </section>
+
+                            }
+
+
+
+                        </fieldset>
+                        <fieldset id="SeccionMonto" style="display:none;">
+                            <section class="col col-4 form-group">
+                                @Html.LabelFor(x => x.Monto, htmlAttributes: new { @class = "control-label" })
+                                <label class="input">
+                                    @Html.EditorFor(model => model.Monto, new { htmlAttributes = new { @class = "form-control InputDecimal" } })
+                                </label>
+                            </section>
+                        </fieldset>
+                        <fieldset id="SeccionFormulaComparar" style="display:none;">
+                            <section class="form-group" id="valores"></section>
+                            <section id="SeccionFormulaValorComparar">
+                                <section class="form-group">
+                                    @Html.LabelFor(x => x.FormulaValorComparar, htmlAttributes: new { @class = "control-label" })
+                                    <label class="input">
+                                        @Html.EditorFor(model => model.FormulaValorComparar, new { htmlAttributes = new { @class = "form-control" } })
+                                    </label>
+                                </section>
+                            </section>
+                        </fieldset>
+                    </form>
+                    <fieldset id="seccionTablaIngresos" style="display:none;">
+                        <table class="table table-responsive table-hover" style="width:100%;" id="tablaIngresos">
+                            <thead>
+                                <tr>
+                                    <th>@Html.LabelFor(model => model.DetalleIngresos.FirstOrDefault().MontoInicial)</th>
+                                    <th>@Html.LabelFor(model => model.DetalleIngresos.FirstOrDefault().MontoFinal)</th>
+                                    <th>@Html.LabelFor(model => model.DetalleIngresos.FirstOrDefault().Porcentaje)</th>
+                                    <th>@Html.LabelFor(model => model.DetalleIngresos.FirstOrDefault().Monto)</th>
+                                    <th style="width:15%;">
+                                        <button class="btn btn-warning btn-xs btn-block" id="addRowTableIngresos">
+                                            <span class="fa fa-plus"></span> Agregar
+                                        </button>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </fieldset>
+
+                    <div class="smart-form">
+                        <fieldset id="seccionValoresFormulaResultado" style="display:none;">
+                            <section class="form-group" id="valoresFormulaResultado"></section>
+                            <section id="SeccionFormulaResultado">
+                                <section class="form-group">
+                                    @Html.LabelFor(x => x.FormulaResultado, htmlAttributes: new { @class = "control-label" })
+                                    <label class="input">
+                                        @Html.EditorFor(model => model.FormulaResultado, new { htmlAttributes = new { @class = "form-control" } })
+                                    </label>
+                                </section>
+                            </section>
+                        </fieldset>
+
+                        @*<fieldset>
+                            <section class="form-group">
+                                <label class="control-label">Ingreso se debe aplicar</label>
+                            </section>
+                            <section class="col col-3"><label class="checkbox"><input type="checkbox" id="chkUnaSolaVez" /><i></i> Una sola vez</label></section>
+                            <section class="col col-3"><label class="checkbox"><input type="checkbox" id="chkRecurrente" checked /><i></i> Recurrente</label></section>
+                        </fieldset>*@
+                    </div>
+
+                    <fieldset id="SeccionTablaRecurrencia">
+                        <table class="table table-responsive table-hover" style="width:100%;" id="TablaRecurrencia">
+                            <thead>
+                                <tr>
+                                    <th>Tipo Planilla</th>
+                                    <th>Numero de Planilla</th>
+                                    <th>Fecha Final</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </fieldset>
+
+                    <div class="widget-footer">
+                        <a class="btn btn-danger" href="@(Model.EsIngreso ? "/Ingresos/Index" : "/Deducciones/Index")">
+                            <span class="fa fa-trash"></span>
+                            Cancelar
+                        </a>
+                        <button class="btn btn-primary" id="addIngresos">
+                            <span class="fa fa-save"></span>
+                            Guardar
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+@section Scripts{
+    @Scripts.Render("~/bundles/jqueryval")
+    <script src="~/js/GeneradorDeFormula.js"></script>
+    <script>
+        $("#TipoCalculo, #Fk_IdCuentasContablePorPlanilla").select2();
+
+        var defaults = {
+            closeText: 'Aceptar',
+            prevText: '<i class="fa fa-arrow-left"></i>',
+            nextText: '<i class="fa fa-arrow-right"></i>',
+            currentText: 'Hoy',
+            monthNames: ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'],
+            //monthNamesShort: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'],
+            monthNamesShort: ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'],
+            dayNames: ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'],
+            dayNamesShort: ['Dom', 'Lun', 'Mar', 'Mié', 'Juv', 'Vie', 'Sáb'],
+            dayNamesMin: ['Do', 'Lu', 'Ma', 'Mi', 'Ju', 'Vi', 'Sá'],
+            weekHeader: 'Sm',
+            dateFormat: 'yy/mm/dd',
+            firstDay: 1,
+            isRTL: false,
+            showMonthAfterYear: false,
+            yearSuffix: '',
+            //showOn: 'button',
+            //buttonText: 'Select...'
+           
+        };
+        $.datepicker.setDefaults(defaults);
+        var variables = @Html.Raw(Json.Encode(ViewBag.SelectVariables));
+
+        var FormulaValorComparar = new Formulas("FormulaValorComparar", "valores", variables.filter(i => i.Variable != '@ViewBag.ValorDevuelto'));
+        var ResultadoFormula = new Formulas("FormulaResultado", "valoresFormulaResultado", variables);
+
+        FormulaValorComparar.FillBuffer();
+        ResultadoFormula.FillBuffer();
+
+        var Recurrencia = @Html.Raw(Json.Encode(ViewBag.SelectTipoPlanilla));
+
+        $("#TipoCalculo").change(function () {
+            var SeccionMonto = "#SeccionMonto";
+            var SeccionFormulaComparar = "#SeccionFormulaComparar";
+            var SeccionTablaIngresos = "#seccionTablaIngresos";
+            var SeccionValoresFormulaResultado = "#seccionValoresFormulaResultado";
+            if ($("#TipoCalculo :selected").text() == "SIMPLE") {
+                $(SeccionMonto).css("display","block");
+                $(SeccionFormulaComparar).css("display", "none");
+                $(SeccionTablaIngresos).css("display", "none");
+                $(SeccionValoresFormulaResultado).css("display", "none");
+                $("#valoresFormulaResultado button[data-variable='@ViewBag.ValorDevuelto']").prop("disabled", false);
+            }
+
+            if ($("#TipoCalculo :selected").text() == "ESCALONADO") {
+                $(SeccionMonto).css("display", "none");
+                $(SeccionFormulaComparar).css("display", "block");
+                $(SeccionTablaIngresos).css("display", "block");
+                $(SeccionValoresFormulaResultado).css("display", "block");
+                $("#valoresFormulaResultado button[data-variable='@ViewBag.ValorDevuelto']").prop("disabled", false);
+            }
+
+            if ($("#TipoCalculo :selected").text() == "ACUMULADO") {
+                $(SeccionMonto).css("display", "none");
+                $(SeccionFormulaComparar).css("display", "block");
+                $(SeccionTablaIngresos).css("display", "block");
+                $(SeccionValoresFormulaResultado).css("display", "block");
+                $("#valoresFormulaResultado button[data-variable='@ViewBag.ValorDevuelto']").prop("disabled", false);
+            }
+
+            if ($("#TipoCalculo :selected").text() == "CUSTOM") {
+                $(SeccionMonto).css("display", "none");
+                $(SeccionFormulaComparar).css("display", "none");
+                $(SeccionTablaIngresos).css("display", "none");
+                $(SeccionValoresFormulaResultado).css("display", "block");
+                $("#valoresFormulaResultado button[data-variable='@ViewBag.ValorDevuelto']").prop("disabled", true);
+            }
+
+            if ($("#TipoCalculo :selected").text() == "CODE") {
+                $(SeccionMonto).css("display", "none");
+                $(SeccionFormulaComparar).css("display", "none");
+                $(SeccionTablaIngresos).css("display", "none");
+                $(SeccionValoresFormulaResultado).css("display", "none");
+            }
+
+
+        });
+        $("#TipoCalculo").trigger("change");
+        //$("#chkUnaSolaVez").click(function () {
+        //    if ($(this).prop("checked") == true) {
+        //        $("#chkRecurrente").prop("checked", false);
+        //    } else {
+        //        $(this).prop("checked", true);
+        //    }
+
+        //    var txtPlanilla = $("#TablaRecurrencia .Recurrente").toArray();
+        //    for (item of txtPlanilla) {
+        //        $(item).attr("max", 99999);
+        //        $(item).val('');
+        //    }
+        //});
+
+        //$("#chkRecurrente").click(function () {
+        //    if ($(this).prop("checked") == true) {
+        //        $("#chkUnaSolaVez").prop("checked", false);
+        //    } else {
+        //        $(this).prop("checked", true);
+        //    }
+        //    var txtPlanilla = $("#TablaRecurrencia .Recurrente").toArray();
+        //    for (item of txtPlanilla) {
+        //        var maximo = $(item).attr("data-maximo");
+        //        $(item).attr("max", maximo);
+        //        $(item).val('');
+        //    }
+        //});
+
+        $("#tablaIngresos").dataTable({
+            "sDom": "<'dt-toolbar'<'col-xs-12 col-sm-6 hidden-xs'f><'col-sm-6 col-xs-12 hidden-xs'<'toolbar'>>r>" +
+            "t" +
+            "<'dt-toolbar-footer'<'col-sm-6 col-xs-12 hidden-xs'i><'col-xs-12 col-sm-6'p>>",
+            "autoWidth": true,
+            "language": {
+                "emptyTable": "No se encontraron resultados.",
+                "search": '<div class="icon-addon addon-md"><label for="search" class="glyphicon glyphicon-search"></label>',
+                "paginate": {
+                    first: "Primero",
+                    previous: "Anterior",
+                    next: "Siguiente",
+                    last: "Ultimo"
+                },
+                "lengthMenu": " _MENU_ ",
+                "info": "Mostrando registros del _START_ al _END_ de _TOTAL_ registros totales.",
+                "infoEmpty": "No hay registros para mostrar.",
+            },
+            data: @Html.Raw(Json.Encode(Model.DetalleIngresos)),
+            columns: [
+                {
+                    data: null,
+                    render: function (data) {
+                        return '<input name="MontoInicial" value="' + data.MontoInicial + '" type="number" class="form-control InputDecimal" style="width:100%;" />';
+                    }
+                },
+                {
+                    data: null,
+                    render: function (data) {
+                        return '<input name="MontoFinal" value="' + data.MontoFinal + '" type="number" class="form-control InputDecimal" style="width:100%;" />';
+                    }
+                },
+                {
+                    data: null,
+                    render: function (data) {
+                        return '<input name="Porcentaje" value="' + data.Porcentaje + '" type="number" class="form-control InputDecimal" style="width:100%;" '+ (data.Porcentaje == 0 ? 'readonly' : '') +' />';
+                    }
+                },
+                {
+                    data: null,
+                    render: function (data) {
+                        return '<input name="Monto" value="' + data.Monto + '" type="number" class="form-control InputDecimal" style="width:100%;" '+ (data.Monto == 0 ? 'readonly' : '') +' />';
+                    }
+                },
+                {
+                    data: null,
+                    render: function (data) {
+                        return "<button class='btn btn-link text-danger' name='btnQuitarLinea'><i class='fa fa-trash text-danger'></i> Quitar Linea</button>"
+                    }
+                }
+            ]
+        });
+
+        $("#addRowTableIngresos").click(function () {
+            var row = {
+                IdDetalleIngreso:0,
+                MontoInicial: "",
+                MontoFinal: "",
+                Porcentaje: "",
+                Monto: "",
+                EsPorcentaje: false
+            }
+            var tabla = $.fn.dataTable.Api("#tablaIngresos");
+            tabla.row.add(row).draw(false);
+        });
+
+        $("#tablaIngresos tbody").on("click", "tr button[name=btnQuitarLinea]", function ()
+        {
+            var tabla = $.fn.dataTable.Api("#tablaIngresos");
+            var row = $(this).closest("tr");
+            tabla.row(row).remove().draw(false);
+        });
+
+        $("#tablaIngresos tbody").on("change", "tr input[name=MontoFinal]", function () {
+            var tabla = $.fn.dataTable.Api("#tablaIngresos");
+            var row = $(this).closest("tr");
+            var data = tabla.row(row).data();
+            var MontoInicial = $(row).find("input[name=MontoInicial]");
+            if (parseInt($(MontoInicial).val()) <= parseInt($(this).val())) {
+                data.MontoFinal = $(this).val();
+                data.MontoInicial = $(MontoInicial).val();
+            } else {
+                ShowboxWarning("Monto inicial es mayor al monto final", "Advertencia");
+            }
+        });
+
+        $("#tablaIngresos tbody").on("keyup", "tr input[name=Porcentaje], tr input[name=Monto]", function () {
+            var tabla = $.fn.dataTable.Api("#tablaIngresos");
+            var row = $(this).closest("tr");
+            var data = tabla.row(row).data();
+
+            var Porcentaje = $(row).find("input[name=Porcentaje]");
+            var Monto = $(row).find("input[name=Monto]");
+
+            if ($(Porcentaje).val()) {
+                $(Monto).prop("readonly", true);
+                data.EsPorcentaje = true;
+            } else {
+                $(Monto).prop("readonly", false);
+
+            }
+
+            if ($(Monto).val()) {
+                $(Porcentaje).prop("readonly", true);
+                data.EsPorcentaje = false;
+                $(Monto).prop("readonly", false);
+            } else {
+                $(Porcentaje).prop("readonly", false);
+            }
+
+            data.Monto = $(Monto).val();
+            data.Porcentaje = $(Porcentaje).val();
+        });
+
+        $("#addIngresos").click(function () {
+            if ($("#Descripcion").val() == "") {
+                ShowboxError("Coloque la descripcion", "Error");
+                return false;
+            }
+
+            if ($("#Leyenda").val() == "") {
+                ShowboxError("Coloque una leyenda", "Error");
+                return false;
+            }
+
+            if ($("#TipoCalculo").val() == "") {
+                ShowboxError("Seleccione tipo de calculo", "Error");
+                return false;
+            }
+            var tabla = $.fn.dataTable.Api("#tablaIngresos");
+            var tablaRecurrencia = $.fn.dataTable.Api("#TablaRecurrencia");
+
+            var data = tabla.rows().data().toArray();
+            var dataRecurrencia = tablaRecurrencia.rows().data().toArray();
+            
+            var model = {
+                Id: '@Model.Id',
+                Descripcion: $("#Descripcion").val(),
+                Leyenda: $("#Leyenda").val(),
+                IdTipoCalculo: $("#TipoCalculo").val(),
+                Monto: $("#Monto").val(),
+                AfectaPlanilla: $("#chkAfectaPlanilla").prop("checked"),
+                FormulaValorComparar: $("#FormulaValorComparar").val(),
+                FormulaResultado: $("#FormulaResultado").val(),
+                DetalleIngresos: data,
+                //AplicaSoloUnaVez: $("#chkUnaSolaVez").prop("checked"),
+                IngresosPorTipoPlanilla: dataRecurrencia,
+                AsignacionAutomaticaAEmpleado: $("#AsignacionAutomaticaAEmpleado").prop("checked"),
+                AfectaPrestacion: $("#AfectaPrestacion").prop("checked"),
+                Fk_IdCuentasContablePorPlanilla: $("#Fk_IdCuentasContablePorPlanilla").val()
+            };
+
+            console.log(model);
+
+            var direccion = '@(Model.EsIngreso ? "/Ingresos/Create" : "/Deducciones/Create")';
+            $.ajax({
+                url: direccion,
+                method: "Post",
+                data: { model: model },
+                success: function (resp) {
+                    if (resp.Estado) {
+                        ShowboxSuccess(resp.Message, '@Model.TituloVentana');
+                        location.href = "@(Model.EsIngreso ? "/Ingresos/Index" : "/Deducciones/Index")";
+                    } else {
+                        ShowboxError(resp.Message, "Error");
+                    }
+                }
+            });
+        });
+
+        $("#TablaRecurrencia").dataTable({
+            "sDom": "<'dt-toolbar'<'col-xs-12 col-sm-6 hidden-xs'f><'col-sm-6 col-xs-12 hidden-xs'<'toolbar'>>r>" +
+            "t" +
+            "<'dt-toolbar-footer'<'col-sm-6 col-xs-12 hidden-xs'i><'col-xs-12 col-sm-6'p>>",
+            "autoWidth": true,
+            "language": {
+                "emptyTable": "No se encontraron resultados.",
+                "search": '<div class="icon-addon addon-md"><label for="search" class="glyphicon glyphicon-search"></label>',
+                "paginate": {
+                    first: "Primero",
+                    previous: "Anterior",
+                    next: "Siguiente",
+                    last: "Ultimo"
+                },
+                "lengthMenu": " _MENU_ ",
+                "info": "Mostrando registros del _START_ al _END_ de _TOTAL_ registros totales.",
+                "infoEmpty": "No hay registros para mostrar.",
+            },
+            data: Recurrencia,
+          
+            columns: [
+                {
+                    data:"Planilla"
+                },
+
+                {
+                    data: null,
+                    render: function (data) {
+                        var div = '<div class="smart-form" id="Planilla">';
+                        var optiones = data.NumeroPlanilla.map(a => `<section class="col col-lg2"><label class="checkbox"><input type="checkbox" class="Planilla" data-id="P${a.Posicion}" data-Planilla="${data.Planilla}" name="chkPlanilla" ${(data[("P" + a.Posicion)]) ? "checked" : ""} /><i></i> <h4>${a.Posicion}</h4></label></section>`);
+                        div += optiones.reduce((a, b) => a + b);
+                        div += '</div>';
+                        return div;
+                    }
+                },
+                {
+                    data: null,
+                    render: function (data) {
+                        var fecha = '<input  class="form-control fechaFinal" readonly />';
+                        data.FechaFinal = moment(data.FechaFinal).format();
+
+                        return fecha;
+                    }
+                }
+            ],
+            createdRow: function (row, data, index) {
+
+                let FechaFinal = moment(data.FechaFinal);
+
+                $(row).find(".fechaFinal").datepicker({
+                    changeMonth: true,
+                    changeYear: true,
+                    showButtonPanel: true,
+                    dateFormat: 'dd/MM/yy'
+                }).datepicker("setDate", FechaFinal.toDate())
+                  .focus(function ()
+                  {
+                    var thisCalendar = $(this);
+                    $('.ui-datepicker-calendar').detach();         
+                    $('.ui-datepicker-close').click(function () {
+                      
+                        var month = $("#ui-datepicker-div .ui-datepicker-month :selected").val();
+                        var year = $("#ui-datepicker-div .ui-datepicker-year :selected").val();
+                        var fechaFinal = new Date(year, month, 1);
+                        thisCalendar.datepicker('setDate', fechaFinal);
+     
+                        info = new $.fn.dataTable.Api("#TablaRecurrencia").row(row).data();
+                        info.FechaFinal = moment(fechaFinal).format();
+
+                    });
+
+
+                    $("#ui-datepicker-div").position({
+                        my: "center top",
+                        at: "center bottom",
+                        of: $(this)
+                    });
+
+                  });
+            },
+            initComplete: function () {
+                //$(".fechaFinal").datepicker({
+                //    dateFormat: "mm-yy",
+                //    startView: "months",
+                //    minViewMode: "months"
+                //});
+
+
+                //$(".fechaFinal").datepicker({
+                //    dateFormat: 'MM/yy',
+                //    changeMonth: true,
+                //    changeYear: true,
+                //    showButtonPanel: true,
+                //    onDone: function () {
+                //        var month = $("##ui-datepicker-div .ui-datepicker-month :selected").val();
+                //        var year = $("##ui-datepicker-div .ui-datepicker-year :selected").val();
+                //        $(this).datepicker('setDate', new Date(year, month, 1));
+                //    },
+
+                //    //onClose: function (dateText, inst) {
+                //    //    var month = $("#ui-datepicker-div .ui-datepicker-month :selected").val();
+                //    //    var year = $("#ui-datepicker-div .ui-datepicker-year :selected").val();
+                //    //    $(this).val($.datepicker.formatDate('MM/yy', new Date(year, month, 1)));
+                //    //    $(this).attr("data-value", moment(new Date(year, month, 1)).format("YYYY-MM-DD"));
+
+                //    //    var tr = $(this).closest("tr");
+                //    //    var tabla = $.fn.dataTable.Api("#TablaRecurrencia");
+                //    //    data = tabla.row(tr).data();
+                //    //    data.FechaFinal = $(this).attr("data-value");
+                //    //},
+
+                    
+                //});
+
+                //$('.fechaFinal').datepicker({
+                //    changeMonth: true,
+                //    changeYear: true,
+                //    showButtonPanel: true,
+                //    dateFormat: 'MM yy'
+                //}).focus(function () {
+                //    var thisCalendar = $(this);
+                //    $('.ui-datepicker-calendar').detach();
+                    
+                //    $("#ui-datepicker-div").position({
+                //        my: "center top",
+                //        at: "center bottom",
+                //        of: $(this)
+                //    });
+
+
+                //    $('.ui-datepicker-close').click(function () {
+                //        var month = $("#ui-datepicker-div .ui-datepicker-month :selected").val();
+                //        var year = $("#ui-datepicker-div .ui-datepicker-year :selected").val();
+               
+                //        thisCalendar.datepicker('setDate', new Date(year, month, 1));
+
+                //        var tr = $(this).closest("tr");
+                //        var tabla = $.fn.dataTable.Api("#TablaRecurrencia");
+                //        data = tabla.row(tr).data();
+                //        data.FechaFinal = $(this).attr("data-value");
+
+                //    });
+                //});
+
+                
+
+     
+            }
+        });
+
+        $("#TablaRecurrencia .Recurrente").keypress(function (e) {
+            if (e.key == 0 || (parseInt($(this).attr("max")) < (parseInt(e.key)) || parseInt($(this).attr("max")) < parseInt($(this).val() + e.key)) ) {
+                return false;
+            } else {
+                var tabla = $.fn.dataTable.Api("#TablaRecurrencia");
+                var row = $(this).closest("tr");
+                var data = tabla.row(row).data();
+                data.Recurrencia = $(this).val() + e.key;
+            }
+        });
+
+        $("#TablaRecurrencia").on("click", "tr input[name=chkPlanilla]", function () {
+            var tabla = $.fn.dataTable.Api("#TablaRecurrencia");
+            var row = $(this).closest("tr");
+            var data = tabla.row(row).data();
+            var Posicion = $(this).attr("data-id");
+            data[Posicion] = $(this).prop("checked");
+        });
+
+
+        
+    </script>
+}

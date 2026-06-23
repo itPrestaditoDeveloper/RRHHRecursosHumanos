@@ -1,0 +1,74 @@
+﻿@model BaseTemplate.Models.Persona.EnfermedadesPorPersonaViewModel
+<form id="frmEnferemedades" class="smart-form">
+    <fieldset>
+        <section class="col col-2">
+            <div class="form-group">
+                @Html.Label("Tipo de Sangre", htmlAttributes: new { @class = "control-label" })
+                <label class="input">
+                    <select class="form-control" id="TipoSangre">
+                        <option value="O-">O-</option>
+                        <option value="O+">O+</option>
+                        <option value="A-">A-</option>
+                        <option value="A+">A+</option>
+                        <option value="B-">B-</option>
+                        <option value="B+">B+</option>
+                        <option value="AB-">AB-</option>
+                        <option value="AB+">AB+</option>
+                    </select>
+                </label>
+            </div>
+        </section>
+        <section class="col col-2">
+            <br />
+            <label class="checkbox">
+                @Html.CheckBoxFor(model => model.PadeceAlergia)
+                <i></i>@Html.DisplayName("Padece alergia")
+            </label>
+        </section>
+        <section class="col col-lg-3 alergias" style="display:@(Model.PadeceAlergia ? "block" : "none");">
+            <div class="form-group">
+                @Html.Label("Alergias", htmlAttributes: new { @class = "control-label" })
+                <label class="textarea">
+                    @Html.TextAreaFor(model => model.Alergia, new { @class = "form-control", @rows = "3" })
+                </label>
+            </div>
+        </section>
+        <section class="col col-2">
+            <br />
+            <label class="checkbox">
+                @Html.CheckBoxFor(model=>model.PadeceEnfermedad)
+                <i></i>@Html.DisplayName("Padece enfermedad")
+            </label>
+        </section>
+        <section class="col col-lg-3 enfermedades" style="display:@(Model.PadeceEnfermedad ? "block" : "none");">
+            <div class="form-group">
+                @Html.Label("Enfermedades", htmlAttributes: new { @class = "control-label " })
+                <label class="textarea">
+                    @Html.TextAreaFor(model=>model.Enfermedad, new { @class = "form-control", @rows = "3" })
+                </label>
+            </div>
+        </section>
+    </fieldset>
+</form>
+
+<script>
+    $("#TipoSangre").val("@Model.TipoSangre").trigger("change");
+    $("#TipoSangre").css("width", "100%");
+    $("#PadeceAlergia").click(function () {
+        
+        if ($(this).prop("checked")) {
+            $(".alergias").css("display", "block");
+        } else {
+            $(".alergias").css("display", "none");
+        }
+    });
+
+    $("#PadeceEnfermedad").click(function () {
+ 
+        if ($(this).prop("checked")) {
+            $(".enfermedades").css("display", "block");
+        } else {
+            $(".enfermedades").css("display", "none");
+        }
+    });
+</script>

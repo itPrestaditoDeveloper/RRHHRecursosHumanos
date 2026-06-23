@@ -1,0 +1,249 @@
+﻿
+<div class="col-lg-12 col-md-12">
+
+    <div class="jarviswidget jarviswidget-color-blueDark">
+        <header role="heading">
+            <span class="widget-icon"> <i class="fa fa-clock"></i> </span>
+            <h2><strong>Lista de Pago Horas Extra</strong></h2>
+
+        </header>
+        <div style="display: block;">
+            <div class="widget-body no-padding">
+                <div style="margin:10px;">
+                    <a href="javascript:void(0)" onclick="ActualizarResumenPagoHorasExtra()" class="btn btn-primary"> <i class="fa fa-database fa-fw"></i> Calcular Horas Extra</a>
+
+
+                </div>
+                <table class="table table-responsive table-bordered table-hover" style="width:100%;" id="TablaPrincipal">
+                    <thead>
+                        <tr>
+                            <th><button id="btnLimpiarFiltrosRow" class="btn btn-default" title="Limpiar Filtros"><i class="fa fa-eraser fa-fw"></i> Filtros</button></th>
+                            <th><input type="text" class="form-control" placeholder="Id"></th>
+                            <th><input type="text" class="form-control" placeholder="Cod"></th>
+                            <th><input type="text" class="form-control" placeholder="Empleado"></th>
+                            <th><input type="text" class="form-control" placeholder="Tipo Contrato"></th>
+                            <th><input type="text" class="form-control" placeholder="Planilla"></th>
+                            <th><input type="text" class="form-control" placeholder="Turno"></th>
+                            <th><input type="text" class="form-control" placeholder="Fecha Ingreso"></th>
+                            <th><input type="text" class="form-control" placeholder="Fecha Salida"></th>
+                            <th><input type="text" class="form-control" placeholder="Cant Horas"></th>
+                            <th><input type="text" class="form-control" placeholder="Monto"></th>
+                            <th><input type="text" class="form-control" placeholder="Porcentaje"></th>
+                            <th><input type="text" class="form-control" placeholder="Total"></th>
+
+                            <th><input type="text" class="form-control" placeholder="Pagado"></th>
+                            <th><input type="text" class="form-control" placeholder="Activo"></th>
+                            <th><input type="text" class="form-control" placeholder="Observacion"></th>
+                  
+                        </tr>
+                        <tr>
+                            <th></th>
+                            <th>Id</th>
+                            <th>Cod Empleado</th>
+                            <th>Empleado</th>
+                            <th>Tipo Contrato</th>
+                            <th>Tipo Planilla</th>
+                            <th>Turno</th>
+                            <th>Fecha/Hora Ingreso</th>
+                            <th>Fecha/Hora Salida</th>
+                            <th>Cantidad Horas</th>
+                            <th>Monto x Hora</th>
+                            <th>Porcentaje</th>
+                            <th>Total</th>
+                            <th>Pagado</th>
+                            <th>Estado</th>
+                            <th>Observacion</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+
+
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+@section Scripts {
+
+    <script>
+
+        function ActualizarResumenPagoHorasExtra() {
+            $.ajax({
+                url: "/PagoHorasExtra/ActualizarResumenPagoHorasExtra",
+                type: 'Get',
+                success: function (data) {
+                    if (data.Success) {
+                        $.fn.dataTable.Api('#TablaPrincipal').ajax.reload().draw("false");
+                        swal(data.Title, data.Message, 'success');
+
+                    } else { swal(data.Title, data.Message, 'error'); }
+
+                   
+
+                },
+                error: function (data) {
+                    alert("Error en la conexion");
+                }
+            });
+        }
+
+        
+
+        $("#TablaPrincipal thead th input[type=text]").on('keyup change', function () {
+            var tabla = new $.fn.dataTable.Api("#TablaPrincipal");
+            tabla.column($(this).parent().index() + ':visible').search(this.value).draw();
+
+        });
+
+
+
+         var table=  $('#TablaPrincipal').DataTable({
+            sDom: "<'dt-toolbar'<'col-xs-12 col-sm-6 toolboton'f><'col-sm-6 col-xs-12 hidden-xs'l<'toolbar'>>r>" +
+                "t" +
+                "<'dt-toolbar-footer'<'col-sm-6 col-xs-12 hidden-xs'i><'col-xs-12 col-sm-6'p>>",
+            autoWidth: true,
+            "language": {
+                "emptyTable": "No se encontraron resultados.",
+                "search": '<div class="icon-addon addon-md"><label for="search" class="glyphicon glyphicon-search"></label>',
+                "paginate": {
+                    first: "Primero",
+                    previous: "Anterior",
+                    next: "Siguiente",
+                    last: "Ultimo"
+                },
+                "lengthMenu": " _MENU_ ",
+                "info": "Mostrando registros del _START_ al _END_ de _TOTAL_ registros totales.",
+                "infoEmpty": "No hay registros para mostrar.",
+            },
+            ajax: {
+                url: '@Url.Action("CargarListaPagoHorasExtra", "PagoHorasExtra")',
+                method: "Get",
+                dataSrc: function (data) {
+                    return data;
+                }
+            },
+            order: [7, "desc"],
+            scrollX: true,
+            columns: [
+
+            {
+                data: null,
+                render: function (data) {
+                    var opciones = '<div class="btn-group"> <button class="btn btn-info btn-xs dropdown-toggle" data-toggle="dropdown" aria-expanded="false" ' + (!data.Estado ? 'disabled' : "") + '> Acciones <i class="fa fa-caret-down fa-lg"></i> </button>';
+                    opciones += '<ul class="dropdown-menu">';
+                 //   opciones += '<li><a href="/Turno/EditarTurno/' + data.Id + '" > Editar Turno</a></li>';
+                  //  opciones += '<li><a href="javascript:void(0)" onclick="ShowDeshabilitar(' + data.Id + ',this)"> Deshabilitar </a></li>';
+                    opciones += '</ul></div>';
+                    return opciones;
+                }
+            },
+                
+            {
+                    data: 'Pk_IdResumenPagoHorasExtra'
+            },
+            {
+                data: 'CodEmpleado'
+            },
+            {
+                data: null,
+                render: function (data) {
+                    return data.ConPagoExtraNormal ? '<a href="javascript:void(0)" data-toggle="tooltip" data-placement="top" data-original-title="Pago Normal de Horas Extra"><i class="fa fa-comment-dots text-primary fa-fw"></i></a>' + data.NombreEmpleado: data.NombreEmpleado;
+                }
+            },
+
+            {
+                data: 'TipoContrato'
+            },
+
+            {
+                data: 'TipoPlanilla'
+            },
+            {
+                data: 'NombreTurno'
+            },
+            {
+                data: null,
+                render: function (data) {
+
+                    return '<div style="display:none;">' + moment(data.FechaIngreso) + '</div>' + moment(data.FechaIngreso).format("dddd DD/MM/YYYY HH:mm");
+                }
+            },
+            {
+                data: null,
+                render: function (data) {
+
+                    return moment(data.FechaSalida).format("dddd DD/MM/YYYY HH:mm");
+                }
+            },
+            {
+                data: 'CantidadHoras'
+            },
+            {
+                data: 'Monto'
+            },
+            {
+                data: null,
+                render: function (data) {
+                    return data.Porcentaje>0 ? data.Porcentaje + "%" : "";
+                }
+            },
+
+            {
+                data: 'Total'
+            },
+            {
+                data: null,
+                render: function (data) {
+                    if (data.FuePagado) {
+                        return '<span class="padding-5 label label-success"><i class="fa fa-check"></i></span>'
+                    } else {
+                        return '<span class="padding-5 label label-danger"><i class="fa fa-times"></i></span>'
+                    }
+
+                }
+            },
+
+            {
+                data: null,
+                render: function (data) {
+                    if (data.Estado) {
+                        return '<span class="padding-5 label label-success">_Activo_</span>'
+                    } else {
+                        return '<span class="padding-5 label label-danger">Inactivo</span>'
+                    }
+
+                }
+            },
+            {
+                data: 'Observacion'
+            },
+
+            ],
+            "drawCallback": function (settings) {
+                $('[data-toggle="popover"]').popover();
+                $('[data-toggle="tooltip"]').tooltip();
+            }
+
+        });
+
+
+         $("#btnLimpiarFiltrosRow").click(function () {
+             var $row = $(this).closest("tr");
+             $row.find('input').val('').trigger('change');
+         });
+
+
+
+
+
+        function ShowDeshabilitar(Id, boton) {
+            DeshabilitarRegistro(Id, boton, '/PagoHorasExtra/DeshabilitarPagoHoraExtra');
+
+
+        }
+
+    </script>
+}

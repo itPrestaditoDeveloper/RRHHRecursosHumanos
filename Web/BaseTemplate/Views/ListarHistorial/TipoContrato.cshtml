@@ -1,0 +1,35 @@
+﻿@model IEnumerable<BaseTemplate.Models.Historial.ListaHistorialContratoViewModel>
+
+@{
+    ViewBag.Title = "Tipo Contrato";
+}
+
+<h2>Tipo Contrato</h2>
+
+
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.FechaInicio)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Descripcion)
+        </th>
+
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.FechaInicio)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Descripcion)
+        </td>
+
+
+    </tr>
+}
+
+</table>

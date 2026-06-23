@@ -1,0 +1,120 @@
+﻿@model IEnumerable<BaseTemplate.Models.PrivilegeViewModel>
+
+
+<div class="col-xs-12 col-sm-12 col-md-6 col-lg-6">
+    <div class="jarviswidget jarviswidget-color-darken jarviswidget-sortable" id="wid">
+        <header role="heading">
+            <span class="widget-icon"> <i class="fa fa-user"></i> </span>
+            <h2><strong>Privileges </strong></h2>
+            <div class="widget-toolbar" role="menu">
+                @*<a href="/User/CreatePrivilege" class="btn btn-primary">New Privilege</a>*@
+                <a class="btn btn-primary" onclick="ShowModalCreatePrivilege()">New Privilege</a>
+            </div>
+        </header>
+        <!-- widget div-->
+        <div role="">
+            <!-- widget content -->
+            @*<div class="widget-body-toolbar">
+                    <div class="row">
+                        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                            <button class="btn btn-success"><i class="fa fa-plus"></i> <span class="hidden-mobile">Add New Row</span></button>
+                            <button type="button" class="btn btn-link dropdown-toggle no-padding" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"> <strong style="color: #3276b1;"><i class="fa fa-print fa-lg"></i>  Imprimir</strong>  <span class="caret"></span></button>
+                            <ul class="dropdown-menu">
+                                <li><a href="#" onclick="PrintSelected('#tablePriv', 'ImprimirPrivilegios', 'User', 1)"><i class="fa fa-file-pdf-o fa-fw"></i>  PDF</a></li>
+                                <li><a href="#" onclick="PrintSelected('#tablePriv', 'ImprimirPrivilegios', 'User', 2)"><i class="fa fa-file-excel-o fa-fw"></i> EXCEL</a></li>
+                            </ul>
+
+                            <button class="btn btn-link" onclick="ShowDesactivarSeleccion('#tablePriv', 'DesactivarPrivilegios', 'User')"><strong style="color: #3276b1;"><i class="fa fa-ban fa-lg"></i>  Desactivar</strong></button>
+
+                        </div>
+                    </div>
+                </div>*@
+            <div class="widget-body no-padding">
+                <div class="tab-pane active">
+                    <ul class="nav nav-tabs">
+                        <li>
+                            <button type="button" class="btn btn-link dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"> <strong style="color: #3276b1;"><i class="fa fa-print fa-lg"></i>  Imprimir</strong>  <span class="caret"></span></button>
+                            <ul class="dropdown-menu">
+                                <li>
+                                    <a href="javascript:void(0);" onclick="PrintSelected('#tablePriv', 'ImprimirPrivilegios', 'User', 2, 'GetReportePrivilegios')" class=""><i class="fa fa-file-excel-o fa-fw"></i>  Excel</a>
+                                <li>
+                                    <a href="javascript:void(0);" onclick="PrintSelected('#tablePriv', 'ImprimirPrivilegios', 'User', 1, 'GetReportePrivilegios')" class=""><i class="fa fa-file-pdf-o fa-fw"></i> Pdf</a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li><a href="#" id="" onclick="ShowDesactivarSeleccion('#tablePriv', 'DesactivarPrivilegios', 'User')" type="button"><strong style="color: #3276b1;"><i class="fa fa-ban fa-lg"></i> Desactivar </strong></a></li>
+                    </ul>
+                </div>
+
+                <div class="tab-content">
+                    <div class="tab-pane active" id="panelTablePrivilegios">
+                        <table class="table table-bordered table-responsive table-hover" id="tablePriv" width="100%">
+                            <thead>
+                                <tr>
+                                    <td class="no-sort"><form class="smart-form"><label class="checkbox"><input id="SelectAllCheckBoxPrivilege" type="checkbox" name="checkbox"><i></i> </label></form></td>
+                                    <th>
+                                        @Html.DisplayNameFor(model => model.Name)
+                                    </th>
+                                    <th>
+                                        @Html.DisplayNameFor(model => model.NameApp)
+                                    </th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model)
+                                {
+                                    <tr id="@item.Id">
+                                        <td>
+                                            <div class="smart-form"> <label class="checkbox"><input class="check" type="checkbox" name="checkboxItem"><i></i></label></div>
+                                        </td>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.Name)
+                                        </td>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.NameApp)
+                                        </td>
+                                        <td>
+                                            @if (item.Active)
+                                            {<span class="center-block padding-5 label label-success">Activo</span> }
+                                            else
+                                            {<span class="center-block padding-5 label label-danger">Desactivado</span>
+                                            }
+                                        </td>
+                                        <td>
+                                            <div class="btn-group btn-sm no-padding">
+                                                <button type="button" class="btn btn-link dropdown-toggle no-padding" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Action  <span class="caret"></span></button>
+                                                <ul class="dropdown-menu pull-right">
+                                                    <li><a href="#" onclick="ShowModalEditPrivilege('@item.Id', @item.IdApp)">Editar Privilegio</a></li>
+                                                    <li><a href="#" onclick="ShowDesactivarUnElemento('@item.Id', 'DesactivarPrivilegios', 'User')">Desactivar</a></li>
+                                                    @*<li>@Html.ActionLink("Delete", "DeletePrivilege", "User", new { id = item.Id }, null)</li>*@
+                                                </ul>
+                                            </div>
+
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+
+                        </table>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+        <!-- end widget content -->
+    </div>
+    <!-- end widget div -->
+</div>
+
+
+
+
+
+
+
+
+
+

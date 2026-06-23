@@ -1,0 +1,316 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="593efe0b16b94225b68ca9914054f958" Name="Diagram1" ZoomLevel="21">
+        <EntityTypeShape EntityType="HCFModel.Adjuntos" Width="1.5" PointX="14.75" PointY="5.75" />
+        <EntityTypeShape EntityType="HCFModel.Aplicaciones" Width="1.5" PointX="9.75" PointY="13.75" />
+        <EntityTypeShape EntityType="HCFModel.BancoRRHH" Width="1.5" PointX="15" PointY="113.375" />
+        <EntityTypeShape EntityType="HCFModel.Bancos" Width="1.5" PointX="12.75" PointY="10.625" />
+        <EntityTypeShape EntityType="HCFModel.CambioDolar" Width="1.5" PointX="16.75" PointY="5.75" />
+        <EntityTypeShape EntityType="HCFModel.CargadoresCafe" Width="1.5" PointX="14.75" PointY="16.75" />
+        <EntityTypeShape EntityType="HCFModel.CargoLaboral" Width="1.5" PointX="7.5" PointY="101.375" />
+        <EntityTypeShape EntityType="HCFModel.Catadores" Width="1.5" PointX="16.75" PointY="16.75" />
+        <EntityTypeShape EntityType="HCFModel.Ciudad" Width="1.5" PointX="10" PointY="3.375" />
+        <EntityTypeShape EntityType="HCFModel.Clientes" Width="1.5" PointX="12.25" PointY="4.75" />
+        <EntityTypeShape EntityType="HCFModel.Compania" Width="1.5" PointX="5.75" PointY="17.75" />
+        <EntityTypeShape EntityType="HCFModel.CompaniaRRHH" Width="1.5" PointX="3" PointY="99.25" />
+        <EntityTypeShape EntityType="HCFModel.Conductores" Width="1.5" PointX="18.75" PointY="5.75" />
+        <EntityTypeShape EntityType="HCFModel.Configuraciones" Width="1.5" PointX="5.75" PointY="0.75" />
+        <EntityTypeShape EntityType="HCFModel.Contenedores" Width="1.5" PointX="18.75" PointY="15.75" />
+        <EntityTypeShape EntityType="HCFModel.CorrelativosDocumentosFiscales" Width="1.5" PointX="17" PointY="1" />
+        <EntityTypeShape EntityType="HCFModel.Cosechas" Width="1.5" PointX="19.75" PointY="0.75" />
+        <EntityTypeShape EntityType="HCFModel.CuentasContables" Width="1.5" PointX="19.75" PointY="10.75" />
+        <EntityTypeShape EntityType="HCFModel.Departamento" Width="1.5" PointX="20.75" PointY="4.75" />
+        <EntityTypeShape EntityType="HCFModel.DetalleEntidadComercial" Width="1.5" PointX="17.25" PointY="11.125" />
+        <EntityTypeShape EntityType="HCFModel.Documentos" Width="1.5" PointX="3" PointY="17" />
+        <EntityTypeShape EntityType="HCFModel.EntidadComercial" Width="1.5" PointX="15" PointY="10.125" />
+        <EntityTypeShape EntityType="HCFModel.EstadoCivil" Width="1.5" PointX="9.75" PointY="92.625" />
+        <EntityTypeShape EntityType="HCFModel.EstadoDeCafe" Width="1.5" PointX="20.75" PointY="14.75" />
+        <EntityTypeShape EntityType="HCFModel.Estiba" Width="1.5" PointX="14.75" PointY="20.75" />
+        <EntityTypeShape EntityType="HCFModel.Fertilizantes" Width="1.5" PointX="16.75" PointY="20.75" />
+        <EntityTypeShape EntityType="HCFModel.Filter" Width="1.5" PointX="0.75" PointY="5.5" />
+        <EntityTypeShape EntityType="HCFModel.FilterCriteria" Width="1.5" PointX="3" PointY="1.375" />
+        <EntityTypeShape EntityType="HCFModel.Fincas" Width="1.5" PointX="12" PointY="17.125" />
+        <EntityTypeShape EntityType="HCFModel.FormaPago" Width="1.5" PointX="20.75" PointY="18.75" />
+        <EntityTypeShape EntityType="HCFModel.Idiomas" Width="1.5" PointX="18" PointY="113.75" />
+        <EntityTypeShape EntityType="HCFModel.Imagenes" Width="1.5" PointX="21.75" PointY="0.75" />
+        <EntityTypeShape EntityType="HCFModel.Inspectores" Width="1.5" PointX="0.75" PointY="21.75" />
+        <EntityTypeShape EntityType="HCFModel.Lineas" Width="1.5" PointX="2.75" PointY="21.75" />
+        <EntityTypeShape EntityType="HCFModel.Materiales" Width="1.5" PointX="4.75" PointY="21.75" />
+        <EntityTypeShape EntityType="HCFModel.Meses" Width="1.5" PointX="7.75" PointY="10.125" />
+        <EntityTypeShape EntityType="HCFModel.Notification" Width="1.5" PointX="3" PointY="6.75" />
+        <EntityTypeShape EntityType="HCFModel.NotificationSent" Width="1.5" PointX="5.25" PointY="9.75" />
+        <EntityTypeShape EntityType="HCFModel.NotificationXNotificatorType" Width="1.5" PointX="5.25" PointY="4.625" />
+        <EntityTypeShape EntityType="HCFModel.Paises" Width="1.5" PointX="7.75" PointY="3.75" />
+        <EntityTypeShape EntityType="HCFModel.PlacaCabezal" Width="1.5" PointX="6.75" PointY="21.75" />
+        <EntityTypeShape EntityType="HCFModel.PlacaFurgon" Width="1.5" PointX="21.75" PointY="8.75" />
+        <EntityTypeShape EntityType="HCFModel.PlanServicio" Width="1.5" PointX="8.75" PointY="21.75" />
+        <EntityTypeShape EntityType="HCFModel.PosicionCafe" Width="1.5" PointX="7.75" PointY="14.125" />
+        <EntityTypeShape EntityType="HCFModel.PosicionCafeBolsaSegunMeses" Width="1.5" PointX="10" PointY="10" />
+        <EntityTypeShape EntityType="HCFModel.PrecioIhcafe" Width="1.5" PointX="10.75" PointY="21.75" />
+        <EntityTypeShape EntityType="HCFModel.PriviledgeXNotification" Width="1.5" PointX="5.25" PointY="7.25" />
+        <EntityTypeShape EntityType="HCFModel.Productores" Width="1.5" PointX="9.75" PointY="17" />
+        <EntityTypeShape EntityType="HCFModel.PrototipoImportadorFinal" Width="1.5" PointX="22.75" PointY="4.75" />
+        <EntityTypeShape EntityType="HCFModel.Puertos" Width="1.5" PointX="12.25" PointY="1.25" />
+        <EntityTypeShape EntityType="HCFModel.Reportes" Width="1.5" PointX="3" PointY="13" />
+        <EntityTypeShape EntityType="HCFModel.TipoDocumento" Width="1.5" PointX="0.75" PointY="17.25" />
+        <EntityTypeShape EntityType="HCFModel.TipoDocumentosFicales" Width="1.5" PointX="14.75" PointY="1.75" />
+        <EntityTypeShape EntityType="HCFModel.TipoEmpresa" Width="1.5" PointX="12" PointY="82.875" />
+        <EntityTypeShape EntityType="HCFModel.TipoGenero" Width="1.5" PointX="9.75" PointY="101.875" />
+        <EntityTypeShape EntityType="HCFModel.TipoPatio" Width="1.5" PointX="22.75" PointY="12.75" />
+        <EntityTypeShape EntityType="HCFModel.TipoPrecio" Width="1.5" PointX="22.75" PointY="16.75" />
+        <EntityTypeShape EntityType="HCFModel.TipoReportes" Width="1.5" PointX="0.75" PointY="13.125" />
+        <EntityTypeShape EntityType="HCFModel.TipoTransporte" Width="1.5" PointX="18.75" PointY="22.75" />
+        <EntityTypeShape EntityType="HCFModel.TipoVehiculo" Width="1.5" PointX="22.75" PointY="20.75" />
+        <EntityTypeShape EntityType="HCFModel.UnidadesDeConversion" Width="1.5" PointX="23.75" PointY="0.75" />
+        <EntityTypeShape EntityType="HCFModel.AccionesPersonalPorPersona" Width="1.5" PointX="20.25" PointY="85.25" />
+        <EntityTypeShape EntityType="HCFModel.AumentoSalarialPorPersona" Width="1.5" PointX="26.25" PointY="85" />
+        <EntityTypeShape EntityType="HCFModel.Biometrico" Width="1.5" PointX="0.75" PointY="99" />
+        <EntityTypeShape EntityType="HCFModel.BiometricoPorPersona" Width="1.5" PointX="20.25" PointY="112.375" />
+        <EntityTypeShape EntityType="HCFModel.CambioTurno" Width="1.5" PointX="20.25" PointY="107.25" />
+        <EntityTypeShape EntityType="HCFModel.CargoLaboral1" Width="1.5" PointX="9.75" PointY="97.375" />
+        <EntityTypeShape EntityType="HCFModel.CentroEducativo" Width="1.5" PointX="24" PointY="71.25" />
+        <EntityTypeShape EntityType="HCFModel.ConfiguracionHorasExtras" Width="1.5" PointX="15" PointY="74.5" />
+        <EntityTypeShape EntityType="HCFModel.ConfiguracionHorasExtrasPorPersona" Width="1.5" PointX="17.25" PointY="83.5" />
+        <EntityTypeShape EntityType="HCFModel.ConocidosPorPersona" Width="1.5" PointX="20.25" PointY="97.375" />
+        <EntityTypeShape EntityType="HCFModel.CuentaBancaria" Width="1.5" PointX="17.25" PointY="93.375" />
+        <EntityTypeShape EntityType="HCFModel.DeduccionCuotaDePrestamoPorPlanilla" Width="1.5" PointX="28.5" PointY="87.25" />
+        <EntityTypeShape EntityType="HCFModel.Deducciones" Width="1.5" PointX="29.25" PointY="75.625" />
+        <EntityTypeShape EntityType="HCFModel.DeduccionesPorDetallePlanilla" Width="1.5" PointX="31.5" PointY="84.5" />
+        <EntityTypeShape EntityType="HCFModel.DeduccionesPorPersona" Width="1.5" PointX="23.25" PointY="104.5" />
+        <EntityTypeShape EntityType="HCFModel.DeduccionesPorRecurrenciaTipoPlanilla" Width="1.5" PointX="31.5" PointY="75.125" />
+        <EntityTypeShape EntityType="HCFModel.Demanda" Width="1.5" PointX="26.25" PointY="109" />
+        <EntityTypeShape EntityType="HCFModel.DetalleDeducciones" Width="1.5" PointX="31.5" PointY="80.375" />
+        <EntityTypeShape EntityType="HCFModel.DetalleIngresos" Width="1.5" PointX="31.5" PointY="64.375" />
+        <EntityTypeShape EntityType="HCFModel.DetallePlanilla" Width="1.5" PointX="23.25" PointY="86.375" />
+        <EntityTypeShape EntityType="HCFModel.DetallePrestamo" Width="1.5" PointX="28.5" PointY="81.875" />
+        <EntityTypeShape EntityType="HCFModel.DetalleTurno" Width="1.5" PointX="14.25" PointY="151.625" />
+        <EntityTypeShape EntityType="HCFModel.DetalleTurnoPorDia" Width="1.5" PointX="16.5" PointY="150.25" />
+        <EntityTypeShape EntityType="HCFModel.DetalleVacaciones" Width="1.5" PointX="16.5" PointY="215.25" />
+        <EntityTypeShape EntityType="HCFModel.Dia" Width="1.5" PointX="14.25" PointY="148.125" />
+        <EntityTypeShape EntityType="HCFModel.Documento" Width="1.5" PointX="15" PointY="121.75" />
+        <EntityTypeShape EntityType="HCFModel.DocumentosPorIncapacidad" Width="1.5" PointX="25.5" PointY="114.5" />
+        <EntityTypeShape EntityType="HCFModel.DocumentosPorLlamadosAtencion" Width="1.5" PointX="28.5" PointY="91.5" />
+        <EntityTypeShape EntityType="HCFModel.DocumentosPorPersona" Width="1.5" PointX="17.25" PointY="109.375" />
+        <EntityTypeShape EntityType="HCFModel.EstadoGeneral" Width="1.5" PointX="24" PointY="82.5" />
+        <EntityTypeShape EntityType="HCFModel.Feriado" Width="1.5" PointX="19.5" PointY="152.875" />
+        <EntityTypeShape EntityType="HCFModel.HistoricoContratoPorPersona" Width="1.5" PointX="14.25" PointY="108" />
+        <EntityTypeShape EntityType="HCFModel.HistoricoEmpleoPorPersona" Width="1.5" PointX="14.25" PointY="96.5" />
+        <EntityTypeShape EntityType="HCFModel.HistoricoEmpresaPorPersonas" Width="1.5" PointX="23.25" PointY="108.5" />
+        <EntityTypeShape EntityType="HCFModel.HistoricoPuestoPorPersona" Width="1.5" PointX="17.25" PointY="97.5" />
+        <EntityTypeShape EntityType="HCFModel.HistoricoSueldoPorPersona" Width="1.5" PointX="14.25" PointY="91.25" />
+        <EntityTypeShape EntityType="HCFModel.HistoricoTurnoPorPersona" Width="1.5" PointX="17.25" PointY="101.5" />
+        <EntityTypeShape EntityType="HCFModel.HoraEntradaPorTurno" Width="1.5" PointX="27" PointY="118.25" />
+        <EntityTypeShape EntityType="HCFModel.HuellaDigitalPorPersona" Width="1.5" PointX="17.25" PointY="105.5" />
+        <EntityTypeShape EntityType="HCFModel.IdiomasPorPersona" Width="1.5" PointX="20.25" PointY="93.5" />
+        <EntityTypeShape EntityType="HCFModel.Incapacidades" Width="1.5" PointX="23.25" PointY="95" />
+        <EntityTypeShape EntityType="HCFModel.Ingresos" Width="1.5" PointX="29.25" PointY="69.625" />
+        <EntityTypeShape EntityType="HCFModel.IngresosPorDetallePlanilla" Width="1.5" PointX="31.5" PointY="88.5" />
+        <EntityTypeShape EntityType="HCFModel.IngresosPorPersona" Width="1.5" PointX="20.25" PointY="89.5" />
+        <EntityTypeShape EntityType="HCFModel.IngresosPorRecurrenciaTipoPlanilla" Width="1.5" PointX="31.5" PointY="69.125" />
+        <EntityTypeShape EntityType="HCFModel.LlamadosDeAtencion" Width="1.5" PointX="26.25" PointY="90.375" />
+        <EntityTypeShape EntityType="HCFModel.LogCambioTurno" Width="1.5" PointX="22.5" PointY="112.75" />
+        <EntityTypeShape EntityType="HCFModel.LogDetalleTurno" Width="1.5" PointX="16.5" PointY="146.375" />
+        <EntityTypeShape EntityType="HCFModel.LogEnvioArchivoPlanilla" Width="1.5" PointX="20.25" PointY="67" />
+        <EntityTypeShape EntityType="HCFModel.LogPrestamo" Width="1.5" PointX="16.5" PointY="78.25" />
+        <EntityTypeShape EntityType="HCFModel.Nacionalidad" Width="1.5" PointX="9.75" PointY="108.5" />
+        <EntityTypeShape EntityType="HCFModel.NivelDeGravedad" Width="1.5" PointX="24" PointY="75.25" />
+        <EntityTypeShape EntityType="HCFModel.NivelEducativo" Width="1.5" PointX="21.75" PointY="71.375" />
+        <EntityTypeShape EntityType="HCFModel.NivelEducativoPorPersona" Width="1.5" PointX="26.25" PointY="97.125" />
+        <EntityTypeShape EntityType="HCFModel.NotificacionRRHH" Width="1.5" PointX="17.25" PointY="88.125" />
+        <EntityTypeShape EntityType="HCFModel.NotificacionRRHHPorUsuario" Width="1.5" PointX="19.5" PointY="81.5" />
+        <EntityTypeShape EntityType="HCFModel.ParientesPorPersonas" Width="1.5" PointX="14.25" PointY="103.125" />
+        <EntityTypeShape EntityType="HCFModel.Permisos" Width="1.5" PointX="20.25" PointY="102" />
+        <EntityTypeShape EntityType="HCFModel.Personas" Width="1.5" PointX="12" PointY="91.5" />
+        <EntityTypeShape EntityType="HCFModel.Planilla" Width="1.5" PointX="18" PointY="66.625" />
+        <EntityTypeShape EntityType="HCFModel.Prestaciones" Width="1.5" PointX="28.5" PointY="97.5" />
+        <EntityTypeShape EntityType="HCFModel.Prestamo" Width="1.5" PointX="14.25" PointY="84.125" />
+        <EntityTypeShape EntityType="HCFModel.Profesiones" Width="1.5" PointX="24" PointY="118.5" />
+        <EntityTypeShape EntityType="HCFModel.ReferenciaPorPersona" Width="1.5" PointX="14.25" PointY="220.125" />
+        <EntityTypeShape EntityType="HCFModel.RegistroBiometricoPorPersonas" Width="1.5" PointX="14.25" PointY="224.25" />
+        <EntityTypeShape EntityType="HCFModel.ResumenHorasTrabajadas" Width="1.5" PointX="16.5" PointY="156.375" />
+        <EntityTypeShape EntityType="HCFModel.ResumenHorasTrabajadasPorFeriado" Width="1.5" PointX="21.75" PointY="158" />
+        <EntityTypeShape EntityType="HCFModel.ResumenHorasTrabajadasPorPlanilla" Width="1.5" PointX="25.5" PointY="123.125" />
+        <EntityTypeShape EntityType="HCFModel.ResumenPagoHorasExtra" Width="1.5" PointX="18.75" PointY="157.5" />
+        <EntityTypeShape EntityType="HCFModel.ResumenPagoHorasExtraPorPlanilla" Width="1.5" PointX="31.5" PointY="92.5" />
+        <EntityTypeShape EntityType="HCFModel.ResumenRegistroDiario" Width="1.5" PointX="26.25" PointY="102.5" />
+        <EntityTypeShape EntityType="HCFModel.RetirosPorEmpleado" Width="1.5" PointX="28.5" PointY="108.75" />
+        <EntityTypeShape EntityType="HCFModel.TipoAccionPersonal" Width="1.5" PointX="18" PointY="74.375" />
+        <EntityTypeShape EntityType="HCFModel.TipoCalculo" Width="1.5" PointX="27" PointY="76.625" />
+        <EntityTypeShape EntityType="HCFModel.TipoContrato" Width="1.5" PointX="12" PointY="108.75" />
+        <EntityTypeShape EntityType="HCFModel.TipoCuota" Width="1.5" PointX="26.25" PointY="81.625" />
+        <EntityTypeShape EntityType="HCFModel.TipoDemanda" Width="1.5" PointX="24" PointY="127.75" />
+        <EntityTypeShape EntityType="HCFModel.TipoGenero1" Width="1.5" PointX="23.75" PointY="8.75" />
+        <EntityTypeShape EntityType="HCFModel.TipoIndice" Width="1.5" PointX="15" PointY="117.625" />
+        <EntityTypeShape EntityType="HCFModel.TipoInstitucionMedica" Width="1.5" PointX="21" PointY="78.125" />
+        <EntityTypeShape EntityType="HCFModel.TipoMotivoRetiro" Width="1.5" PointX="12" PointY="87" />
+        <EntityTypeShape EntityType="HCFModel.TipoNotificacionRRHH" Width="1.5" PointX="15" PointY="63.375" />
+        <EntityTypeShape EntityType="HCFModel.TipoParentesco" Width="1.5" PointX="18" PointY="117.625" />
+        <EntityTypeShape EntityType="HCFModel.TipoPermiso" Width="1.5" PointX="18" PointY="121.75" />
+        <EntityTypeShape EntityType="HCFModel.TipoPersona" Width="1.5" PointX="9.75" PointY="105.25" />
+        <EntityTypeShape EntityType="HCFModel.TipoPlanilla" Width="1.5" PointX="15.75" PointY="68" />
+        <EntityTypeShape EntityType="HCFModel.TipoPrestamo" Width="1.5" PointX="12" PointY="78.75" />
+        <EntityTypeShape EntityType="HCFModel.TipoPresuncionDeRiesgo" Width="1.5" PointX="21" PointY="117.375" />
+        <EntityTypeShape EntityType="HCFModel.TipoRegistroDiario" Width="1.5" PointX="14.25" PointY="158.25" />
+        <EntityTypeShape EntityType="HCFModel.TiposLlamadosDeAtencion" Width="1.5" PointX="24" PointY="79" />
+        <EntityTypeShape EntityType="HCFModel.Turno" Width="1.5" PointX="12" PointY="151.625" />
+        <EntityTypeShape EntityType="HCFModel.Vacaciones" Width="1.5" PointX="14.25" PointY="216.5" />
+        <EntityTypeShape EntityType="HCFModel.Variable" Width="1.5" PointX="24.75" PointY="4.75" />
+        <EntityTypeShape EntityType="HCFModel.Area" Width="1.5" PointX="5.25" PointY="99.125" />
+        <EntityTypeShape EntityType="HCFModel.Departament" Width="1.5" PointX="7.5" PointY="97.5" />
+        <AssociationConnector Association="HCFModel.Fk_CuentaBancaria_IdBanco" />
+        <AssociationConnector Association="HCFModel.FK_EntidadComercial_Banco" />
+        <AssociationConnector Association="HCFModel.FK_CargoLaboral_Area" />
+        <AssociationConnector Association="HCFModel.FK_Ciudad_Paises" />
+        <AssociationConnector Association="HCFModel.FK_Clientes_Ciudad" />
+        <AssociationConnector Association="HCFModel.FK_Puertos_Ciudad" />
+        <AssociationConnector Association="HCFModel.FK_Area_CompaniaRRHH" />
+        <AssociationConnector Association="HCFModel.Fk_CompaniaRRHH_Biometrico" />
+        <AssociationConnector Association="HCFModel.FK_HistoricoEmpresaPorPersonas_CompaniaRRHH" />
+        <AssociationConnector Association="HCFModel.FK_CorrelativosDocumentosFiscales_TipoDocumentosFicales" />
+        <AssociationConnector Association="HCFModel.FK_DetalleEntidad_IdEntidadComercial" />
+        <AssociationConnector Association="HCFModel.FK_Documentos_TipoDocumento" />
+        <AssociationConnector Association="HCFModel.FK__Personas__Fk_IdE__420DC656" />
+        <AssociationConnector Association="HCFModel.FK__FilterCri__idFil__338A9CD5" />
+        <AssociationConnector Association="HCFModel.FK__Notificat__idFil__36670980" />
+        <AssociationConnector Association="HCFModel.FK_Fincas_Productores" />
+        <AssociationConnector Association="HCFModel.FK_IdiomasPorPersona_Idiomas" />
+        <AssociationConnector Association="HCFModel.FK_PosicionCafeSEgunBolsa_Meses" />
+        <AssociationConnector Association="HCFModel.FK__Notificat__idNot__375B2DB9" />
+        <AssociationConnector Association="HCFModel.FK__Notificat__idNot__384F51F2" />
+        <AssociationConnector Association="HCFModel.FK__Priviledg__idNot__3C1FE2D6" />
+        <AssociationConnector Association="HCFModel.FK_PosicionCafeSegunBolsa_PosicionCafe" />
+        <AssociationConnector Association="HCFModel.FK_Reportes_TipoReporte" />
+        <AssociationConnector Association="HCFModel.FK_HistoricoEmpleoPorPersona_TipoEmpresa" />
+        <AssociationConnector Association="HCFModel.FK__Personas__Fk_IdT__43F60EC8" />
+        <AssociationConnector Association="HCFModel.FK_AccionesPersonalPorPersona_Personas" />
+        <AssociationConnector Association="HCFModel.FK_AccionesPersonalPorPersona_Planilla" />
+        <AssociationConnector Association="HCFModel.FK_AccionesPersonalPorPersona_TipoAccionPersonal" />
+        <AssociationConnector Association="HCFModel.FK__AumentoSa__Fk_Id__75785BC3" />
+        <AssociationConnector Association="HCFModel.FK__AumentoSa__Fk_Id__766C7FFC" />
+        <AssociationConnector Association="HCFModel.FK_BiometricoPorPersona_Biometrico" />
+        <AssociationConnector Association="HCFModel.FK_BiometricoPorPersona_Personas" />
+        <AssociationConnector Association="HCFModel.Fk_CambioTurno_Personas" />
+        <AssociationConnector Association="HCFModel.Fk_CambioTurno_Turno" />
+        <AssociationConnector Association="HCFModel.Fk_LogCambioTurno_CambioTurno" />
+        <AssociationConnector Association="HCFModel.FK_CargoLaboral_Area1" />
+        <AssociationConnector Association="HCFModel.FK_HistoricoEmpleoPorPersona_CargoLaboral" />
+        <AssociationConnector Association="HCFModel.FK_HistoricoPuestoPorPersona_CargoLaboral" />
+        <AssociationConnector Association="HCFModel.FK_Persona_CargoLaboral" />
+        <AssociationConnector Association="HCFModel.Fk_IdNivelEducativo_NivelEducativo" />
+        <AssociationConnector Association="HCFModel.FK_NivelEducativoPorPersona_CentroEducativo" />
+        <AssociationConnector Association="HCFModel.FK_ConfiguracionHorasExtrasPorPersona_ConfiguracionHorasExtras" />
+        <AssociationConnector Association="HCFModel.FK_ConfiguracionHorasExtrasPorPersona_Personas" />
+        <AssociationConnector Association="HCFModel.FK_ConocidosPorPersona_Personas" />
+        <AssociationConnector Association="HCFModel.FK_ConocidosPorPersona_Personas1" />
+        <AssociationConnector Association="HCFModel.FK_ConocidosPorPersona_TipoParentesco" />
+        <AssociationConnector Association="HCFModel.Fk_CuentaBancaria_IdPersona" />
+        <AssociationConnector Association="HCFModel.Fk_DeduccionCuotaDePrestamoPorPlanilla_DetallePlanilla" />
+        <AssociationConnector Association="HCFModel.Fk_DeduccionCuotaDePrestamoPorPlanilla_Prestamo" />
+        <AssociationConnector Association="HCFModel.FK__Deduccion__Fk_Id__4F87BD05" />
+        <AssociationConnector Association="HCFModel.Fk_Deducciones_TipoCalculo" />
+        <AssociationConnector Association="HCFModel.Fk_DeduccionesPorDetallePlanilla_Deducciones" />
+        <AssociationConnector Association="HCFModel.FK_DeduccionesPorPersona_Deducciones" />
+        <AssociationConnector Association="HCFModel.FK_DetalleDeducciones_Deducciones" />
+        <AssociationConnector Association="HCFModel.Fk_DeduccionesPorDetallePlanilla_DetallePlanilla" />
+        <AssociationConnector Association="HCFModel.FK_DeduccionesPorPersona_Personas" />
+        <AssociationConnector Association="HCFModel.FK__Deduccion__Fk_Id__507BE13E" />
+        <AssociationConnector Association="HCFModel.FK__Demanda__Fk_IdTi__4D6A6A69" />
+        <AssociationConnector Association="HCFModel.FK__Demanda_c__Fk_Id__3E2826D9" />
+        <AssociationConnector Association="HCFModel.FK_DetalleIngresos_Ingresos" />
+        <AssociationConnector Association="HCFModel.FK_DetallePlanilla_Personas" />
+        <AssociationConnector Association="HCFModel.FK_DetallePlanilla_Planilla" />
+        <AssociationConnector Association="HCFModel.Fk_DetallePrestamo_DetallePlanilla" />
+        <AssociationConnector Association="HCFModel.Fk_IngresosPorDetallePlanilla_DetallePlanilla" />
+        <AssociationConnector Association="HCFModel.Fk_ResumenHorasTrabajadasPorPlanilla_DetallePlanilla" />
+        <AssociationConnector Association="HCFModel.FK_ResumenPagoHorasExtraPorPlanilla_DetallePlanilla" />
+        <AssociationConnector Association="HCFModel.Fk_DetallePrestamo_Prestamo" />
+        <AssociationConnector Association="HCFModel.Fk_DetallePrestamo_TipoCuota" />
+        <AssociationConnector Association="HCFModel.Fk_DetalleTurno_Turno" />
+        <AssociationConnector Association="HCFModel.Fk_DetalleTurnoPorDia_DetalleTurno" />
+        <AssociationConnector Association="HCFModel.Fk_LogDetalleTurno_DetalleTurno" />
+        <AssociationConnector Association="HCFModel.Fk_DetalleTurnoPorDia_Dia" />
+        <AssociationConnector Association="HCFModel.Fk_ResumenPagoHorasExtra_DetalleTurnoPorDia" />
+        <AssociationConnector Association="HCFModel.Fk_DetalleVacaciones_EstadoGeneral" />
+        <AssociationConnector Association="HCFModel.Fk_DetalleVacaciones_Vacaciones" />
+        <AssociationConnector Association="HCFModel.FK_DocumentosPorPersona_Documento" />
+        <AssociationConnector Association="HCFModel.Fk_DocumentosPorIncapacidad_Incapacidades" />
+        <AssociationConnector Association="HCFModel.FK__Documento__Fk_Id__6265874F" />
+        <AssociationConnector Association="HCFModel.FK_DocumentosPorPersona_Personas" />
+        <AssociationConnector Association="HCFModel.Fk_Incapacidades_EstadoGeneral" />
+        <AssociationConnector Association="HCFModel.Fk_Prestamo_EstadoGeneral" />
+        <AssociationConnector Association="HCFModel.FK__ResumenHo__Fk_Id__3E923B2D" />
+        <AssociationConnector Association="HCFModel.FK_HistoricoContratoPorPersona_Personas" />
+        <AssociationConnector Association="HCFModel.FK_HistoricoContratoPorPersona_TipoContrato" />
+        <AssociationConnector Association="HCFModel.Fk_Prestaciones_HistoricoContratoPorPersona" />
+        <AssociationConnector Association="HCFModel.Fk_RetirosPorEmpleado_HistoricoContratoPorPersona" />
+        <AssociationConnector Association="HCFModel.FK_HistoricoEmpleoPorPersona_Personas" />
+        <AssociationConnector Association="HCFModel.FK_HistoricoEmpleoPorPersona_TipoMotivoRetiro" />
+        <AssociationConnector Association="HCFModel.FK_HistoricoEmpresaPorPersonas_Personas" />
+        <AssociationConnector Association="HCFModel.FK_HistoricoPuestoPorPersona_Personas" />
+        <AssociationConnector Association="HCFModel.FK_HistoricoSueldoPorPersona_Personas" />
+        <AssociationConnector Association="HCFModel.FK_HistoricoSueldoPorPersona_TipoPlanilla" />
+        <AssociationConnector Association="HCFModel.FK_HistoricoTurnoPorPersona_Personas" />
+        <AssociationConnector Association="HCFModel.FK_HistoricoTurnoPorPersona_Turno" />
+        <AssociationConnector Association="HCFModel.Fk_HoraEntradaPorTurno_TipoPlanilla" />
+        <AssociationConnector Association="HCFModel.Fk_HoraEntradaPorTurno_Turno" />
+        <AssociationConnector Association="HCFModel.FK_HuellaDigital_TipoIndice" />
+        <AssociationConnector Association="HCFModel.FK_HuellaDigitalPorPersona_Peronas" />
+        <AssociationConnector Association="HCFModel.FK_IdiomasPorPersona_Personas" />
+        <AssociationConnector Association="HCFModel.Fk_Incapacidades_Personas" />
+        <AssociationConnector Association="HCFModel.Fk_Incapacidades_TipoInstitucionMedica" />
+        <AssociationConnector Association="HCFModel.Fk_Incapacidades_TipoPresuncionDeRiesgo" />
+        <AssociationConnector Association="HCFModel.FK__IngresosP__Fk_Id__5728DECD" />
+        <AssociationConnector Association="HCFModel.Fk_Ingresos_TipoCalculo" />
+        <AssociationConnector Association="HCFModel.Fk_IngresosPorDetallePlanilla_Ingresos" />
+        <AssociationConnector Association="HCFModel.FK_IngresosPorPersona_Ingresos" />
+        <AssociationConnector Association="HCFModel.FK_IngresosPorPersona_Personas" />
+        <AssociationConnector Association="HCFModel.FK__IngresosP__Fk_Id__581D0306" />
+        <AssociationConnector Association="HCFModel.FK_LlamadosDeAtencion_NivelDeFalta" />
+        <AssociationConnector Association="HCFModel.FK_LlamadosDeAtencion_Personas" />
+        <AssociationConnector Association="HCFModel.FK_LlamadosDeAtencion_TiposLlamadosDeAtencion" />
+        <AssociationConnector Association="HCFModel.FK__LogEnvioA__Fk_Id__66361833" />
+        <AssociationConnector Association="HCFModel.Fk_LogPrestamo_Prestamo" />
+        <AssociationConnector Association="HCFModel.FK__Personas__Fk_IdN__7A1D154F" />
+        <AssociationConnector Association="HCFModel.FK_NivelEducativoPorPersona_NivelEducativo" />
+        <AssociationConnector Association="HCFModel.FK_Profesiones_NivelEducativo" />
+        <AssociationConnector Association="HCFModel.FK_NivelEducativoPorPersona_Personas" />
+        <AssociationConnector Association="HCFModel.FK_NivelEducativoPorPersona_Profesiones" />
+        <AssociationConnector Association="HCFModel.Fk_Notificacion_Personas" />
+        <AssociationConnector Association="HCFModel.FK_Notificacion_TipoNotificacion" />
+        <AssociationConnector Association="HCFModel.Fk_NotificacionPorUsuario_Notificacion" />
+        <AssociationConnector Association="HCFModel.FK_ParientesPorPersonas_Personas" />
+        <AssociationConnector Association="HCFModel.FK_ParientesPorPersonas_TipoParentesco" />
+        <AssociationConnector Association="HCFModel.Fk_Permisos_Personas" />
+        <AssociationConnector Association="HCFModel.Fk_Permisos_TipoPermiso" />
+        <AssociationConnector Association="HCFModel.FK__Personas__Fk_IdT__7C055DC1" />
+        <AssociationConnector Association="HCFModel.FK__ResumenRegistroDiario_Personas" />
+        <AssociationConnector Association="HCFModel.FK_Prestaciones_Personas" />
+        <AssociationConnector Association="HCFModel.Fk_Prestamo_Personas" />
+        <AssociationConnector Association="HCFModel.FK_ReferenciaPorPersona_Personas" />
+        <AssociationConnector Association="HCFModel.FK_RegistroBiometricoPorPersonas_Personas" />
+        <AssociationConnector Association="HCFModel.Fk_ResumenHorasTrabajadas_Personas" />
+        <AssociationConnector Association="HCFModel.Fk_RetirosPorEmpleado_Personas" />
+        <AssociationConnector Association="HCFModel.Fk_Vacaciones_Personas" />
+        <AssociationConnector Association="HCFModel.FK_Planilla_TipoPlanilla" />
+        <AssociationConnector Association="HCFModel.FK_Prestaciones_TipoMotivoRetiro" />
+        <AssociationConnector Association="HCFModel.Fk_Prestamo_TipoPrestamo" />
+        <AssociationConnector Association="HCFModel.FK__ResumenHo__Fk_Id__7948ECA7" />
+        <AssociationConnector Association="HCFModel.FK__ResumenHo__Fk_Id__7A3D10E0" />
+        <AssociationConnector Association="HCFModel.FK__ResumenHo__Fk_Id__3F865F66" />
+        <AssociationConnector Association="HCFModel.FK_ResumenHorasTrabajadas_TipoRegistroDia" />
+        <AssociationConnector Association="HCFModel.Fk_ResumenHorasTrabajadas_Turno" />
+        <AssociationConnector Association="HCFModel.Fk_ResumenHorasTrabajadasPorPlanilla_ResumenHorasTrabajadas" />
+        <AssociationConnector Association="HCFModel.Fk_ResumenPagoHorasExtra_ResumenHorasTrabajadas" />
+        <AssociationConnector Association="HCFModel.FK__ResumenPagoHorasExtraPorPlanilla_ResumenPagoHorasExtra" />
+        <AssociationConnector Association="HCFModel.FK__ResumenRegistroDiario_TipoRegistroDia" />
+        <AssociationConnector Association="HCFModel.FK__ResumenRegistroDiario_Turno" />
+        <AssociationConnector Association="HCFModel.Fk_RetirosPorEmpleado_TipoMotivoRetiro" />
+        <AssociationConnector Association="HCFModel.FK_Departament_Area" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

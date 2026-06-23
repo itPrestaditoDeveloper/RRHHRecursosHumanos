@@ -1,0 +1,248 @@
+﻿@model BaseTemplate.Models.Persona.FinalizarContratoViewModel
+
+<h5 >Empleado: <b>@Model.NombreEmpleado</b></h5>
+@if (Model.EsContratoPermanente)
+{
+    <h5>Tipo de Retiro: <b>@Model.DescripcionTipoRetiro</b></h5>
+    <h5>Fecha de Retiro: <b>@Model.FechaRetiro.ToString("dd/MM/yyyy")</b></h5>
+    <h5>Dias de Preaviso: <b>@Model.DiasPreaviso</b></h5>
+}
+else
+{
+    if (Model.TienePrestamoPendiente)
+    {
+        <h5>Saldo Prestamo Pendiente: <b>@Model.TotalPrestamoPendiente.ToString("n")</b></h5>
+    }
+
+}
+
+
+<form class="smart-form" id="FormFinalizarContrato">
+    <div class="row" style="padding:10px;">
+        <div class="col-lg-12 col-md-12 col-sm-12">
+            <fieldset>
+                @if (!Model.EsContratoPermanente)
+                {
+                    <div class="row">
+                        <section class="col col-lg-12 col-md-12 col-sm-12 col-xl-12">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.FechaRetiro, htmlAttributes: new { @class = "control-label" })
+                                <label class="input">
+                                    <i class="icon-append fa fa-calendar-alt"></i>
+                                    @Html.EditorFor(model => model.FechaRetiro, new { htmlAttributes = new { @class = "form-control DateTimeClass", @Value = Model.FechaRetiro.ToString("dd/MMMM/yyyy"), @readonly = "readonly" } })
+                                    @Html.ValidationMessageFor(model => model.FechaRetiro, "", new { @class = "text-danger" })
+                                </label>
+                            </div>
+                        </section>
+                    </div>
+                }
+                @*<legend><i class="fa fa-user fa-fw text-muted"></i> Informacion </legend>*@
+                @*<div class="row">
+                    <section class="col col-6">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.IdTipoRetiro, htmlAttributes: new { @class = "control-label" })
+                            <label class="input">
+                                @Html.DropDownListFor(model => model.IdTipoRetiro, new SelectList(ViewBag.ListaTipoRenuncia, "Value", "Text"), null, new { @class = "form-control", @style = "width:100%;" })
+                                @Html.ValidationMessageFor(model => model.IdTipoRetiro, "", new { @class = "text-danger" })
+                            </label>
+                        </div>
+                    </section>
+
+                    <section class="col col-6">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.FechaRetiro, htmlAttributes: new { @class = "control-label" })
+                            <label class="input">
+                                <i class="icon-append fa fa-calendar-alt"></i>
+                                @Html.EditorFor(model => model.FechaRetiro, new { htmlAttributes = new { @class = "form-control DateTimeClass", @Value = Model.FechaRetiro.ToString("dd/MMMM/yyyy"), @readonly = "readonly" } })
+                                @Html.ValidationMessageFor(model => model.FechaRetiro, "", new { @class = "text-danger" })
+                            </label>
+                        </div>
+                    </section>
+
+                </div>*@
+
+                @*<div class="row">
+                    <section class="col col-lg-12 col-md-12">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.DiasPreaviso, htmlAttributes: new { @class = "control-label" })
+                            <label class="input">
+                                @Html.EditorFor(model => model.DiasPreaviso, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.DiasPreaviso, "", new { @class = "text-danger" })
+                            </label>
+                        </div>
+                    </section>
+                </div>*@
+
+                <div class="row">
+                    <section class="col col-lg-12 col-md-12 col-sm-12 col-xl-12">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.Motivo, htmlAttributes: new { @class = "control-label" })
+                            <label class="textarea">
+                                @Html.TextAreaFor(model => model.Motivo, new { @class = "form-control", @rows = "5" })
+                                @Html.ValidationMessageFor(model => model.Motivo, "", new { @class = "text-danger" })
+                            </label>
+                        </div>
+
+                    </section>
+
+                </div>
+
+
+
+            </fieldset>
+  
+        </div>
+
+    </div>
+    <div class="widget-footer" style="border-top:1px solid #ddd; margin:0px; background-color:white; ">
+        <button type="button" data-dismiss="modal" class="btn btn-default btn-lg">Cancelar</button>
+        <button type="submit" class="btn btn-success btn-lg"> Finalizar Contrato</button>
+        @*@if (!Model.EsEditar)
+        {
+            <button type="submit" class="btn btn-success btn-lg"> Crear Finalizacion Contrato</button>
+        }
+        else
+        {
+            <button type="button" class="btn btn-danger btn-lg" onclick="CancelarFinalizacionContrato(@Model.IdRetiro)"> Cancelar Finalizacion Contrato</button>
+            <button type="submit" class="btn btn-success btn-lg"> Editar Finalizacion Contrato</button>
+        }*@
+
+    </div>
+
+</form>
+
+
+
+@Scripts.Render("~/bundles/jqueryval")
+
+<script>
+    $(document).ready(function () {
+        if (!str2bool('@Model.EsContratoPermanente') && str2bool('@Model.TienePrestamoPendiente')) {
+            swal("El empleado tiene prestamo con saldo pendiente", "Total Saldo Pendiente:"+'@Model.TotalPrestamoPendiente.ToString("n")', 'warning');
+        }
+    });
+
+    //$("select").select2();
+
+    $("#FechaRetiro").datepicker({
+        dateFormat: 'dd/MM/yy',
+        changeMonth: true,
+        changeYear: true,
+        prevText: '<i class="fa fa-chevron-left"></i>',
+        nextText: '<i class="fa fa-chevron-right"></i>',
+    });
+
+
+
+    $("#FormFinalizarContrato").submit(function (event)
+    {
+        event.preventDefault();
+
+        var $valid = $("#FormFinalizarContrato").valid();
+       if (!$("#FormFinalizarContrato").valid()) {
+            ShowboxError("Campos Requeridos", "Revisar campos");
+            return false;
+        }
+
+        swal({
+            html: "<hr>",
+            title: '<span class="text-danger">Esta seguro de Finalizar el contrato del empleado?</span>',
+            type: "warning",
+            showCancelButton: true,
+            confirmButtonText: 'Si',
+            confirmButtonColor: '#d33',
+            cancelButtonText: 'No',
+            allowOutsideClick: false
+        }).then(function () {
+
+                var model = @Html.Raw(Json.Encode(Model));
+                model.Motivo = $("#Motivo").val();
+                model.FechaRetiro = moment(model.FechaRetiro);
+
+                $.ajax({
+                    url: "/ContratoPersona/FinalizarContrato",
+                    type: 'POST',
+                    data: JSON.stringify({ model: model }),
+                    contentType: "application/json; charset=utf-8",
+                    success: function (data) {
+                        AlertaAjax(data);
+                        if (data.Success) {
+                            $.fn.dataTable.Api("#tablePersonas").ajax.reload().draw(false);
+                            $.fn.dataTable.Api("#tablePersonasInactivas").ajax.reload().draw(false);
+                            CerrarModal();
+                        }
+                    },
+                    error: function (data) {
+                        AlertaError();
+                    },
+                });
+        });
+
+      });
+
+
+    //function CancelarFinalizacionContrato(id) {
+    //    $.ajax({
+    //        url: "/Persona/CancelarFinalizarContrato",
+    //        type: 'POST',
+    //        data: {idRetiro : id},
+    //        success: function (data) {
+    //            AlertaAjax(data);
+    //            if (data.Success) {
+    //                CerrarModal();
+    //            }
+    //        },
+    //        error: function (data) {
+    //            AlertaError();
+    //        },
+    //    });
+    //}
+
+
+
+
+
+     //$("#tablePersonas tbody").on("click", "tr a[name=finalizarContrato]", function () {
+     //       var tabla = new $.fn.dataTable.Api("#tablePersonas");
+     //       var row = $(this).closest("tr");
+     //       var datarow = tabla.row(row).data();
+
+     //       $.SmartMessageBox({
+     //           title: "<i class='fa fa-ban fa-lg text-danger'></i> ¿Esta seguro de finalizar contrato? " + datarow.Nombre + "",
+     //           content: "",
+     //           buttons: '[No][Si]'
+     //       },
+     //           function (ButtonPressed) {
+     //               if (ButtonPressed == "No") {
+     //               }
+     //               if (ButtonPressed == "Si") {
+     //                   $.ajax({
+     //                       url: "/Persona/FinalizarContrato",
+     //                       type: 'GET',
+     //                       //cache: false,
+     //                       data: { IdPersona: datarow.IdPersona },
+     //                       beforeSend: function () {
+     //                           LoadWaitNotification();
+     //                       },
+     //                       success: function (data) {
+     //                           if (data) {
+     //                               ShowboxSuccess("Contrato finalizado.", "Correctamente");
+     //                               tabla.ajax.reload().draw(false);
+
+
+     //                           }
+     //                           else {
+     //                               ShowboxError("Error", "No se puede deshabilitar.")
+     //                           }
+     //                       },
+     //                       complete: function () {
+     //                           UnloadWaitNotification();
+     //                       }
+     //                   });
+     //               }
+
+     //           }
+
+     //       );
+     //   });
+</script>

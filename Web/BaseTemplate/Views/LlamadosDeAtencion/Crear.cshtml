@@ -1,0 +1,449 @@
+﻿@model BaseTemplate.Models.LlamadosDeAtencion.CrearLlamadosDeAtencionViewModel
+
+<div class="jarviswidget jarviswidget-color-darken">
+    <header role="heading">
+        <h2>
+            <span class="fa fa-edit"></span>
+            Llamado de Atencion
+        </h2>
+        <div class="widget-toolbar" role="menu">
+            <a class="btn btn-primary" href="/LlamadosDeAtencion/Index">Regresar a Lista</a>
+        </div>
+    </header>
+    <div>
+        <div class="widget-body no-padding">
+            <div class="smart-form">
+                <fieldset>
+                    <section>
+                        <div class="form-group">
+                            Empleado:
+                            <label class="input">
+                                @Html.DropDownList("Empleado", new SelectList(ViewBag.Personas, "Value", "Text"), "", new { @class = "form-control select2" })
+                            </label>
+                        </div>
+                    </section>
+                </fieldset>
+                <fieldset>
+                    <section class="col col-6">
+                        <section>
+                            <div class="form-group">
+                                Tipo de Llamado de Atencion:
+                                <label class="input">
+                                    @Html.DropDownList("TipoLlamadoAtencion", new SelectList(ViewBag.TipoDeLlamadoAtencion, "Value", "Text"), "", new { @class = "form-control select2" })
+                                </label>
+                            </div>
+                        </section>
+                        <section>
+                            <div class="form-group">
+                                Nivel de Falta
+                                <label class="input">
+                                    @Html.DropDownList("NivelFaltas", new SelectList(ViewBag.NivelFaltas, "Value", "Text"), "", new { @class = "form-control select2" })
+                                </label>
+                            </div>
+                        </section>
+                        <section>
+                            <div class="form-group">
+                                Suspensión:
+                                <label class="input">
+                                    @Html.DropDownList("DiasSuspension", new SelectList(ViewBag.DiasDeSuspension, "Value", "Text"), "", new { @class = "form-control select2", disabled = "true" })
+                                </label>
+                            </div>
+                        </section>
+                        <section>
+                            <div class="form-group">
+                                Motivo
+                                <label class="textarea">
+                                    @Html.TextArea("Motivo", new { @class = "form-control", @rows = "4" })
+                                </label>
+                            </div>
+                        </section>
+                        <section>
+                            <div class="form-group">
+                                Observacion
+                                <label class="textarea">
+                                    @Html.TextArea("Observacion", new { @class = "form-control", @rows = "4" })
+                                </label>
+                            </div>
+                        </section>
+                    </section>
+
+                    <section class="col col-6">
+                        <section>
+                            <div class="form-group">
+                                Fecha Incidente
+                                <label class="input">
+                                    <i class="icon-append fa fa-calendar-alt"></i>
+                                    @Html.EditorFor(model => model.FechaIncidente, new { @class = "form-control", @readonly = "", @style = "background:white" })
+                                </label>
+                            </div>
+                        </section>
+                        <section>
+                            <div class="form-group">
+                                Fecha de llamdo de atención:
+                                <label class="input">
+                                    <i class="icon-append fa fa-calendar-alt"></i>
+                                    @Html.EditorFor(model => model.FechaLlamadoAtencion, new { @class = "form-control", @readonly = "", @style = "background:white" })
+                                </label>
+                            </div>
+                        </section>
+                        <section>
+                            <div class="form-group">
+                                Goce de salario:
+                                <label class="checkbox">
+                                    @Html.CheckBoxFor(model => model.GoceSalario)
+                                    <i></i>No
+                                </label>
+                            </div>
+                        </section>
+                        <div id="suspension" style="display:none;">
+                            <section>
+                                <div class="form-group">
+                                    Fecha inicial de suspensión:
+                                    <label class="input">
+                                        <i class="icon-append fa fa-calendar-alt"></i>
+                                        @Html.Editor("FechaInicialSuspension", new { @class = "form-control", @readonly = "true", @style = "background:white" })
+                                    </label>
+                                </div>
+                            </section>
+                            <section>
+                                <div class="form-group">
+                                    Fecha de retorno -postsuspensión:
+                                    <label class="input">
+                                        <i class="icon-append fa fa-calendar-alt"></i>
+                                        @Html.Editor("FechaRetorno", new { @class = "form-control", @readonly = "true", @style = "background:white" })
+                                    </label>
+                                </div>
+                            </section>
+
+                        </div>
+                        @*<section>
+                                <div class="embed-responsive embed-responsive-16by9">
+                                    <embed id="pdf" src="" class="img-responsive img-thumbnail" style="width:100%; height:100%;" />
+                                </div>
+                                Documento:
+                                <label class="input">
+                                    <label for="documento" class="input input-file">
+                                        <div class="button">
+                                            <input type="file" name="documento" id="documento" onchange="this.parentNode.nextSibling.value = this.value">Buscar
+                                        </div><input type="text" placeholder="Buscar Documento" readonly="">
+                                    </label>
+                                </label>
+
+
+                            </section>*@
+                    </section>
+                </fieldset>
+            </div>
+
+            <fieldset>
+                
+                    <div class="smart-form">
+                        <fieldset>
+                            <section class="col col-6">
+                                <label class="control-label">Buscar Documento</label>
+                                <label class="input">
+                                    <label for="documento" class="input input-file">
+                                        <div class="button">
+                                            <input type="file" name="documento" id="documento" onchange="this.parentNode.nextSibling.value = this.value">Buscar
+                                        </div><input type="text" placeholder="Buscar Documento" readonly="">
+                                    </label>
+                                </label>
+                            </section>
+                            <section class="col col-2">
+                                <label class="control-label"></label>
+                                <label class="input">
+                                    <button type="button" class="btn btn-primary btn-sm" id="btnAgregarDocumento">Agregar</button>
+                                </label>
+                            </section>
+                        </fieldset>
+
+
+
+
+                    </div>
+
+                <br />
+                <table class="table table-responsive table-bordered  table-hover" id="tablaDocumentacionPorLlamadoAtencion" width="100%">
+                    <thead>
+                        <tr>
+                            <th></th>
+                            <th>Descripcion</th>
+                            <th>Documento</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </fieldset>
+
+            <div class="col-lg-12"></div>
+            <div class="widget-footer">
+                <a href="@Url.Action("Index","LlamadosDeAtencion")" class="btn btn-default btn-lg">
+                    <i class="fa fa-arrow-circle-o-left"></i>
+                    Cancelar
+                </a>
+                @*@if (Model.Vista == false) {*@
+                <button class="btn btn-primary btn-lg" type="button" id="CrearLlamadoAtencion">
+                    <i class="fa fa-save" id=""></i>
+                    Guardar
+                </button>
+                @*}*@
+            </div>
+        </div>
+    </div>
+    
+</div>
+
+
+@section Scripts {
+    <script>
+        //function readURL(input) {
+        //    if (input.files[0]) {
+        //        var reader = new FileReader();
+        //        reader.onload = function (e) {
+        //            $('#pdf').attr('src', e.target.result);
+        //        }
+        //        reader.readAsDataURL(input.files[0]);
+        //    }
+        //}
+
+        //$("#documento").on("change", function () {
+        //    readURL(this);
+        //});
+
+        $("#FechaIncidente").keypress(function () { return false });
+        $("#FechaLlamadoAtencion").keypress(function () { return false });
+        $("#FechaRetorno").keypress(function () { return false });
+        $("#FechaInicialSuspension").keypress(function () { return false });
+
+        $("#FechaIncidente").attr("autocomplete", "off");
+        $("#FechaLlamadoAtencion").attr("autocomplete", "off");
+        $("#FechaRetorno").attr("autocomplete", "off");
+        $("#FechaInicialSuspension").attr("autocomplete", "off");
+
+        $(".select2").select2();
+        var conSuspension = false;
+        
+        $("#FechaIncidente").datetimepicker({
+            format: 'DD/MM/YYYY',
+            date: new Date(new Date().setDate(new Date().getDate()))
+        });
+        
+        $("#FechaLlamadoAtencion").datetimepicker({
+            format: 'DD/MM/YYYY',
+            date: new Date(),
+        });
+
+        $("#FechaIncidente").on("dp.change",
+            function (a) {
+                $("#FechaLlamadoAtencion").data("DateTimePicker").minDate(a.date)
+            }
+        );
+
+        $("#FechaLlamadoAtencion").on("dp.change", function (a) {
+            $("#FechaIncidente").data("DateTimePicker").maxDate(a.date)
+        });
+
+
+        $("#FechaInicialSuspension").datetimepicker({
+            format: 'DD/MM/YYYY'
+        });
+
+        $("#FechaInicialSuspension").on("dp.change", function (a) {
+            var fecha = moment($("#FechaInicialSuspension").val(), "DD/MM/YYYY");
+            var fechaRetorno = fecha.add(parseInt($("#DiasSuspension").val()) + 1, "days");
+            $("#FechaRetorno").val(fechaRetorno.format("DD/MM/YYYY"));
+            if (fecha.isoWeekday() == 7) {
+                ShowboxWarning("La fecha de retorno " + fecha.format("DD/MM/YYYY") + " es domingo","Advertencia");
+            }
+        });
+
+       
+
+        $("#FechaRetorno").datetimepicker({
+            format: 'DD/MM/YYYY'
+        });
+
+        
+
+        $("#NivelFaltas").change(function () {
+            $.ajax({
+                url: "/LlamadosDeAtencion/ConSuspension",
+                method: "Get",
+                data: { idNivelDeFalta: $("#NivelFaltas").val() },
+                success: function (resp)
+                {
+                    conSuspension = resp;
+                    $("#DiasSuspension").prop("disabled", !resp);
+                    $("#suspension").css("display", "none");
+                }
+            });
+        });
+
+
+        $("#DiasSuspension").change(function () {
+            $("#suspension").css("display", "block");
+            if ($("#FechaInicialSuspension").val() != "") {
+                var fecha = moment($("#FechaInicialSuspension").val(), "DD/MM/YYYY");
+                var fechaRetorno = fecha.add(parseInt($("#DiasSuspension").val()) + 1, "days");
+                $("#FechaRetorno").val(fechaRetorno.format("DD/MM/YYYY"));
+
+                if (fecha.isoWeekday() == 7) {
+                    ShowboxWarning("La fecha de retorno " + fecha.format("DD/MM/YYYY") + " es domingo", "Advertencia");
+                }
+            }
+        });
+
+
+        $("#tablaDocumentacionPorLlamadoAtencion").dataTable({
+            "sDom": "<'dt-toolbar'<'col-xs-12 col-sm-6 hidden-xs'f><'col-sm-6 col-xs-12 hidden-xs'<'toolbar'>>>" +
+                "t" +
+                "<'dt-toolbar-footer'<'col-sm-6 col-xs-12 hidden-xs'i><'col-xs-12 col-sm-6'p>>",
+            "autoWidth": true,
+            "scrollX": true,
+            "language": {
+                "emptyTable": "No se encontraron resultados.",
+                "search": '<div class="icon-addon addon-md"><label for="search" class="glyphicon glyphicon-search"></label>',
+                "paginate": {
+                    first: "Primero",
+                    previous: "Anterior",
+                    next: "Siguiente",
+                    last: "Ultimo"
+                },
+                "lengthMenu": " _MENU_ ",
+                "info": "Mostrando registros del _START_ al _END_ de _TOTAL_ registros totales.",
+                "infoEmpty": "No hay registros para mostrar.",
+            },
+
+            columns: [
+                {
+                    data: null,
+                    render: function ()
+                    {
+                        return "<button class='btn btn-primary btn-link center'  name='btnEliminar' style='width: 100%;'><i class='fa fa-trash text-danger'></i> </button>"
+                    }
+                },
+                {
+                    data: "Descripcion"
+                },
+                {
+                    data: null,
+                    render: function (data)
+                    {
+                        return '<div class="embed-responsive embed-responsive-16by9"><embed id="pdf" src="' + data.SerieDocumento + '" class="img-responsive img-thumbnail" style="width:100%; height:100%;" /></div>';
+                    }
+                }
+            ]
+        });
+
+        $("#tablaDocumentacionPorLlamadoAtencion tbody").on("click", "tr button[name=btnEliminar]", function () {
+            var tabla = $.fn.dataTable.Api("#tablaDocumentacionPorLlamadoAtencion");
+            var row = $(this).closest("tr");
+            tabla.row(row).remove().draw(false);
+        });
+
+        $("#btnAgregarDocumento").click(function () {
+            var input = document.getElementById("documento");
+            
+            if (input.files[0]) {
+                var reader = new FileReader();
+                reader.onload = function (e) {
+                    var elemento = {
+                        Descripcion: input.files[0].name,
+                        SerieDocumento: e.target.result,
+                        Documento: input.files[0]
+                    };
+                    var tabla = $.fn.dataTable.Api("#tablaDocumentacionPorLlamadoAtencion");
+                    tabla.rows.add([elemento]).draw(false);
+                    input.value = "";
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        });
+        
+        $("#CrearLlamadoAtencion").click(function () {
+            var model = @Html.Raw(Json.Encode(Model));
+
+            if ($("#TipoLlamadoAtencion").val() == "" || $("#TipoLlamadoAtencion").val() == null) {
+                ShowboxWarning("Seleccione un tipo de llamado de atencion", "Advertencia");
+                return false;
+            }
+
+            if ($("#NivelFaltas").val() == "" || $("#NivelFaltas").val() == null) {
+                ShowboxWarning("Seleccione el nivel de la falta", "Advertencia");
+                return false;
+            }
+            if (!$("#DiasSuspension").prop("disabled")) {
+                if ($("#DiasSuspension").val() == "" || $("#DiasSuspension").val() == null) {
+                    ShowboxWarning("Seleccione el nivel de la falta", "Advertencia");
+                    return false;
+                }
+            }
+
+            if ($("#Empleado").val() == "" || $("#Empleado").val() == null) {
+                ShowboxWarning("Seleccione un empleado", "Advertencia");
+                return false;
+            }
+
+            if ($("#FechaIncidente").val() == "" || $("#FechaIncidente").val() == null) {
+                ShowboxWarning("Coloque fecha del incidente", "Advertencia");
+                return false;
+            }
+
+            if ($("#FechaLlamadoAtencion").val() == "" || $("#FechaLlamadoAtencion").val() == null) {
+                ShowboxWarning("Coloque fecha del llamado de atencion", "Advertencia");
+                return false;
+            }
+
+            if (conSuspension) {
+                if ($("#FechaInicialSuspension").val() == "" || $("#FechaInicialSuspension").val() == null) {
+                    ShowboxWarning("Coloque fecha de inicio de suspensión", "Advertencia");
+                    return false;
+                }
+
+                if ($("#FechaRetorno").val() == "" || $("#FechaRetorno").val() == null) {
+                    ShowboxWarning("Coloque fecha de retorno", "Advertencia");
+                    return false;
+                }
+            }
+
+            var tabla = $.fn.dataTable.Api("#tablaDocumentacionPorLlamadoAtencion");
+            var lista = tabla.rows().data().toArray();
+
+            var formData = new FormData();
+            formData.append("IdEmpleado", $("#Empleado").val());
+            formData.append("IdNivelFalta", $("#NivelFaltas").val());
+            formData.append("IdTipoLlamadoAtencion", $("#TipoLlamadoAtencion").val() );
+            formData.append("DiasSuspension", $("#DiasSuspension").val());
+            formData.append("Motivo", $("#Motivo").val());
+            formData.append("Observacion", $("#Observacion").val());
+            formData.append("FechaIncidente", moment($("#FechaIncidente").val(), "DD/MM/YYYY").format("YYYY-MM-DD"));
+            formData.append("FechaLlamadoAtencion", moment($("#FechaLlamadoAtencion").val(), "DD/MM/YYYY").format("YYYY-MM-DD"));
+            formData.append("GoceSalario", !$("#GoceSalario").prop("checked"));
+            formData.append("FechaInicialSuspension", conSuspension == false || $("#FechaInicialSuspension").val() == "" || $("#FechaInicialSuspension").val() == null ? null : moment($("#FechaInicialSuspension").val(), "DD/MM/YYYY").format("YYYY-MM-DD"));
+            formData.append("FechaRetorno", conSuspension == false || $("#FechaRetorno").val() == "" || $("#FechaRetorno").val() == null ? null : moment($("#FechaRetorno").val(), "DD/MM/YYYY").format("YYYY-MM-DD"));
+            //formData.append("Documento", document.getElementById("documento").files[0]);
+            for (let item = 0; item < lista.length; item++) {
+                formData.append(`Documentos[${item}]`, lista[item].Documento);
+            }
+
+            $.ajax({
+                url: "/LlamadosDeAtencion/CrearLlamadoDeAtencion",
+                method: "Post",
+                data: formData,
+                cache: false,
+                contentType: false,
+                processData: false,
+                enctype: "multipart/form-data",
+                success: function (resp) {
+                    if (resp.Estado) {
+                        window.open("@Url.Action("GetReportePdf","Base")");
+                        ShowboxSuccess(resp.Message, "Lllamado atencion");
+                        location.href = "/LlamadosDeAtencion/Index";
+                    } else {
+                        ShowboxError(resp.Message, "Error");
+                    }
+                }
+            });
+        });
+    </script>
+}

@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.DropDownList" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.DropDownList" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:complexType name="ArrayOfDropDownListTipoPersonaWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="DropDownListTipoPersonaWs" nillable="true" type="tns:DropDownListTipoPersonaWs" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfDropDownListTipoPersonaWs" nillable="true" type="tns:ArrayOfDropDownListTipoPersonaWs" />
+  <xs:complexType name="DropDownListTipoPersonaWs">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:DropDownListWs">
+        <xs:sequence />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="DropDownListTipoPersonaWs" nillable="true" type="tns:DropDownListTipoPersonaWs" />
+  <xs:complexType name="DropDownListWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="IdValue" type="xs:int" />
+      <xs:element minOccurs="0" name="Text" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="DropDownListWs" nillable="true" type="tns:DropDownListWs" />
+  <xs:complexType name="ArrayOfDropDownListEstadoCivilWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="DropDownListEstadoCivilWs" nillable="true" type="tns:DropDownListEstadoCivilWs" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfDropDownListEstadoCivilWs" nillable="true" type="tns:ArrayOfDropDownListEstadoCivilWs" />
+  <xs:complexType name="DropDownListEstadoCivilWs">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:DropDownListWs">
+        <xs:sequence />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="DropDownListEstadoCivilWs" nillable="true" type="tns:DropDownListEstadoCivilWs" />
+  <xs:complexType name="ArrayOfDropDownListNivelEducativoWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="DropDownListNivelEducativoWs" nillable="true" type="tns:DropDownListNivelEducativoWs" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfDropDownListNivelEducativoWs" nillable="true" type="tns:ArrayOfDropDownListNivelEducativoWs" />
+  <xs:complexType name="DropDownListNivelEducativoWs">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:DropDownListWs">
+        <xs:sequence />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="DropDownListNivelEducativoWs" nillable="true" type="tns:DropDownListNivelEducativoWs" />
+  <xs:complexType name="ArrayOfDropDownListParentescoWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="DropDownListParentescoWs" nillable="true" type="tns:DropDownListParentescoWs" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfDropDownListParentescoWs" nillable="true" type="tns:ArrayOfDropDownListParentescoWs" />
+  <xs:complexType name="DropDownListParentescoWs">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:DropDownListWs">
+        <xs:sequence />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="DropDownListParentescoWs" nillable="true" type="tns:DropDownListParentescoWs" />
+  <xs:complexType name="ArrayOfDropDownListPersonasWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="DropDownListPersonasWs" nillable="true" type="tns:DropDownListPersonasWs" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfDropDownListPersonasWs" nillable="true" type="tns:ArrayOfDropDownListPersonasWs" />
+  <xs:complexType name="DropDownListPersonasWs">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:DropDownListWs">
+        <xs:sequence />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="DropDownListPersonasWs" nillable="true" type="tns:DropDownListPersonasWs" />
+  <xs:complexType name="ArrayOfDropDownListProfesionesWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="DropDownListProfesionesWs" nillable="true" type="tns:DropDownListProfesionesWs" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfDropDownListProfesionesWs" nillable="true" type="tns:ArrayOfDropDownListProfesionesWs" />
+  <xs:complexType name="DropDownListProfesionesWs">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:DropDownListWs">
+        <xs:sequence />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="DropDownListProfesionesWs" nillable="true" type="tns:DropDownListProfesionesWs" />
+  <xs:complexType name="ArrayOfDropDownListPuestoWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="DropDownListPuestoWs" nillable="true" type="tns:DropDownListPuestoWs" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfDropDownListPuestoWs" nillable="true" type="tns:ArrayOfDropDownListPuestoWs" />
+  <xs:complexType name="DropDownListPuestoWs">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:DropDownListWs">
+        <xs:sequence />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="DropDownListPuestoWs" nillable="true" type="tns:DropDownListPuestoWs" />
+  <xs:complexType name="ArrayOfDropDownListTipoEmpresa">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="DropDownListTipoEmpresa" nillable="true" type="tns:DropDownListTipoEmpresa" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfDropDownListTipoEmpresa" nillable="true" type="tns:ArrayOfDropDownListTipoEmpresa" />
+  <xs:complexType name="DropDownListTipoEmpresa">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:DropDownListWs">
+        <xs:sequence />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="DropDownListTipoEmpresa" nillable="true" type="tns:DropDownListTipoEmpresa" />
+  <xs:complexType name="ArrayOfDropDownListMotivosRetiroWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="DropDownListMotivosRetiroWs" nillable="true" type="tns:DropDownListMotivosRetiroWs" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfDropDownListMotivosRetiroWs" nillable="true" type="tns:ArrayOfDropDownListMotivosRetiroWs" />
+  <xs:complexType name="DropDownListMotivosRetiroWs">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:DropDownListWs">
+        <xs:sequence />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="DropDownListMotivosRetiroWs" nillable="true" type="tns:DropDownListMotivosRetiroWs" />
+  <xs:complexType name="ArrayOfDropDownListTipoGeneroWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="DropDownListTipoGeneroWs" nillable="true" type="tns:DropDownListTipoGeneroWs" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfDropDownListTipoGeneroWs" nillable="true" type="tns:ArrayOfDropDownListTipoGeneroWs" />
+  <xs:complexType name="DropDownListTipoGeneroWs">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:DropDownListWs">
+        <xs:sequence />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="DropDownListTipoGeneroWs" nillable="true" type="tns:DropDownListTipoGeneroWs" />
+  <xs:complexType name="ArrayOfDropDownListNacionalidadWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="DropDownListNacionalidadWs" nillable="true" type="tns:DropDownListNacionalidadWs" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfDropDownListNacionalidadWs" nillable="true" type="tns:ArrayOfDropDownListNacionalidadWs" />
+  <xs:complexType name="DropDownListNacionalidadWs">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:DropDownListWs">
+        <xs:sequence />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="DropDownListNacionalidadWs" nillable="true" type="tns:DropDownListNacionalidadWs" />
+  <xs:complexType name="ArrayOfDropDownListTurnosWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="DropDownListTurnosWs" nillable="true" type="tns:DropDownListTurnosWs" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfDropDownListTurnosWs" nillable="true" type="tns:ArrayOfDropDownListTurnosWs" />
+  <xs:complexType name="DropDownListTurnosWs">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:DropDownListWs">
+        <xs:sequence />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="DropDownListTurnosWs" nillable="true" type="tns:DropDownListTurnosWs" />
+  <xs:complexType name="ArrayOfDropDownListTipoContratosWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="DropDownListTipoContratosWs" nillable="true" type="tns:DropDownListTipoContratosWs" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfDropDownListTipoContratosWs" nillable="true" type="tns:ArrayOfDropDownListTipoContratosWs" />
+  <xs:complexType name="DropDownListTipoContratosWs">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:DropDownListWs">
+        <xs:sequence />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="DropDownListTipoContratosWs" nillable="true" type="tns:DropDownListTipoContratosWs" />
+  <xs:complexType name="ArrayOfDropDownListTipoPlanillaWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="DropDownListTipoPlanillaWs" nillable="true" type="tns:DropDownListTipoPlanillaWs" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfDropDownListTipoPlanillaWs" nillable="true" type="tns:ArrayOfDropDownListTipoPlanillaWs" />
+  <xs:complexType name="DropDownListTipoPlanillaWs">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:DropDownListWs">
+        <xs:sequence />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="DropDownListTipoPlanillaWs" nillable="true" type="tns:DropDownListTipoPlanillaWs" />
+  <xs:complexType name="ArrayOfDropDownListAreaPuestoWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="DropDownListAreaPuestoWs" nillable="true" type="tns:DropDownListAreaPuestoWs" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfDropDownListAreaPuestoWs" nillable="true" type="tns:ArrayOfDropDownListAreaPuestoWs" />
+  <xs:complexType name="DropDownListAreaPuestoWs">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:DropDownListWs">
+        <xs:sequence />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="DropDownListAreaPuestoWs" nillable="true" type="tns:DropDownListAreaPuestoWs" />
+  <xs:complexType name="ArrayOfDropDownListEmpresasWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="DropDownListEmpresasWs" nillable="true" type="tns:DropDownListEmpresasWs" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfDropDownListEmpresasWs" nillable="true" type="tns:ArrayOfDropDownListEmpresasWs" />
+  <xs:complexType name="DropDownListEmpresasWs">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:DropDownListWs">
+        <xs:sequence />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="DropDownListEmpresasWs" nillable="true" type="tns:DropDownListEmpresasWs" />
+</xs:schema>

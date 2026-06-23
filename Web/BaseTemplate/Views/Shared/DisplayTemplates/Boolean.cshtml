@@ -1,0 +1,8 @@
+﻿@model Boolean
+
+<section class="smart-form">
+    <label class="toggle pull-left">
+        @Html.CheckBoxFor(x => x, new { @disabled = "disabled" })
+        <i data-swchon-text="Si" data-swchoff-text="No"></i>
+    </label>
+</section>

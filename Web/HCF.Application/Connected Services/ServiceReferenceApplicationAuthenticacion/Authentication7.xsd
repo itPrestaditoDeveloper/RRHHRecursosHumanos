@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses.User.AspUser" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses.User.AspUser" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://center.middlewarehn.com/Services/Authentication.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses" />
+  <xs:complexType name="ArrayOfAspUserModel">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="AspUserModel" nillable="true" type="tns:AspUserModel" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfAspUserModel" nillable="true" type="tns:ArrayOfAspUserModel" />
+  <xs:complexType name="AspUserModel">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q1="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses" base="q1:ResponseData">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="AccesFailedCount" type="xs:int" />
+          <xs:element minOccurs="0" name="Email" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="EmailConfirmed" type="xs:boolean" />
+          <xs:element minOccurs="0" name="Id" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="LockoutEndDateUtc" type="xs:boolean" />
+          <xs:element minOccurs="0" name="Password" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="PhoneNumber" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="PhoneNumberConfirmed" type="xs:boolean" />
+          <xs:element minOccurs="0" name="TwoFactorEnabled" type="xs:boolean" />
+          <xs:element minOccurs="0" name="UserName" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="AspUserModel" nillable="true" type="tns:AspUserModel" />
+</xs:schema>

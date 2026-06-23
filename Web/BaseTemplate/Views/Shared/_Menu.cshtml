@@ -1,0 +1,856 @@
+﻿<aside id="left-panel">
+
+    <div class="login-info">
+        <span>
+            <!-- User image size is adjusted inside CSS, it should stay as is -->
+
+            <a href="javascript:void(0);" id="show-shortcut" data-action="toggleShortcut">
+                <img src="~/img/avatars/4.png" alt="me" class="online" />
+                <span>
+                    @User.Identity.Name
+                </span>
+                <i class="fa fa-angle-down"></i>
+            </a>
+
+        </span>
+    </div>
+
+    <nav>
+
+
+        <ul class="">
+            <li class="">
+
+                <a href="@Url.Action("Index", "Home")" title="blank_"><i class="fa fa-lg fa-fw fa-home"></i> <span class="menu-item-parent">Inicio</span></a>
+            </li>
+
+            @*<li class="">
+
+            <a href="@Url.Action("About", "Home")" title="blank_"><i class="fa fa-lg fa-fw fa-home"></i> <span class="menu-item-parent">Inicio 2.0</span></a>
+        </li>*@
+            @if (User.IsInRole("rrhh_AccesoEmpleados"))
+            {
+
+                <li>
+                    <a href="#" title="Personal"><i class="fa fa-address-book fa-fw"></i><span class="menu-item-parent"> Capital Humano</span></a>
+                    <ul>
+                        @if (User.IsInRole("rrhh_AccesoListaEmpleados"))
+                        {
+                            <li>
+                                <a href="@Url.Action("Index", "Persona")" title="Lista"><span class="menu-item-parent">Lista Empleados</span></a>
+                            </li>
+                        }
+                        @if (User.IsInRole("rrhh_AccesoCrearEmpleado"))
+                        {
+                            <li>
+                                <a href="@Url.Action("Create", "Persona")" title="Lista"><span class="menu-item-parent">Crear Empleado</span></a>
+                            </li>
+                        }
+                        @if (User.IsInRole("rrhh_AccesoCargaMasivaEmpleado"))
+                        {
+                            <li>
+                                <a href="@Url.Action("CreateContratadosMasivo", "Persona")" title="Lista"><span class="menu-item-parent">Carga de Empleados</span></a>
+                            </li>
+                        }
+                    </ul>
+                </li>
+            }
+
+
+            @if (User.IsInRole("rrhh_AccesoCandidatos"))
+            {
+                <li>
+                    <a href="#" title="Personal"><i class="fa fa-users fa-fw"></i><span class="menu-item-parent"> Reclutamiento</span></a>
+                    <ul>
+                        @if (User.IsInRole("rrhh_AccesoCrearEmpleado"))
+                        {
+                            <li>
+                                <a href="@Url.Action("IndexCandidatos", "Persona")" title="Lista Candidatos"><span class="menu-item-parent"> Lista Candidatos</span></a>
+                            </li>
+
+                        }
+                        @if (User.IsInRole("rrhh_AccesoListaEmpleados"))
+                        {
+                            <li>
+                                <a href="@Url.Action("CreateCandidato", "Persona")" title="Crear Candidato"><span class="menu-item-parent"> Crear Candidato</span></a>
+                            </li>
+                        }
+
+
+
+                    </ul>
+                </li>
+            }
+            @if (User.IsInRole("rrhh_AccesoRegistrosHorasTrabajadas"))
+            {
+                <li>
+                    <a href="#" title="Turno"><i class="fa fa-user-clock fa-fw"></i><span class="menu-item-parent"> Registros E/S</span></a>
+                    <ul>
+                        <li>
+                            <a href="@Url.Action("CargaHorasTrabajadas", "RegistroEntradaSalidaEmpleado")" title="Ver Biometrico"><span class="menu-item-parent">Carga Masiva Horas Trabajadas</span></a>
+                        </li>
+                        <li>
+                            <a href="@Url.Action("BuscarRegistrosPorEmpleado", "RegistroEntradaSalidaEmpleado")" title="Ver"><span class="menu-item-parent">Buscar Registros por Empleado</span></a>
+                        </li>
+                        @*<li>
+                        <a href="@Url.Action("VerListaResumenHorasTrabajadas", "RegistroEntradaSalidaEmpleado")" title="Ver"><span class="menu-item-parent">Lista Dias Trabajados</span></a>
+                    </li>*@
+
+                        <li>
+                            <a href="@Url.Action("Index", "PagoHorasExtra")" title="Ver"><span class="menu-item-parent">Lista Pago Horas Extra</span></a>
+                        </li>
+                        @*<li>
+                        <a href="@Url.Action("IndexRegistroBiometroUsuarioEnDB", "UsuarioBiometrico")" title="Ver Biometrico"><span class="menu-item-parent">Registro Entrada/Salida</span></a>
+                    </li>*@
+
+
+
+
+                    </ul>
+                </li>
+            }
+
+
+
+            @if (User.IsInRole("rrhh_AccesoPlanilla"))
+            {
+                <li>
+                    <a href="#" title="Planilla"><i class="fa fa-calendar-alt fa-fw"></i><span class="menu-item-parent"> Planilla</span></a>
+                    <ul>
+                        <li>
+                            <a href="@Url.Action("IndexPlanilla", "Planilla")" title="Lista"><span class="menu-item-parent"> Listar Planillas</span></a>
+                        </li>
+                        @*<li>
+            <a href="@Url.Action("CrearPlanillaSemanal", "Planilla")" title="Crear"><span class="menu-item-parent"> Crear Planilla Semanal</span></a>
+        </li>*@
+
+                        <li>
+                            <a href="@Url.Action("CrearPlanillaPorArea", "Planilla", new {idArea=1 })" title="Crear"><span class="menu-item-parent"> Crear Planilla ADMON</span></a>
+                        </li>
+                        <li>
+                            <a href="@Url.Action("CrearPlanillaPorArea", "Planilla", new {idArea=3 })" title="Crear"><span class="menu-item-parent"> Crear Planilla VENTAS</span></a>
+                        </li>
+                        <li>
+                            <a href="@Url.Action("CrearPlanillaPorArea", "Planilla", new {idArea=8 })" title="Crear"><span class="menu-item-parent"> Crear Planilla NOVANET</span></a>
+                        </li>
+                        <li>
+                            <a href="@Url.Action("CrearPlanillaComisiones", "Planilla")" title="Crear"><span class="menu-item-parent"> Crear Planilla Comisiones</span></a>
+                        </li>
+                        <li>
+                            <a href="#" title="Planilla"><span class="menu-item-parent"> Crear Planilla Extra</span></a>
+                            <ul>
+
+                                @*<li>
+            <a href="@Url.Action("CrearPlanillaExtra", "Planilla", new { TipoPlanilla = "Semanal"})" title="Ver"><span class="menu-item-parent">Crear Semanal</span></a>
+        </li>*@
+                                <li>
+                                    <a href="@Url.Action("CrearPlanillaExtraPorArea", "Planilla",  new {idArea=1, clasePlanilla ="Decimotercero" })" title="Ver"><span class="menu-item-parent">Planilla ADMON 13'</span></a>
+                                </li>
+                                <li>
+                                    <a href="@Url.Action("CrearPlanillaExtraPorArea", "Planilla",  new {idArea=3, clasePlanilla ="Decimotercero" })" title="Ver"><span class="menu-item-parent">Planilla VENTAS 13'</span></a>
+                                </li>
+                                <li>
+                                    <a href="@Url.Action("CrearPlanillaExtraPorArea", "Planilla",  new {idArea=8, clasePlanilla ="Decimotercero" })" title="Ver"><span class="menu-item-parent">Planilla NOVANET 13'</span></a>
+                                </li>
+
+                                <li>
+                                    <a href="@Url.Action("CrearPlanillaExtraPorArea", "Planilla",  new {idArea=1, clasePlanilla ="Decimocuarto" })" title="Ver"><span class="menu-item-parent">Planilla ADMON 14'</span></a>
+                                </li>
+                                <li>
+                                    <a href="@Url.Action("CrearPlanillaExtraPorArea", "Planilla",  new {idArea=3, clasePlanilla ="Decimocuarto" })" title="Ver"><span class="menu-item-parent">Planilla VENTAS 14'</span></a>
+                                </li>
+                                <li>
+                                    <a href="@Url.Action("CrearPlanillaExtraPorArea", "Planilla",  new {idArea=8, clasePlanilla ="Decimocuarto" })" title="Ver"><span class="menu-item-parent">Planilla NOVANET 14'</span></a>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </li>
+            }
+
+            @if (User.IsInRole("rrhh_AccesoMantenimiento"))
+            {
+                <li>
+                    <a href="#" title="IngresoDeduccion"><i class="fa fa-money-bill-alt fa-fw"></i><span class="menu-item-parent"> Ingreso/Deduccion</span></a>
+                    <ul>
+                        <li>
+                            <a href="@Url.Action("Index", "Deducciones")" title="Crear"><span class="menu-item-parent">Lista Deducciones</span></a>
+                        </li>
+
+                        <li>
+                            <a href="@Url.Action("Index", "Ingresos")" title="Crear"><span class="menu-item-parent">Lista Ingresos</span></a>
+                        </li>
+
+                        <li>
+                            <a href="@Url.Action("Create", "Deducciones")" title="Crear"><span class="menu-item-parent">Crear Deduccion</span></a>
+                        </li>
+
+                        <li>
+                            <a href="@Url.Action("Create", "Ingresos")" title="Crear"><span class="menu-item-parent">Crear Ingreso</span></a>
+                        </li>
+
+
+
+                    </ul>
+                </li>
+            }
+
+            @if (User.IsInRole("rrhh_AccesoPrestaciones"))
+            {
+                <li>
+                    <a href="#" title="Prestaciones"><i class="fa fa-calculator fa-fw"></i><span class="menu-item-parent"> Prestaciones</span></a>
+                    <ul>
+                        <li>
+                            <a href="@Url.Action("Index", "Prestaciones")" title="Ver"><span class="menu-item-parent">Lista Prestaciones</span></a>
+                        </li>
+                        <li>
+                            <a href="@Url.Action("VerPrestacionesParaEmpleado", "Prestaciones")" title="Ver"><span class="menu-item-parent">Calcular Prestaciones</span></a>
+                        </li>
+
+                    </ul>
+                </li>
+            }
+            @if (User.IsInRole("rrhh_AccesoPrestamos"))
+        {
+            <li>
+                <a href="#" title="Prestamo"><i class="fa fa-money-bill-alt fa-fw"></i><span class="menu-item-parent"> Prestamos</span></a>
+                <ul>
+                    <li>
+                        <a href="@Url.Action("Index", "Prestamos")" title="Prestamo"><span class="menu-item-parent">Listar Prestamos</span></a>
+                    </li>
+                    <li>
+                        <a href="@Url.Action("CrearPrestamo", "Prestamos")" title="Prestamo"><span class="menu-item-parent">Crear Prestamo</span></a>
+                    </li>
+
+
+                </ul>
+            </li>
+        }
+            @if (User.IsInRole("rrhh_AccesoPermisos"))
+            {
+                <li>
+                    <a href="#" title="Permiso"><i class="fa fa-user-edit fa-fw"></i><span class="menu-item-parent"> Permisos</span></a>
+                    <ul>
+                        <li>
+                            <a href="@Url.Action("Index", "Permiso")" title="Ver"><span class="menu-item-parent">Listar Permisos</span></a>
+                        </li>
+                        <li>
+                            <a href="@Url.Action("CrearPermiso", "Permiso")" title="Ver"><span class="menu-item-parent">Crear Permiso</span></a>
+                        </li>
+
+
+                    </ul>
+                </li>
+            }
+            @if (User.IsInRole("rrhh_AccesoVacaciones"))
+            {
+            <li>
+                <a href="#" title="Vacaciones"><i class="fa fa-bed fa-fw"></i><span class="menu-item-parent"> Vacaciones</span></a>
+                <ul>
+                    <li>
+                        <a href="@Url.Action("Index", "Vacaciones")" title="Ver"><span class="menu-item-parent">Listar Vacaciones</span></a>
+                    </li>
+                    <li>
+                        <a href="@Url.Action("Crear", "Vacaciones")" title="Ver"><span class="menu-item-parent">Crear Vacaciones</span></a>
+                    </li>
+
+                </ul>
+            </li>
+            }
+            
+        @if (User.IsInRole("rrhh_AccesoIncapacidades"))
+        {
+            <li>
+                <a href="#" title="Incapavidades"><i class="fa fa-user-md fa-fw"></i><span class="menu-item-parent"> Incapacidades</span></a>
+                <ul>
+                    <li>
+                        <a href="@Url.Action("Index", "Incapacidades")" title="Ver"><span class="menu-item-parent">Listar Incapacidad</span></a>
+                    </li>
+                    <li>
+                        <a href="@Url.Action("Crear", "Incapacidades")" title="Ver"><span class="menu-item-parent">Crear Incapacidad</span></a>
+                    </li>
+
+                </ul>
+            </li>
+
+        }
+
+
+        @if (User.IsInRole("rrhh_AccesoDemandas"))
+        {
+            <li>
+                <a href="#" title="Incapavidades"><i class="fa fa-gavel fa-fw"></i><span class="menu-item-parent"> Demandas</span></a>
+                <ul>
+                    <li>
+                        <a href="@Url.Action("Index", "Demanda")" title="Ver"><span class="menu-item-parent">Listar Demandas</span></a>
+                    </li>
+                    <li>
+                        <a href="@Url.Action("CrearDemanda", "Demanda")" title="Ver"><span class="menu-item-parent">Crear Demanda</span></a>
+                    </li>
+
+                </ul>
+            </li>
+
+        }
+
+        @if (User.IsInRole("rrhh_AccesoLlamadosDeAtencion"))
+        {
+            <li>
+                <a href="#" title="LlamadosDeAtencion"><i class="fa fa-gavel fa-fw"></i><span class="menu-item-parent"> Llamados de Atencion</span></a>
+                <ul>
+                    <li>
+                        <a href="@Url.Action("Index", "LlamadosDeAtencion")" title="Ver"><span class="menu-item-parent">Listar Llamados</span></a>
+                    </li>
+                    <li>
+                        <a href="@Url.Action("Crear", "LlamadosDeAtencion")" title="Ver"><span class="menu-item-parent">Crear Llamados</span></a>
+                    </li>
+                </ul>
+            </li>
+
+        }
+
+        @if (User.IsInRole("rrhh_AccesoAumentoSalarial"))
+        {
+            <li>
+                <a href="#" title="AumentoSalarial"><i class="fa fa-money-bill-alt fa-fw"></i><span class="menu-item-parent"> Aumento Salarial</span></a>
+                <ul>
+                    <li>
+                        <a href="@Url.Action("Index", "AumentoSalarial")" title="Ver"><span class="menu-item-parent">Listar Solicitudes</span></a>
+                    </li>
+                    <li>
+                        <a href="@Url.Action("CrearAumentoSalarial", "AumentoSalarial")" title="Ver"><span class="menu-item-parent">Crear Solicitud</span></a>
+                    </li>
+                </ul>
+            </li>
+
+        }
+
+
+
+
+        @*@if (User.IsInRole("rrhh_AccesoBiometrico"))
+        {
+            <li>
+                <a href="#" title="UsuarioBiometrico"><i class="fa fa-fax fa-fw"></i><span class="menu-item-parent"> Biometrico</span></a>
+                <ul>
+
+
+                    <li>
+                        <a href="@Url.Action("IndexRegistroBiometroUsuario", "UsuarioBiometrico")" title="Biometrico"><span class="menu-item-parent">Lectura de Registros Diarios</span></a>
+                    </li>
+
+
+                    <li>
+                        <a href="@Url.Action("IndexInfoUsuarioDeBiometrico", "UsuarioBiometrico")" title="Biometrico"><span class="menu-item-parent">Empleados Registrados</span></a>
+                    </li>
+
+                    <li>
+                        <a href="#" title="Biometrico"><span class="menu-item-parent">Configuraciones</span></a>
+                        <ul>
+                            <li class="">
+                                <a href="@Url.Action("Index", "Biometrico")" title="Lista"><span class="menu-item-parent">Lista de Biometricos</span></a>
+                            </li>
+                            <li>
+                                <a href="@Url.Action("Create", "Biometrico")" title="Crear"><span class="menu-item-parent">Crear Biometrico</span></a>
+                            </li>
+                        </ul>
+                    </li>
+
+
+
+                </ul>
+            </li>
+        }*@
+
+            @if (User.IsInRole("rrhh_AccesoTurnos"))
+            {
+                <li>
+                    <a href="#" title="Turno"><i class="fa fa-clock fa-fw"></i><span class="menu-item-parent"> Turnos</span></a>
+                    <ul>
+                        <li>
+                            <a href="@Url.Action("IndexTurno", "Turno")" title="Ver Biometrico"><span class="menu-item-parent">Listar Turnos</span></a>
+                        </li>
+                        <li>
+                            <a href="@Url.Action("CrearTurno", "Turno")" title="Ver Biometrico"><span class="menu-item-parent">Crear Turno</span></a>
+                        </li>
+                        <li>
+                        <a href="@Url.Action("Index", "HoraEntradaPorTurno")" title="List"><span class="menu-item-parent">Configuracion Hora-Turno</span></a>
+                    </li>
+                    </ul>
+                </li>
+            }
+
+            @if (User.IsInRole("rrhh_AccesoMantenimiento"))
+            {
+                <li>
+                    <a href="#" title="Estructura"><i class="fa fa-building fa-fw"></i><span class="menu-item-parent"> Estructura</span></a>
+                    <ul>
+                        <li>
+                            <a href="#" title="Compania"><span class="menu-item-parent">Centro de Costo</span></a>
+                            <ul>
+                                <li class="">
+                                    <a href="@Url.Action("Index", "Compania")" title="Lista"><span class="menu-item-parent">Lista</span></a>
+                                </li>
+                                <li>
+                                    <a href="@Url.Action("Create", "Compania")" title="Crear"><span class="menu-item-parent">Crear</span></a>
+                                </li>
+                            </ul>
+                        </li>
+
+                        <li>
+                            <a href="#" title="Area"><span class="menu-item-parent">Areas</span></a>
+                            <ul>
+                                <li class="">
+                                    <a href="@Url.Action("Index", "Area")" title="Lista"><span class="menu-item-parent">Lista</span></a>
+                                </li>
+                                <li>
+                                    <a href="@Url.Action("Create", "Area")" title="Crear"><span class="menu-item-parent">Crear</span></a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a href="#" title="Departamento"><span class="menu-item-parent">Departamento</span></a>
+                            <ul>
+                                <li class="">
+                                    <a href="@Url.Action("Index", "Departamento")" title="Lista"><span class="menu-item-parent">Lista</span></a>
+                                </li>
+                                <li>
+                                    <a href="@Url.Action("Create", "Departamento")" title="Crear"><span class="menu-item-parent">Crear</span></a>
+                                </li>
+                            </ul>
+                        </li>
+
+                        <li>
+                            <a href="#" title="Cargo Laboral"><span class="menu-item-parent">Cargo Laboral</span></a>
+                            <ul>
+                                <li class="">
+                                    <a href="@Url.Action("Index", "CargoLaboral")" title="Lista"><span class="menu-item-parent">Lista</span></a>
+                                </li>
+                                <li>
+                                    <a href="@Url.Action("Create", "CargoLaboral")" title="Crear"><span class="menu-item-parent">Crear</span></a>
+                                </li>
+                            </ul>
+                        </li>
+
+
+                    </ul>
+                </li>
+            }
+
+            @if (User.IsInRole("rrhh_AccesoMantenimiento"))
+            {
+                <li>
+                    <a href="#" title="Mantenimiento"><i class="fa fa-cogs fa-fw"></i><span class="menu-item-parent"> Mantenimiento</span></a>
+                    <ul>
+
+                        <li>
+                            <a href="#" title="Bancos"><i class="fa fa-cog"></i><span class="menu-item-parent">Bancos</span></a>
+                            <ul>
+                                <li class="">
+                                    <a href="@Url.Action("Index", "BancoRRHH")" title="List Contract"><span class="menu-item-parent">Lista</span></a>
+                                </li>
+                                <li>
+                                    <a href="@Url.Action("Create", "BancoRRHH")" title="Crear Contrato"><span class="menu-item-parent">Crear</span></a>
+                                </li>
+                            </ul>
+                        </li>
+
+                        <li>
+                            <a href="#" title="Contrato"><i class="fa fa-cog"></i><span class="menu-item-parent">Config. H. Extras</span></a>
+                            <ul>
+                                <li class="">
+                                    <a href="@Url.Action("Index", "ConfiguracionHorasExtras")" title="List Contract"><span class="menu-item-parent">Lista</span></a>
+                                </li>
+                                <li>
+                                    <a href="@Url.Action("Create", "ConfiguracionHorasExtras")" title="Crear Contrato"><span class="menu-item-parent">Crear</span></a>
+                                </li>
+                            </ul>
+                        </li>
+
+
+                        <li>
+                            <a href="#" title="Compania"><i class="fa fa-cog"></i><span class="menu-item-parent">Centro Educativo</span></a>
+                            <ul>
+                                <li class="">
+                                    <a href="@Url.Action("Index", "CentroEducativo")" title="List Contract"><span class="menu-item-parent">Lista</span></a>
+                                </li>
+                                <li>
+                                    <a href="@Url.Action("Create", "CentroEducativo")" title="Crear Contrato"><span class="menu-item-parent">Crear</span></a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a href="#" title="Compania"><i class="fa fa-cog"></i><span class="menu-item-parent">Configuraciones</span></a>
+                            <ul>
+                                <li class="">
+                                    <a href="@Url.Action("Index", "Configuracion")" title="List Contract"><span class="menu-item-parent">Lista</span></a>
+                                </li>
+                                <li>
+                                    <a href="@Url.Action("Create", "Configuracion")" title="Crear Contrato"><span class="menu-item-parent">Crear</span></a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a href="#" title="CuentaContable"><i class="fa fa-cog"></i><span class="menu-item-parent">Cuenta Contable</span></a>
+                            <ul>
+                                <li class="">
+                                    <a href="@Url.Action("Index", "CuentaContablePorPlanilla")" title="List Contract"><span class="menu-item-parent">Lista</span></a>
+                                </li>
+                                <li>
+                                    <a href="@Url.Action("Create", "CuentaContablePorPlanilla")" title="Crear Contrato"><span class="menu-item-parent">Crear</span></a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a href="#" title="Compania"><i class="fa fa-cog"></i><span class="menu-item-parent">Dia</span></a>
+                            <ul>
+                                <li class="">
+                                    <a href="@Url.Action("Index", "Dias")" title="List Contract"><span class="menu-item-parent">Lista</span></a>
+                                </li>
+                                <li>
+                                    <a href="@Url.Action("Create", "Dias")" title="Crear Contrato"><span class="menu-item-parent">Crear</span></a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a href="#" title="Contrato"><i class="fa fa-cog"></i><span class="menu-item-parent">Documentos</span></a>
+                            <ul>
+                                <li class="">
+                                    <a href="@Url.Action("Index", "Documentos")" title="List Contract"><span class="menu-item-parent">Lista</span></a>
+                                </li>
+                                <li>
+                                    <a href="@Url.Action("Create", "Documentos")" title="Crear Contrato"><span class="menu-item-parent">Crear</span></a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a href="#" title="Contrato"><i class="fa fa-cog"></i><span class="menu-item-parent">Estado Civil</span></a>
+                            <ul>
+                                <li class="">
+                                    <a href="@Url.Action("Index", "EstadoCivil")" title="List Contract"><span class="menu-item-parent">Lista</span></a>
+                                </li>
+                                <li>
+                                    <a href="@Url.Action("Create", "EstadoCivil")" title="Crear Contrato"><span class="menu-item-parent">Crear</span></a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a href="#" title="Contrato"><i class="fa fa-cog"></i><span class="menu-item-parent">Estado General</span></a>
+                            <ul>
+                                <li class="">
+                                    <a href="@Url.Action("Index", "EstadoGeneral")" title="List Contract"><span class="menu-item-parent">Lista</span></a>
+                                </li>
+                                <li>
+                                    <a href="@Url.Action("Create", "EstadoGeneral")" title="Crear Contrato"><span class="menu-item-parent">Crear</span></a>
+                                </li>
+                            </ul>
+                        </li>
+
+                        <li>
+                            <a href="#" title="Contrato"><i class="fa fa-cog"></i><span class="menu-item-parent">Feriados</span></a>
+                            <ul>
+                                <li class="">
+                                    <a href="@Url.Action("Index", "Feriados")" title="List Contract"><span class="menu-item-parent">Lista</span></a>
+                                </li>
+                                <li>
+                                    <a href="@Url.Action("Create", "Feriados")" title="Crear Contrato"><span class="menu-item-parent">Crear</span></a>
+                                </li>
+                            </ul>
+                        </li>
+
+
+                        <li>
+                            <a href="#" title="Contrato"><i class="fa fa-cog"></i><span class="menu-item-parent">Idioma</span></a>
+                            <ul>
+                                <li class="">
+                                    <a href="@Url.Action("Index", "Idiomas")" title="List Contract"><span class="menu-item-parent">Lista</span></a>
+                                </li>
+                                <li>
+                                    <a href="@Url.Action("Create", "Idiomas")" title="Crear Contrato"><span class="menu-item-parent">Crear</span></a>
+                                </li>
+                            </ul>
+                        </li>
+
+                        @*<li>
+            <a href="#" title="Log"><i class="fa fa-cog"></i><span class="menu-item-parent">Log Archivo Bac</span></a>
+            <ul>
+                <li class="">
+                    <a href="@Url.Action("Index", "LogEnvioArchivoPlanilla")" title="List Contract"><span class="menu-item-parent">Lista</span></a>
+                </li>
+
+            </ul>
+        </li>*@
+
+                        <li>
+                            <a href="#" title="Contrato"><i class="fa fa-cog"></i><span class="menu-item-parent">Nacionalidad</span></a>
+                            <ul>
+                                <li class="">
+                                    <a href="@Url.Action("Index", "Nacionalidad")" title="List Contract"><span class="menu-item-parent">Lista</span></a>
+                                </li>
+                                <li>
+                                    <a href="@Url.Action("Create", "Nacionalidad")" title="Crear Contrato"><span class="menu-item-parent">Crear</span></a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a href="#" title="Contrato"><i class="fa fa-cog"></i><span class="menu-item-parent">Nivel educativo</span></a>
+                            <ul>
+                                <li class="">
+                                    <a href="@Url.Action("Index", "NivelEducativo")" title="List Contract"><span class="menu-item-parent">Lista</span></a>
+                                </li>
+                                <li>
+                                    <a href="@Url.Action("Create", "NivelEducativo")" title="Crear Contrato"><span class="menu-item-parent">Crear</span></a>
+                                </li>
+                            </ul>
+                        </li>
+
+                        <li>
+                            <a href="#" title="Contrato"><i class="fa fa-cog"></i><span class="menu-item-parent">Profesiones</span></a>
+                            <ul>
+                                <li class="">
+                                    <a href="@Url.Action("Index", "Profesiones")" title="List Contract"><span class="menu-item-parent">Lista</span></a>
+                                </li>
+                                <li>
+                                    <a href="@Url.Action("Create", "Profesiones")" title="Crear Contrato"><span class="menu-item-parent">Crear</span></a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a href="#" title="Notificacion"><i class="fa fa-cog"></i><span class="menu-item-parent">Tipos Notificacion</span></a>
+                            <ul>
+                                <li class="">
+                                    <a href="@Url.Action("Index", "TipoNotificacion")" title="List Contract"><span class="menu-item-parent">Lista</span></a>
+                                </li>
+                                <li>
+                                    <a href="@Url.Action("Create", "TipoNotificacion")" title="Crear Contrato"><span class="menu-item-parent">Crear</span></a>
+                                </li>
+                            </ul>
+                        </li>
+                        @*<li>
+            <a href="#" title="Contrato"><i class="fa fa-cog"></i><span class="menu-item-parent">Accion de personal</span></a>
+            <ul>
+                <li class="">
+                    <a href="@Url.Action("Index", "TipoAccionPersonal")" title="List Contract"><span class="menu-item-parent">Lista</span></a>
+                </li>
+                <li>
+                    <a href="@Url.Action("Create", "TipoAccionPersonal")" title="Crear Contrato"><span class="menu-item-parent">Crear</span></a>
+                </li>
+            </ul>
+        </li>*@
+                        <li>
+                            <a href="#" title="Tipo motivo de retiro"><i class="fa fa-cog"></i><span class="menu-item-parent">Tipo motivo de retiro</span></a>
+                            <ul>
+                                <li class="">
+                                    <a href="@Url.Action("Index", "TipoMotivoRetiro")" title="List Contract"><span class="menu-item-parent">Lista</span></a>
+                                </li>
+                                <li>
+                                    <a href="@Url.Action("Create", "TipoMotivoRetiro")" title="Crear Contrato"><span class="menu-item-parent">Crear</span></a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a href="#" title="Contrato"><i class="fa fa-cog"></i><span class="menu-item-parent">Tipo de contrato</span></a>
+                            <ul>
+                                <li class="">
+                                    <a href="@Url.Action("Index", "TipoContrato")" title="List Contract"><span class="menu-item-parent">Lista</span></a>
+                                </li>
+                                <li>
+                                    <a href="@Url.Action("Create", "TipoContrato")" title="Crear Contrato"><span class="menu-item-parent">Crear</span></a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a href="#" title="Demandas"><i class="fa fa-cog"></i><span class="menu-item-parent">Tipo de Demanda</span></a>
+                            <ul>
+                                <li class="">
+                                    <a href="@Url.Action("Index", "TipoDemanda")" title="List Contract"><span class="menu-item-parent">Lista</span></a>
+                                </li>
+                                <li>
+                                    <a href="@Url.Action("Create", "TipoDemanda")" title="Crear Contrato"><span class="menu-item-parent">Crear</span></a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a href="#" title="Contrato"><i class="fa fa-cog"></i><span class="menu-item-parent">Tipo de empresa</span></a>
+                            <ul>
+                                <li class="">
+                                    <a href="@Url.Action("Index", "TipoEmpresa")" title="List Contract"><span class="menu-item-parent">Lista</span></a>
+                                </li>
+                                <li>
+                                    <a href="@Url.Action("Create", "TipoEmpresa")" title="Crear Contrato"><span class="menu-item-parent">Crear</span></a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a href="#" title="Contrato"><i class="fa fa-cog"></i><span class="menu-item-parent">Tipo de genero</span></a>
+                            <ul>
+                                <li class="">
+                                    <a href="@Url.Action("Index", "TipoGenero")" title="List Contract"><span class="menu-item-parent">Lista</span></a>
+                                </li>
+                                <li>
+                                    <a href="@Url.Action("Create", "TipoGenero")" title="Crear Contrato"><span class="menu-item-parent">Crear</span></a>
+                                </li>
+                            </ul>
+                        </li>
+
+                        @*<li>
+            <a href="#" title="Compania"><i class="fa fa-cog"></i><span class="menu-item-parent">Tipo Indice</span></a>
+            <ul>
+                <li class="">
+                    <a href="@Url.Action("Index", "TipoIndice")" title="List Contract"><span class="menu-item-parent">Lista</span></a>
+                </li>
+                <li>
+                    <a href="@Url.Action("Create", "TipoIndice")" title="Crear Contrato"><span class="menu-item-parent">Crear</span></a>
+                </li>
+            </ul>
+        </li>*@
+                        <li>
+                            <a href="#" title="Contrato"><i class="fa fa-cog"></i><span class="menu-item-parent">Tipo Inst. Medica</span></a>
+                            <ul>
+                                <li class="">
+                                    <a href="@Url.Action("Index", "TipoInstitucionMedica")" title="List Contract"><span class="menu-item-parent">Lista</span></a>
+                                </li>
+                                <li>
+                                    <a href="@Url.Action("Create", "TipoInstitucionMedica")" title="Crear Contrato"><span class="menu-item-parent">Crear</span></a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a href="#" title="Contrato"><i class="fa fa-cog"></i><span class="menu-item-parent">Tipo Presunc. Riesgo</span></a>
+                            <ul>
+                                <li class="">
+                                    <a href="@Url.Action("Index", "TipoPresuncionDeRiesgos")" title="List Contract"><span class="menu-item-parent">Lista</span></a>
+                                </li>
+                                <li>
+                                    <a href="@Url.Action("Create", "TipoPresuncionDeRiesgos")" title="Crear Contrato"><span class="menu-item-parent">Crear</span></a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a href="#" title="Contrato"><i class="fa fa-cog"></i><span class="menu-item-parent">Tipo de parentesco</span></a>
+                            <ul>
+                                <li class="">
+                                    <a href="@Url.Action("Index", "TipoParentesco")" title="List Contract"><span class="menu-item-parent">Lista</span></a>
+                                </li>
+                                <li>
+                                    <a href="@Url.Action("Create", "TipoParentesco")" title="Crear Contrato"><span class="menu-item-parent">Crear</span></a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a href="#" title="Contrato"><i class="fa fa-cog"></i><span class="menu-item-parent">Tipo de Permiso</span></a>
+                            <ul>
+                                <li class="">
+                                    <a href="@Url.Action("Index", "TipoPermiso")" title="List Contract"><span class="menu-item-parent">Lista</span></a>
+                                </li>
+                                <li>
+                                    <a href="@Url.Action("Create", "TipoPermiso")" title="Crear Contrato"><span class="menu-item-parent">Crear</span></a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a href="#" title="Contrato"><i class="fa fa-cog"></i><span class="menu-item-parent">Tipo de persona</span></a>
+                            <ul>
+                                <li class="">
+                                    <a href="@Url.Action("Index", "TipoPersona")" title="List Contract"><span class="menu-item-parent">Lista</span></a>
+                                </li>
+                                <li>
+                                    <a href="@Url.Action("Create", "TipoPersona")" title="Crear Contrato"><span class="menu-item-parent">Crear</span></a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a href="#" title="Contrato"><i class="fa fa-cog"></i><span class="menu-item-parent">Tipo de planilla</span></a>
+                            <ul>
+                                <li class="">
+                                    <a href="@Url.Action("Index", "TipoPlanilla")" title="List Contract"><span class="menu-item-parent">Lista</span></a>
+                                </li>
+                                <li>
+                                    <a href="@Url.Action("Create", "TipoPlanilla")" title="Crear Contrato"><span class="menu-item-parent">Crear</span></a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a href="#" title="Contrato"><i class="fa fa-cog"></i><span class="menu-item-parent">Tipo de Calculo</span></a>
+                            <ul>
+                                <li class="">
+                                    <a href="@Url.Action("Index", "TipoCalculo")" title="List Contract"><span class="menu-item-parent">Lista</span></a>
+                                </li>
+                                <li>
+                                    <a href="@Url.Action("Create", "TipoCalculo")" title="Crear Contrato"><span class="menu-item-parent">Crear</span></a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a href="#" title="LlamadoAtencion"><i class="fa fa-cog"></i><span class="menu-item-parent">Tipo Llamado Atenc.</span></a>
+                            <ul>
+                                <li class="">
+                                    <a href="@Url.Action("Index", "TiposLlamadosDeAtencion")" title="List LlamadoAtencion"><span class="menu-item-parent">Lista</span></a>
+                                </li>
+                                <li>
+                                    <a href="@Url.Action("Create", "TiposLlamadosDeAtencion")" title="Crear LlamadoAtencion"><span class="menu-item-parent">Crear</span></a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a href="#" title="TipoPrestamo"><i class="fa fa-cog"></i><span class="menu-item-parent">Tipo Prestamo</span></a>
+                            <ul>
+                                <li class="">
+                                    <a href="@Url.Action("Index", "TipoPrestamo")" title="List TipoPrestamo"><span class="menu-item-parent">Lista</span></a>
+                                </li>
+                                <li>
+                                    <a href="@Url.Action("Create", "TipoPrestamo")" title="Crear TipoPrestamo"><span class="menu-item-parent">Crear</span></a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a href="#" title="Contrato"><i class="fa fa-cog"></i><span class="menu-item-parent">Variables</span></a>
+                            <ul>
+                                <li class="">
+                                    <a href="@Url.Action("Index", "Variable")" title="List Contract"><span class="menu-item-parent">Lista</span></a>
+                                </li>
+                                <li>
+                                    <a href="@Url.Action("Create", "Variable")" title="Crear Contrato"><span class="menu-item-parent">Crear</span></a>
+                                </li>
+                            </ul>
+                        </li>
+
+                        @*<li>
+            <a href="#" title="Contrato"><i class="fa fa-cog"></i><span class="menu-item-parent">Turnos</span></a>
+            <ul>
+                <li class="">
+                    <a href="@Url.Action("Index", "Turno")" title="List Contract"><span class="menu-item-parent">Lista</span></a>
+                </li>
+                <li>
+                    <a href="@Url.Action("Create", "Turno")" title="Crear Contrato"><span class="menu-item-parent">Crear</span></a>
+                </li>
+            </ul>
+        </li>*@
+                    </ul>
+                </li>
+            }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        </ul>
+    </nav>
+
+    <span class="minifyme" data-action="minifyMenu"> <i class="fa fa-arrow-circle-left hit"></i> </span>
+</aside>

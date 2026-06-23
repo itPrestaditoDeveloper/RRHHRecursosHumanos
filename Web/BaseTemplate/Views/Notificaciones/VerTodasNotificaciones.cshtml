@@ -1,0 +1,82 @@
+﻿@model IEnumerable<BaseTemplate.Models.Notificaciones.NotificacionViewModel>
+
+@{
+    ViewBag.Title = "Notificaciones";
+}
+
+<div class="row">
+
+    <div class="col-sm-12">
+
+        <div class="well">
+           
+            <table class="table table-striped table-forum table-responsive" id="TablaPrincipal">
+                <thead>
+                    <tr>
+                        <th colspan="2">Notificaciones</th>
+                        <th class="text-center hidden-xs hidden-sm" style="width: 100px;">Fecha</th>
+                      
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="text-center text-muted" style="width: 40px;"><i class="fa @Html.Raw(item.NombreIcono) fa-2x"></i></td>
+                            <td>
+                                <h4>
+                                    <a href="javascript:void(0)" onclick="VerPerfilPersona(@item.Fk_IdEmpleado)">
+                                        @item.Titulo
+                                    </a>
+                                    <small>@item.CuerpoDelMensaje</small>
+                                </h4>
+                            </td>
+                            <td class="text-center hidden-xs hidden-sm"  style="width:20%;">
+                                <a href="javascript:void(0);">@item.FechaHoraCreada.ToString("dd/MM/yyyy hh:mm tt")</a>
+                            </td>
+                           
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+
+        </div>
+    </div>
+
+</div>
+
+
+
+@section Scripts {
+
+
+<script>
+
+
+
+    var table = $('#TablaPrincipal').DataTable({
+        sDom: "<'dt-toolbar'<'col-xs-12 col-sm-6 toolboton'f><'col-sm-6 col-xs-12 hidden-xs'l<'toolbar'>>r>" +
+        "t" +
+        "<'dt-toolbar-footer'<'col-sm-6 col-xs-12 hidden-xs'i><'col-xs-12 col-sm-6'p>>",
+        autoWidth: true,
+         length:10,
+        "language": {
+            "emptyTable": "No se encontraron resultados.",
+            "search": '<div class="icon-addon addon-md"><label for="search" class="glyphicon glyphicon-search"></label>',
+            "paginate": {
+                first: "Primero",
+                previous: "Anterior",
+                next: "Siguiente",
+                last: "Ultimo"
+            },
+            "lengthMenu": " _MENU_ ",
+            "info": "Mostrando registros del _START_ al _END_ de _TOTAL_ registros totales.",
+            "infoEmpty": "No hay registros para mostrar.",
+        }
+    });
+
+
+
+</script>
+}

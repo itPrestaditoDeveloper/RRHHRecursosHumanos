@@ -1,0 +1,97 @@
+﻿@model BaseTemplate.Models.Planilla.CrearDetalleIngresosDeduccionesViewModel
+
+<div class="row" style="padding:10px;">
+    <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
+        <legend style="margin-bottom:0px;">Otros Ingresos</legend>
+        <label id="labelIngreso-@Model.IdDetalle">
+
+        </label>
+        <table class="table table-responsive table-bordered table-hover" style="width:100%; display:none;" id="TablaDetalleIngreso-@Model.IdDetalle">
+            <thead>
+                <tr>
+
+                    <th>Descripcion</th>
+                    <th>Observacion</th>
+                    <th>Cuenta Contable</th>
+                    <th>Monto Lps.</th>
+                  
+                </tr>
+            </thead>
+            <tbody id="bodyIngreso-@Model.IdDetalle">
+                
+            </tbody>
+        </table>
+    </div>
+    <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
+        <legend style="margin-bottom:0px;">Deducciones</legend>
+        <label id="labelDeduccion-@Model.IdDetalle"></label>
+        <table class="table table-responsive table-bordered table-hover" style="width:100%; display:none;" id="TablaDetalleDeduccion-@Model.IdDetalle">
+            <thead>
+                <tr>
+                    <th>Descripcion</th>
+                    <th>Observacion</th>
+                    <th>Cuenta Contable</th>
+                    <th>Monto Lps.</th>
+
+                </tr>
+            </thead>
+            <tbody id="bodyDeduccion-@Model.IdDetalle">
+                
+            </tbody>
+        </table>
+    </div>  
+</div>
+
+
+<script>
+
+
+   CargarListaIngresos();
+   CargarListaDeducciones();
+
+
+    function CargarListaIngresos() {
+
+        $.ajax({
+            url: "/Planilla/Ingresos_CargarListaDetallePlanilaPorEmpleado",
+            method: "GET",
+            global: false,
+            data: { Id:@Model.IdDetalle },
+            success: function (list) {
+                if (list.length > 0) { $("#TablaDetalleIngreso-@Model.IdDetalle").show(); } else {
+                    $("#labelIngreso-@Model.IdDetalle").html("El empleado no tiene otros ingresos");
+                }
+
+                jQuery.each(list, function (i, data) {
+                    $("#bodyIngreso-@Model.IdDetalle").append("<tr><td>" + data.Descripcion + "</td>  <td>" + data.Observacion + "</td> <td>" + data.CuentaContable + "</td> <td>" + ConvertirDecimal(data.Monto) + "</td></tr>");
+                });
+            },
+            error: function (data) {
+                alert("Error al carga lista de Ingresos");
+            }
+        });
+    } 
+
+    function CargarListaDeducciones() {
+
+        $.ajax({
+            url: "/Planilla/Deducciones_CargarListaDetallePlanilaPorEmpleado",
+            method: "GET",
+            global: false,
+           data: { Id: @Model.IdDetalle },
+            success: function (list) {
+                if (list.length > 0) { $("#TablaDetalleDeduccion-@Model.IdDetalle").show(); } else {
+                    $("#labelDeduccion-@Model.IdDetalle").html("El empleado no tiene deducciones");
+                }
+
+                jQuery.each(list, function (i, data) {
+                    $("#bodyDeduccion-@Model.IdDetalle").append("<tr><td>" + data.Descripcion + "</td>  <td>" + data.Observacion + "</td>  <td>" + data.CuentaContable + "</td>  <td>" + ConvertirDecimal(data.Monto) + "</td></tr>");
+                });
+            },
+            error: function (data) {
+                alert("Error al carga lista de Deducciones");
+            }
+        });
+    }
+
+</script>

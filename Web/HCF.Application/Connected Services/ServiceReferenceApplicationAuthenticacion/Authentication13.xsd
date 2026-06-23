@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses.Aplication" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses.Aplication" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://center.middlewarehn.com/Services/Authentication.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses" />
+  <xs:complexType name="ArrayOfApplicationModel">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="ApplicationModel" nillable="true" type="tns:ApplicationModel" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfApplicationModel" nillable="true" type="tns:ArrayOfApplicationModel" />
+  <xs:complexType name="ApplicationModel">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q1="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses" base="q1:BaseResponse">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Activate" type="xs:boolean" />
+          <xs:element minOccurs="0" name="Id" type="xs:int" />
+          <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="ApplicationModel" nillable="true" type="tns:ApplicationModel" />
+  <xs:complexType name="ConfigurationAppModel">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q2="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses" base="q2:BaseResponse">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Id" type="xs:int" />
+          <xs:element minOccurs="0" name="IdApp" type="xs:int" />
+          <xs:element minOccurs="0" name="NameConfiguration" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="ValueConfiguration" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="ConfigurationAppModel" nillable="true" type="tns:ConfigurationAppModel" />
+  <xs:complexType name="ArrayOfConfigurationAppModel">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="ConfigurationAppModel" nillable="true" type="tns:ConfigurationAppModel" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfConfigurationAppModel" nillable="true" type="tns:ArrayOfConfigurationAppModel" />
+</xs:schema>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses.Company" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses.Company" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://center.middlewarehn.com/Services/Authentication.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses" />
+  <xs:complexType name="ArrayOfCompanyModel">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="CompanyModel" nillable="true" type="tns:CompanyModel" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfCompanyModel" nillable="true" type="tns:ArrayOfCompanyModel" />
+  <xs:complexType name="CompanyModel">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q1="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses" base="q1:BaseResponse">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Id" type="xs:int" />
+          <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="State" type="xs:boolean" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="CompanyModel" nillable="true" type="tns:CompanyModel" />
+</xs:schema>

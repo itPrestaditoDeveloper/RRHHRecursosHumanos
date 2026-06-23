@@ -1,0 +1,90 @@
+﻿@model BaseTemplate.Models.Persona.FamiliaresPorPersonaViewModel
+
+<div class="jarviswidget jarviswidget-color-darken">
+    <header role="heading">
+        <h2>
+            <span class="fa fa-edit"></span>
+            Editar Familiar
+        </h2>
+        <div class="jarviswidget-ctrls" role="menu">
+            <a href="javascript:void(0);" class="button-icon jarviswidget-delete-btn" rel="tooltip" title="" data-placement="bottom" data-original-title="Delete" aria-describedby="tooltip705740" data-dismiss="modal"><i class="fa fa-times"></i></a>
+        </div>
+    </header>
+    <div>
+        <div class="widget-body">
+            <fieldset>
+                <form id="frmEditFamiliares" class="smart-form">
+                    <fieldset>
+                        <section class="col col-4">
+                            <div class="form-group">
+                                @Html.Label("Nombre Familiar", htmlAttributes: new { @class = "control-label" })
+                                <label class="input">
+                                    @Html.EditorFor(model => model.Nombre, new { htmlAttributes = new { @class = "form-control" } })
+                                    @Html.HiddenFor(model=>  model.IdFamiliaresPorPersona, new { htmlAttributes = new { @class = "form-control" } })
+                                </label>
+                            </div>
+                        </section>
+                        <section class="col col-4">
+                            <div class="form-group">
+                                @Html.Label("Apellido Familiar", htmlAttributes: new { @class = "control-label" })
+                                <label class="input">
+                                    @Html.EditorFor(model=> model.Apellido, new { htmlAttributes = new { @class = "form-control" } })
+                                </label>
+                            </div>
+                        </section>
+                        <section class="col col-4">
+                            <div class="form-group">
+                                @Html.Label("Telefono Familiar", htmlAttributes: new { @class = "control-label" })
+                                <label class="input">
+                                    @Html.EditorFor(model=> model.Telefono, new { htmlAttributes = new { @class = "form-control TelefonoFamiliar" } })
+                                </label>
+                            </div>
+                        </section>
+                        <section class="col col-lg-8">
+                            <div class="form-group">
+                                @Html.Label("Dirección Familiar", htmlAttributes: new { @class = "control-label" })
+                                <label class="input">
+                                    @Html.EditorFor(model=> model.Direccion, new { htmlAttributes = new { @class = "form-control" } })
+                                </label>
+                            </div>
+                        </section>
+                        <section class="col col-4">
+                            <div class="form-group">
+                                @Html.Label("Parentesco Familiar", htmlAttributes: new { @class = "control-label" })
+                                <label class="input">
+                                    @Html.DropDownListFor(model=> model.IdParentesco, new SelectList(ViewBag.SelectParentesco, "Value", "Text"), "", new { @class = "form-control", @style = "width:100%;" })
+                                    @*@Html.Editor("ParentesoFamiliar", new { htmlAttributes = new { @class = "form-control" } })*@
+                                </label>
+                            </div>
+                        </section>
+                    </fieldset>
+                </form>
+            </fieldset>
+            <div class="widget-footer">
+                <button class="btn btn-primary" type="button" id="GuardarFamiliares"> <span class="fa fa-edit"></span> Guardar</button>
+                <button class="btn btn-default" type="button" data-dismiss="modal"> <span class="fa fa-trash"></span> Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+
+    $("#IdParentesco").select2({ dropdownParent: $("#Modal") });
+    $("#Telefono").mask("9999-9999");
+
+    $("#GuardarFamiliares").click(
+        function () {
+            modelSeleccion.data.Nombre = $("#frmEditFamiliares #Nombre").val();
+            modelSeleccion.data.Apellido = $("#frmEditFamiliares #Apellido").val();
+            modelSeleccion.data.Telefono = $("#frmEditFamiliares #Telefono").val();
+            modelSeleccion.data.Direccion = $("#frmEditFamiliares #Direccion").val();
+            modelSeleccion.data.IdParentesco = $("#frmEditFamiliares #IdParentesco").val();
+            modelSeleccion.data.Parentesco = $("#frmEditFamiliares #IdParentesco :selected").text();
+
+            modelSeleccion.draw();
+            $("#Modal").modal("toggle");
+            
+        }
+    );
+</script>

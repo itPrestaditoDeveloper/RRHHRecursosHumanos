@@ -1,0 +1,65 @@
+﻿@model BaseTemplate.Models.Persona.ParientesPorPersonaViewModel
+
+<div class="jarviswidget jarviswidget-color-darken">
+    <header role="heading">
+        <h2>
+            <span class="fa fa-edit"></span>
+            Editar Familiar
+        </h2>
+        <div class="jarviswidget-ctrls" role="menu">
+            <a href="javascript:void(0);" class="button-icon jarviswidget-delete-btn" rel="tooltip" title="" data-placement="bottom" data-original-title="Delete" aria-describedby="tooltip705740" data-dismiss="modal"><i class="fa fa-times"></i></a>
+        </div>
+    </header>
+    <div>
+        <div class="widget-body">
+            <fieldset>
+                <form id="frmEditParientes" class="smart-form">
+                    <fieldset>
+                        <section class="col col-6">
+                            <div class="form-group">
+                                @Html.Label("Pariente", htmlAttributes: new { @class = "control-label" })
+                                <label class="input">
+                                    @Html.DropDownListFor(model => model.IdPariente, new SelectList(ViewBag.SelectPersonas, "Value", "Text"), "", new { @class = "form-control", @style = "width:100%;" })
+                                </label>
+                            </div>
+                        </section>
+                        <section class="col col-6">
+                            <div class="form-group">
+                                @Html.Label("Parentesco", htmlAttributes: new { @class = "control-label" })
+                                <label class="input">
+                                    @Html.DropDownListFor(model => model.IdParentesco, new SelectList(ViewBag.SelectParentesco, "Value", "Text"), "", new { @class = "form-control", @style = "width:100%;" })
+                                </label>
+                            </div>
+                        </section>
+                    </fieldset>
+                </form>
+            </fieldset>
+            <div class="widget-footer">
+                <button class="btn btn-primary" type="button" id="GuardarParientes"> <span class="fa fa-edit"></span> Guardar</button>
+                <button class="btn btn-default" type="button" data-dismiss="modal"> <span class="fa fa-trash"></span> Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script>
+    $("#frmEditParientes #IdPariente").select2({
+        dropdownParent:$("#Modal")
+    });
+    $("#frmEditParientes #IdParentesco").select2({
+        dropdownParent: $("#Modal")
+    });
+
+
+    $("#GuardarParientes").click(
+        function () {
+            modelSeleccion.data.Nombre = $("#frmEditParientes #IdPariente :selected").text();
+            modelSeleccion.data.Parentesco = $("#frmEditParientes #IdParentesco :selected").text();
+            modelSeleccion.data.IdPariente = $("#frmEditParientes #IdPariente").val();
+            modelSeleccion.data.IdParentesco = $("#frmEditParientes #IdParentesco").val();
+            modelSeleccion.draw();
+            $("#Modal").modal("toggle");
+        }
+    );
+</script>

@@ -1,0 +1,112 @@
+﻿
+<div class="jarviswidget jarviswidget-color-darken">
+    <header>
+        <h2>
+            <span class="fa fa-list"></span>
+            Registros Entrada/Salida en Biometrico
+        </h2>
+     
+    </header>
+    <div>
+        <div class="widget-body no-padding">
+            <table class="table table-responsive table-hover" style="width:100%;" id="TablaRegistros">
+                <thead>
+                    <tr>
+                        <th>Machine Number</th>
+                        <th>Id</th>
+                        <th>Nombre Usuario</th>
+                        <th>
+                            Tipo Registro
+                            (0:Entrada / 1:Salida / 4:EntradaOT / 5:SalidaOT)
+                        </th>
+                        <th>
+                            Fecha
+                        </th>
+
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+
+
+@section Scripts{
+    @Scripts.Render("~/bundles/jqueryval")
+    <script>
+        function ActualizarDBLogData() {
+             $.ajax({
+                url: "/UsuarioBiometrico/ActualizarDBLogData",
+                type: 'Get',
+                success: function (data) {
+                    if (data) {
+                        ShowboxSuccess("Actualizado exitosamente", "Actualizar DB Registros Entrada/Salida")
+                    } else {
+                        ShowboxError("Error al actualizar","Actualizar DB Registros Entrada/Salida")
+                    }
+
+                }
+            });
+        }
+
+
+        $("#TablaRegistros").dataTable({
+            ajax: {
+                url: "@Url.Action("GetListaRegistrosBiometricosUsuario", "UsuarioBiometrico")",
+                dataSrc: function (data) {
+                    return data;
+                }
+            },
+            sDom: "<'dt-toolbar'<'col-xs-12 col-sm-6 toolboton'B><'col-sm-6 col-xs-12 hidden-xs'f<'toolbar'>>r>" + "t" +
+            "<'dt-toolbar-footer'<'col-sm-6 col-xs-12 hidden-xs'i><'col-xs-12 col-sm-6'p>>",
+
+            //"sDom": "<'dt-toolbar'<'col-xs-12 col-sm-6 hidden-xs'f><'col-sm-6 col-xs-12 hidden-xs'l<'toolbar'>>>" +
+            //"t" +
+            //"<'dt-toolbar-footer'<'col-sm-6 col-xs-12 hidden-xs'i><'col-xs-12 col-sm-6'p>>",
+            "autoWidth": true,
+            "language": {
+                "emptyTable": "No se encontraron resultados.",
+                "search": '<div class="icon-addon addon-md"><label for="search" class="glyphicon glyphicon-search"></label>',
+                "paginate": {
+                    first: "Primero",
+                    previous: "Anterior",
+                    next: "Siguiente",
+                    last: "Ultimo"
+                },
+                "lengthMenu": " _MENU_ ",
+                "info": "Mostrando registros del _START_ al _END_ de _TOTAL_ registros totales.",
+                "infoEmpty": "No hay registros para mostrar.",
+            },
+            "scrollX": true,
+            columns: [
+
+                {
+                    data: "MachineNumber"
+                },
+                {
+                    data: "IdUser"
+                },
+                {
+                    data: "NameUser"
+                },
+                {
+                    data: "dwInOutMode"
+                },
+                {
+                    data: null,
+                    render: function (data) {
+                        return moment(data.DateTimeRecord).format("DD/MM/YYYY hh:mm:ss");
+                    }
+
+                },
+            ]
+        });
+
+    </script>
+
+}
+
+

@@ -1,0 +1,53 @@
+﻿
+<form id="frmNivelEducativo" class="smart-form">
+    <fieldset>
+        <section class="col col-4">
+            <div class="form-group">
+                @Html.Label("Nivel Educativo", htmlAttributes: new { @class = "control-label" }) <button class="pull-right btn btn-link" type="button" onclick="VerModalCrearParaSelect('CrearNivelEducativo','NivelEducativo')"><i class="fa fa-plus"></i></button>
+                <label class="input">
+                    @Html.DropDownList("NivelEducativo", new SelectList(ViewBag.SelectNivelEducativo, "Value", "Text"), "", new { @class = "form-control", @style = "width:100%;" })
+                  
+                </label>
+            </div>
+        </section>
+        <section class="col col-4">
+            <div class="form-group">              
+                @Html.Label("Titulo Obtenido", htmlAttributes: new { @class = "control-label" }) <button class="pull-right btn btn-link" type="button" onclick="VerModalCrearParaSelect('CrearProfesion','Profesion')"><i class="fa fa-plus"></i></button>
+                <label class="input">
+                    @Html.DropDownList("Profesion", new List<SelectListItem>(), "", new { @class = "form-control", @style = "width:100%;" })
+                  
+                </label>
+            </div>
+        </section>
+        <section class="col col-4">
+            <div class="form-group">
+                @Html.Label("Centro Educativo", htmlAttributes: new { @class = "control-label" }) <button class="pull-right btn btn-link" type="button" onclick="VerModalCrearParaSelect('CrearCentroEducativo','CentroEducativo')"><i class="fa fa-plus"></i></button>
+                <label class="input">
+                    @Html.DropDownList("CentroEducativo", new List<SelectListItem>(), "", new { @class = "form-control", @style = "width:100%;" })
+                   
+                </label>
+            </div>
+        </section>
+        <section class="col col-lg-12">
+            <a href="javascript:void(0);" id="addNivelEducativo" class="btn pull-right btn-info btn-sm"><i class="glyphicon glyphicon-plus"></i> Agregar </a>
+        </section>
+    </fieldset>
+</form>
+
+<table class="table table-responsive table-hover table-bordered" id="tablaNivelEducativo" style="width:100%;">
+    <thead>
+        <tr>
+            <th>Nivel Educativo</th>
+            <th>Profesión</th>
+            <th>Centro Educativo</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody></tbody>
+</table>
+
+<div class="clearfix"></div>
+
+
+
+

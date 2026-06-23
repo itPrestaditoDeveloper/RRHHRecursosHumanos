@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="0ab0458e-f609-4fbd-ae41-8a2ff9106709" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://center.middlewarehn.com/Services/Authentication.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="Authentication.xsd" MetadataType="Schema" ID="420e4b4e-1f36-4799-814c-bdaf4a854cb3" SourceId="1" SourceUrl="http://center.middlewarehn.com/Services/Authentication.svc?xsd=xsd0" />
+    <MetadataFile FileName="Authentication1.xsd" MetadataType="Schema" ID="72022050-7c31-4aa0-9e7f-16873865a0c4" SourceId="1" SourceUrl="http://center.middlewarehn.com/Services/Authentication.svc?xsd=xsd8" />
+    <MetadataFile FileName="Authentication2.xsd" MetadataType="Schema" ID="3a32b68a-caec-4cbb-8fbb-ded48b12eda3" SourceId="1" SourceUrl="http://center.middlewarehn.com/Services/Authentication.svc?xsd=xsd15" />
+    <MetadataFile FileName="Authentication3.xsd" MetadataType="Schema" ID="54ab3f5c-5dca-4266-a412-2ce8502f2ef1" SourceId="1" SourceUrl="http://center.middlewarehn.com/Services/Authentication.svc?xsd=xsd1" />
+    <MetadataFile FileName="Authentication4.xsd" MetadataType="Schema" ID="afeb24d0-4b52-4664-a82e-008a5396ff9a" SourceId="1" SourceUrl="http://center.middlewarehn.com/Services/Authentication.svc?xsd=xsd6" />
+    <MetadataFile FileName="Authentication5.xsd" MetadataType="Schema" ID="e556d6e5-b2aa-49a7-a28e-ac5aa67540fc" SourceId="1" SourceUrl="http://center.middlewarehn.com/Services/Authentication.svc?xsd=xsd13" />
+    <MetadataFile FileName="Authentication6.xsd" MetadataType="Schema" ID="a092db97-345f-4145-bcca-6236364a1ceb" SourceId="1" SourceUrl="http://center.middlewarehn.com/Services/Authentication.svc?xsd=xsd2" />
+    <MetadataFile FileName="Authentication7.xsd" MetadataType="Schema" ID="05890dfd-ddf5-4322-b4c6-25c7fcde2274" SourceId="1" SourceUrl="http://center.middlewarehn.com/Services/Authentication.svc?xsd=xsd9" />
+    <MetadataFile FileName="Authentication8.xsd" MetadataType="Schema" ID="4d5ee593-2e31-4387-97d7-9f3431e6f7e4" SourceId="1" SourceUrl="http://center.middlewarehn.com/Services/Authentication.svc?xsd=xsd10" />
+    <MetadataFile FileName="Authentication9.xsd" MetadataType="Schema" ID="9cc52089-2e2a-433a-aca9-fe4513db82de" SourceId="1" SourceUrl="http://center.middlewarehn.com/Services/Authentication.svc?xsd=xsd12" />
+    <MetadataFile FileName="Authentication.disco" MetadataType="Disco" ID="a603422f-0387-458e-816c-7d13be4a27b5" SourceId="1" SourceUrl="http://center.middlewarehn.com/Services/Authentication.svc?disco" />
+    <MetadataFile FileName="Authentication10.xsd" MetadataType="Schema" ID="ab5d4a3f-9578-4fa0-9d2a-36b634e25bd6" SourceId="1" SourceUrl="http://center.middlewarehn.com/Services/Authentication.svc?xsd=xsd7" />
+    <MetadataFile FileName="Authentication11.xsd" MetadataType="Schema" ID="5af77dab-5245-43c8-9c80-427d1f7f781f" SourceId="1" SourceUrl="http://center.middlewarehn.com/Services/Authentication.svc?xsd=xsd14" />
+    <MetadataFile FileName="Authentication12.xsd" MetadataType="Schema" ID="9e94f605-bfd8-4e47-8fe2-408c743e2e16" SourceId="1" SourceUrl="http://center.middlewarehn.com/Services/Authentication.svc?xsd=xsd4" />
+    <MetadataFile FileName="Authentication13.xsd" MetadataType="Schema" ID="5b89ca65-a3c7-4222-a4cc-aacfd4891c78" SourceId="1" SourceUrl="http://center.middlewarehn.com/Services/Authentication.svc?xsd=xsd5" />
+    <MetadataFile FileName="Authentication14.xsd" MetadataType="Schema" ID="22c5184e-a081-4a2e-a9fa-01cea772e971" SourceId="1" SourceUrl="http://center.middlewarehn.com/Services/Authentication.svc?xsd=xsd3" />
+    <MetadataFile FileName="Authentication15.xsd" MetadataType="Schema" ID="b56a25f9-07eb-4bd3-b450-818572ba2be3" SourceId="1" SourceUrl="http://center.middlewarehn.com/Services/Authentication.svc?xsd=xsd11" />
+    <MetadataFile FileName="Authentication.wsdl" MetadataType="Wsdl" ID="8771cb1c-c334-4261-b2ab-e5bfaa94cd01" SourceId="1" SourceUrl="http://center.middlewarehn.com/Services/Authentication.svc?wsdl" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

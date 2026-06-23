@@ -1,0 +1,51 @@
+﻿@model BaseTemplate.Models.Incapacidad.ListarIncapacidadesViewModel
+
+
+<div>
+    <div class="widget-body no-padding">
+        <div class="smart-form">
+            <fieldset>
+                <section>
+                    <div class="form-group">
+                        Aprobado por:
+                        <input type="text" class="form-control" id="Autorizado" />
+                    </div>
+                </section>
+            </fieldset>
+        </div>
+        <div class="widget-footer">
+            <button type="button" data-dismiss="modal" id="CerrarModal" class="btn btn-default">Cancelar</button>
+            <button type="button" class="btn btn-primary" id="BtnAprobar"><i class="fa fa-check"></i> Aprobar</button>
+        </div>
+    </div>
+</div>
+
+
+<script>
+    var model = @Html.Raw(Json.Encode(Model));
+    $("#BtnAprobar").click(function () {
+        model.AprobadoPor = $("#Autorizado").val();
+        $.ajax({
+            url: "/Incapacidades/AprobarIncapacidad",
+            method: "Post",
+            data: { model: model },
+            success: function (resp) {
+                if (resp) {
+                    ShowboxSuccess("Incapaciad aprobada exitosamente", "Aprovacion de Incapacidad");
+                    var tabla = $.fn.dataTable.Api(tableIncapacidades);
+                    var data = tabla.row(rowIncapacidades).data();
+                    data.EstadoGeneral = "Aprobado";
+                    data.AprobadoPor = $("#Autorizado").val();
+                    data.FechaAprobacion = new Date();
+                    data.EsEstadoAprobado = true;
+                    tabla.row(rowIncapacidades).data(data).draw(false);
+                    $("#CerrarModal").click();
+                    return false;
+                } else {
+                    ShowboxError("No se pudo aprobar la incapacidad", "Error");
+                    return false;
+                }
+            }
+        });
+    });
+</script>

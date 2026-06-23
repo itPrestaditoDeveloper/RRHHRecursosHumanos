@@ -1,0 +1,462 @@
+﻿@model BaseTemplate.Models.Prestaciones.VerInformacionPrestacionExistenteViewModel
+
+@{
+    ViewBag.Title = "Ver Informacion Prestacion";
+}
+<style>
+    .smart-form fieldset + fieldset {
+        border: none;
+    }
+
+    .dl-horizontal dt {
+        text-align: left;
+        margin-bottom: 5px !important;
+        width: 250px;
+    }
+
+    .dl-horizontal dd {
+        margin-bottom: 5px !important;
+        border-bottom: 1px #eee dotted;
+    }
+
+    .tablePrestaciones td {
+        text-align: right;
+    }
+
+    .dt-toolbar {
+        background-color: white;
+    }
+
+    hr {
+        margin-top: 10px;
+        margin-bottom: 10px;
+        border: 0;
+        border-top: 1px solid #eee;
+    }
+</style>
+
+
+
+<div class="col-lg-12" id="">
+    <div class="jarviswidget jarviswidget-color-darken">
+        <header role="heading">
+
+            <h2><span class="fa fa-clock-o"></span> Informacion Prestaciones</h2>
+
+            <div class="widget-toolbar" role="menu">
+                    <a class="btn btn-primary" href="/Prestaciones/Index">Regresar a Lista</a>
+                </div>
+        </header>
+        <div role="content" class="widget-body">
+
+            <div id="InfoEmpleado">
+                <div class="col-lg-4 col-md-4">
+                    <fieldset>
+                        <div class="panel panel-default">
+                            <div class="panel-body">
+
+                                <fieldset>
+                                    <h4>Informacion Empleado <button type="button" class="btn btn-link pull-right" onclick="VerPerfilPersona(@Model.IdPersona)">+ info</button></h4>
+                                    <hr />
+                                    <dl class="dl-horizontal">
+                                        <dt>
+                                            @Html.DisplayNameFor(model => model.CodigoEmpleado)
+                                        </dt>
+
+                                        <dd>
+                                            @Html.DisplayFor(model => model.CodigoEmpleado)
+                                        </dd>
+                                        <dt>
+                                            @Html.DisplayNameFor(model => model.NombreEmpleado)
+                                        </dt>
+
+                                        <dd>
+                                            @Html.DisplayFor(model => model.NombreEmpleado)
+                                        </dd>
+
+                                        <dt>
+                                            @Html.DisplayNameFor(model => model.MotivoRetiro)
+                                        </dt>
+
+                                        <dd>
+                                            @Html.DisplayFor(model => model.MotivoRetiro)
+                                        </dd>
+
+
+                                    </dl>
+                                </fieldset>
+
+                                <fieldset>
+                                    <h4>Fechas</h4>
+                                    <hr />
+                                    <dl class="dl-horizontal">
+                                      
+                                        <dt>
+                                            @Html.DisplayNameFor(model => model.FechaRetiro)
+                                        </dt>
+
+                                        <dd>
+                                            @Html.DisplayFor(model => model.FechaRetiro)
+                                        </dd>
+
+                                        <dt>
+                                            @Html.DisplayNameFor(model => model.AniosLaborados)
+                                        </dt>
+
+                                        <dd>
+                                            @Html.DisplayFor(model => model.AniosLaborados)
+                                        </dd>
+                                        <dt>
+                                            @Html.DisplayNameFor(model => model.MesesLaborados)
+                                        </dt>
+
+                                        <dd>
+                                            @Html.DisplayFor(model => model.MesesLaborados)
+                                        </dd>
+
+                                        <dt>
+                                            @Html.DisplayNameFor(model => model.DiasLaborados)
+                                        </dt>
+
+                                        <dd>
+                                            @Html.DisplayFor(model => model.DiasLaborados)
+                                        </dd>
+
+                                    </dl>
+                                </fieldset>
+
+                                <fieldset>
+                                    <h4>Calculo Sueldo</h4>
+                                    <hr />
+                                    <dl class="dl-horizontal">
+
+
+
+                                        <dt>
+                                            @Html.DisplayNameFor(model => model.SueldoBase)
+                                        </dt>
+
+                                        <dd>
+                                            L. @Html.DisplayFor(model => model.SueldoBase)
+                                        </dd>
+
+                                        <dt>
+                                            @Html.DisplayNameFor(model => model.SueldoDiario)
+                                        </dt>
+
+                                        <dd>
+                                            L. @Html.DisplayFor(model => model.SueldoDiario)
+                                        </dd>
+
+                                        <dt>
+                                            @Html.DisplayNameFor(model => model.SueldoPromedio)
+                                        </dt>
+
+                                        <dd>
+                                            L. @Html.DisplayFor(model => model.SueldoPromedio)
+                                        </dd>
+
+                                        <dt>
+                                            @Html.DisplayNameFor(model => model.SueldoPromedioDiario)
+                                        </dt>
+
+                                        <dd>
+                                            L. @Html.DisplayFor(model => model.SueldoPromedioDiario)
+                                        </dd>
+
+                                        <dt>
+                                            @Html.DisplayNameFor(model => model.SueldoPromedioExtra)
+                                        </dt>
+
+                                        <dd>
+                                            L.  @Html.DisplayFor(model => model.SueldoPromedioExtra)
+                                        </dd>
+
+                                        <dt>
+                                            @Html.DisplayNameFor(model => model.SueldoPromedioExtraDiario)
+                                        </dt>
+
+                                        <dd>
+                                            L.  @Html.DisplayFor(model => model.SueldoPromedioExtraDiario)
+                                        </dd>
+
+                                        @*<dt>
+                                            @Html.DisplayNameFor(model => model.SueldoPromedioMinisterio)
+                                        </dt>
+
+                                        <dd>
+                                            @Html.DisplayFor(model => model.SueldoPromedioMinisterio)
+                                        </dd>
+
+                                        <dt>
+                                            @Html.DisplayNameFor(model => model.SueldoPromedioMinisterioDiario)
+                                        </dt>
+
+                                        <dd>
+                                            @Html.DisplayFor(model => model.SueldoPromedioMinisterioDiario)
+                                        </dd>*@
+
+                                    </dl>
+                                </fieldset>
+
+                            </div>
+
+                        </div>
+                    </fieldset>
+
+
+                </div>
+
+                <div class="col-lg-8 col-md-8">
+                    <fieldset>
+                        <div class="panel panel-default">
+                            <div class="panel-body">
+                                <fieldset>
+                                    <h4>Calculos para Prestaciones </h4>
+                                    <hr />
+                                </fieldset>
+                                <fieldset class="smart-form">
+                                    <table class="table table-responsive tablePrestaciones" id="tablaPrestacion" style="width:100%;">
+                                        <thead>
+                                            <tr>
+                                                <th></th>
+                                                <th style="text-align:right;">Ingreso</th>
+                                                <th style="text-align:right;">Deduccion</th>
+                                                <th style="text-align:right;">Total</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <th><h6 class="text-muted">PRESTACIONES   <label class="text-muted note">Porcentaje a Pagar: @Model.PorcentajeAPagar %</label> </h6></th>
+                                                <td></td>
+                                                <td></td>
+                                                <td> <strong id="labelTotalPrestaciones">0</strong></td>
+                                            </tr>
+                                            <tr>
+                                                <th>@Html.DisplayNameFor(model => model.Cesantia)</th>
+                                                <td>L. @Html.DisplayFor(model => model.Cesantia)</td>
+                                                <td></td>
+                                                <td></td>
+                                            </tr>
+                                            <tr>
+                                                <th>@Html.DisplayNameFor(model => model.Preaviso)</th>
+                                                <td>L. @Html.DisplayFor(model => model.Preaviso)</td>
+                                                <td></td>
+                                                <td></td>
+                                            </tr>
+                                            <tr>
+                                                <th><br /><h6 class="text-muted">DERECHOS</h6></th>
+                                                <td></td>
+                                                <td></td>
+                                                <td><br /> <strong id="labelTotalDerechos">0</strong></td>
+                                            </tr>
+
+
+                                            <tr>
+                                                <th>@Html.DisplayNameFor(model => model.DecimoCuarto)</th>
+                                                <td>L. @Html.DisplayFor(model => model.DecimoCuarto)</td>
+                                                <td></td>
+                                                <td></td>
+                                            </tr>
+                                            <tr>
+                                                <th>@Html.DisplayNameFor(model => model.DecimoTercero)</th>
+                                                <td>L. @Html.DisplayFor(model => model.DecimoTercero)</td>
+                                                <td></td>
+                                                <td></td>
+                                            </tr>
+                                            <tr>
+                                                <th>@Html.DisplayNameFor(model => model.Vacaciones)</th>
+                                                <td>L. @Html.DisplayFor(model => model.Vacaciones)</td>
+                                                <td></td>
+                                                <td></td>
+                                            </tr>
+
+                                            <tr>
+                                                <th>@Html.DisplayNameFor(model => model.DiasLaboradosPeriodo)</th>
+                                                <td>L. @Html.DisplayFor(model => model.DiasLaboradosPeriodo)</td>
+                                                <td></td>
+                                                <td></td>
+                                            </tr>
+                                            <tr>
+                                                <th>@Html.DisplayNameFor(model => model.AjusteHorasExtras)</th>
+                                                <td>L. @Html.DisplayFor(model => model.AjusteHorasExtras)</td>
+                                                <td></td>
+                                                <td></td>
+
+                                            </tr>
+                                            <tr>
+                                                <th>@Html.DisplayNameFor(model => model.ReservaLaboral)</th>
+                                                <td>L. @Html.DisplayFor(model => model.ReservaLaboral)</td>
+                                                <td></td>
+                                                <td></td>
+                                            </tr>
+                                            @if (Model.Bonos != null)
+                                            {
+                                                <tr>
+                                                    <th>@Html.DisplayNameFor(model => model.Bonos)</th>
+                                                    <td>L. @Html.DisplayFor(model => model.Bonos)</td>
+                                                    <td></td>
+                                                    <td></td>
+                                                </tr>
+                                            }
+
+                                            @if (Model.MontroOtrosIngresos != null)
+                                            {
+                                                <tr>
+                                                    <th>@Html.DisplayFor(model => model.DescripcionOtrosIngresos)</th>
+                                                    <td>L. @Html.DisplayFor(model => model.MontroOtrosIngresos)</td>
+                                                    <td></td>
+                                                    <td></td>
+                                                </tr>
+
+                                            }
+
+                                            <tr>
+                                                <th><br /><h6 class="text-muted">DEDUCCIONES</h6></th>
+                                                <td></td>
+                                                <td></td>
+                                                <td><br /> <strong id="labelTotalDeducciones">0</strong></td>
+                                            </tr>
+                                            @*<tr>
+            <th>@Html.DisplayNameFor(model => model.IHSS)</th>
+            <td></td>
+            <td>@Html.DisplayFor(model => model.IHSS)</td>
+            <td></td>
+        </tr>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.ISR)</th>
+            <td></td>
+            <td>@Html.DisplayFor(model => model.ISR)</td>
+            <td></td>
+        </tr>*@
+                                            <tr>
+                                                <th>@Html.DisplayNameFor(model => model.Prestamo)</th>
+                                                <td></td>
+                                                <td>L. @Html.DisplayFor(model => model.Prestamo)</td>
+                                                <td></td>
+                                            </tr>
+                                            <tr>
+                                                <th>@Html.DisplayNameFor(model => model.VacacionesAdelanto)</th>
+                                                <td></td>
+                                                <td>L. @Html.DisplayFor(model => model.VacacionesAdelanto)</td>
+                                                <td></td>
+                                            </tr>
+                                            <tr>
+                                                <th>@Html.DisplayNameFor(model => model.Adelanto)</th>
+                                                <td></td>
+                                                <td>L. @Html.DisplayFor(model => model.Adelanto)</td>
+                                                <td></td>
+                                            </tr>
+                                            @if (Model.MontoOtrasDeducciones != null)
+                                            {
+                                                <tr>
+                                                    <th>@Html.DisplayFor(model => model.DescripcionOtrasDeducciones)</th>
+                                                    <td></td>
+                                                    <td>L. @Html.DisplayFor(model => model.MontoOtrasDeducciones)</td>
+                                                    <td></td>
+                                                </tr>
+                                            }
+
+                                            <tr>
+                                                <td></td>
+                                                <td></td>
+                                                <td></td>
+                                                <td></td>
+                                            </tr>
+                                            <tr class="success">
+                                                <th><h3><strong>TOTAL A PAGAR</strong></h3></th>
+                                                <td></td>
+                                                <td></td>
+                                                <td> <h3><strong id="labelTotalPagar">L. @Html.DisplayFor(model => model.TotalPagar)</strong></h3></td>
+
+                                            </tr>
+                                        </tbody>
+
+                                    </table>
+                                </fieldset>
+                            </div>
+
+                        </div>
+
+                    </fieldset>
+
+                </div>
+
+             
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+
+<script>
+    var model = @Html.Raw(Json.Encode(Model));
+   
+    $(document).ready(function () {
+        CalculoTotales();
+    })
+
+    $('input[type=checkbox]').change(function () {
+        model[$(this).attr("nameinput")].Checked = this.checked;
+        CalculoTotales();
+    });
+
+    function CalculoTotales() {
+
+        model.TotalPrestaciones = 0;
+        model.TotalPrestaciones += model.Cesantia;
+        model.TotalPrestaciones += model.Preaviso;
+        $("#labelTotalPrestaciones").html("L. "+ConvertirDecimal(model.TotalPrestaciones));
+
+        model.TotalDerechos = 0;
+        model.TotalDerechos += model.DecimoCuarto;
+        model.TotalDerechos += model.DecimoTercero;
+        model.TotalDerechos += model.Vacaciones;
+        model.TotalDerechos += model.DiasLaboradosPeriodo;
+        model.TotalDerechos += model.AjusteHorasExtras;
+        model.TotalDerechos += model.ReservaLaboral;
+        model.TotalDerechos += model.MontroOtrosIngresos;
+        $("#labelTotalDerechos").html("L. "+ConvertirDecimal(model.TotalDerechos));
+
+        model.TotalDeducciones = 0;
+        model.TotalDeducciones += model.IHSS;
+        model.TotalDeducciones += model.ISR;
+        model.TotalDeducciones += model.Prestamo;
+        model.TotalDeducciones += model.VacacionesAdelanto;
+        model.TotalDeducciones += model.Adelanto;
+        model.TotalDeducciones += model.MontoOtrasDeducciones;
+        $("#labelTotalDeducciones").html("L. "+ConvertirDecimal(model.TotalDeducciones));
+
+        model.TOTALAPAGAR = model.TotalPrestaciones + model.TotalDerechos - model.TotalDeducciones;
+        //$("#labelTotalPagar").html(ConvertirDecimal(model.TOTALAPAGAR));
+
+
+    }
+
+
+    var table = $('#tablaPrestacion').DataTable({
+        sDom: "<'dt-toolbar'<'col-xs-12 col-sm-6 toolboton'><'col-sm-6 col-xs-12 hidden-xs'f<'toolbar'>>r>" +
+        "t" +
+        "",
+        autoWidth: true,
+        scrollX: true,
+        order: false,
+        paging: false,
+        "language": {
+            "emptyTable": "No se encontraron resultados.",
+            "search": '<div class="icon-addon addon-md"><label for="search" class="glyphicon glyphicon-search"></label>',
+            "paginate": {
+                first: "Primero",
+                previous: "Anterior",
+                next: "Siguiente",
+                last: "Ultimo"
+            },
+            "lengthMenu": " _MENU_ ",
+            "info": "Mostrando registros del _START_ al _END_ de _TOTAL_ registros totales.",
+            "infoEmpty": "No hay registros para mostrar.",
+        }
+    });
+</script>

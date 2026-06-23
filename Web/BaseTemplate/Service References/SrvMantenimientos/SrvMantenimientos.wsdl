@@ -1,0 +1,1996 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:tns="http://tempuri.org/" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsx="http://schemas.xmlsoap.org/ws/2004/09/mex" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="SrvMantenimientos" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://tempuri.org/Imports">
+      <xsd:import schemaLocation="http://localhost:60117/Services/SrvMantenimientos.svc?xsd=xsd0" namespace="http://tempuri.org/" />
+      <xsd:import schemaLocation="http://localhost:60117/Services/SrvMantenimientos.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import schemaLocation="http://localhost:60117/Services/SrvMantenimientos.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.Mantenimientos.Biometrico" />
+      <xsd:import schemaLocation="http://localhost:60117/Services/SrvMantenimientos.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.Mantenimientos.TipoEmpresa" />
+      <xsd:import schemaLocation="http://localhost:60117/Services/SrvMantenimientos.svc?xsd=xsd4" namespace="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.Mantenimientos.TipoPersona" />
+      <xsd:import schemaLocation="http://localhost:60117/Services/SrvMantenimientos.svc?xsd=xsd5" namespace="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.Mantenimientos.ConfiguracionHorasExtras" />
+      <xsd:import schemaLocation="http://localhost:60117/Services/SrvMantenimientos.svc?xsd=xsd6" namespace="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.Mantenimientos.Deducciones" />
+      <xsd:import schemaLocation="http://localhost:60117/Services/SrvMantenimientos.svc?xsd=xsd7" namespace="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.Mantenimientos.Ingresos" />
+      <xsd:import schemaLocation="http://localhost:60117/Services/SrvMantenimientos.svc?xsd=xsd8" namespace="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.Mantenimientos.TipoMotivoRetiro" />
+      <xsd:import schemaLocation="http://localhost:60117/Services/SrvMantenimientos.svc?xsd=xsd9" namespace="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.Mantenimientos.Nacionalidad" />
+      <xsd:import schemaLocation="http://localhost:60117/Services/SrvMantenimientos.svc?xsd=xsd10" namespace="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.Base" />
+      <xsd:import schemaLocation="http://localhost:60117/Services/SrvMantenimientos.svc?xsd=xsd11" namespace="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.Mantenimientos.EstadoCivil" />
+      <xsd:import schemaLocation="http://localhost:60117/Services/SrvMantenimientos.svc?xsd=xsd12" namespace="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.Mantenimientos.TipoGenero" />
+      <xsd:import schemaLocation="http://localhost:60117/Services/SrvMantenimientos.svc?xsd=xsd13" namespace="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.Mantenimientos.Turno" />
+      <xsd:import schemaLocation="http://localhost:60117/Services/SrvMantenimientos.svc?xsd=xsd14" namespace="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.Mantenimientos.TipoParentesco" />
+      <xsd:import schemaLocation="http://localhost:60117/Services/SrvMantenimientos.svc?xsd=xsd15" namespace="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.Mantenimientos.TipoPlanilla" />
+      <xsd:import schemaLocation="http://localhost:60117/Services/SrvMantenimientos.svc?xsd=xsd16" namespace="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.Mantenimientos.TipoContrato" />
+      <xsd:import schemaLocation="http://localhost:60117/Services/SrvMantenimientos.svc?xsd=xsd17" namespace="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.Mantenimientos.TipoAccionPersonal" />
+      <xsd:import schemaLocation="http://localhost:60117/Services/SrvMantenimientos.svc?xsd=xsd18" namespace="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.Mantenimientos.Profesion" />
+      <xsd:import schemaLocation="http://localhost:60117/Services/SrvMantenimientos.svc?xsd=xsd19" namespace="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.Mantenimientos.NivelEducativo" />
+      <xsd:import schemaLocation="http://localhost:60117/Services/SrvMantenimientos.svc?xsd=xsd20" namespace="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.Mantenimientos.Idiomas" />
+      <xsd:import schemaLocation="http://localhost:60117/Services/SrvMantenimientos.svc?xsd=xsd21" namespace="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.Mantenimientos.Documento" />
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="ISrvMantenimientos_EditarBiometrico_InputMessage">
+    <wsdl:part name="parameters" element="tns:EditarBiometrico" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_EditarBiometrico_OutputMessage">
+    <wsdl:part name="parameters" element="tns:EditarBiometricoResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_GetBiometricoById_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetBiometricoById" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_GetBiometricoById_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetBiometricoByIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_CrearTipoEmpresa_InputMessage">
+    <wsdl:part name="parameters" element="tns:CrearTipoEmpresa" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_CrearTipoEmpresa_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CrearTipoEmpresaResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_GetListaTipoEmpresa_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetListaTipoEmpresa" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_GetListaTipoEmpresa_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetListaTipoEmpresaResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_CambiarEstadoTipoEmpresaById_InputMessage">
+    <wsdl:part name="parameters" element="tns:CambiarEstadoTipoEmpresaById" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_CambiarEstadoTipoEmpresaById_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CambiarEstadoTipoEmpresaByIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_EditarTipoEmpresa_InputMessage">
+    <wsdl:part name="parameters" element="tns:EditarTipoEmpresa" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_EditarTipoEmpresa_OutputMessage">
+    <wsdl:part name="parameters" element="tns:EditarTipoEmpresaResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_GetTipoEmpresaById_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetTipoEmpresaById" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_GetTipoEmpresaById_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetTipoEmpresaByIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_CrearConfiguracionHorasExtras_InputMessage">
+    <wsdl:part name="parameters" element="tns:CrearConfiguracionHorasExtras" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_CrearConfiguracionHorasExtras_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CrearConfiguracionHorasExtrasResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_GetListConfiguracionHorasExtras_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetListConfiguracionHorasExtras" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_GetListConfiguracionHorasExtras_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetListConfiguracionHorasExtrasResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_CambiarEstadoConfiguracionHorasExtras_InputMessage">
+    <wsdl:part name="parameters" element="tns:CambiarEstadoConfiguracionHorasExtras" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_CambiarEstadoConfiguracionHorasExtras_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CambiarEstadoConfiguracionHorasExtrasResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_EditarConfHorasExtras_InputMessage">
+    <wsdl:part name="parameters" element="tns:EditarConfHorasExtras" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_EditarConfHorasExtras_OutputMessage">
+    <wsdl:part name="parameters" element="tns:EditarConfHorasExtrasResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_GetConfiguracionHorasExtrasById_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetConfiguracionHorasExtrasById" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_GetConfiguracionHorasExtrasById_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetConfiguracionHorasExtrasByIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_CrearDeducciones_InputMessage">
+    <wsdl:part name="parameters" element="tns:CrearDeducciones" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_CrearDeducciones_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CrearDeduccionesResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_GetListDeducciones_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetListDeducciones" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_GetListDeducciones_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetListDeduccionesResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_CambiarEstadoDeducciones_InputMessage">
+    <wsdl:part name="parameters" element="tns:CambiarEstadoDeducciones" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_CambiarEstadoDeducciones_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CambiarEstadoDeduccionesResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_EditarDeducciones_InputMessage">
+    <wsdl:part name="parameters" element="tns:EditarDeducciones" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_EditarDeducciones_OutputMessage">
+    <wsdl:part name="parameters" element="tns:EditarDeduccionesResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_CrearIngresos_InputMessage">
+    <wsdl:part name="parameters" element="tns:CrearIngresos" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_CrearIngresos_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CrearIngresosResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_GetListIngresos_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetListIngresos" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_GetListIngresos_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetListIngresosResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_GetListDetalleIngresosByIdIngreso_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetListDetalleIngresosByIdIngreso" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_GetListDetalleIngresosByIdIngreso_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetListDetalleIngresosByIdIngresoResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_CambiarEstadoIngresos_InputMessage">
+    <wsdl:part name="parameters" element="tns:CambiarEstadoIngresos" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_CambiarEstadoIngresos_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CambiarEstadoIngresosResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_CambiarEstadoDetalleIngresos_InputMessage">
+    <wsdl:part name="parameters" element="tns:CambiarEstadoDetalleIngresos" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_CambiarEstadoDetalleIngresos_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CambiarEstadoDetalleIngresosResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_EditarIngresos_InputMessage">
+    <wsdl:part name="parameters" element="tns:EditarIngresos" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_EditarIngresos_OutputMessage">
+    <wsdl:part name="parameters" element="tns:EditarIngresosResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_GetEditIngresos_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetEditIngresos" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_GetEditIngresos_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetEditIngresosResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_GetDetalleIngresosById_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetDetalleIngresosById" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_GetDetalleIngresosById_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetDetalleIngresosByIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_CrearTipoMotivoRetiro_InputMessage">
+    <wsdl:part name="parameters" element="tns:CrearTipoMotivoRetiro" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_CrearTipoMotivoRetiro_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CrearTipoMotivoRetiroResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_GetListaTipoMotivoRetiro_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetListaTipoMotivoRetiro" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_GetListaTipoMotivoRetiro_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetListaTipoMotivoRetiroResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_CambiarEstadoTipoMotivoRetiro_InputMessage">
+    <wsdl:part name="parameters" element="tns:CambiarEstadoTipoMotivoRetiro" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_CambiarEstadoTipoMotivoRetiro_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CambiarEstadoTipoMotivoRetiroResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_EditarTipoMotivoRetiro_InputMessage">
+    <wsdl:part name="parameters" element="tns:EditarTipoMotivoRetiro" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_EditarTipoMotivoRetiro_OutputMessage">
+    <wsdl:part name="parameters" element="tns:EditarTipoMotivoRetiroResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_GetTipoMotivoRetiroById_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetTipoMotivoRetiroById" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_GetTipoMotivoRetiroById_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetTipoMotivoRetiroByIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_GetListDetalleDeduccionesByIdDeduccion_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetListDetalleDeduccionesByIdDeduccion" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_GetListDetalleDeduccionesByIdDeduccion_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetListDetalleDeduccionesByIdDeduccionResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_GetDetalleDeduccionById_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetDetalleDeduccionById" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_GetDetalleDeduccionById_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetDetalleDeduccionByIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_GetEditDeduccion_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetEditDeduccion" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_GetEditDeduccion_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetEditDeduccionResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_CambiarEstadoDetalleDeducciones_InputMessage">
+    <wsdl:part name="parameters" element="tns:CambiarEstadoDetalleDeducciones" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_CambiarEstadoDetalleDeducciones_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CambiarEstadoDetalleDeduccionesResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_GetNacionalidades_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetNacionalidades" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_GetNacionalidades_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetNacionalidadesResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_CrearNacionalidad_InputMessage">
+    <wsdl:part name="parameters" element="tns:CrearNacionalidad" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_CrearNacionalidad_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CrearNacionalidadResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_GetEditNacionalidadById_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetEditNacionalidadById" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_GetEditNacionalidadById_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetEditNacionalidadByIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_EditNacionalidad_InputMessage">
+    <wsdl:part name="parameters" element="tns:EditNacionalidad" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_EditNacionalidad_OutputMessage">
+    <wsdl:part name="parameters" element="tns:EditNacionalidadResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_CambiarEstadoNacionalidadById_InputMessage">
+    <wsdl:part name="parameters" element="tns:CambiarEstadoNacionalidadById" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_CambiarEstadoNacionalidadById_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CambiarEstadoNacionalidadByIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_GetNacionalidad_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetNacionalidad" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_GetNacionalidad_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetNacionalidadResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_DoWork_InputMessage">
+    <wsdl:part name="parameters" element="tns:DoWork" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_DoWork_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DoWorkResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_CrearEstadoCivil_InputMessage">
+    <wsdl:part name="parameters" element="tns:CrearEstadoCivil" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_CrearEstadoCivil_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CrearEstadoCivilResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_GetListaEstadoCivil_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetListaEstadoCivil" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_GetListaEstadoCivil_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetListaEstadoCivilResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_CambiarEstadoEstadoCivilByIdEstadoCivil_InputMessage">
+    <wsdl:part name="parameters" element="tns:CambiarEstadoEstadoCivilByIdEstadoCivil" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_CambiarEstadoEstadoCivilByIdEstadoCivil_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CambiarEstadoEstadoCivilByIdEstadoCivilResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_EditarEstadoCivil_InputMessage">
+    <wsdl:part name="parameters" element="tns:EditarEstadoCivil" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_EditarEstadoCivil_OutputMessage">
+    <wsdl:part name="parameters" element="tns:EditarEstadoCivilResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_GetEstadoCivilById_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetEstadoCivilById" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_GetEstadoCivilById_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetEstadoCivilByIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_CrearTipoGenero_InputMessage">
+    <wsdl:part name="parameters" element="tns:CrearTipoGenero" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_CrearTipoGenero_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CrearTipoGeneroResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_GetListaTipoGenero_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetListaTipoGenero" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_GetListaTipoGenero_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetListaTipoGeneroResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_CambiarEstadoTipoGeneroByIdTipoGenero_InputMessage">
+    <wsdl:part name="parameters" element="tns:CambiarEstadoTipoGeneroByIdTipoGenero" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_CambiarEstadoTipoGeneroByIdTipoGenero_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CambiarEstadoTipoGeneroByIdTipoGeneroResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_EditarTipoGenero_InputMessage">
+    <wsdl:part name="parameters" element="tns:EditarTipoGenero" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_EditarTipoGenero_OutputMessage">
+    <wsdl:part name="parameters" element="tns:EditarTipoGeneroResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_GetTipoGeneroById_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetTipoGeneroById" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_GetTipoGeneroById_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetTipoGeneroByIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_CrearTurno_InputMessage">
+    <wsdl:part name="parameters" element="tns:CrearTurno" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_CrearTurno_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CrearTurnoResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_GetListaTurno_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetListaTurno" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_GetListaTurno_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetListaTurnoResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_CambiarEstadoTurnoById_InputMessage">
+    <wsdl:part name="parameters" element="tns:CambiarEstadoTurnoById" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_CambiarEstadoTurnoById_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CambiarEstadoTurnoByIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_EditarTurno_InputMessage">
+    <wsdl:part name="parameters" element="tns:EditarTurno" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_EditarTurno_OutputMessage">
+    <wsdl:part name="parameters" element="tns:EditarTurnoResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_GetTurnoById_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetTurnoById" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_GetTurnoById_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetTurnoByIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_CrearTipoParentesco_InputMessage">
+    <wsdl:part name="parameters" element="tns:CrearTipoParentesco" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_CrearTipoParentesco_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CrearTipoParentescoResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_GetListaTipoParentesco_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetListaTipoParentesco" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_GetListaTipoParentesco_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetListaTipoParentescoResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_CambiarEstadoTipoParentescoById_InputMessage">
+    <wsdl:part name="parameters" element="tns:CambiarEstadoTipoParentescoById" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_CambiarEstadoTipoParentescoById_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CambiarEstadoTipoParentescoByIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_EditarTipoParentesco_InputMessage">
+    <wsdl:part name="parameters" element="tns:EditarTipoParentesco" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_EditarTipoParentesco_OutputMessage">
+    <wsdl:part name="parameters" element="tns:EditarTipoParentescoResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_GetTipoParentescoById_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetTipoParentescoById" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_GetTipoParentescoById_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetTipoParentescoByIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_CrearTipoPersona_InputMessage">
+    <wsdl:part name="parameters" element="tns:CrearTipoPersona" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_CrearTipoPersona_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CrearTipoPersonaResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_GetListaTipoPersona_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetListaTipoPersona" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_GetListaTipoPersona_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetListaTipoPersonaResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_CambiarEstadoTipoPersonaById_InputMessage">
+    <wsdl:part name="parameters" element="tns:CambiarEstadoTipoPersonaById" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_CambiarEstadoTipoPersonaById_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CambiarEstadoTipoPersonaByIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_EditarTipoPersona_InputMessage">
+    <wsdl:part name="parameters" element="tns:EditarTipoPersona" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_EditarTipoPersona_OutputMessage">
+    <wsdl:part name="parameters" element="tns:EditarTipoPersonaResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_GetTipoPersonaById_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetTipoPersonaById" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_GetTipoPersonaById_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetTipoPersonaByIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_CrearTipoPlanilla_InputMessage">
+    <wsdl:part name="parameters" element="tns:CrearTipoPlanilla" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_CrearTipoPlanilla_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CrearTipoPlanillaResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_GetListaTipoPlanilla_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetListaTipoPlanilla" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_GetListaTipoPlanilla_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetListaTipoPlanillaResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_CambiarEstadoTipoPlanillaById_InputMessage">
+    <wsdl:part name="parameters" element="tns:CambiarEstadoTipoPlanillaById" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_CambiarEstadoTipoPlanillaById_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CambiarEstadoTipoPlanillaByIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_EditarTipoPlanilla_InputMessage">
+    <wsdl:part name="parameters" element="tns:EditarTipoPlanilla" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_EditarTipoPlanilla_OutputMessage">
+    <wsdl:part name="parameters" element="tns:EditarTipoPlanillaResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_GetTipoPlanillaById_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetTipoPlanillaById" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_GetTipoPlanillaById_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetTipoPlanillaByIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_CrearTipoContrato_InputMessage">
+    <wsdl:part name="parameters" element="tns:CrearTipoContrato" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_CrearTipoContrato_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CrearTipoContratoResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_GetListaTipoContrato_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetListaTipoContrato" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_GetListaTipoContrato_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetListaTipoContratoResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_CambiarEstadoTipoContratoById_InputMessage">
+    <wsdl:part name="parameters" element="tns:CambiarEstadoTipoContratoById" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_CambiarEstadoTipoContratoById_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CambiarEstadoTipoContratoByIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_EditarTipoContrato_InputMessage">
+    <wsdl:part name="parameters" element="tns:EditarTipoContrato" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_EditarTipoContrato_OutputMessage">
+    <wsdl:part name="parameters" element="tns:EditarTipoContratoResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_GetTipoContratoById_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetTipoContratoById" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_GetTipoContratoById_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetTipoContratoByIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_CrearTipoAccionPersonal_InputMessage">
+    <wsdl:part name="parameters" element="tns:CrearTipoAccionPersonal" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_CrearTipoAccionPersonal_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CrearTipoAccionPersonalResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_GetListaAccionPersonal_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetListaAccionPersonal" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_GetListaAccionPersonal_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetListaAccionPersonalResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_CambiarEstadoTipoAccionPersonalById_InputMessage">
+    <wsdl:part name="parameters" element="tns:CambiarEstadoTipoAccionPersonalById" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_CambiarEstadoTipoAccionPersonalById_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CambiarEstadoTipoAccionPersonalByIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_EditarTipoAccionPersonal_InputMessage">
+    <wsdl:part name="parameters" element="tns:EditarTipoAccionPersonal" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_EditarTipoAccionPersonal_OutputMessage">
+    <wsdl:part name="parameters" element="tns:EditarTipoAccionPersonalResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_GetTipoAccionPersonalById_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetTipoAccionPersonalById" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_GetTipoAccionPersonalById_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetTipoAccionPersonalByIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_CrearProfesion_InputMessage">
+    <wsdl:part name="parameters" element="tns:CrearProfesion" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_CrearProfesion_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CrearProfesionResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_GetListaProfesion_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetListaProfesion" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_GetListaProfesion_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetListaProfesionResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_CambiarEstadoProfesionById_InputMessage">
+    <wsdl:part name="parameters" element="tns:CambiarEstadoProfesionById" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_CambiarEstadoProfesionById_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CambiarEstadoProfesionByIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_EditarProfesion_InputMessage">
+    <wsdl:part name="parameters" element="tns:EditarProfesion" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_EditarProfesion_OutputMessage">
+    <wsdl:part name="parameters" element="tns:EditarProfesionResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_GetTipoProfesionById_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetTipoProfesionById" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_GetTipoProfesionById_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetTipoProfesionByIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_CrearNivelEducativo_InputMessage">
+    <wsdl:part name="parameters" element="tns:CrearNivelEducativo" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_CrearNivelEducativo_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CrearNivelEducativoResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_GetListaNivelEducativo_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetListaNivelEducativo" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_GetListaNivelEducativo_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetListaNivelEducativoResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_CambiarEstadoNivelEducativoById_InputMessage">
+    <wsdl:part name="parameters" element="tns:CambiarEstadoNivelEducativoById" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_CambiarEstadoNivelEducativoById_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CambiarEstadoNivelEducativoByIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_EditarNivelEducativo_InputMessage">
+    <wsdl:part name="parameters" element="tns:EditarNivelEducativo" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_EditarNivelEducativo_OutputMessage">
+    <wsdl:part name="parameters" element="tns:EditarNivelEducativoResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_GetNivelEducativoById_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetNivelEducativoById" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_GetNivelEducativoById_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetNivelEducativoByIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_CrearIdioma_InputMessage">
+    <wsdl:part name="parameters" element="tns:CrearIdioma" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_CrearIdioma_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CrearIdiomaResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_GetListaIdioma_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetListaIdioma" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_GetListaIdioma_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetListaIdiomaResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_CambiarEstadoIdiomaById_InputMessage">
+    <wsdl:part name="parameters" element="tns:CambiarEstadoIdiomaById" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_CambiarEstadoIdiomaById_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CambiarEstadoIdiomaByIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_EditarIdioma_InputMessage">
+    <wsdl:part name="parameters" element="tns:EditarIdioma" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_EditarIdioma_OutputMessage">
+    <wsdl:part name="parameters" element="tns:EditarIdiomaResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_GetIdiomaById_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetIdiomaById" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_GetIdiomaById_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetIdiomaByIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_CrearDocumento_InputMessage">
+    <wsdl:part name="parameters" element="tns:CrearDocumento" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_CrearDocumento_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CrearDocumentoResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_GetListaDocumento_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetListaDocumento" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_GetListaDocumento_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetListaDocumentoResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_CambiarEstadoDocumentoById_InputMessage">
+    <wsdl:part name="parameters" element="tns:CambiarEstadoDocumentoById" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_CambiarEstadoDocumentoById_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CambiarEstadoDocumentoByIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_EditarDocumento_InputMessage">
+    <wsdl:part name="parameters" element="tns:EditarDocumento" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_EditarDocumento_OutputMessage">
+    <wsdl:part name="parameters" element="tns:EditarDocumentoResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_GetDocumentoById_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetDocumentoById" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_GetDocumentoById_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetDocumentoByIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_CrearBiometrico_InputMessage">
+    <wsdl:part name="parameters" element="tns:CrearBiometrico" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_CrearBiometrico_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CrearBiometricoResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_GetListaBiometricos_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetListaBiometricos" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_GetListaBiometricos_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetListaBiometricosResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_CambiarEstadoBiometricoById_InputMessage">
+    <wsdl:part name="parameters" element="tns:CambiarEstadoBiometricoById" />
+  </wsdl:message>
+  <wsdl:message name="ISrvMantenimientos_CambiarEstadoBiometricoById_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CambiarEstadoBiometricoByIdResponse" />
+  </wsdl:message>
+  <wsdl:portType name="ISrvMantenimientos">
+    <wsdl:operation name="EditarBiometrico">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/EditarBiometrico" message="tns:ISrvMantenimientos_EditarBiometrico_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/EditarBiometricoResponse" message="tns:ISrvMantenimientos_EditarBiometrico_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetBiometricoById">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/GetBiometricoById" message="tns:ISrvMantenimientos_GetBiometricoById_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/GetBiometricoByIdResponse" message="tns:ISrvMantenimientos_GetBiometricoById_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CrearTipoEmpresa">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/CrearTipoEmpresa" message="tns:ISrvMantenimientos_CrearTipoEmpresa_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/CrearTipoEmpresaResponse" message="tns:ISrvMantenimientos_CrearTipoEmpresa_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetListaTipoEmpresa">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/GetListaTipoEmpresa" message="tns:ISrvMantenimientos_GetListaTipoEmpresa_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/GetListaTipoEmpresaResponse" message="tns:ISrvMantenimientos_GetListaTipoEmpresa_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CambiarEstadoTipoEmpresaById">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/CambiarEstadoTipoEmpresaById" message="tns:ISrvMantenimientos_CambiarEstadoTipoEmpresaById_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/CambiarEstadoTipoEmpresaByIdResponse" message="tns:ISrvMantenimientos_CambiarEstadoTipoEmpresaById_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="EditarTipoEmpresa">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/EditarTipoEmpresa" message="tns:ISrvMantenimientos_EditarTipoEmpresa_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/EditarTipoEmpresaResponse" message="tns:ISrvMantenimientos_EditarTipoEmpresa_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetTipoEmpresaById">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/GetTipoEmpresaById" message="tns:ISrvMantenimientos_GetTipoEmpresaById_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/GetTipoEmpresaByIdResponse" message="tns:ISrvMantenimientos_GetTipoEmpresaById_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CrearConfiguracionHorasExtras">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/CrearConfiguracionHorasExtras" message="tns:ISrvMantenimientos_CrearConfiguracionHorasExtras_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/CrearConfiguracionHorasExtrasResponse" message="tns:ISrvMantenimientos_CrearConfiguracionHorasExtras_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetListConfiguracionHorasExtras">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/GetListConfiguracionHorasExtras" message="tns:ISrvMantenimientos_GetListConfiguracionHorasExtras_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/GetListConfiguracionHorasExtrasResponse" message="tns:ISrvMantenimientos_GetListConfiguracionHorasExtras_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CambiarEstadoConfiguracionHorasExtras">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/CambiarEstadoConfiguracionHorasExtras" message="tns:ISrvMantenimientos_CambiarEstadoConfiguracionHorasExtras_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/CambiarEstadoConfiguracionHorasExtrasResponse" message="tns:ISrvMantenimientos_CambiarEstadoConfiguracionHorasExtras_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="EditarConfHorasExtras">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/EditarConfHorasExtras" message="tns:ISrvMantenimientos_EditarConfHorasExtras_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/EditarConfHorasExtrasResponse" message="tns:ISrvMantenimientos_EditarConfHorasExtras_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetConfiguracionHorasExtrasById">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/GetConfiguracionHorasExtrasById" message="tns:ISrvMantenimientos_GetConfiguracionHorasExtrasById_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/GetConfiguracionHorasExtrasByIdResponse" message="tns:ISrvMantenimientos_GetConfiguracionHorasExtrasById_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CrearDeducciones">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/CrearDeducciones" message="tns:ISrvMantenimientos_CrearDeducciones_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/CrearDeduccionesResponse" message="tns:ISrvMantenimientos_CrearDeducciones_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetListDeducciones">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/GetListDeducciones" message="tns:ISrvMantenimientos_GetListDeducciones_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/GetListDeduccionesResponse" message="tns:ISrvMantenimientos_GetListDeducciones_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CambiarEstadoDeducciones">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/CambiarEstadoDeducciones" message="tns:ISrvMantenimientos_CambiarEstadoDeducciones_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/CambiarEstadoDeduccionesResponse" message="tns:ISrvMantenimientos_CambiarEstadoDeducciones_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="EditarDeducciones">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/EditarDeducciones" message="tns:ISrvMantenimientos_EditarDeducciones_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/EditarDeduccionesResponse" message="tns:ISrvMantenimientos_EditarDeducciones_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CrearIngresos">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/CrearIngresos" message="tns:ISrvMantenimientos_CrearIngresos_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/CrearIngresosResponse" message="tns:ISrvMantenimientos_CrearIngresos_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetListIngresos">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/GetListIngresos" message="tns:ISrvMantenimientos_GetListIngresos_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/GetListIngresosResponse" message="tns:ISrvMantenimientos_GetListIngresos_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetListDetalleIngresosByIdIngreso">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/GetListDetalleIngresosByIdIngreso" message="tns:ISrvMantenimientos_GetListDetalleIngresosByIdIngreso_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/GetListDetalleIngresosByIdIngresoResponse" message="tns:ISrvMantenimientos_GetListDetalleIngresosByIdIngreso_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CambiarEstadoIngresos">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/CambiarEstadoIngresos" message="tns:ISrvMantenimientos_CambiarEstadoIngresos_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/CambiarEstadoIngresosResponse" message="tns:ISrvMantenimientos_CambiarEstadoIngresos_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CambiarEstadoDetalleIngresos">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/CambiarEstadoDetalleIngresos" message="tns:ISrvMantenimientos_CambiarEstadoDetalleIngresos_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/CambiarEstadoDetalleIngresosResponse" message="tns:ISrvMantenimientos_CambiarEstadoDetalleIngresos_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="EditarIngresos">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/EditarIngresos" message="tns:ISrvMantenimientos_EditarIngresos_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/EditarIngresosResponse" message="tns:ISrvMantenimientos_EditarIngresos_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetEditIngresos">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/GetEditIngresos" message="tns:ISrvMantenimientos_GetEditIngresos_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/GetEditIngresosResponse" message="tns:ISrvMantenimientos_GetEditIngresos_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDetalleIngresosById">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/GetDetalleIngresosById" message="tns:ISrvMantenimientos_GetDetalleIngresosById_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/GetDetalleIngresosByIdResponse" message="tns:ISrvMantenimientos_GetDetalleIngresosById_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CrearTipoMotivoRetiro">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/CrearTipoMotivoRetiro" message="tns:ISrvMantenimientos_CrearTipoMotivoRetiro_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/CrearTipoMotivoRetiroResponse" message="tns:ISrvMantenimientos_CrearTipoMotivoRetiro_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetListaTipoMotivoRetiro">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/GetListaTipoMotivoRetiro" message="tns:ISrvMantenimientos_GetListaTipoMotivoRetiro_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/GetListaTipoMotivoRetiroResponse" message="tns:ISrvMantenimientos_GetListaTipoMotivoRetiro_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CambiarEstadoTipoMotivoRetiro">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/CambiarEstadoTipoMotivoRetiro" message="tns:ISrvMantenimientos_CambiarEstadoTipoMotivoRetiro_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/CambiarEstadoTipoMotivoRetiroResponse" message="tns:ISrvMantenimientos_CambiarEstadoTipoMotivoRetiro_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="EditarTipoMotivoRetiro">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/EditarTipoMotivoRetiro" message="tns:ISrvMantenimientos_EditarTipoMotivoRetiro_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/EditarTipoMotivoRetiroResponse" message="tns:ISrvMantenimientos_EditarTipoMotivoRetiro_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetTipoMotivoRetiroById">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/GetTipoMotivoRetiroById" message="tns:ISrvMantenimientos_GetTipoMotivoRetiroById_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/GetTipoMotivoRetiroByIdResponse" message="tns:ISrvMantenimientos_GetTipoMotivoRetiroById_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetListDetalleDeduccionesByIdDeduccion">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/GetListDetalleDeduccionesByIdDeduccion" message="tns:ISrvMantenimientos_GetListDetalleDeduccionesByIdDeduccion_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/GetListDetalleDeduccionesByIdDeduccionResponse" message="tns:ISrvMantenimientos_GetListDetalleDeduccionesByIdDeduccion_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDetalleDeduccionById">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/GetDetalleDeduccionById" message="tns:ISrvMantenimientos_GetDetalleDeduccionById_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/GetDetalleDeduccionByIdResponse" message="tns:ISrvMantenimientos_GetDetalleDeduccionById_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetEditDeduccion">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/GetEditDeduccion" message="tns:ISrvMantenimientos_GetEditDeduccion_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/GetEditDeduccionResponse" message="tns:ISrvMantenimientos_GetEditDeduccion_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CambiarEstadoDetalleDeducciones">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/CambiarEstadoDetalleDeducciones" message="tns:ISrvMantenimientos_CambiarEstadoDetalleDeducciones_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/CambiarEstadoDetalleDeduccionesResponse" message="tns:ISrvMantenimientos_CambiarEstadoDetalleDeducciones_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetNacionalidades">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/GetNacionalidades" message="tns:ISrvMantenimientos_GetNacionalidades_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/GetNacionalidadesResponse" message="tns:ISrvMantenimientos_GetNacionalidades_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CrearNacionalidad">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/CrearNacionalidad" message="tns:ISrvMantenimientos_CrearNacionalidad_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/CrearNacionalidadResponse" message="tns:ISrvMantenimientos_CrearNacionalidad_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetEditNacionalidadById">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/GetEditNacionalidadById" message="tns:ISrvMantenimientos_GetEditNacionalidadById_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/GetEditNacionalidadByIdResponse" message="tns:ISrvMantenimientos_GetEditNacionalidadById_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="EditNacionalidad">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/EditNacionalidad" message="tns:ISrvMantenimientos_EditNacionalidad_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/EditNacionalidadResponse" message="tns:ISrvMantenimientos_EditNacionalidad_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CambiarEstadoNacionalidadById">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/CambiarEstadoNacionalidadById" message="tns:ISrvMantenimientos_CambiarEstadoNacionalidadById_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/CambiarEstadoNacionalidadByIdResponse" message="tns:ISrvMantenimientos_CambiarEstadoNacionalidadById_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetNacionalidad">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/GetNacionalidad" message="tns:ISrvMantenimientos_GetNacionalidad_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/GetNacionalidadResponse" message="tns:ISrvMantenimientos_GetNacionalidad_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DoWork">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/DoWork" message="tns:ISrvMantenimientos_DoWork_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/DoWorkResponse" message="tns:ISrvMantenimientos_DoWork_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CrearEstadoCivil">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/CrearEstadoCivil" message="tns:ISrvMantenimientos_CrearEstadoCivil_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/CrearEstadoCivilResponse" message="tns:ISrvMantenimientos_CrearEstadoCivil_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetListaEstadoCivil">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/GetListaEstadoCivil" message="tns:ISrvMantenimientos_GetListaEstadoCivil_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/GetListaEstadoCivilResponse" message="tns:ISrvMantenimientos_GetListaEstadoCivil_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CambiarEstadoEstadoCivilByIdEstadoCivil">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/CambiarEstadoEstadoCivilByIdEstadoCivil" message="tns:ISrvMantenimientos_CambiarEstadoEstadoCivilByIdEstadoCivil_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/CambiarEstadoEstadoCivilByIdEstadoCivilResponse" message="tns:ISrvMantenimientos_CambiarEstadoEstadoCivilByIdEstadoCivil_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="EditarEstadoCivil">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/EditarEstadoCivil" message="tns:ISrvMantenimientos_EditarEstadoCivil_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/EditarEstadoCivilResponse" message="tns:ISrvMantenimientos_EditarEstadoCivil_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetEstadoCivilById">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/GetEstadoCivilById" message="tns:ISrvMantenimientos_GetEstadoCivilById_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/GetEstadoCivilByIdResponse" message="tns:ISrvMantenimientos_GetEstadoCivilById_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CrearTipoGenero">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/CrearTipoGenero" message="tns:ISrvMantenimientos_CrearTipoGenero_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/CrearTipoGeneroResponse" message="tns:ISrvMantenimientos_CrearTipoGenero_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetListaTipoGenero">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/GetListaTipoGenero" message="tns:ISrvMantenimientos_GetListaTipoGenero_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/GetListaTipoGeneroResponse" message="tns:ISrvMantenimientos_GetListaTipoGenero_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CambiarEstadoTipoGeneroByIdTipoGenero">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/CambiarEstadoTipoGeneroByIdTipoGenero" message="tns:ISrvMantenimientos_CambiarEstadoTipoGeneroByIdTipoGenero_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/CambiarEstadoTipoGeneroByIdTipoGeneroResponse" message="tns:ISrvMantenimientos_CambiarEstadoTipoGeneroByIdTipoGenero_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="EditarTipoGenero">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/EditarTipoGenero" message="tns:ISrvMantenimientos_EditarTipoGenero_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/EditarTipoGeneroResponse" message="tns:ISrvMantenimientos_EditarTipoGenero_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetTipoGeneroById">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/GetTipoGeneroById" message="tns:ISrvMantenimientos_GetTipoGeneroById_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/GetTipoGeneroByIdResponse" message="tns:ISrvMantenimientos_GetTipoGeneroById_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CrearTurno">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/CrearTurno" message="tns:ISrvMantenimientos_CrearTurno_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/CrearTurnoResponse" message="tns:ISrvMantenimientos_CrearTurno_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetListaTurno">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/GetListaTurno" message="tns:ISrvMantenimientos_GetListaTurno_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/GetListaTurnoResponse" message="tns:ISrvMantenimientos_GetListaTurno_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CambiarEstadoTurnoById">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/CambiarEstadoTurnoById" message="tns:ISrvMantenimientos_CambiarEstadoTurnoById_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/CambiarEstadoTurnoByIdResponse" message="tns:ISrvMantenimientos_CambiarEstadoTurnoById_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="EditarTurno">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/EditarTurno" message="tns:ISrvMantenimientos_EditarTurno_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/EditarTurnoResponse" message="tns:ISrvMantenimientos_EditarTurno_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetTurnoById">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/GetTurnoById" message="tns:ISrvMantenimientos_GetTurnoById_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/GetTurnoByIdResponse" message="tns:ISrvMantenimientos_GetTurnoById_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CrearTipoParentesco">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/CrearTipoParentesco" message="tns:ISrvMantenimientos_CrearTipoParentesco_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/CrearTipoParentescoResponse" message="tns:ISrvMantenimientos_CrearTipoParentesco_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetListaTipoParentesco">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/GetListaTipoParentesco" message="tns:ISrvMantenimientos_GetListaTipoParentesco_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/GetListaTipoParentescoResponse" message="tns:ISrvMantenimientos_GetListaTipoParentesco_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CambiarEstadoTipoParentescoById">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/CambiarEstadoTipoParentescoById" message="tns:ISrvMantenimientos_CambiarEstadoTipoParentescoById_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/CambiarEstadoTipoParentescoByIdResponse" message="tns:ISrvMantenimientos_CambiarEstadoTipoParentescoById_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="EditarTipoParentesco">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/EditarTipoParentesco" message="tns:ISrvMantenimientos_EditarTipoParentesco_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/EditarTipoParentescoResponse" message="tns:ISrvMantenimientos_EditarTipoParentesco_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetTipoParentescoById">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/GetTipoParentescoById" message="tns:ISrvMantenimientos_GetTipoParentescoById_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/GetTipoParentescoByIdResponse" message="tns:ISrvMantenimientos_GetTipoParentescoById_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CrearTipoPersona">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/CrearTipoPersona" message="tns:ISrvMantenimientos_CrearTipoPersona_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/CrearTipoPersonaResponse" message="tns:ISrvMantenimientos_CrearTipoPersona_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetListaTipoPersona">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/GetListaTipoPersona" message="tns:ISrvMantenimientos_GetListaTipoPersona_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/GetListaTipoPersonaResponse" message="tns:ISrvMantenimientos_GetListaTipoPersona_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CambiarEstadoTipoPersonaById">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/CambiarEstadoTipoPersonaById" message="tns:ISrvMantenimientos_CambiarEstadoTipoPersonaById_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/CambiarEstadoTipoPersonaByIdResponse" message="tns:ISrvMantenimientos_CambiarEstadoTipoPersonaById_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="EditarTipoPersona">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/EditarTipoPersona" message="tns:ISrvMantenimientos_EditarTipoPersona_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/EditarTipoPersonaResponse" message="tns:ISrvMantenimientos_EditarTipoPersona_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetTipoPersonaById">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/GetTipoPersonaById" message="tns:ISrvMantenimientos_GetTipoPersonaById_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/GetTipoPersonaByIdResponse" message="tns:ISrvMantenimientos_GetTipoPersonaById_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CrearTipoPlanilla">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/CrearTipoPlanilla" message="tns:ISrvMantenimientos_CrearTipoPlanilla_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/CrearTipoPlanillaResponse" message="tns:ISrvMantenimientos_CrearTipoPlanilla_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetListaTipoPlanilla">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/GetListaTipoPlanilla" message="tns:ISrvMantenimientos_GetListaTipoPlanilla_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/GetListaTipoPlanillaResponse" message="tns:ISrvMantenimientos_GetListaTipoPlanilla_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CambiarEstadoTipoPlanillaById">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/CambiarEstadoTipoPlanillaById" message="tns:ISrvMantenimientos_CambiarEstadoTipoPlanillaById_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/CambiarEstadoTipoPlanillaByIdResponse" message="tns:ISrvMantenimientos_CambiarEstadoTipoPlanillaById_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="EditarTipoPlanilla">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/EditarTipoPlanilla" message="tns:ISrvMantenimientos_EditarTipoPlanilla_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/EditarTipoPlanillaResponse" message="tns:ISrvMantenimientos_EditarTipoPlanilla_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetTipoPlanillaById">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/GetTipoPlanillaById" message="tns:ISrvMantenimientos_GetTipoPlanillaById_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/GetTipoPlanillaByIdResponse" message="tns:ISrvMantenimientos_GetTipoPlanillaById_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CrearTipoContrato">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/CrearTipoContrato" message="tns:ISrvMantenimientos_CrearTipoContrato_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/CrearTipoContratoResponse" message="tns:ISrvMantenimientos_CrearTipoContrato_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetListaTipoContrato">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/GetListaTipoContrato" message="tns:ISrvMantenimientos_GetListaTipoContrato_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/GetListaTipoContratoResponse" message="tns:ISrvMantenimientos_GetListaTipoContrato_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CambiarEstadoTipoContratoById">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/CambiarEstadoTipoContratoById" message="tns:ISrvMantenimientos_CambiarEstadoTipoContratoById_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/CambiarEstadoTipoContratoByIdResponse" message="tns:ISrvMantenimientos_CambiarEstadoTipoContratoById_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="EditarTipoContrato">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/EditarTipoContrato" message="tns:ISrvMantenimientos_EditarTipoContrato_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/EditarTipoContratoResponse" message="tns:ISrvMantenimientos_EditarTipoContrato_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetTipoContratoById">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/GetTipoContratoById" message="tns:ISrvMantenimientos_GetTipoContratoById_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/GetTipoContratoByIdResponse" message="tns:ISrvMantenimientos_GetTipoContratoById_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CrearTipoAccionPersonal">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/CrearTipoAccionPersonal" message="tns:ISrvMantenimientos_CrearTipoAccionPersonal_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/CrearTipoAccionPersonalResponse" message="tns:ISrvMantenimientos_CrearTipoAccionPersonal_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetListaAccionPersonal">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/GetListaAccionPersonal" message="tns:ISrvMantenimientos_GetListaAccionPersonal_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/GetListaAccionPersonalResponse" message="tns:ISrvMantenimientos_GetListaAccionPersonal_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CambiarEstadoTipoAccionPersonalById">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/CambiarEstadoTipoAccionPersonalById" message="tns:ISrvMantenimientos_CambiarEstadoTipoAccionPersonalById_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/CambiarEstadoTipoAccionPersonalByIdResponse" message="tns:ISrvMantenimientos_CambiarEstadoTipoAccionPersonalById_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="EditarTipoAccionPersonal">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/EditarTipoAccionPersonal" message="tns:ISrvMantenimientos_EditarTipoAccionPersonal_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/EditarTipoAccionPersonalResponse" message="tns:ISrvMantenimientos_EditarTipoAccionPersonal_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetTipoAccionPersonalById">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/GetTipoAccionPersonalById" message="tns:ISrvMantenimientos_GetTipoAccionPersonalById_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/GetTipoAccionPersonalByIdResponse" message="tns:ISrvMantenimientos_GetTipoAccionPersonalById_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CrearProfesion">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/CrearProfesion" message="tns:ISrvMantenimientos_CrearProfesion_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/CrearProfesionResponse" message="tns:ISrvMantenimientos_CrearProfesion_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetListaProfesion">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/GetListaProfesion" message="tns:ISrvMantenimientos_GetListaProfesion_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/GetListaProfesionResponse" message="tns:ISrvMantenimientos_GetListaProfesion_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CambiarEstadoProfesionById">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/CambiarEstadoProfesionById" message="tns:ISrvMantenimientos_CambiarEstadoProfesionById_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/CambiarEstadoProfesionByIdResponse" message="tns:ISrvMantenimientos_CambiarEstadoProfesionById_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="EditarProfesion">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/EditarProfesion" message="tns:ISrvMantenimientos_EditarProfesion_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/EditarProfesionResponse" message="tns:ISrvMantenimientos_EditarProfesion_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetTipoProfesionById">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/GetTipoProfesionById" message="tns:ISrvMantenimientos_GetTipoProfesionById_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/GetTipoProfesionByIdResponse" message="tns:ISrvMantenimientos_GetTipoProfesionById_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CrearNivelEducativo">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/CrearNivelEducativo" message="tns:ISrvMantenimientos_CrearNivelEducativo_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/CrearNivelEducativoResponse" message="tns:ISrvMantenimientos_CrearNivelEducativo_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetListaNivelEducativo">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/GetListaNivelEducativo" message="tns:ISrvMantenimientos_GetListaNivelEducativo_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/GetListaNivelEducativoResponse" message="tns:ISrvMantenimientos_GetListaNivelEducativo_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CambiarEstadoNivelEducativoById">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/CambiarEstadoNivelEducativoById" message="tns:ISrvMantenimientos_CambiarEstadoNivelEducativoById_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/CambiarEstadoNivelEducativoByIdResponse" message="tns:ISrvMantenimientos_CambiarEstadoNivelEducativoById_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="EditarNivelEducativo">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/EditarNivelEducativo" message="tns:ISrvMantenimientos_EditarNivelEducativo_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/EditarNivelEducativoResponse" message="tns:ISrvMantenimientos_EditarNivelEducativo_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetNivelEducativoById">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/GetNivelEducativoById" message="tns:ISrvMantenimientos_GetNivelEducativoById_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/GetNivelEducativoByIdResponse" message="tns:ISrvMantenimientos_GetNivelEducativoById_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CrearIdioma">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/CrearIdioma" message="tns:ISrvMantenimientos_CrearIdioma_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/CrearIdiomaResponse" message="tns:ISrvMantenimientos_CrearIdioma_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetListaIdioma">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/GetListaIdioma" message="tns:ISrvMantenimientos_GetListaIdioma_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/GetListaIdiomaResponse" message="tns:ISrvMantenimientos_GetListaIdioma_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CambiarEstadoIdiomaById">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/CambiarEstadoIdiomaById" message="tns:ISrvMantenimientos_CambiarEstadoIdiomaById_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/CambiarEstadoIdiomaByIdResponse" message="tns:ISrvMantenimientos_CambiarEstadoIdiomaById_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="EditarIdioma">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/EditarIdioma" message="tns:ISrvMantenimientos_EditarIdioma_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/EditarIdiomaResponse" message="tns:ISrvMantenimientos_EditarIdioma_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetIdiomaById">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/GetIdiomaById" message="tns:ISrvMantenimientos_GetIdiomaById_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/GetIdiomaByIdResponse" message="tns:ISrvMantenimientos_GetIdiomaById_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CrearDocumento">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/CrearDocumento" message="tns:ISrvMantenimientos_CrearDocumento_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/CrearDocumentoResponse" message="tns:ISrvMantenimientos_CrearDocumento_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetListaDocumento">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/GetListaDocumento" message="tns:ISrvMantenimientos_GetListaDocumento_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/GetListaDocumentoResponse" message="tns:ISrvMantenimientos_GetListaDocumento_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CambiarEstadoDocumentoById">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/CambiarEstadoDocumentoById" message="tns:ISrvMantenimientos_CambiarEstadoDocumentoById_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/CambiarEstadoDocumentoByIdResponse" message="tns:ISrvMantenimientos_CambiarEstadoDocumentoById_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="EditarDocumento">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/EditarDocumento" message="tns:ISrvMantenimientos_EditarDocumento_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/EditarDocumentoResponse" message="tns:ISrvMantenimientos_EditarDocumento_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDocumentoById">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/GetDocumentoById" message="tns:ISrvMantenimientos_GetDocumentoById_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/GetDocumentoByIdResponse" message="tns:ISrvMantenimientos_GetDocumentoById_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CrearBiometrico">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/CrearBiometrico" message="tns:ISrvMantenimientos_CrearBiometrico_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/CrearBiometricoResponse" message="tns:ISrvMantenimientos_CrearBiometrico_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetListaBiometricos">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/GetListaBiometricos" message="tns:ISrvMantenimientos_GetListaBiometricos_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/GetListaBiometricosResponse" message="tns:ISrvMantenimientos_GetListaBiometricos_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CambiarEstadoBiometricoById">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvMantenimientos/CambiarEstadoBiometricoById" message="tns:ISrvMantenimientos_CambiarEstadoBiometricoById_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvMantenimientos/CambiarEstadoBiometricoByIdResponse" message="tns:ISrvMantenimientos_CambiarEstadoBiometricoById_OutputMessage" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="BasicHttpBinding_ISrvMantenimientos" type="tns:ISrvMantenimientos">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="EditarBiometrico">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/EditarBiometrico" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetBiometricoById">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/GetBiometricoById" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CrearTipoEmpresa">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/CrearTipoEmpresa" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetListaTipoEmpresa">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/GetListaTipoEmpresa" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CambiarEstadoTipoEmpresaById">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/CambiarEstadoTipoEmpresaById" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EditarTipoEmpresa">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/EditarTipoEmpresa" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTipoEmpresaById">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/GetTipoEmpresaById" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CrearConfiguracionHorasExtras">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/CrearConfiguracionHorasExtras" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetListConfiguracionHorasExtras">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/GetListConfiguracionHorasExtras" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CambiarEstadoConfiguracionHorasExtras">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/CambiarEstadoConfiguracionHorasExtras" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EditarConfHorasExtras">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/EditarConfHorasExtras" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetConfiguracionHorasExtrasById">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/GetConfiguracionHorasExtrasById" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CrearDeducciones">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/CrearDeducciones" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetListDeducciones">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/GetListDeducciones" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CambiarEstadoDeducciones">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/CambiarEstadoDeducciones" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EditarDeducciones">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/EditarDeducciones" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CrearIngresos">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/CrearIngresos" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetListIngresos">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/GetListIngresos" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetListDetalleIngresosByIdIngreso">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/GetListDetalleIngresosByIdIngreso" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CambiarEstadoIngresos">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/CambiarEstadoIngresos" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CambiarEstadoDetalleIngresos">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/CambiarEstadoDetalleIngresos" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EditarIngresos">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/EditarIngresos" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetEditIngresos">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/GetEditIngresos" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDetalleIngresosById">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/GetDetalleIngresosById" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CrearTipoMotivoRetiro">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/CrearTipoMotivoRetiro" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetListaTipoMotivoRetiro">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/GetListaTipoMotivoRetiro" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CambiarEstadoTipoMotivoRetiro">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/CambiarEstadoTipoMotivoRetiro" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EditarTipoMotivoRetiro">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/EditarTipoMotivoRetiro" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTipoMotivoRetiroById">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/GetTipoMotivoRetiroById" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetListDetalleDeduccionesByIdDeduccion">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/GetListDetalleDeduccionesByIdDeduccion" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDetalleDeduccionById">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/GetDetalleDeduccionById" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetEditDeduccion">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/GetEditDeduccion" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CambiarEstadoDetalleDeducciones">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/CambiarEstadoDetalleDeducciones" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetNacionalidades">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/GetNacionalidades" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CrearNacionalidad">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/CrearNacionalidad" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetEditNacionalidadById">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/GetEditNacionalidadById" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EditNacionalidad">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/EditNacionalidad" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CambiarEstadoNacionalidadById">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/CambiarEstadoNacionalidadById" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetNacionalidad">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/GetNacionalidad" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DoWork">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/DoWork" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CrearEstadoCivil">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/CrearEstadoCivil" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetListaEstadoCivil">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/GetListaEstadoCivil" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CambiarEstadoEstadoCivilByIdEstadoCivil">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/CambiarEstadoEstadoCivilByIdEstadoCivil" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EditarEstadoCivil">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/EditarEstadoCivil" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetEstadoCivilById">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/GetEstadoCivilById" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CrearTipoGenero">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/CrearTipoGenero" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetListaTipoGenero">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/GetListaTipoGenero" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CambiarEstadoTipoGeneroByIdTipoGenero">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/CambiarEstadoTipoGeneroByIdTipoGenero" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EditarTipoGenero">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/EditarTipoGenero" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTipoGeneroById">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/GetTipoGeneroById" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CrearTurno">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/CrearTurno" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetListaTurno">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/GetListaTurno" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CambiarEstadoTurnoById">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/CambiarEstadoTurnoById" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EditarTurno">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/EditarTurno" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTurnoById">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/GetTurnoById" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CrearTipoParentesco">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/CrearTipoParentesco" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetListaTipoParentesco">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/GetListaTipoParentesco" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CambiarEstadoTipoParentescoById">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/CambiarEstadoTipoParentescoById" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EditarTipoParentesco">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/EditarTipoParentesco" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTipoParentescoById">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/GetTipoParentescoById" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CrearTipoPersona">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/CrearTipoPersona" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetListaTipoPersona">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/GetListaTipoPersona" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CambiarEstadoTipoPersonaById">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/CambiarEstadoTipoPersonaById" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EditarTipoPersona">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/EditarTipoPersona" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTipoPersonaById">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/GetTipoPersonaById" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CrearTipoPlanilla">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/CrearTipoPlanilla" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetListaTipoPlanilla">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/GetListaTipoPlanilla" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CambiarEstadoTipoPlanillaById">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/CambiarEstadoTipoPlanillaById" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EditarTipoPlanilla">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/EditarTipoPlanilla" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTipoPlanillaById">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/GetTipoPlanillaById" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CrearTipoContrato">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/CrearTipoContrato" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetListaTipoContrato">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/GetListaTipoContrato" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CambiarEstadoTipoContratoById">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/CambiarEstadoTipoContratoById" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EditarTipoContrato">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/EditarTipoContrato" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTipoContratoById">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/GetTipoContratoById" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CrearTipoAccionPersonal">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/CrearTipoAccionPersonal" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetListaAccionPersonal">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/GetListaAccionPersonal" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CambiarEstadoTipoAccionPersonalById">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/CambiarEstadoTipoAccionPersonalById" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EditarTipoAccionPersonal">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/EditarTipoAccionPersonal" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTipoAccionPersonalById">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/GetTipoAccionPersonalById" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CrearProfesion">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/CrearProfesion" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetListaProfesion">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/GetListaProfesion" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CambiarEstadoProfesionById">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/CambiarEstadoProfesionById" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EditarProfesion">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/EditarProfesion" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTipoProfesionById">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/GetTipoProfesionById" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CrearNivelEducativo">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/CrearNivelEducativo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetListaNivelEducativo">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/GetListaNivelEducativo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CambiarEstadoNivelEducativoById">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/CambiarEstadoNivelEducativoById" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EditarNivelEducativo">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/EditarNivelEducativo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetNivelEducativoById">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/GetNivelEducativoById" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CrearIdioma">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/CrearIdioma" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetListaIdioma">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/GetListaIdioma" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CambiarEstadoIdiomaById">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/CambiarEstadoIdiomaById" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EditarIdioma">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/EditarIdioma" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetIdiomaById">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/GetIdiomaById" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CrearDocumento">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/CrearDocumento" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetListaDocumento">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/GetListaDocumento" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CambiarEstadoDocumentoById">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/CambiarEstadoDocumentoById" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EditarDocumento">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/EditarDocumento" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDocumentoById">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/GetDocumentoById" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CrearBiometrico">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/CrearBiometrico" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetListaBiometricos">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/GetListaBiometricos" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CambiarEstadoBiometricoById">
+      <soap:operation soapAction="http://tempuri.org/ISrvMantenimientos/CambiarEstadoBiometricoById" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="SrvMantenimientos">
+    <wsdl:port name="BasicHttpBinding_ISrvMantenimientos" binding="tns:BasicHttpBinding_ISrvMantenimientos">
+      <soap:address location="http://localhost:60117/Services/SrvMantenimientos.svc" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

@@ -1,0 +1,149 @@
+﻿@model BaseTemplate.Models.Planilla.CrearIngresoDeduccionManualViewModel
+
+@{
+    ViewBag.Title = "AgregarIngresoDeduccionManualPlanilla";
+}
+
+
+
+
+
+
+<div class="col-lg-12" id="">
+    <div class="jarviswidget jarviswidget-color-darken">
+        <header role="heading">
+            @if (Model.EsIngreso)
+            {
+                <h2><span class="fa fa-clock-o"></span> Registrar Ingreso: </h2>
+            }
+            else
+            {
+                <h2><span class="fa fa-clock-o"></span> Registrar Deduccion: </h2>
+            }
+
+            <div class="widget-toolbar" role="menu">
+                <a class="btn btn-primary" href="/Planilla/IndexPlanilla">Regresar a Lista</a>
+            </div>
+        </header>
+        <div role="content" class="widget-body">
+
+            <form class="smart-form" id="FormCrear">
+                <fieldset>
+
+                    <div class="row">
+                        <section class="col col-4">
+                            <section style="margin:0px;">
+                                <div class="well alert-success text-center" style="margin-bottom:4px; padding:10px;">
+                                    <strong class="text-primary">No. Planilla</strong>
+                                    <h1><strong class="text-primary" id="LabelNumConfirmacion">@Model.CorrelativoPlanilla</strong></h1>
+                                </div>
+                            </section>
+
+                           
+                        </section>
+                        <section class="col col-8">
+                            <table class="table">
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Cantidad Empleados:</strong></td>
+                                        <td id="TotalPrecio">@Model.CantidadEmpleados</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Descripcion:</strong></td>
+                                        <td>@Model.Descripcion</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Fecha:</strong></td>
+                                        <td>@Model.FechaInicial.ToString("dddd dd/MMMM/yyyy")   -   @Model.FechaFinal.ToString("dddd dd/MMMM/yyyy")</td>
+                                    </tr>
+
+                                </tbody>
+                            </table>
+                        </section>
+
+
+
+                    </div>
+                    <hr /><br />
+                    <div class="row">
+                       
+                 
+                            <section class="col col-6">
+                                <div class="form-group">
+                                    <label class="control-label" for="IdIngresoDeduccion">Tipo</label>
+                                    <label class="input">
+                                        @Html.DropDownListFor(model => model.IdIngresoDeduccion, new SelectList(ViewBag.ListaIngresosManual, "Value", "Text"), null, new { @class = "form-control", @style = "width:100%;" })
+                                        @Html.ValidationMessageFor(model => model.IdIngresoDeduccion, "", new { @class = "text-danger" })
+                                    </label>
+                                </div>
+                            </section>
+
+
+                            <section class="col col-2">
+                                <div class="form-group">
+                                    <label class="control-label" for=""></label>
+                                    <button onclick="RevisarIngresoDeduccion()" type="button" class="btn btn-primary btn-sm btn-block">Ver</button>
+                                </div>
+                            </section>
+         
+
+
+
+                    </div>
+
+
+                </fieldset>
+
+            </form>
+
+            <div id="InfoIngresoDeduccion">
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+@section Scripts {
+
+    <script>
+        $("select").select2();
+
+
+        function RevisarIngresoDeduccion() {
+            let idPlanilla ='@Model.Pk_IdPlanilla';
+            let IdIngresoDeduccion = $('#IdIngresoDeduccion').val();
+
+
+            $("#InfoIngresoDeduccion").html('<center class="text-muted"><br/> <br/><div style="color: #a0cadb" class="la-ball-grid-pulse la-3x"> <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div><br /> <br />Cargando <br /><br /></center>');
+
+            $.ajax({
+                url: "/Planilla/VerListaDetallePlanillaParaAgregarIngresoDeduccionManual",
+                method: "get",
+                global: false,
+                data: { idPlanilla: idPlanilla, esIngreso:  str2bool('@Model.EsIngreso'), idIngresoDeduccion: IdIngresoDeduccion },
+                success: function (resp) {
+                    $("#InfoIngresoDeduccion").html(resp);
+                },
+                error: function (er) {
+                    alert(er);
+                }
+            });
+
+        }
+
+
+    </script>
+
+
+}
+
+

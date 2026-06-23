@@ -1,0 +1,295 @@
+﻿@model BaseTemplate.Models.Contabilidad.CrearPartidaViewModel
+
+
+
+<style>
+
+    .bot-border {
+        border-bottom: 1px #f8f8f8 solid;
+        margin: 5px 0 5px 0
+    }
+</style>
+
+
+<div class="panel panel-default">
+
+    <div class="panel-body">
+
+        <div class="box box-info">
+
+            <div class="box-body">
+
+                <div class="row" id="ContentPartidaImprimir">
+               
+
+                    <div class="col-sm-8">
+                        <dl class="dl-horizontal">
+
+
+                            <dt style="text-align: left!important;">
+                                @Html.DisplayNameFor(model => model.fdFechaPartida):
+                            </dt>
+
+                            <dd>
+                                @Html.DisplayFor(model => model.fdFechaPartida)
+                            </dd>
+
+
+                            <dt style="text-align: left!important;">
+                                @Html.DisplayNameFor(model => model.fcReferencia):
+                            </dt>
+
+                            <dd>
+                                @Html.DisplayFor(model => model.fcReferencia)
+                            </dd>
+
+
+
+                            <dt style="text-align: left!important;">
+                                @Html.DisplayNameFor(model => model.fcSinopsis):
+                            </dt>
+
+                            <dd>
+                                @Html.DisplayFor(model => model.fcSinopsis)
+                            </dd>
+
+                            <dt style="text-align: left!important;">
+                                @Html.DisplayNameFor(model => model.fnValorPartida):
+                            </dt>
+
+                            <dd>
+                                @Html.DisplayFor(model => model.fnValorPartida)
+                            </dd>
+
+
+                        </dl>
+
+
+                    </div>
+
+                    @*<div class="col-sm-4">
+
+
+                        <div class="form-group text-lg text-bold">
+                            @Html.LabelFor(model => model.fnValorPartida, htmlAttributes: new { @class = "control-label" })
+                            <div class="input-group mar-btm" style="width:100%;">
+                                @Model.SimboloMoneda  @Model.fnValorPartida.ToString("n")
+                            </div>
+                            @Html.ValidationMessageFor(model => model.fnValorPartida, "", new { @class = "text-danger" })
+                        </div>
+
+                    </div>*@
+
+                <div class="col-sm-12">
+
+
+
+                    <table class="table table-responsive table-bordered table-hover" style="width:100%;" id="ViewTablaDetallePartidas">
+                        <thead>
+                            <tr>
+                                <th style="width:10px;">#</th>
+                                <th>Cuenta Contable</th>
+                                <th style="width:40%;">Descripcion</th>
+                                @*<th>Doc</th>*@
+                                <th>Ref</th>
+                                <th>Aux</th>
+
+                                <th style="width:10px;">Prog.</th>
+                                <th style="width:10px;">Fondo</th>
+                                <th style="width:10px;">C.C.</th>
+                                <th style="width:50px;">DEBE</th>
+                                <th style="width:15px;">HABER</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+
+                            @foreach (var item in Model.ListaDetalle)
+                            {
+                                if (item.RevisionRequerida)
+                                {
+                                    <tr class="danger">
+                                        <td>@item.fiIDFila</td>
+                                        @if (string.IsNullOrEmpty(item.fcCuentaContable.Trim()))
+                                        {
+                                            <td class="warning">@item.fcCuentaContable</td>
+                                        }
+                                        else
+                                        {
+                                            <td>@item.fcCuentaContable</td>
+                                        }
+
+                                        <td>@item.DescripcionCuenta</td>
+                                        @*<td>@item.fcDocumento </td>*@
+                                        <td>@item.fcReferenciaDetalle </td>
+                                        <td>@item.fcAuxiliarCodigo </td>
+                                        <td>@item.fcPrograma </td>
+                                        <td>@item.fcFondo</td>
+                                        <td>@item.fcCentrodeCosto</td>
+                                        <td class="text-right">@item.fnDebito.ToString("n")</td>
+                                        <td class="text-right">@item.fnCredito.ToString("n")</td>
+                                    </tr>
+                                }
+                                else
+                                {
+                                    <tr>
+                                        <td>@item.fiIDFila</td>
+                                        <td>@item.fcCuentaContable</td>
+                                        <td>@item.DescripcionCuenta</td>
+                                        @*<td>@item.fcDocumento </td>*@
+                                        <td>@item.fcReferenciaDetalle </td>
+                                        <td>@item.fcAuxiliarCodigo </td>
+                                        <td>@item.fcPrograma </td>
+                                        <td>@item.fcFondo</td>
+                                        <td>@item.fcCentrodeCosto</td>
+                                        <td class="text-right">@item.fnDebito.ToString("n")</td>
+                                        <td class="text-right">@item.fnCredito.ToString("n")</td>
+                                    </tr>
+                                }
+
+                            }
+
+
+                        </tbody>
+
+                        <tfooter>
+                            <tr class="" id="TotalRow">
+
+                                <td colspan="8" class="text-right">TOTALES</td>
+                                <td class="text-right">@Model.SimboloMoneda @Model.ListaDetalle.Sum(z => z.fnDebito).ToString("n")</td>
+                                <td class="text-right">@Model.SimboloMoneda @Model.ListaDetalle.Sum(z => z.fnCredito).ToString("n")</td>
+                            </tr>
+
+                        </tfooter>
+                    </table>
+                    <div class="widget-footer" style="border-top:1px solid #ddd; margin:0px; background-color:white; ">
+                    
+                        <button id="botonConfirmar" type="button" onclick="AutorizarPlanilla()" class="btn btn-success btn-lg"> Confirmar Planilla y enviar a contabilidad</button>
+                    </div>
+
+
+
+
+                </div>
+
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script>
+
+    function AutorizarPlanilla(Id, boton) {
+        swal({
+            type: "warning",
+            title: '<span class="text-danger">Esta seguro de autorizar la Planilla para su envio a contabilidad?</span>',
+            //text: 'Autorizado por:',
+            //input: 'text',
+            //inputAttributes: {
+            //    autocapitalize: 'off'
+            //},
+            showCancelButton: true,
+            confirmButtonText: 'Autorizar',
+            confirmButtonColor: '#d33',
+            cancelButtonText: 'No',
+            allowOutsideClick: () => !swal.isLoading()
+        }).then((result) => {
+            ConfirmarPlanilla();
+        })
+    }
+
+
+
+
+    function ConfirmarPlanilla() {
+        $("#botonConfirmar").hide();
+        var tableContabilidad = $.fn.dataTable.Api("#ViewTablaDetallePartidas");
+
+        if (!tableContabilidad.data().count() ) {
+            ShowboxError('La tabla esta vacia', 'Crear Planilla');
+                return false;
+        }
+
+        //var ListaDetalle = [];
+
+        //table.rows().every(function (rowIdx, tableLoop, rowLoop) {
+        //   ListaDetalle.push(this.data());
+        //});
+
+       var modelDb = @Html.Raw(Json.Encode(Model));
+        modelDb.fdFechaPartida = moment(modelDb.fdFechaPartida).format();
+        console.log(modelDb);
+
+        var url = '/Contabilidad/ConfirmarPlanillaYEnviarAContabilidad';
+
+        $.ajax({
+            url: url,
+            type: 'POST',
+            data: { model: modelDb},
+            success: function (data) {
+
+                if (data.Success) {
+                    ShowboxSuccess(data.Message, data.Title);
+                    CerrarModal();
+
+                    $.ajax({
+                        url: "/Planilla/AutorizarPlanilla",
+                        type: "post",
+                        data: { id: '@Model.IdPlanilla', autorizadoPor: "" },
+                        success: function (response) {
+
+                            if (response.Success) {
+                                new $.fn.dataTable.Api("#TablaPrincipalQuincenal").ajax.reload();
+                               
+                            } else {
+                                ShowboxError(response.Message, response.Title);
+                            }
+                        },
+                        error: function (response) {
+                            $("#botonConfirmar").show();
+                            ShowboxError(response.Message, response.Title);
+                        },
+                    });
+                } else {
+                    ShowboxError(data.Message, data.Title);
+                    $("#botonConfirmar").show();
+                }
+
+
+            },
+            error: function (data) {
+                AlertaError();
+            },
+        });
+
+
+    }
+
+
+
+
+     $('#ViewTablaDetallePartidas').DataTable({
+        dom: 'Bfrtip',
+       // autoWidth: true,
+        responsive: true,
+        paging: false,
+         ordering: false,
+         buttons: [
+                {
+                    extend: 'excelHtml5',
+                    text: 'Export EXCEL',
+                    messageTop: "PARTIDA: "+'@Model.fcPartida',
+                 filename: "PARTIDA-"+'@Model.fcPartida',
+                    exportOptions: {
+                        //columns: [4, 5, 6, 8, 9, 10, 11, 12, 14, 15, 16]
+                         columns: ':visible'
+                    }
+                },
+
+            ],
+    });
+
+</script>

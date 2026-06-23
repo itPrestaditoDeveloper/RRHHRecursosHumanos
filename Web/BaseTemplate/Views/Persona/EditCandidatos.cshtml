@@ -1,0 +1,798 @@
+﻿
+@model BaseTemplate.Models.Persona.EditCandidatoViewModel
+
+
+<div class="row">
+    <div class="col-lg-12">
+
+        <div class="jarviswidget jarviswidget-color-darken">
+            <header role="heading">
+                <h2>
+                    <span class="fa fa-edit"></span> Editar
+                </h2>
+                <div class="widget-toolbar" role="menu">
+                    <a href="/Persona/IndexCandidatos" class="btn btn-primary"> Lista Candidatos</a>
+                    <a href="/Persona/Index" class="btn btn-primary"> Lista Empleados</a>
+                </div>
+            </header>
+            <div>
+                <div class="widget-body no-padding">
+                    <div class="col-lg-12" style="margin-top:-30px; padding:0px;">
+                        <form class="smart-form" id="frmPersonas" method="post" enctype="multipart/form-data">
+                            @Html.AntiForgeryToken()
+                            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                            <fieldset style="margin-top:10px;">
+                                <div class="alert alert-info fade in">
+                                    <i class="fa-fw fa fa-info"></i>
+                                    <strong>Información Personal</strong>
+                                </div><br />
+                                <div class="col-lg-3">
+                                    <section class="col col-lg-12 text-center">
+                                        <label>Agregar Fotografía</label>
+                                        <br />
+                                        <br />
+                                        <img id="preViewImg" src="@Model.UrlImagen" class="img-responsive img-thumbnail" style="width: auto; height:213px;" />
+                                        <br />
+                                        <br />
+                                        <label for="Fotografia" class="input input-file">
+                                            <div class="button">
+                                                <input type="file" accept="image/*" name="Fotografia" id="Fotografia" onchange="this.parentNode.nextSibling.value = this.value">Buscar Imagen
+                                            </div><input type="text" placeholder="Incluir Imagen" readonly="">
+                                        </label>
+                                    </section>
+                                </div>
+
+                                <div class="col-lg-9">
+                                    <div class="row">
+                                        <section class="col col-4">
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.Nombre, htmlAttributes: new { @class = "control-label" })
+                                                <label class="input">
+                                                    @Html.EditorFor(model => model.Nombre, new { htmlAttributes = new { @class = "form-control" } })
+                                                    @Html.HiddenFor(model => model.IdPersona)
+                                                    @Html.ValidationMessageFor(model => model.Nombre, "", new { @class = "text-danger" })
+                                                </label>
+                                            </div>
+                                        </section>
+                                        <section class="col col-4">
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.Apellido, htmlAttributes: new { @class = "control-label" })
+                                                <label class="input">
+                                                    @Html.EditorFor(model => model.Apellido, new { htmlAttributes = new { @class = "form-control" } })
+                                                    @Html.ValidationMessageFor(model => model.Apellido, "", new { @class = "text-danger" })
+                                                </label>
+                                            </div>
+                                        </section>
+                                        <section class="col col-4">
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.FechaNacimiento, htmlAttributes: new { @class = "control-label" })
+                                                <label class="input">
+                                                    @Html.EditorFor(model => model.FechaNacimiento, new { htmlAttributes = new { @class = "form-control", @Value = Model.FechaNacimiento.ToString("dd/MMMM/yyyy"), @readonly = "readonly" } })
+                                                    @Html.ValidationMessageFor(model => model.FechaNacimiento, "", new { @class = "text-danger" })
+                                                </label>
+                                            </div>
+                                        </section>
+                                        <section class="col col-4">
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.IdNacionalidad, htmlAttributes: new { @class = "control-label" })
+                                                <label class="input">
+                                                    @Html.DropDownListFor(model => model.IdNacionalidad, new SelectList(ViewBag.SelectNacionalidades, "Value", "Text"), "", new { @class = "form-control select2", @style = "width:100%;" })
+                                                    @*  @Html.EditorFor(model => model.IdTipoPersona, new { htmlAttributes = new { @class = "form-control" } })*@
+                                                    @Html.ValidationMessageFor(model => model.IdNacionalidad, "", new { @class = "text-danger" })
+                                                </label>
+                                            </div>
+                                        </section>
+                                        <section class="col col-4">
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.NumeroIdentidad, htmlAttributes: new { @class = "control-label" })
+                                                <label class="input">
+                                                    @Html.EditorFor(model => model.NumeroIdentidad, new { htmlAttributes = new { @class = "form-control" } })
+                                                    @Html.ValidationMessageFor(model => model.NumeroIdentidad, "", new { @class = "text-danger" })
+                                                </label>
+                                            </div>
+                                        </section>
+                                        <section class="col col-4">
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.IdGenero, htmlAttributes: new { @class = "control-label" })
+                                                <label class="input">
+                                                    @Html.DropDownListFor(model => model.IdGenero, new SelectList(ViewBag.SelectGeneros, "Value", "Text"), "", new { @class = "form-control", @style = "width:100%;" })
+                                                    @*@Html.EditorFor(model => model.IdCiudad, new { htmlAttributes = new { @class = "form-control" } })*@
+                                                    @Html.ValidationMessageFor(model => model.IdGenero, "", new { @class = "text-danger" })
+                                                </label>
+                                            </div>
+                                        </section>
+                                        <section class="col col-4">
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.IdEstadoCivil, htmlAttributes: new { @class = "control-label" })
+                                                <label class="input">
+                                                    @Html.DropDownListFor(model => model.IdEstadoCivil, new SelectList(ViewBag.SelectEstadoCivil, "Value", "Text"), "", new { @class = "form-control", @style = "width:100%;" })
+                                                    @*@Html.EditorFor(model => model.IdEstadoCivil, new { htmlAttributes = new { @class = "form-control" } })*@
+                                                    @Html.ValidationMessageFor(model => model.IdEstadoCivil, "", new { @class = "text-danger" })
+                                                </label>
+                                            </div>
+                                        </section>
+                                        <section class="col col-4">
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.TelefonoMovil, htmlAttributes: new { @class = "control-label" })
+                                                <label class="input">
+                                                    @Html.EditorFor(model => model.TelefonoMovil, new { htmlAttributes = new { @class = "form-control" } })
+                                                    @Html.ValidationMessageFor(model => model.TelefonoMovil, "", new { @class = "text-danger" })
+                                                </label>
+                                            </div>
+                                        </section>
+                                        <section class="col col-4">
+                                            <div class="form-group" style="">
+                                                @Html.LabelFor(model => model.TelefonoFijo, htmlAttributes: new { @class = "control-label" })
+                                                <label class="input">
+                                                    @Html.EditorFor(model => model.TelefonoFijo, new { htmlAttributes = new { @class = "form-control" } })
+                                                    @Html.ValidationMessageFor(model => model.TelefonoFijo, "", new { @class = "text-danger" })
+                                                </label>
+                                            </div>
+                                        </section>
+                                    </div>
+                                    <div class="row">
+                                        <section class="col col-8">
+
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.Direccion, htmlAttributes: new { @class = "control-label col-md-2" })
+                                                <label class="textarea">
+                                                    @Html.TextAreaFor(model => model.Direccion, new { @class = "form-control", @rows = "5" })
+                                                    @Html.ValidationMessageFor(model => model.Direccion, "", new { @class = "text-danger" })
+                                                </label>
+                                            </div>
+
+
+                                        </section>
+                                        <section class="col col-4">
+                                            <br />
+                                            <label class="checkbox">
+                                                @Html.CheckBoxFor(model => model.PoseeVehiculo)
+                                                <i></i>@Html.DisplayNameFor(model => model.PoseeVehiculo)
+                                            </label>
+                                        </section>
+                                    </div>
+                                </div>
+
+                            </fieldset>
+                        </form>
+                    </div>
+
+                    <div class="col-lg-12">
+                        <fieldset>
+                            <div class="alert alert-info fade in">
+                                <i class="fa-fw fa fa-info"></i>
+                                <strong>Información Adicional</strong>
+                            </div><br />
+                            <ul id="myTab1" class="nav nav-tabs bordered">
+                                <li class="active">
+                                    <a href="#nivelEducativo" data-toggle="tab" aria-expanded="true">Nivel Educativo </a>
+                                </li>
+                                <li class="">
+                                    <a href="#idiomas" data-toggle="tab" aria-expanded="true"> Idiomas</a>
+                                </li>
+                                <li class="">
+                                    <a href="#familiares" data-toggle="tab" aria-expanded="true"> Familiares</a>
+                                </li>
+                                <li class="">
+                                    <a href="#antecedentesLaborales" data-toggle="tab" aria-expanded="true"> Antecedentes Lab.</a>
+                                </li>
+                                <li class="">
+                                    <a href="#parientes" data-toggle="tab" aria-expanded="true"> Parientes Lab.</a>
+                                </li>
+                                <li class="">
+                                    <a href="#referencias" data-toggle="tab" aria-expanded="true"> Referencias Lab.</a>
+                                </li>
+                                <li class="">
+                                    <a href="#enfermedades" data-toggle="tab" aria-expanded="true"> Antecedentes Medicos</a>
+                                </li>
+                                <li class="">
+                                    <a href="#contactoEmergencia" data-toggle="tab" aria-expanded="true"> Contacto de Emergencia</a>
+                                </li>
+                            </ul>
+                            <div id="myTabContent1" class="tab-content">
+                                <div class="tab-pane fade active in" id="nivelEducativo">
+                                    @{
+                                        Html.RenderPartial("_NivelEducativo");
+                                    }
+                                </div>
+                                <div class="tab-pane fade" id="idiomas">
+                                    @{
+                                        Html.RenderPartial("_Idiomas");
+                                    }
+                                </div>
+                                <div class="tab-pane fade" id="familiares">
+                                    @{
+                                        Html.RenderPartial("_Familiares");
+                                    }
+                                </div>
+                                <div class="tab-pane fade" id="antecedentesLaborales">
+                                    @{
+                                        Html.RenderPartial("_AntecedentesLaborales");
+                                    }
+                                </div>
+                                <div class="tab-pane fade" id="parientes">
+                                    @{
+                                        Html.RenderPartial("_Parientes");
+                                    }
+                                </div>
+                                <div class="tab-pane fade" id="referencias">
+                                    @{
+                                        Html.RenderPartial("_Referencias");
+                                    }
+                                </div>
+                                <div class="tab-pane fade" id="enfermedades">
+                                    @{
+                                        Html.RenderPartial("_Enfermedades", Model.Enfermedades);
+                                    }
+                                </div>
+                                <div class="tab-pane fade" id="contactoEmergencia">
+                                    <form id="frmContactoEmergencias" class="smart-form">
+                                        <fieldset>
+
+                                            <section class="col col-lg-4">
+                                                <div class="form-group">
+                                                    @Html.Label("Contacto", htmlAttributes: new { @class = "control-label" })
+                                                    <label class="input">
+                                                        @Html.EditorFor(model => model.ContactoEmergencia, new { @class = "form-control" })
+                                                    </label>
+                                                </div>
+                                            </section>
+
+                                            <section class="col col-lg-4">
+                                                <div class="form-group">
+                                                    @Html.Label("Parentezco", htmlAttributes: new { @class = "control-label" })
+                                                    <label class="input">
+                                                        @Html.EditorFor(model => model.ParentezcoEmergencia, new { htmlAttributes = new { @class = "form-control" } })
+                                                    </label>
+                                                </div>
+                                            </section>
+
+                                            <section class="col col-lg-4 ">
+                                                <div class="form-group">
+                                                    @Html.Label("Telefono", htmlAttributes: new { @class = "control-label" })
+                                                    <label class="input">
+                                                        @Html.EditorFor(model => model.TelefonoEmergencia, new { htmlAttributes = new { @class = "form-control" } })
+                                                    </label>
+                                                </div>
+                                            </section>
+                                        </fieldset>
+                                    </form>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                    <div class="row" style="margin:20px;"></div>
+                    <div class="widget-footer">
+                        <a href="javascript:window.history.back();" class="btn btn-default btn-lg">
+                            <i class="fa fa-arrow-circle-o-left"></i>
+                            Volver
+                        </a>
+                        <button class="btn btn-primary btn-lg" type="button" id="EditarPersona">
+                            <i class="fa fa-save" id=""></i>
+                            Guardar Edicion
+                        </button>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+<div class="modal fade" id="Modal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" data-keyboard="false">
+    <div class="modal-dialog" role="document" id="BodyModal">
+
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script src="~/js/Persona/ValidacionesFormularioPersona.js"></script>
+    <script src="~/js/Persona/_NivelEducativo.js"></script>
+    <script src="~/js/Persona/_Idiomas.js"></script>
+    <script src="~/js/Persona/_Familiares.js"></script>
+    <script src="~/js/Persona/_AntecedentesLaborales.js"></script>
+    <script src="~/js/Persona/_ParientesLaborales.js"></script>
+    <script src="~/js/Persona/_Referencias.js"></script>
+
+    <script>
+        //Niveles Educativos
+            $("#tablaNivelEducativo").dataTable({
+                ajax: {
+                    url: "@Url.Action("GetListaNivelesEducativosPorPersona", "Persona")",
+                    data: { id: "@Model.IdPersona" },
+                    async: false,
+                    dataSrc: function (data) {
+                        return data;
+                    }
+                },
+                "sDom": "<'dt-toolbar'<'col-xs-12 col-sm-6 hidden-xs'f><'col-sm-6 col-xs-12 hidden-xs'<'toolbar'>>>" +
+                "t" +
+                "<'dt-toolbar-footer'<'col-sm-6 col-xs-12 hidden-xs'i><'col-xs-12 col-sm-6'p>>",
+                "autoWidth": true,
+                "scrollX": true,
+                "language": {
+                    "emptyTable": "No se encontraron resultados.",
+                    "search": '<div class="icon-addon addon-md"><label for="search" class="glyphicon glyphicon-search"></label>',
+                    "paginate": {
+                        first: "Primero",
+                        previous: "Anterior",
+                        next: "Siguiente",
+                        last: "Ultimo"
+                    },
+                    "lengthMenu": " _MENU_ ",
+                    "info": "Mostrando registros del _START_ al _END_ de _TOTAL_ registros totales.",
+                    "infoEmpty": "No hay registros para mostrar.",
+                },
+                columns: [
+                    {
+                        data: "NivelEducativo"
+                    },
+                    {
+                        data: "Profesion"
+                    },
+                    {
+                        data: "CentroEducativo"
+                    },
+                    {
+                        data: null,
+                        render: function (data) {
+                            return "<button class='btn btn-primary btn-link' name='btnEditar'><i class='fa fa-edit'></i> </button> |" +
+                              "<button class='btn btn-primary btn-link' name='btnEliminar'><i class='fa fa-trash'></i> </button>";
+                        }
+                    }
+                ]
+            });
+
+
+        //Familiares
+
+
+
+            $("#tablaParientesPorPersona").dataTable({
+                ajax: {
+                    url: "@Url.Action("GetListaFamiliaresPorPersona", "Persona")",
+                    data: { id: "@Model.IdPersona" },
+                    async: false,
+                    dataSrc: function (data) {
+                        return data;
+                    }
+                },
+                "sDom": "<'dt-toolbar'<'col-xs-12 col-sm-6 hidden-xs'f><'col-sm-6 col-xs-12 hidden-xs'<'toolbar'>>>" +
+                "t" +
+                "<'dt-toolbar-footer'<'col-sm-6 col-xs-12 hidden-xs'i><'col-xs-12 col-sm-6'p>>",
+                "autoWidth": true,
+                "scrollX": true,
+                "language": {
+                    "emptyTable": "No se encontraron resultados.",
+                    "search": '<div class="icon-addon addon-md"><label for="search" class="glyphicon glyphicon-search"></label>',
+                    "paginate": {
+                        first: "Primero",
+                        previous: "Anterior",
+                        next: "Siguiente",
+                        last: "Ultimo"
+                    },
+                    "lengthMenu": " _MENU_ ",
+                    "info": "Mostrando registros del _START_ al _END_ de _TOTAL_ registros totales.",
+                    "infoEmpty": "No hay registros para mostrar.",
+                },
+                columns: [
+                    {
+                        data: "Nombre"
+                    },
+                    {
+                        data: "Apellido"
+                    },
+                    {
+                        data: "Direccion"
+                    },
+                    {
+                        data: "Telefono"
+                    },
+                    {
+                        data: "Parentesco"
+                    },
+                    {
+                        data: null,
+                        render: function (data) {
+                            return "<button class='btn btn-primary btn-link' name='btnEditar'><i class='fa fa-edit'></i> </button> |" +
+                                "<button class='btn btn-primary btn-link' name='btnEliminar'><i class='fa fa-trash'></i> </button>";
+                        }
+                    }
+                ]
+            });
+
+        //Antecedentes Laborales
+
+            $("#tablaEmpleosPorPersona").dataTable({
+                ajax: {
+                    url: "@Url.Action("GetListaAntecedentesPorPersona", "Persona")",
+                    data: { id: "@Model.IdPersona" },
+                    async: false,
+                    dataSrc: function (data) {
+                        console.log(data);
+                        return data;
+                    }
+                },
+                "sDom": "<'dt-toolbar'<'col-xs-12 col-sm-6 hidden-xs'f><'col-sm-6 col-xs-12 hidden-xs'<'toolbar'>>>" +
+                "t" +
+                "<'dt-toolbar-footer'<'col-sm-6 col-xs-12 hidden-xs'i><'col-xs-12 col-sm-6'p>>",
+                "autoWidth": true,
+                "scrollX": true,
+                "language": {
+                    "emptyTable": "No se encontraron resultados.",
+                    "search": '<div class="icon-addon addon-md"><label for="search" class="glyphicon glyphicon-search"></label>',
+                    "paginate": {
+                        first: "Primero",
+                        previous: "Anterior",
+                        next: "Siguiente",
+                        last: "Ultimo"
+                    },
+                    "lengthMenu": " _MENU_ ",
+                    "info": "Mostrando registros del _START_ al _END_ de _TOTAL_ registros totales.",
+                    "infoEmpty": "No hay registros para mostrar.",
+                },
+                columns: [
+                    {
+                        data: null,
+                        render: function (data) {
+                            return "<button class='btn btn-primary btn-link' name='btnEditar'><i class='fa fa-edit'></i> </button><button class='btn btn-primary btn-link' name='btnEliminar'><i class='fa fa-trash'></i> </button>"
+                        }
+                    },
+                    {
+                        data: "Empresa"
+                    },
+                    {
+                        data: "Direccion"
+                    },
+                    {
+                        data: "Telefono"
+                    },
+                    {
+                        data: "TipoEmpresa"
+                    },
+                    {
+                        visible:false,
+                        data: "Puesto"
+                    },
+                    {
+                        data: "NombreJefe"
+                    },
+                    {
+                        data: null,
+                        render: function (data) {
+                            return moment(data.FechaIngreso).format("DD/MM/YYYY");
+                        }
+                    },
+                    {
+                        data: null,
+                        render: function (data) {
+                            return moment(data.FechaEgreso).format("DD/MM/YYYY");
+                        }
+                    },
+                    {
+                        data: "Motivo"
+                    },
+                    {
+                        data: "DescripcionDeActividades"
+                    }
+
+                ]
+            });
+
+        //Parientes Laborando
+
+            $("#tablaConocidosPorPersona").dataTable({
+                ajax: {
+                    url: "@Url.Action("GetListaParientesPorPersona", "Persona")",
+                    data: { id: "@Model.IdPersona" },
+                    async: false,
+                    dataSrc: function (data) {
+                        return data;
+                    }
+                },
+                "sDom": "<'dt-toolbar'<'col-xs-12 col-sm-6 hidden-xs'f><'col-sm-6 col-xs-12 hidden-xs'<'toolbar'>>>" +
+                                   "t" +
+                                   "<'dt-toolbar-footer'<'col-sm-6 col-xs-12 hidden-xs'i><'col-xs-12 col-sm-6'p>>",
+                "autoWidth": true,
+                "scrollX": true,
+                "language": {
+                    "emptyTable": "No se encontraron resultados.",
+                    "search": '<div class="icon-addon addon-md"><label for="search" class="glyphicon glyphicon-search"></label>',
+                    "paginate": {
+                        first: "Primero",
+                        previous: "Anterior",
+                        next: "Siguiente",
+                        last: "Ultimo"
+                    },
+                    "lengthMenu": " _MENU_ ",
+                    "info": "Mostrando registros del _START_ al _END_ de _TOTAL_ registros totales.",
+                    "infoEmpty": "No hay registros para mostrar.",
+                },
+                columns: [
+                    {
+                        data: "Nombre"
+                    },
+                    {
+                        data: "Parentesco"
+                    },
+                    {
+                        data: "IdParientesPorPersona",
+                        "visible": false,
+                    },
+                    {
+                        data: "IdPariente",
+                        "visible": false,
+                    },
+                    {
+                        data: "IdParentesco",
+                        "visible": false,
+                    },
+                    {
+                        data: null,
+                        render: function (data) {
+                            return "<button class='btn btn-primary btn-link' name='btnEditar'><i class='fa fa-edit'></i> </button> |<button class='btn btn-primary btn-link' name='btnEliminar'><i class='fa fa-trash'></i> </button>"
+                        }
+                    }
+                ]
+            });
+
+
+
+
+        //Referencia Laborales
+
+            $("#tablaReferenciaPorPersona").dataTable({
+                ajax: {
+                    url: "@Url.Action("GetListaReferenciasPorPersona", "Persona")",
+                    data: { id: "@Model.IdPersona" },
+                    async: false,
+                    dataSrc: function (data) {
+                        return data;
+                    }
+                },
+                "sDom": "<'dt-toolbar'<'col-xs-12 col-sm-6 hidden-xs'f><'col-sm-6 col-xs-12 hidden-xs'<'toolbar'>>>" +
+                                   "t" +
+                                   "<'dt-toolbar-footer'<'col-sm-6 col-xs-12 hidden-xs'i><'col-xs-12 col-sm-6'p>>",
+                "autoWidth": true,
+                "scrollX": true,
+                "language": {
+                    "emptyTable": "No se encontraron resultados.",
+                    "search": '<div class="icon-addon addon-md"><label for="search" class="glyphicon glyphicon-search"></label>',
+                    "paginate": {
+                        first: "Primero",
+                        previous: "Anterior",
+                        next: "Siguiente",
+                        last: "Ultimo"
+                    },
+                    "lengthMenu": " _MENU_ ",
+                    "info": "Mostrando registros del _START_ al _END_ de _TOTAL_ registros totales.",
+                    "infoEmpty": "No hay registros para mostrar.",
+                },
+                columns: [
+                       {
+                           data: "Nombre"
+                       },
+                       {
+                           data: "Apellido"
+                       },
+                       {
+                           data: "Telefono"
+                       },
+                       {
+                           data: "Direccion"
+                       },
+                       {
+                           data: null,
+                           render: function (data) {
+                               return "<button class='btn btn-primary btn-link' name='btnEditar'><i class='fa fa-edit'></i> </button> |<button class='btn btn-primary btn-link' name='btnEliminar'><i class='fa fa-trash'></i> </button>"
+                           }
+                       }
+                ]
+            });
+
+
+        //Idiomas
+
+            $("#tablaIdiomasPorPersona").dataTable({
+                  ajax: {
+                    url: "@Url.Action("GetListaIdiomasPorPersona", "Persona")",
+                    data: { id: "@Model.IdPersona" },
+                    async: false,
+                    dataSrc: function (data) {
+                        return data;
+                    }
+                },
+
+                "sDom": "<'dt-toolbar'<'col-xs-12 col-sm-6 hidden-xs'f><'col-sm-6 col-xs-12 hidden-xs'<'toolbar'>>>" +
+                "t" +
+                "<'dt-toolbar-footer'<'col-sm-6 col-xs-12 hidden-xs'i><'col-xs-12 col-sm-6'p>>",
+                "autoWidth": true,
+                "scrollX": true,
+                "language": {
+                    "emptyTable": "No se encontraron resultados.",
+                    "search": '<div class="icon-addon addon-md"><label for="search" class="glyphicon glyphicon-search"></label>',
+                    "paginate": {
+                        first: "Primero",
+                        previous: "Anterior",
+                        next: "Siguiente",
+                        last: "Ultimo"
+                    },
+                    "lengthMenu": " _MENU_ ",
+                    "info": "Mostrando registros del _START_ al _END_ de _TOTAL_ registros totales.",
+                    "infoEmpty": "No hay registros para mostrar.",
+                },
+                columns: [
+                    {
+                        data: "Nombre"
+                    },
+
+                    {
+                        data: "IdIdioma",
+                        "visible": false,
+                    },
+                    {
+                        data: null,
+                        render: function (data) {
+                            return "<button class='btn btn-primary btn-link' name='btnEliminar'><i class='fa fa-trash'></i> </button>"
+                        }
+                    }
+
+                ]
+            });
+
+
+
+        //Crear Personas
+
+        $("#EditarPersona").on("click", function () {
+            var $valid = $("#frmPersonas").valid();
+
+            if (!$valid) {return false;  }
+
+                tablaNiveles = new $.fn.dataTable.Api("#tablaNivelEducativo");
+                tablaFamiliares = new $.fn.dataTable.Api("#tablaParientesPorPersona");
+                tablaAntecedentes = new $.fn.dataTable.Api("#tablaEmpleosPorPersona");
+                tablaParientes = new $.fn.dataTable.Api("#tablaConocidosPorPersona");
+                tablaReferencias = new $.fn.dataTable.Api("#tablaReferenciaPorPersona");
+                tablaIdiomas = new $.fn.dataTable.Api("#tablaIdiomasPorPersona");
+
+                var formData = new FormData();
+                formData.append("IdPersona", $("#IdPersona").val());
+                formData.append("IdTipoPersona", $("#IdTipoPersona").val());
+                formData.append("Nombre", $("#Nombre").val());
+                formData.append("Apellido", $("#Apellido").val());
+                formData.append("NumeroIdentidad", $("#NumeroIdentidad").val());
+                formData.append("Direccion", $("#Direccion").val());
+                formData.append("TelefonoMovil", $("#TelefonoMovil").val());
+                formData.append("TelefonoFijo", $("#TelefonoFijo").val());
+                formData.append("FechaNacimiento", $("#FechaNacimiento").val());
+                formData.append("Fotografia", document.getElementById("Fotografia").files[0]);
+                formData.append("PoseeVehiculo", $("#PoseeVehiculo").prop("checked"));
+                formData.append("IdGenero", $("#IdGenero").val());
+                formData.append("IdEstadoCivil", $("#IdEstadoCivil").val());
+                formData.append("IdNacionalidad", $("#IdNacionalidad").val());
+                formData.append("EstadoContrato", str2bool('@Model.EstadoContrato'));
+                
+                formData.append("Enfermedades[TipoSangre]", $("#TipoSangre").val() == null ? "" : $("#TipoSangre").val());
+                formData.append("Enfermedades[PadeceAlergia]", $("#PadeceAlergia").prop("checked"));
+                formData.append("Enfermedades[Alergia]", $("#Alergia").val());
+                formData.append("Enfermedades[PadeceEnfermedad]", $("#PadeceEnfermedad").prop("checked"));
+                formData.append("Enfermedades[Enfermedad]", $("#Enfermedad").val());
+                formData.append("ContactoEmergencia", $("#ContactoEmergencia").val());
+                formData.append("ParentezcoEmergencia", $("#ParentezcoEmergencia").val());
+                formData.append("TelefonoEmergencia", $("#TelefonoEmergencia").val());
+
+                
+                tablaNiveles.rows().every(function (idx, dt) {
+                    formData.append("NivelesEducativosPorPersona[" + idx + "][IdNivelEducativoPorPersona]", this.data().IdNivelEducativoPorPersona);
+                    formData.append("NivelesEducativosPorPersona[" + idx + "][IdNivelEducativo]", this.data().IdNivelEducativo);
+                    formData.append("NivelesEducativosPorPersona[" + idx + "][IdProfesion]", this.data().IdProfesion);
+                    formData.append("NivelesEducativosPorPersona[" + idx + "][NivelEducativo]", this.data().NivelEducativo);
+                    formData.append("NivelesEducativosPorPersona[" + idx + "][Profesion]", this.data().Profesion);
+                    formData.append("NivelesEducativosPorPersona[" + idx + "][IdCentroEducativo]", this.data().IdCentroEducativo);
+                    formData.append("NivelesEducativosPorPersona[" + idx + "][CentroEducativo]", this.data().CentroEducativo);
+                });
+                tablaFamiliares.rows().every(function (idx, dt) {
+                    formData.append("FamiliaresPorPersona[" + idx + "][IdFamiliaresPorPersona]", this.data().IdFamiliaresPorPersona);
+                    formData.append("FamiliaresPorPersona[" + idx + "][Nombre]", this.data().Nombre);
+                    formData.append("FamiliaresPorPersona[" + idx + "][Apellido]", this.data().Apellido);
+                    formData.append("FamiliaresPorPersona[" + idx + "][Telefono]", this.data().Telefono);
+                    formData.append("FamiliaresPorPersona[" + idx + "][Direccion]", this.data().Direccion == null || this.data().Direccion == "" ? " ": this.data().Direccion);
+                    formData.append("FamiliaresPorPersona[" + idx + "][IdParentesco]", this.data().IdParentesco);
+                    formData.append("FamiliaresPorPersona[" + idx + "][Parentesco]", this.data().Parentesco);
+                });
+                tablaAntecedentes.rows().every(function (idx, dt) {
+                    formData.append("AntecedentesPorPersona[" + idx + "][IdAntecedentesPorPersona]", this.data().IdAntecedentesPorPersona);
+                    formData.append("AntecedentesPorPersona[" + idx + "][Empresa]", this.data().Empresa);
+                    formData.append("AntecedentesPorPersona[" + idx + "][Telefono]", this.data().Telefono);
+                    formData.append("AntecedentesPorPersona[" + idx + "][IdTipoEmpresa]", this.data().IdTipoEmpresa);
+                    formData.append("AntecedentesPorPersona[" + idx + "][TipoEmpresa]", this.data().TipoEmpresa);
+                    formData.append("AntecedentesPorPersona[" + idx + "][Direccion]", this.data().Direccion);
+                    formData.append("AntecedentesPorPersona[" + idx + "][IdMotivo]", this.data().IdMotivo);
+                    formData.append("AntecedentesPorPersona[" + idx + "][Motivo]", this.data().Motivo);
+                    formData.append("AntecedentesPorPersona[" + idx + "][IdPuesto]", this.data().IdPuesto);
+                    formData.append("AntecedentesPorPersona[" + idx + "][Puesto]", this.data().Puesto);
+                    formData.append("AntecedentesPorPersona[" + idx + "][NombreJefe]", this.data().NombreJefe);
+                    formData.append("AntecedentesPorPersona[" + idx + "][FechaIngreso]", moment(this.data().FechaIngreso).format());
+                    formData.append("AntecedentesPorPersona[" + idx + "][FechaEgreso]", moment(this.data().FechaEgreso).format());
+                    formData.append("AntecedentesPorPersona[" + idx + "][DescripcionDeActividades]", this.data().DescripcionDeActividades);
+                });
+                tablaParientes.rows().every(function (idx, dt) {
+                    formData.append("ParientesPorPersona[" + idx + "][IdParientesPorPersona]", this.data().IdParientesPorPersona);
+                    formData.append("ParientesPorPersona[" + idx + "][IdPariente]", this.data().IdPariente);
+                    formData.append("ParientesPorPersona[" + idx + "][Nombre]", this.data().Nombre);
+                    formData.append("ParientesPorPersona[" + idx + "][IdParentesco]", this.data().IdParentesco);
+                    formData.append("ParientesPorPersona[" + idx + "][Parentesco]", this.data().Parentesco);
+                });
+
+                tablaReferencias.rows().every(function (idx, dt) {
+                    formData.append("ReferenciasLaboralesPorPersona[" + idx + "][IdReferenciasLaboralesPorPersona]", this.data().IdReferenciasLaboralesPorPersona);
+                    formData.append("ReferenciasLaboralesPorPersona[" + idx + "][Nombre]", this.data().Nombre);
+                    formData.append("ReferenciasLaboralesPorPersona[" + idx + "][Apellido]", this.data().Apellido);
+                    formData.append("ReferenciasLaboralesPorPersona[" + idx + "][Telefono]", this.data().Telefono);
+                    formData.append("ReferenciasLaboralesPorPersona[" + idx + "][Direccion]", this.data().Direccion);
+                });
+
+                tablaIdiomas.rows().every(function (idx, dt) {
+                    formData.append("IdiomasPorPersona[" + idx + "][IdIdiomaPorPersona]", this.data().IdIdiomaPorPersona);
+                    formData.append("IdiomasPorPersona[" + idx + "][IdIdioma]", this.data().IdIdioma);
+                    formData.append("IdiomasPorPersona[" + idx + "][Nombre]", this.data().Nombre);
+                    formData.append("IdiomasPorPersona[" + idx + "][Estado]", this.data().Estado);
+                });
+
+
+                    $.ajax({
+                        url: "/Persona/EditCandidatos",
+                        type: 'POST',
+                        data: formData,
+                        cache: false,
+                        contentType: false,
+                        processData: false,
+                        enctype: "multipart/form-data",
+                        success: function (data) {
+                            if (data.Success) {
+                                swal({
+                                    html: "<hr>",
+                                    title: '<span class="text-success">Editar Persona</span> <br> <small>Guardado Exitosamente</small>',
+                                    text: "Que desea hacer a continuacion?",
+                                    type: "success",
+                                    showCancelButton: true,
+                                    confirmButtonText: 'Ir a Lista Empleados',
+                                    cancelButtonColor: '#739e73',
+                                    cancelButtonText: 'Ir a Lista Candidatos',
+                                    allowOutsideClick: false
+                                }).then(function () {
+                                    window.location.href = "/persona/Index";
+
+                                },
+                                    function (dismiss) {
+                                        if (dismiss === 'cancel') {
+                                            window.location.href = "/persona/IndexCandidatos";
+                                        }
+                                    });
+                            } else {
+                                AlertaAjax(data);
+                            }
+
+
+                        }, error: function () {
+                            AlertaError();
+                        }
+                    });
+
+        });
+
+
+
+
+
+    </script>
+
+
+
+}
+
+

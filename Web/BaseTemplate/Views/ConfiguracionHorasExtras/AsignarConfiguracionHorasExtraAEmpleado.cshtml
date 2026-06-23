@@ -1,0 +1,141 @@
+﻿@model BaseTemplate.Models.ConfiguracionHorasExtras.AsignarConfiguracionAEmpleadoViewModel
+
+    @*<div class="smart-form">
+        <label class="checkbox">
+            @Html.CheckBoxFor(model => model.ConPagoHoraExtraNormal)
+            <i></i>@Html.DisplayNameFor(model => model.ConPagoHoraExtraNormal)
+        </label>
+    </div>*@
+<br />
+
+    <table class="table table-responsive table-bordered table-hover" style="width:100%;" id="tablaDetalleConfiguracion-@Model.IdUsuario">
+        <thead>
+            <tr>
+                <th><div class="smart-form"> <label class="checkbox"><input type="checkbox" id="CheckAll"><i></i></label></div></th>
+                <th style="width:100%;">Configuraciones </th> @*Proveedor*@
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+   
+
+
+<div class="clearfix"></div>
+<div class="modal-footer" style="margin-top:20px; padding:0px; padding-top:10px;">
+           
+            <button type="button" class="btn btn-default" onclick="CerrarModal()">Cancelar</button>
+            <button type="button" onclick="GuardarSeleccionConfiguracion()" class="btn btn-success"> Guardar</button>
+</div>
+
+
+
+
+<script>
+
+    $('#CheckAll').change(function () {
+        var Estado = this.checked;
+        var tablaConfiguracion = $.fn.dataTable.Api('#tablaDetalleConfiguracion-@Model.IdUsuario');
+            var rows = tablaConfiguracion.rows({ 'page': 'All', search: 'applied' });
+            $('input[name="checkboxItem"]', rows.nodes()).prop('checked', Estado);
+            rows.every(function (rowIdx, tableLoop, rowLoop) {
+                this.data().Seleccionado = Estado;
+            });
+
+    });
+
+    $("#tablaDetalleConfiguracion-@Model.IdUsuario tbody").on('click', 'input[type="checkbox"]', function (e) {
+
+        var data = $.fn.dataTable.Api('#tablaDetalleConfiguracion-@Model.IdUsuario').row($(this).closest('tr')).data();
+        data.Seleccionado = this.checked
+        e.stopPropagation();
+    });
+
+
+
+    function GuardarSeleccionConfiguracion() {
+
+        var ListaDetalle = [];
+        var tablaConfig = $.fn.dataTable.Api('#tablaDetalleConfiguracion-@Model.IdUsuario');
+        tablaConfig.rows().every(function (rowIdx, tableLoop, rowLoop) {
+            ListaDetalle.push(this.data());
+        });
+
+            $.ajax({
+                url: "@Url.Action("GuardarSeleccionConfiguracionesPorEmpleado", "ConfiguracionHorasExtras")",
+                type: 'POST',
+                data: { IdUsuario: "@Model.IdUsuario", ConPagoHoraExtraNormal: $("#ConPagoHoraExtraNormal").is(':checked'), Lista : ListaDetalle },
+               // data: JSON.stringify({ ListaProveedor: ListaDetalle }),
+              //  contentType: "application/json; charset=utf-8",
+                success: function (data) {
+
+                    if (data) {
+                       // $.fn.dataTable.Api('#TablaPrincipal').ajax.reload().draw("false");
+                        CerrarModal();
+                        swal('Guardado Exitosamente', "", 'success');
+
+                    } else { swal("Error al guardar", "", 'error'); }
+                },
+                error: function (data) {
+
+                    swal("Error al guardar", '', 'error');
+                },
+            });
+
+
+
+    }
+
+
+
+     $('#tablaDetalleConfiguracion-@Model.IdUsuario').DataTable({
+        sDom: "<'dt-toolbar'<'col-xs-12 col-sm-6 toolboton'><'col-sm-6 col-xs-12 hidden-xs'f<'toolbar'>>r>" +
+            "t" +
+            "<'dt-toolbar-footer'<'col-sm-6 col-xs-12 hidden-xs'i><'col-xs-12 col-sm-6'p>>",
+        autoWidth: true,
+        language: {
+                "emptyTable": "No se encontraron resultados.",
+                "search": '<div class="icon-addon addon-md"><label for="search" class="glyphicon glyphicon-search"></label>',
+                "paginate": {
+                    first: "Primero",
+                    previous: "Anterior",
+                    next: "Siguiente",
+                    last: "Ultimo"
+                },
+                "lengthMenu": " _MENU_ ",
+                "info": "Mostrando registros del _START_ al _END_ de _TOTAL_ registros totales.",
+                "infoEmpty": "No hay registros para mostrar.",
+            },
+        scrollX: true,
+        order: [[1, "asc"]],
+        ajax: {
+            url: '@Url.Action("CargarConfiguracionesParaSeleccion", "ConfiguracionHorasExtras")',
+            global: false,
+            data: { IdUsuario: '@Model.IdUsuario' },
+            method: "Get",
+            dataSrc: function (data) {
+                return data;
+            }
+        },
+        //"createdRow": function (row, data, index) {
+        //    if (data.Seleccionado) {
+        //        $(row).addClass('success');
+        //    }
+        //},
+        columns: [
+        {
+            data: null,
+            render: function (data) {
+
+                return '<div class="smart-form"> <label class="checkbox"><input type="checkbox" '+(data.Seleccionado?'checked':'')+' name="checkboxItem"><i></i></label></div>';
+            }
+        },
+        {
+            data:'Configuracion'
+        },
+        ]
+
+    });
+
+
+</script>
+

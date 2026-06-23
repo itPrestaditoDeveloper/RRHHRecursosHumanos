@@ -1,0 +1,62 @@
+﻿@model BaseTemplate.SrvRRHH.DetallePersonaWs
+
+<style>
+
+    .bot-border {
+        border-bottom: 1px #f8f8f8 solid;
+        margin: 5px 0 5px 0
+    }
+</style>
+
+
+            <div class="panel panel-default">
+
+                <div class="panel-body">
+
+                    <div class="box box-info">
+
+                        <div class="box-body">
+                            <div class="col-sm-12">
+                                <div align="center">
+                                    <img src="@Model.UrlImagen" alt="@Model.Nombre" class="img-responsive img-thumbnail">
+                                </div>
+                            </div>
+                            <center class="col-sm-12" style="margin:10px;">
+                              <h4 style="color:#00b1b1;"><strong>@Model.Nombre @Model.Apellido</strong> </h4> 
+                                <span class="text-muted">@Model.Puesto</span>
+                            </center>
+                            <div class="clearfix"></div>
+                            <hr style="margin:5px 0 5px 0;">
+
+                            <b class="col-sm-5 col-xs-6 "><i class="fa fa-address-card fa-fw"></i>  Identidad : </b><div class="col-sm-7 col-xs-6">@Model.Identidad</div>
+                            <div class="clearfix"></div>
+                            <div class="bot-border"></div>
+                            
+                            <b class="col-sm-5 col-xs-6 "><i class="fa fa-phone fa-fw"></i>  Telefonos : </b><div class="col-sm-7 col-xs-6 ">@Model.TelefonoMovil / @Model.TelefonoFijo</div>
+                            <div class="clearfix"></div>
+                            <div class="bot-border"></div>
+
+                            <b class="col-sm-5 col-xs-6 "><i class="fa fa-flag fa-fw"></i>  Nacionalidad : </b><div class="col-sm-7 col-xs-6 ">@Model.Nacionalidad</div>
+                            <div class="clearfix"></div>
+                            <div class="bot-border"></div>
+
+                            <b class="col-sm-5 col-xs-6 "><i class="fa fa-calendar-alt fa-fw"></i>  Nacimiento : </b><div class="col-sm-7 col-xs-6 ">@Model.FechaNacimiento.ToString("dd/MM/yyyy")</div>
+                            <div class="clearfix"></div>
+                            <div class="bot-border"></div>
+
+                            <b class="col-sm-5 col-xs-6 "><i class="fa fa-user fa-fw"></i>  Estado Civil : </b><div class="col-sm-7 col-xs-6 ">@Model.EstadoCivil</div>
+                            <div class="clearfix"></div>
+                            <div class="bot-border"></div>
+
+                            <b class="col-sm-5 col-xs-6 "><i class="fa fa-user-circle fa-fw"></i>  Genero : </b><div class="col-sm-7 col-xs-6 ">@Model.Genero</div>
+                            <div class="clearfix"></div>
+                            <div class="bot-border"></div>
+
+                            <b class="col-sm-5 col-xs-6 "><i class="fa fa-paper-plane fa-fw"></i>  Direccion : </b><div class="col-sm-7 col-xs-6 ">@Model.Direccion</div>
+                            <div class="clearfix"></div>
+                            <div class="bot-border"></div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>

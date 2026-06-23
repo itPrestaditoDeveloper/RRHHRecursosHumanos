@@ -1,0 +1,74 @@
+﻿@using System.ComponentModel
+@using System.Text.RegularExpressions
+@using BaseTemplate.Helpers.Reflection
+@using System.Text.RegularExpressions
+@model Object
+
+<div class="col-lg-4 col-lg-offset-4" id="">
+    <div class="jarviswidget jarviswidget-color-darken">
+        <header role="heading">
+            
+            <h2>
+                <span class="fa fa-cog"></span> @Model.GetLabel()
+            </h2>
+            <div class="widget-toolbar" role="menu">
+                @Html.ActionLink("Lista", "Index", null, new {@class = "btn btn-primary"})
+            </div>
+        </header>
+        <div role="content" class="widget-body">
+            <div>
+                @using (Html.BeginForm())
+                {
+                    
+                    @Html.ValidationSummary(true)
+                    
+                    <fieldset>
+                        @foreach (var property in Model.VisibleProperties())
+                        {
+
+
+
+
+                            using (Html.ControlGroupFor(property.Name, "form-group"))
+                            {
+                                @property.GetLabel().ToSeparatedWords()
+                                @*@Html.Label(property.Name, new { @class = "control-label" })*@
+                                @Html.Editor(property.Name, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessage(property.Name, null, new { @class = "text-danger" })
+                            }
+                        }
+                    </fieldset>
+
+                    <div class="form-actions">
+                        @Html.ActionLink("Cancelar", "Index", null, new { @class = "btn btn-default " })
+                        <button type="submit" class="btn btn-success"><i class="fa fa-save"></i> Guardar</button>
+
+                    </div>
+
+                }
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+@section Scripts{
+    @Scripts.Render("~/bundles/jqueryval")
+
+    <script>
+
+        
+        $("form").attr("enctype", "multipart/form-data");
+        $("select").select2();
+        $(document).ready(function () {
+            $.each($("input[data-masked]"),
+                function () {
+                    var mascara = $(this).attr("data-MaskedValue");
+                    console.log(mascara);
+                    $(this).mask(mascara, { reverse: true });
+                });
+        });
+    </script>
+}

@@ -1,0 +1,365 @@
+﻿@model BaseTemplate.Models.Turno.CrearTurnoViewModel
+
+@{
+    ViewBag.Title = "Crear Turno";
+}
+
+<div class="col-lg-12" id="">
+    <div class="jarviswidget jarviswidget-color-darken">
+        <header role="heading">
+
+                @if (Model.EsEditar)
+                {
+                   <h2><span class="fa fa-clock-o"></span> Editar Turno</h2>
+                }
+                else
+                { <h2><span class="fa fa-clock-o"></span> Crear Turno</h2> }
+                   
+
+            <div class="widget-toolbar" role="menu">
+                <a class="btn btn-primary" href="/Turno/IndexTurno">Regresar a Lista</a>
+            </div>
+        </header>
+        <div role="content" class="widget-body">
+            <div>
+                
+                <form class="smart-form" id="FormCrearTurno">
+                    @Html.HiddenFor(model => model.Id)
+                    <legend> Turno</legend><br />
+                    <fieldset style="padding-top:5px; ">
+                       
+                        <div class="row">
+                            <section class="col col-4">
+                                @Html.LabelFor(model => model.Descripcion, htmlAttributes: new { @class = "control-label" })
+                                <label class="input">
+                                    @Html.EditorFor(model => model.Descripcion, new { htmlAttributes = new { @class = "form-control" } })
+                                </label>
+                                @Html.ValidationMessageFor(model => model.Descripcion, "", new { @class = "text-danger" })
+                            </section>
+                            <section class="col col-2">
+                                @Html.LabelFor(model => model.TotalHorasOrdinarias, htmlAttributes: new { @class = "control-label" })
+                                <label class="input">
+                                    @Html.EditorFor(model => model.TotalHorasOrdinarias, new { htmlAttributes = new { @class = "form-control" } })
+                                </label>
+                                @Html.ValidationMessageFor(model => model.TotalHorasOrdinarias, "", new { @class = "text-danger" })
+                            </section>
+
+                            <section class="col col-3">
+                                @Html.LabelFor(model => model.HoraEntrada, htmlAttributes: new { @class = "control-label" })
+                                <label class="input">
+                                    <i class="icon-prepend fa fa-clock"></i>
+                                    @Html.EditorFor(model => model.HoraEntrada, new { htmlAttributes = new { @class = "form-control" } })
+                                </label>
+                                @Html.ValidationMessageFor(model => model.HoraEntrada, "", new { @class = "text-danger" })
+                            </section>
+                            <section class="col col-3">
+                                @Html.LabelFor(model => model.HoraSalida, htmlAttributes: new { @class = "control-label" })
+                                <label class="input">
+                                    <i class="icon-prepend fa fa-clock"></i>
+                                    @Html.EditorFor(model => model.HoraSalida, new { htmlAttributes = new { @class = "form-control" } })
+                                </label>
+                                @Html.ValidationMessageFor(model => model.HoraSalida, "", new { @class = "text-danger" })
+                            </section>
+                        </div>
+                    </fieldset>
+                </form>
+
+                <form id="FormDetalleTurno" class="form-horizontal">
+
+                    <div class="row" style="padding:15px; padding-top:0px; padding-bottom:10px;">
+                        <legend> Lista de Rangos Horas Extra</legend>
+                        <section class="" style="margin:0px; ">
+
+                            <button class="btn btn-primary" type="button" onclick="AgregarFila()"><i class="fa fa-plus fa-fw"></i> Agregar Detalle Turno</button>
+                            <table class="table table-responsive table-bordered" style="width:100%;" id="tablaDetalle">
+                                <thead>
+                                    <tr>
+                                        <th></th>
+                                        <th>Descripcion</th>
+                                        @*<th>Monto Contrato Permanente</th>
+                                        <th>Monto Contrato Temporal</th>*@
+                                        <th>Porcentaje</th>
+                                        <th>Inicio HoraExtra </th>
+                                        <th>Final HoraExtra</th>
+                                        <th>Lun</th>
+                                        <th>Mart</th>
+                                        <th>Mierc</th>
+                                        <th>Juev</th>
+                                        <th>Vier</th>
+                                        <th>Sab</th>
+                                        <th>Dom</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+
+                        </section>
+                    </div>
+                    <div class="widget-footer" style="border-top:1px solid #ddd; margin:0px; background-color:white; ">
+                        @if (Model.EsEditar)
+                        {
+                            <button type="submit" class="btn btn-success btn-lg"> Editar Turno</button>
+                        }
+                        else
+                        { <button type="submit" class="btn btn-success btn-lg"> Crear Turno</button> }
+                    </div>
+                </form>
+
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+
+  <script>
+      $("#TotalHorasOrdinarias").attr("min", 1);
+      $("#TotalHorasOrdinarias").attr("max", 24);
+
+    $("#FormDetalleTurno").removeAttr("novalidate");
+    $("#FormDetalleTurno").submit(function (event)
+    {
+        event.preventDefault();
+        var validate = true;
+        var table = $.fn.dataTable.Api("#tablaDetalle");
+        if (!$("#FormCrearTurno").valid()) {
+            ShowboxError("Campos Requeridos", "Revisar campos");
+            return false;
+        }
+        if ( !table.data().count() ) {
+            ShowboxError('La tabla esta vacia', 'Crear Turno');
+                return false;
+        }
+
+            var ListaDetalle = [];
+            table.rows().every( function ( rowIdx, tableLoop, rowLoop ) {
+                CalculosFila(this.node());
+                ListaDetalle.push(this.data());
+            });
+
+        var model = {
+            Id: @Model.Id,
+            Descripcion: $("#Descripcion").val(),
+            TotalHorasOrdinarias: $("#TotalHorasOrdinarias").val(),
+            HoraEntrada: $("#HoraEntrada").val(),
+            HoraSalida: $("#HoraSalida").val(),
+            ListaDetalle: ListaDetalle
+        };
+
+        var url = '/Turno/CrearTurno';
+        var urlRetorno = "/Turno/IndexTurno"
+       
+        if (str2bool('@Model.EsEditar')) {
+            url = '/Turno/EditarTurno';
+        }
+
+     
+        $.ajax({
+            url: url,
+            type: 'POST',
+            data: JSON.stringify({ model: model }),
+            contentType: "application/json; charset=utf-8",
+            success: function (data) {
+                AlertaCrear(data, urlRetorno);
+            },
+            error: function (data) {
+                AlertaError();
+            },
+        });
+
+
+
+      });
+
+
+
+
+        function AgregarFila() {
+
+            var obj = {
+                Pk_IdDetalleTurno: 0,
+                Fk_IdTurno: 0,
+                Descripción: "",
+                Porcentaje: 0,
+                MontoPermanente: 0,
+                MontoTemporal:0,
+                InicioHoraExtra: new Date("1/1/2000 00:00"),
+                FinalHoraExtra: new Date("1/1/2000 00:00"),
+            }
+            $.fn.dataTable.Api("#tablaDetalle").row.add(obj).draw();
+
+        }
+
+        function CalculosFila(row) {
+            var tabla = $.fn.dataTable.Api("#tablaDetalle");
+            DataFilaActual = tabla.row(row).data();
+            DataFilaActual.Descripción = $(row).find("[name=Descripcion]").val();
+            DataFilaActual.Porcentaje = $(row).find("[name=Porcentaje]").val() * 1;
+            //DataFilaActual.MontoPermanente = $(row).find("[name=MontoPermanente]").val() * 1;
+            //DataFilaActual.MontoTemporal = $(row).find("[name=MontoTemporal]").val() * 1;
+            DataFilaActual.InicioHoraExtra = $(row).find("[name=InicioHoraExtra]").val();
+            DataFilaActual.FinalHoraExtra = $(row).find("[name=FinalHoraExtra]").val();
+            DataFilaActual.ListaDias = [];
+            $(row).find("[type=checkbox]").each(function () {
+                if ($(this).is(':checked')) {
+                    DataFilaActual.ListaDias.push($(this).data("val"));
+                }
+            });
+        }
+
+        function EliminarFilaDetalle(boton) {
+            var tabla = new $.fn.dataTable.Api("#tablaDetalle");
+            var row = $(boton).closest("tr");
+            tabla.row(row).remove().draw(false);
+        }
+
+        $("#tablaDetalle").DataTable({
+            "sDom":
+            "<'dt-toolbar'<'col-xs-12 col-sm-6 hidden-xs'><'col-sm-6 col-xs-12 hidden-xs'<'toolbar'>>>" +
+            "t" +
+            "<'dt-toolbar-footer'<'col-sm-6 col-xs-12 hidden-xs'><'col-xs-12 col-sm-6'>>",
+            "autoWidth": true,
+            "scrollX": true,
+            pageLength: 20,
+            paging: false,
+            global: false,
+            "createdRow": function (row, data, index) {
+
+                if (data.ListaDias != null) {
+                    $(row).find("[type=checkbox]").each(function () {
+                        var check = $(this);
+                        $.each(data.ListaDias, function (index, value) {
+                            if (check.data("val") == value) {
+                                check.attr('checked', true);
+                            }
+                        });
+                    });
+                }
+
+            },
+            ajax: {
+                url: "/Turno/CargarListaDetalleTurno",
+                data: { Id: '@Model.Id' },
+                global: false,
+                type: 'GET',
+                dataSrc: function (data) {
+                    return data;
+                },
+            },
+            "language": {
+                "emptyTable": "No se encontraron resultados.",
+                "search": '<div class="icon-addon addon-md"><label for="search" class="glyphicon glyphicon-search"></label>',
+                "paginate": {
+                    first: "Primero",
+                    previous: "Anterior",
+                    next: "Siguiente",
+                    last: "Ultimo"
+                },
+                "lengthMenu": " _MENU_ ",
+                "info": "Mostrando registros del _START_ al _END_ de _TOTAL_ registros totales.",
+                "infoEmpty": "No hay registros para mostrar.",
+            },
+
+            columns: [
+                {
+                    data: null,
+                    render: function (data) {
+                        return '<button type="button" onclick="EliminarFilaDetalle(this)" class="btn btn-xs btn-danger"><i class="fa fa-times"></i></button>';
+                    }
+                },
+
+                {
+                    data: null,
+                    render: function (data) {
+                        return '<label><input type="text" style="width:100%; border:none; border-bottom: dotted grey 1px" class="" name="Descripcion" required value="' + data.Descripción + '" /></label>';
+                    }
+                },
+
+                //{
+                //    data: null,
+                //    render: function (data) {
+                //        return '<input type="number" step="any" style="width:100%; border:none; border-bottom: dotted grey 1px;" class="InputDecimal" name="MontoPermanente" required min="1" value="' + data.MontoPermanente + '" />';
+                //    }
+                //},
+                //{
+                //    data: null,
+                //    render: function (data) {
+                //        return '<input type="number" step="any" style="width:100%; border:none; border-bottom: dotted grey 1px;" class="InputDecimal" name="MontoTemporal" required min="1" value="' + data.MontoTemporal + '" />';
+                //    }
+                //},
+                {
+                    data: null,
+                    render: function (data) {
+                        return '<input type="number" step="any" style="width:100%; border:none; border-bottom: dotted grey 1px;" class="InputPorcentaje" name="Porcentaje" required min="1" value="' + data.Porcentaje + '" />';
+                    }
+                },
+                {
+                    data: null,
+                    render: function (data) {
+                        return '<input type="time" style="width:100%; border:none; border-bottom: dotted grey 1px;" class="" name="InicioHoraExtra" required value="' + moment(data.InicioHoraExtra).format("HH:mm") + '" />';
+                    }
+                },
+                {
+                    data: null,
+                    render: function (data) {
+                        return '<input type="time" style="width:100%; border:none; border-bottom: dotted grey 1px;" class="" name="FinalHoraExtra" required value="' + moment(data.FinalHoraExtra).format("HH:mm") + '" />';
+                    }
+                },
+                {
+                    data: null,
+                    render: function (data) {
+                        return '<div class="smart-form"> <label class="checkbox"><input type="checkbox" data-val="1" name="CheckLunes"><i></i></label></div>';
+                    }
+                },
+                {
+                    data: null,
+                    render: function (data) {
+                        return '<div class="smart-form"> <label class="checkbox"><input type="checkbox" data-val="2" name="CheckMartes"><i></i></label></div>';
+                    }
+                },
+                {
+                    data: null,
+                    render: function (data) {
+                        return '<div class="smart-form"> <label class="checkbox"><input type="checkbox" data-val="3" name="CheckMiercoles"><i></i></label></div>';
+                    }
+                },
+                {
+                    data: null,
+                    render: function (data) {
+                        return '<div class="smart-form"> <label class="checkbox"><input type="checkbox" data-val="4" name="CheckJueves"><i></i></label></div>';
+                    }
+                },
+                {
+                    data: null,
+                    render: function (data) {
+                        return '<div class="smart-form"> <label class="checkbox"><input type="checkbox" data-val="5" name="CheckViernes"><i></i></label></div>';
+                    }
+                },
+                {
+                    data: null,
+                    render: function (data) {
+                        return '<div class="smart-form"> <label class="checkbox"><input type="checkbox" data-val="6" name="CheckSabado"><i></i></label></div>';
+                    }
+                },
+                {
+                    data: null,
+                    render: function (data) {
+                        return '<div class="smart-form"> <label class="checkbox"><input type="checkbox" data-val="0" name="CheckDomingo"><i></i></label></div>';
+                    }
+                },
+            ],
+            // "order": [[1, 'desc']],
+
+        });
+
+
+
+
+
+    </script>
+
+
+}

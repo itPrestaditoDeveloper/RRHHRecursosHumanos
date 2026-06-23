@@ -1,0 +1,17 @@
+﻿@model IEnumerable<BaseTemplate.Models.Multilanguage.ListLanguageViewModel>
+
+
+<ul id="LanguagesMenu" class="header-dropdown-list hidden-xs">
+
+    <li id="languageList">
+        <a href="#" class="dropdown-toggle" data-toggle="dropdown"> <img src="~/img/blank.gif" class="flag @Html.DisplayFor(x=>x.FirstOrDefault(y=>y.Selected).FlagClass)" alt=""> <span> @Html.DisplayFor(x => x.FirstOrDefault(y => y.Selected).LanguageName) </span> <i class="fa fa-angle-down"></i> </a>
+        <ul class="dropdown-menu pull-right">
+            @foreach (var item in Model.Where(x => !x.Selected).ToList())
+            {
+                <li class="">
+                    <a href="javascript:void(0);" onclick="ChangeCurrentLanguage(this)" data-id="@item.IdLanguage" data-class="rowLanguage"><img src="~/img/blank.gif" class="@item.FlagClass fa-fw" alt="@item.LanguageName">  @item.LanguageName</a>
+                </li>
+            }
+        </ul>
+    </li>
+</ul>

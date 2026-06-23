@@ -1,0 +1,12 @@
+﻿@model BaseTemplate.Classes.Reflection.StatusSupport
+    
+
+
+@if (Model.Status)
+{
+    <span class="padding-5 label label-success"> @Model.Message[Convert.ToInt32(Model.Status)]</span>
+}
+else
+{
+    <span class="padding-5 label label-danger"> @Model.Message[Convert.ToInt32(Model.Status)]</span>
+}

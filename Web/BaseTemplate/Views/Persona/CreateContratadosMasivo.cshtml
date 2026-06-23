@@ -1,0 +1,354 @@
+﻿<div class="col-lg-12 ">
+    <div class="jarviswidget jarviswidget-color-darken">
+        <header role="heading">
+            <h2>
+                <span class="fa fa-cloud-upload"></span> Carga de Datos
+            </h2>
+        </header>
+        <div>
+            <div class="widget-body">
+                <div class="tab-content">
+                    <form id="formCargaMasiva" enctype="multipart/form-data">
+                        <div class="tab-content">
+                            <div class="smart-form">
+                                <section>
+                                    <strong>Seleccione Archivo</strong>
+                                    <div class="input input-file">
+                                        <span class="button"> <input type="file" name="File" id="File" onchange="this.parentNode.nextSibling.value = this.value">Buscar Archivo</span><input type="text" placeholder="Cargar Archivo" readonly="">
+                                    </div>
+                                </section>
+                            </div>
+                            <input class="btn btn-primary" type="submit" value="Carga Archivo" />
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="col-lg-12" id="">
+    <div class="jarviswidget jarviswidget-color-darken">
+        <header role="heading">
+            <h2>
+                <span class="fa fa-file-excel-o"></span> Información de la Carga
+            </h2>
+            <div class="widget-toolbar" role="menu">
+            </div>
+        </header>
+        <div role="content">
+            <div class="widget-body no-padding">
+                <div class="row" style="margin:0 auto;">
+                    <div >
+                        <section >
+                            <table class="table table-responsive table-bordered" id="tblCargaMasiva" width="100%" style="width: 100%;">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Cod Empleado</th>
+                                        <th>Nombre</th>
+                                        <th>Apellido</th>
+                                        <th>Fecha Nacimiento</th>
+                                        <th>Nacionalidad</th>
+                                        <th>Nro. Identidad</th>
+                                        <th>Genero</th>
+                                        <th>Estado Civil</th>
+                                        <th>Telefono Movil</th>
+                                        <th>Direccion</th>
+                                        <th>Turno</th>
+                                        <th>Puesto</th>
+                                        <th>Compania</th>
+                                        <th>Tipo Contrato</th>
+                                        <th>Tipo Planilla</th>
+                                        <th>Fecha Contratacion</th>
+   
+                                        <th>Sueldo Base</th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                            
+                        </section>
+                        
+                    </div>
+                    
+                </div>
+                <section class="widget-footer">
+                    <button type="button" class="btn btn-success btn-lg" id="btnConfirmarCargaMasivo">
+                        <i class="fa fa-save"></i>
+                        Confirmar Carga
+                    </button>
+                </section>
+            </div>
+            
+        </div>
+    </div>
+</div>
+
+
+<style>
+    .modal-dialog {
+        overflow-y: initial !important;
+    }
+
+    .scroll-modal {
+        max-height: calc(100vh - 100px);
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+</style>
+
+
+<!--Modal-->
+<div id="MdlEditar" class="modal fade" role="dialog">
+    <div class="modal-dialog scroll-modal" role="dialog" id="CuerpoEdit">
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        var contador = 0;
+        var nacionalidades = @Html.Raw(Json.Encode((ViewBag.SelectNacionalidades as List<SelectListItem>).Select(x => new { id = x.Value, text = x.Text }).ToList()));
+        var generos = @Html.Raw(Json.Encode((ViewBag.SelectGeneros as List<SelectListItem>).Select(x => new { id = x.Value, text = x.Text }).ToList()));
+        var estadoCivil = @Html.Raw(Json.Encode((ViewBag.SelectEstadoCivil as List<SelectListItem>).Select(x => new { id = x.Value, text = x.Text }).ToList()));
+        var turnos = @Html.Raw(Json.Encode((ViewBag.SelectTurno as List<SelectListItem>).Select(x => new { id = x.Value, text = x.Text }).ToList()));
+        var puestos = @Html.Raw(Json.Encode((ViewBag.SelectPuesto as List<SelectListItem>).Select(x => new { id = x.Value, text = x.Text }).ToList()));
+        var TipoContrato = @Html.Raw(Json.Encode((ViewBag.SelectTipoContrato as List<SelectListItem>).Select(x => new { id = x.Value, text = x.Text }).ToList()));
+        var TipoPlanilla = @Html.Raw(Json.Encode((ViewBag.SelectTipoPlanilla as List<SelectListItem>).Select(x => new { id = x.Value, text = x.Text }).ToList()));
+        var companias = @Html.Raw(Json.Encode((ViewBag.SelectCompania as List<SelectListItem>).Select(x => new { id = x.Value, text = x.Text }).ToList()));
+
+        $("#formCargaMasiva").submit(function (e) {
+            LoadWaitNotification();
+            e.preventDefault();
+            contador = 0;
+            var formData = new FormData($(this)[0]);
+            var table = new $.fn.dataTable.Api("#tblCargaMasiva");
+            table.rows().remove().draw();
+            $.ajax({
+                url: "/Persona/CrearCargaMasivo",
+                method: 'post',
+                data:  formData,
+                cache: false,
+                contentType: false,
+                processData: false,
+                success: function (e) {
+                    if (e.Cargada !== undefined) {
+                        ShowboxError(e.Mensaje, "Error");
+                    } else {
+                        table.rows.add(e).draw();
+                    }
+                }, complete: function () {
+                    UnloadWaitNotification();
+                }
+            });
+        });
+
+        $("#tblCargaMasiva").DataTable({
+            "sDom": "<'dt-toolbar'<'col-xs-12 col-sm-6 hidden-xs'f><'col-sm-6 col-xs-12 hidden-xs'l<'toolbar'>>r>" +
+                "t" +
+                "<'dt-toolbar-footer'<'col-sm-6 col-xs-12 hidden-xs'i><'col-xs-12 col-sm-6'p>>",
+            "autoWidth": true,
+            "scrollX": true,
+            "language": {
+                "emptyTable": "No se encontraron resultados.",
+                "sSearch": '<span class="input-group-addon"><i class="glyphicon glyphicon-search"></i></span>',
+                "paginate": {
+                    first: "Primero",
+                    previous: "Anterior",
+                    next: "Siguiente",
+                    last: "Ultimo"
+                },
+                "info": "Mostrando registros del _START_ al _END_ de _TOTAL_ registros totales.",
+                "infoEmpty": "No hay registros para mostrar.",
+            },
+            columns: [
+                {
+                    data:null,
+                    render:function(){
+                        return ++contador;
+                    }
+                },
+                { data: "CodigoEmpleado" },
+                { data: "Nombre" },
+                { data: "Apellido" },
+                {
+                    data: null,
+                    render: function (data) {
+                        return moment(data.FechaNacimiento).format("DD/MM/YYYY");
+                    }
+                },
+                {
+                    data: null, /*"IdNacionalidad"*/
+                    render:function(data){
+                        return '<select style="display:none;" name="Nacionalidad" class="form-control selectNacionalidad"></select>'
+                    }
+                },
+                { data: "NumeroIdentidad" },
+                {
+                    data: "IdGenero",
+                    render:function(data){
+                        return '<select style="display:none;" name="Genero" class="form-control selectGenero"></select>'
+                    }
+                },
+                {
+                    data: "IdEstadoCivil",
+                    render:function(data){
+                        return '<select style="display:none;" name="EstadoCivil" class="form-control selectEstadoCivil"></select>'
+                    }
+                },
+                { data: "TelefonoMovil" },
+                { data: "Direccion" },
+                {
+                    data: "IdTurno" ,
+                    render:function(data){
+                        return '<select style="display:none;" name="Turno" class="form-control selectTurno"></select>'
+                    }
+                },
+                {
+                    data: "IdPuesto",
+                    render:function(data){
+                        return '<select style="display:none;" name="Puesto" class="form-control selectPuesto"></select>'
+                    }
+                },
+                {
+                    data: "IdCompania",
+                    render: function (data) {
+                        return '<select style="display:none;" name="Compania" class="form-control selectCompania"></select>'
+                    }
+                },
+                //{ data: "CodigoEmpleado" },
+                {
+                    data: "IdTipoContrato",
+                    render:function(data){
+                        return '<select style="display:none;" name="TipoContrato" class="form-control selectTipoContrato"></select>'
+                    }
+                },
+                {
+                    data: "IdTipoPanilla" ,
+                    render:function(data){
+                        return '<select style="display:none;" name="TipoPlanilla" class="form-control selectTipoPlanilla"></select>'
+                    }
+                },
+                {
+                    data: null,
+                    render: function (data) {
+                        return moment(data.FechaContratacionInicial).format("DD/MM/YYYY");
+                    }
+                },
+                { data: "SalarioBase" },
+                {
+                    data: null,
+                    render: function (data) {
+                        return '<div class="btn-group display-inline pull-right text-align-left">' +
+                                '<button class="btn btn-link dropdown-toggle" type="button" id="dropdownMenu1" data-toggle="dropdown" aria-haspopup="true" aria-expanded="true">' +
+                                'Accion ' +
+                                '<span class="caret"></span>' +
+                                '</button>' +
+                                '<ul class="dropdown-menu  pull-right" aria-labelledby="dropdownMenu1">' +
+                                //'<li><a style="cursor:pointer" name='')" >Editar</a></li>' +
+                                '<li><a style="cursor:pointer" name="eliminar">Eliminar</a></li>' +
+                                '</ul>' +
+                                '</div>';
+                    }
+                }
+
+            ],
+           // pageLength: 25,
+            initComplete: function () {
+                contador = 0;
+            },
+            "createdRow": function (row, data, index) {
+                var $row = $(row);
+                if(!nacionalidades.some( a => a.id == data.IdNacionalidad) || !generos.some(a=>a.id == data.IdGenero) || !estadoCivil.some(a => a.id == data.IdEstadoCivil)
+                    || !turnos.some(a => a.id == data.IdTurno) || !puestos.some(a => a.id == data.IdPuesto) || !companias.some(a => a.id == data.IdCompania) || !TipoContrato.some(a=>a.id == data.IdTipoContrato) || !TipoPlanilla.some(a=>a.id == data.IdTipoPanilla))
+                { 
+                    $row.css("background","#ffff0052");
+                }
+
+                $(row).find(".selectNacionalidad").select2({ data: nacionalidades,width:"100%" }).val(data.IdNacionalidad).trigger('change');
+                $(row).find(".selectGenero").select2({ data: generos,width:"100%" }).val(data.IdGenero).trigger('change');
+                $(row).find(".selectEstadoCivil").select2({ data: estadoCivil,width:"100%" }).val(data.IdEstadoCivil).trigger('change');
+                $(row).find(".selectTurno").select2({ data: turnos,width:"100%" }).val(data.IdTurno).trigger('change');
+                $(row).find(".selectTipoContrato").select2({ data: TipoContrato,width:"100%" }).val(data.IdTipoContrato).trigger('change');
+                $(row).find(".selectTipoPlanilla").select2({ data: TipoPlanilla,width:"100%" }).val(data.IdTipoPanilla).trigger('change');
+                $(row).find(".selectPuesto").select2({ data: puestos,width:"100%" }).val(data.IdPuesto).trigger('change');
+                $(row).find(".selectCompania").select2({ data: companias, width: "100%" }).val(data.IdCompania).trigger('change');
+
+            }
+
+        });
+
+
+        $("#btnConfirmarCargaMasivo").click(function () {
+            var tabla = $.fn.dataTable.Api("#tblCargaMasiva");
+            var data = tabla.rows().data();
+            var dataArray = data.toArray();
+            var listMalEstado = [];
+            if (!dataArray.some(l=>l)) {
+                ShowboxWarning("Seleccione un archivo","Advertencia")
+                return false;
+            }
+
+            for(let item of dataArray) {
+                item.FechaNacimiento = moment(item.FechaNacimiento).format("YYYY-MM-DD");
+                item.FechaContratacionInicial = moment(item.FechaContratacionInicial).format("YYYY-MM-DD");
+                item.FechaContratacionFinal = moment(item.FechaContratacionFinal).format("YYYY-MM-DD");
+            }
+
+            $.ajax({
+                url: "/Persona/GuardarCargaMasiva",
+                method:"Post",
+                data: { listEmpleados: dataArray },
+                success: function (resp) {
+                    var nodos = tabla.rows().nodes().toArray();
+                    var index =
+                    tabla.rows().every(function (rowIdx, tableLoop, rowLoop) {
+                        var data = this.data();
+                        var tr = this.node();
+
+                        var index = resp.findIndex(i => i.Identidad == data.NumeroIdentidad);
+                        if (!resp[index].Estado)
+                        {
+                            //tabla.row(tr).remove().draw(false);
+                            listMalEstado.push(data);
+                            if(!nacionalidades.some( a => a.id == data.IdNacionalidad) || !generos.some(a=>a.id == data.IdGenero) || !estadoCivil.some(a => a.id == data.IdEstadoCivil)
+                                || !turnos.some(a => a.id == data.IdTurno) || !TipoContrato.some(a => a.id == data.IdTipoContrato) || !TipoPlanilla.some(a => a.id == data.IdTipoPanilla) || !companias.some(a => a.id == data.IdCompania))
+                            {
+                                ShowboxError("Existen Campos vacios","Error");
+                            }else{
+                                ShowboxError(resp[index].Message, "Error");
+                            }
+                        }
+                    });
+                    tabla.rows().remove().draw();
+                    tabla.rows.add(listMalEstado).draw();
+                }
+            });
+        });
+
+        $("#tblCargaMasiva tbody").on("click", "tr a[name=eliminar]", function () {
+            var tabla = $.fn.dataTable.Api("#tblCargaMasiva");
+            var tr = $(this).closest("tr");
+            tabla.row(tr).remove().draw(false);
+        });
+
+        $("#tblCargaMasiva tbody").on("change",
+        "tr select[name=Nacionalidad], tr select[name=Genero], tr select[name=EstadoCivil], tr select[name=Turno], tr select[name=Puesto], tr select[name=TipoContrato], tr select[name=TipoPlanilla], tr select[name=Compania]",
+        function(){
+            var tabla = $.fn.dataTable.Api("#tblCargaMasiva");
+            var tr = $(this).closest("tr");
+            var data = tabla.row(tr).data();
+
+            data.IdNacionalidad = $($(tr).find(".selectNacionalidad")).val();
+            data.IdGenero = $($(tr).find(".selectGenero")).val();
+            data.IdEstadoCivil = $($(tr).find(".selectEstadoCivil")).val();
+            data.IdTurno = $($(tr).find(".selectTurno")).val();
+            data.IdTipoContrato = $($(tr).find(".selectTipoContrato")).val();
+            data.IdTipoPanilla = $($(tr).find(".selectTipoPlanilla")).val();
+            data.IdPuesto = $($(tr).find(".selectPuesto")).val();
+            data.IdCompania = $($(tr).find(".selectCompania")).val();
+        });
+
+    </script>
+}

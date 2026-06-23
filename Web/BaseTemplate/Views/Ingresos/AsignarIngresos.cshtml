@@ -1,0 +1,132 @@
+﻿@model  BaseTemplate.Models.Ingresos.InformacionEmpleadoViewModel
+<div style="padding:0px;">
+    <div class="row">
+        <label class="label">
+            @Model.Empleado
+        </label>
+    </div>
+    <div class="row">
+        <table class="table table-responsive table-bordered table-hover" style="width:100%;" id="tablaDetalle-@Model.IdEmpleado">
+            <thead>
+                <tr>
+                    <th><div class="smart-form"> <label class="checkbox"><input type="checkbox" id="CheckAll"><i></i></label></div></th>
+                    <th style="width:100%;">Ingresos </th> @*Proveedor*@
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+
+    <div class="row" style="margin-top:20px;">
+
+        <div class="widget-footer" style="margin:10px; border-top:1px solid #ddd; background-color:white; ">
+            <button type="button" class="btn btn-default" onclick="CerrarModal()">Cancelar</button>
+            <button type="button" onclick="GuardarSeleccion()" class="btn btn-success"> Guardar</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    var Ingresos = @Html.Raw(Json.Encode(Model.Ingresos));
+
+    $('#tablaDetalle-@Model.IdEmpleado').DataTable({
+        sDom: "<'dt-toolbar'<'col-xs-12 col-sm-6 toolboton'><'col-sm-6 col-xs-12 hidden-xs'f<'toolbar'>>r>" +
+            "t" +
+            "<'dt-toolbar-footer'<'col-sm-6 col-xs-12 hidden-xs'i><'col-xs-12 col-sm-6'p>>",
+        autoWidth: true,
+        language: {
+                "emptyTable": "No se encontraron resultados.",
+                "search": '<div class="icon-addon addon-md"><label for="search" class="glyphicon glyphicon-search"></label>',
+                "paginate": {
+                    first: "Primero",
+                    previous: "Anterior",
+                    next: "Siguiente",
+                    last: "Ultimo"
+                },
+                "lengthMenu": " _MENU_ ",
+                "info": "Mostrando registros del _START_ al _END_ de _TOTAL_ registros totales.",
+                "infoEmpty": "No hay registros para mostrar.",
+            },
+        scrollX: true,
+        order: [[1, "asc"]],
+        ajax: {
+            url: '@Url.Action("GetListaIngresos", "Ingresos")',
+            global: false,
+            method: "Get",
+            dataSrc: function (data) {
+                var listIngresos = data.filter(i => i.Estado);
+                for (var item of listIngresos) {
+                    if (Ingresos.some(i => i.Id == item.Id)) {
+                        item.Estado = true;
+                    } else {
+                        item.Estado = false;
+                    }
+                }
+                return listIngresos;
+            }
+        },
+        columns: [
+        {
+            data: null,
+            render: function (data) {
+                
+                return '<div class="smart-form"> <label class="checkbox"><input type="checkbox" '+ (Ingresos.some(i=>i.Id == data.Id) ?'checked':'') +' name="checkboxItem"><i></i></label></div>';
+            }
+        },
+        {
+            data:'Descripcion'
+        }
+        ]
+
+    });
+
+
+    $('#CheckAll').change(function () {
+        var Estado = this.checked;
+        var tabla2 = $.fn.dataTable.Api('#tablaDetalle-@Model.IdEmpleado');
+        var rows = tabla2.rows({ 'page': 'All', search: 'applied' });
+        $('input[name="checkboxItem"]', rows.nodes()).prop('checked', Estado);
+        rows.every(function (rowIdx, tableLoop, rowLoop) {
+            this.data().Estado = Estado;
+        });
+    });
+
+    $("#tablaDetalle-@Model.IdEmpleado" + " tbody").on('click', 'input[type="checkbox"]', function (e) {
+        var tabla = $.fn.dataTable.Api('#tablaDetalle-@Model.IdEmpleado');
+        var $row = $(this).closest('tr');
+        var data = tabla.row($row).data();
+        data.Estado = this.checked
+        e.stopPropagation();
+    });
+
+
+    function GuardarSeleccion() {
+
+        var ListaDetalle = [];
+        var tabla = $.fn.dataTable.Api('#tablaDetalle-@Model.IdEmpleado');
+        var datos = tabla.rows().data().toArray();
+        var model = {
+            IdEmpleado:@Model.IdEmpleado,
+            Ingresos : datos.filter(i => i.Estado)
+        };
+            $.ajax({
+                url: "@Url.Action("GuardarSeleccionIngresosPorEmpleado", "Ingresos")",
+                type: 'POST',
+                data: { model: model },
+               // data: JSON.stringify({ ListaProveedor: ListaDetalle }),
+              //  contentType: "application/json; charset=utf-8",
+                success: function (data) {
+                    if (data) {
+                       // $.fn.dataTable.Api('#TablaPrincipal').ajax.reload().draw("false");
+                        CerrarModal();
+                        swal('Guardado Exitosamente', "", 'success');
+
+                    } else { swal("Error al guardar", "", 'error'); }
+                },
+                error: function (data) {
+                    swal("Error al guardar", data, 'error');
+                },
+            });
+    }
+
+</script>

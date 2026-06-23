@@ -1,0 +1,121 @@
+﻿<form id="frmAntecedentesLaborales" class="smart-form">
+    <fieldset>
+        <div class="row">
+            <section class="col col-4">
+                <div class="form-group">
+                    @Html.Label("Empresa", htmlAttributes: new { @class = "control-label" })
+                    <label class="input">
+                        @Html.Editor("EmpresaAntecedentes", new { htmlAttributes = new { @class = "form-control" } })
+                    </label>
+                </div>
+            </section>
+            <section class="col col-4">
+                <div class="form-group">
+                    @Html.Label("Telefono", htmlAttributes: new { @class = "control-label" })
+                    <label class="input">
+                        @Html.Editor("TelefonoAntecedentesLaborales", new { htmlAttributes = new { @class = "form-control" } })
+                    </label>
+                </div>
+            </section>
+            <section class="col col-4">
+                <div class="form-group">
+                    @Html.Label("Tipo Empresa", htmlAttributes: new { @class = "control-label" }) <button class="pull-right btn btn-link" type="button" onclick="VerModalCrearParaSelect('CrearTipoEmpresaAntecedentes','TipoEmpresaAntecedentes')"><i class="fa fa-plus"></i></button>
+                    <label class="input">
+                        @Html.DropDownList("TipoEmpresaAntecedentes", new SelectList(ViewBag.SelectTipoEmpresa, "Value", "Text"), "", new { @class = "form-control", @style = "width:100%;" })
+                        @* @Html.Editor("TipoEmpresaAntecedentes", new { htmlAttributes = new { @class = "form-control" } })*@
+                    </label>
+                </div>
+            </section>
+        </div>
+        <div class="row">
+            <section class="col col-4">
+                <div class="form-group">
+                    @Html.Label("Dirección", htmlAttributes: new { @class = "control-label" })
+                    <label class="input">
+                        @Html.Editor("DireccionAntecedentes", new { htmlAttributes = new { @class = "form-control" } })
+                    </label>
+                </div>
+            </section>
+            <section class="col col-4">
+                <div class="form-group">
+                    @Html.Label("Motivo", htmlAttributes: new { @class = "control-label" }) <button class="pull-right btn btn-link" type="button" onclick="VerModalCrearParaSelect('CrearMotivoAntecedentes','MotivoAntecedentes')"><i class="fa fa-plus"></i></button>
+                    <label class="input">
+                        @Html.DropDownList("MotivoAntecedentes", new SelectList(ViewBag.SelectMotivo, "Value", "Text"), "", new { @class = "form-control", @style = "width:100%;" })
+                        @*@Html.Editor("¨PuestoAntecedentes", new { htmlAttributes = new { @class = "form-control" } })*@
+                    </label>
+                </div>
+            </section>
+            <!--<section class="col col-4" style="display:none;">
+                <div class="form-group" >
+                    @Html.Label("Puesto", htmlAttributes: new { @class = "control-label" })<button class="pull-right btn btn-link" type="button" onclick="VerModalCrearParaSelect('CrearPuestoAntecedentes','PuestoAntecedentes')"><i class="fa fa-plus"></i></button>
+                    <label class="input">
+                        @Html.DropDownList("PuestoAntecedentes", new SelectList(ViewBag.SelectPuesto, "Value", "Text"), "", new { @class = "form-control", @style = "width:100%;" })-->
+                        @*@Html.Editor("¨PuestoAntecedentes", new { htmlAttributes = new { @class = "form-control" } })*@
+                    <!--</label>
+                </div>
+            </section>-->
+            <section class="col col-4">
+                <div class="form-group">
+                    @Html.Label("Nombre Jefe", htmlAttributes: new { @class = "control-label" })
+                    <label class="input">
+                        @Html.Editor("NombreJefeAntecedentes", new { htmlAttributes = new { @class = "form-control" } })
+                    </label>
+                </div>
+            </section>
+        </div>
+        <div class="row">
+            
+            <section class="col col-4">
+                <div class="form-group">
+                    @Html.Label("Fecha Ingreso", htmlAttributes: new { @class = "control-label" })
+                    <label class="input">
+                        @Html.Editor("FechaIngresoAntecedentes", new { htmlAttributes = new { @class = "form-control", @readonly = "readonly" } })
+                    </label>
+                </div>
+            </section>
+            <section class="col col-4">
+                <div class="form-group">
+                    @Html.Label("Fecha Egreso", htmlAttributes: new { @class = "control-label" })
+                    <label class="input">
+                        @Html.Editor("FechaEgresoAntecedentes", new { htmlAttributes = new { @class = "form-control", @readonly = "readonly" } })
+                    </label>
+                </div>
+            </section>
+        </div>
+        <div class="row">
+            <section class="col col-lg-4">
+                <div class="form-group">
+                    @Html.Label("Puesto", htmlAttributes: new { @class = "control-label" })
+                    <label class="textarea">
+                        @Html.Editor("DescripcionActividadesAntecedentes", new { htmlAttributes = new { @class = "form-control" } })
+                    </label>
+                </div>
+            </section>
+        </div>
+       
+        
+        <section class="col col-lg-12">
+            <a href="javascript:void(0);" id="addAntecedentesLaborales" class="btn pull-right btn-info btn-sm"><i class="glyphicon glyphicon-plus"></i> Agregar </a>
+        </section>
+    </fieldset>
+</form>
+<table class="table table-responsive table-hover table-bordered" style="width:100%;" id="tablaEmpleosPorPersona">
+    <thead>
+        <tr>
+            <th></th>
+            <th>Empresa</th>
+            <th>Dirección</th>
+            <th>Telefono</th>
+            <th>Tipo Empresa</th>
+            <th style="display:none;">Puesto</th>
+            <th>Nombre Jefe</th>
+            <th>F. Ingreso</th>
+            <th>F. Egreso</th>
+            <th>Causa</th>
+            <th>Puesto</th>
+        </tr>
+    </thead>
+    <tbody></tbody>
+</table>
+
+<div class="clearfix"></div>

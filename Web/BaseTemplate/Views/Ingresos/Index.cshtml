@@ -1,0 +1,242 @@
+﻿<div class="col-lg-12 col-md-12">
+    <div class="row">
+        <div class="jarviswidget jarviswidget-color-darken">
+            <header>
+                <h2>
+                    <span class="fa fa-list"></span>
+                    Listar Ingresos
+                </h2>
+                <div class="widget-toolbar" role="menu">
+                    <a href="/Ingresos/Create" class="btn btn-primary"><i class="fa fa-plus fa-fw"></i> Crear Ingreso</a>
+                </div>
+            </header>
+            <div>
+                <div class="widget-body no-padding">
+                    <table class="table table-responsive table-hover" style="width:100%;" id="TablaIngresos">
+                        <thead>
+                            <tr>
+                                <th></th><th></th>
+                               
+                                <th>Descripción</th>
+                                <th>Leyenda</th>
+                               
+                                <th>Tipo Calculo</th>
+                                <th>
+                                    Habilitado
+                                </th>
+                                <th>Afecta Planilla</th>
+                                <th>Asignacion Automatica</th>
+                               
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+@section Scripts{
+    @Scripts.Render("~/bundles/jqueryval")
+    <script>
+        $("#TablaIngresos").dataTable({
+            ajax: {
+                url: "@Url.Action("GetListaIngresos", "Ingresos")",
+                dataSrc: function (data) {
+                    return data;
+                }
+            },
+            "sDom": "<'dt-toolbar'<'col-xs-12 col-sm-6 hidden-xs'f><'col-sm-6 col-xs-12 hidden-xs'<'toolbar'>>r>" +
+                    "t" +
+                    "<'dt-toolbar-footer'<'col-sm-6 col-xs-12 hidden-xs'i><'col-xs-12 col-sm-6'p>>",
+            "autoWidth": true,
+            "language": {
+                "emptyTable": "No se encontraron resultados.",
+                "search": '<div class="icon-addon addon-md"><label for="search" class="glyphicon glyphicon-search"></label>',
+                "paginate": {
+                    first: "Primero",
+                    previous: "Anterior",
+                    next: "Siguiente",
+                    last: "Ultimo"
+                },
+                "lengthMenu": " _MENU_ ",
+                "info": "Mostrando registros del _START_ al _END_ de _TOTAL_ registros totales.",
+                "infoEmpty": "No hay registros para mostrar.",
+            },
+            order:[2,'asc'],
+            columns: [
+                {
+                    "className": 'details-control',
+                    "orderable": false,
+                    "data": null,
+                    "defaultContent": ''
+                },
+                {
+                    data: null,
+                    render: function (data) {
+                        var opciones =
+                        '<div class="btn-group display-inline text-align-left">' +
+                        '<button class="btn btn-xs btn-info dropdown-toggle ';
+                        //opciones += !data.Estado ? "disabled" : "";
+                        opciones += '"data-toggle="dropdown" aria-expanded="false"> Acciones <i class="fa fa-caret-down fa-lg"></i> </button><ul class="dropdown-menu dropdown-menu-xs">';
+                         opciones +=!data.Estado ? '' : '<li><a name="AsignarEmpleados" href="javascript:void(0);"><i class="fa fa-user fa-fw"></i> Asignar a Empleados</a></li>';
+                        opciones += !data.Estado ? '' : '<li><a href="/Ingresos/Edit?id=' + data.Id + '" name="EditarIngresos"><i class="fa fa-edit fa-lg fa-fw"></i> Editar Ingreso</a></li>';
+                        //'<li><a href="javascript:void(0);" name="Observaciones"><i class="fa fa-sticky-note-o"></i>  Observaciones</a></li>';
+                        opciones += data.Estado ? '<li><a href="javascript:void(0);"  name="deshabilitarIngresos"><i class="fa fa-trash fa-lg fa-fw"></i> Deshabilitar Ingreso</a></li>' : '<li><a href="javascript:void(0);"  name="HabilitarIngresos"><i class="fa fa-check fa-lg fa-fw"></i> Habilitar Ingreso</a></li>';
+                        opciones += '</ul></div>';
+                        return opciones;
+                    }
+                },
+              
+                {
+                    data: "Descripcion"
+                },
+                {
+                    data: "Leyenda"
+                },
+              
+                { data: "TipoCalculo" },
+                {
+                    data: null,
+                    render: function (data) {
+                        var registro = !data.Estado ? '<span class="fa fa-times text-danger" align="center"></span>' : '<span class="fa fa-check text-success" align="center"></span>';
+                        return registro;
+                    }
+                },
+                {
+                    data: null,
+                    render: function (data) {
+                        var registro = !data.AfectaPlanilla ? '<span class="fa fa-times text-danger" align="center"></span>' : '<span class="fa fa-check text-success" align="center"></span>';
+
+                        return registro;
+                    }
+                },
+                {
+                    data: null,
+                    render: function (data) {
+                        var registro = !data.AsignacionAutomatica ? '<span class="fa fa-times text-danger" align="center"></span>' : '<span class="fa fa-check text-success" align="center"></span>';
+                        return registro;
+                    }
+                },
+               
+
+            ]
+        });
+
+          $("#TablaIngresos tbody").on("click", "tr a[name=AsignarEmpleados]", function () {
+            var tabla = new $.fn.DataTable.Api("#TablaIngresos");
+            var row = $(this).closest("tr");
+            var dataRow = tabla.row(row).data();
+            $.ajax({
+                url: "/Ingresos/AsignarEmpleadosAIngreso",
+                method: "Get",
+                data: { id: dataRow.Id },
+                success: function (resp) {
+                    ShowModal("Asignar Empleados a Ingreso", resp);
+                }
+            });
+        });
+
+        $('#TablaIngresos tbody').on('click', 'td.details-control', function () {
+            var table = new $.fn.dataTable.Api("#TablaIngresos");
+            var tr = $(this).closest('tr');
+            var row = table.row(tr);
+            if (row.child.isShown()) {
+                row.child.hide();
+                tr.removeClass('shown');
+            }
+            else {
+                $.ajax({
+                    url: '@Url.Action("Details", "Ingresos")',
+                    method: "GET",
+                    data: { id : row.data().Id },
+                    beforeSend: function (e) {
+                        LoadWaitNotification();
+                    },
+                    success: function (data) {
+                        row.child(data).show();
+                        tr.addClass('shown');
+                    },
+                    complete: function (data) {
+                        UnloadWaitNotification();
+                    }
+                });
+            }
+        });
+
+        $("#TablaIngresos tbody").on("click", "tr a[name=deshabilitarIngresos]", function () {
+            var tabla = new $.fn.dataTable.Api("#TablaIngresos");
+            var data = tabla.row($(this).closest("tr")).data();
+            $.SmartMessageBox({
+                title: "Deshabilitar Ingreso",
+                content: "Esta seguro de continuar?",
+                buttons: '[No][Yes]'
+            }, function (ButtonPressed) {
+                if (ButtonPressed === "Yes") {
+                    $.ajax({
+                        url: "@Url.Action("Deshabilitar", "Ingresos")",
+                        type: "POST",
+                        cache: false,
+                        data: { id: data.Id },
+                        success: function (response) {
+                            AlertaAjax(response);
+
+                            if (response.Success) {
+                                new $.fn.dataTable.Api("#TablaIngresos").ajax.reload().draw(false);
+                            }
+                        },
+                        error: function (e) {
+                            AlertaError();
+                        }
+                    });
+                }
+                if (ButtonPressed === "No") {
+                }
+            });
+        });
+
+       $("#TablaIngresos tbody").on("click", "tr a[name=HabilitarIngresos]", function () {
+            var tabla = new $.fn.dataTable.Api("#TablaIngresos");
+            var data = tabla.row($(this).closest("tr")).data();
+            $.SmartMessageBox({
+                title: "Habilitar Ingreso",
+                content: "Esta seguro de continuar?",
+                buttons: '[No][Yes]'
+            }, function (ButtonPressed) {
+                if (ButtonPressed === "Yes") {
+                    $.ajax({
+                        url: "@Url.Action("Habilitar", "Ingresos")",
+                        type: "POST",
+                        cache: false,
+                        data: { id: data.Id },
+                        success: function (response) {
+                            AlertaAjax(response);
+
+                            if (response.Success) {
+                                new $.fn.dataTable.Api("#TablaIngresos").ajax.reload().draw(false);
+                            }
+                        },
+                        error: function (e) {
+                            AlertaError();
+                        }
+                    });
+                }
+                if (ButtonPressed === "No") {
+                }
+            });
+        });
+
+    </script>
+
+}
+
+
+
+
+
+
+
+

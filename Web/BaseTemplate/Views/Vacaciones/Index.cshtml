@@ -1,0 +1,143 @@
+﻿<div class="">
+    <div class="jarviswidget jarviswidget-color-blueDark">
+        <header role="heading">
+            <h2> <span class="fa fa-list"></span>  Lista de Vacaciones </h2>
+            <div class="widget-toolbar" role="menu">
+                <a href="/Vacaciones/Crear" class="btn btn-primary"><i class="fa fa-calendar-plus fa-fw"></i><span class="hidden-mobile"> Crear Nuevas Vacaciones</span> </a>
+            </div>
+
+        </header>
+        <div>
+            <div class="widget-body no-padding">
+
+
+                <table class="table table-responsive table-bordered table-hover" id="tableVacaciones" style="width:100%;">
+                    <thead>
+                        <tr>
+                            <th>
+                            </th>
+                            <th>
+                                Cod Empleado
+                            </th>
+                            <th>
+                                Nombre
+                            </th>
+                            <th data-hide="phone,tablet">
+                                FechaIngreso
+                            </th>
+                            <th data-hide="phone,tablet">
+                                Total Dias Laborales
+                            </th>
+                            <th>
+                                Total Años Laborales
+                            </th>
+                            <th data-hide="phone">
+                                Total Dias Tomados
+                            </th>
+                            <th data-hide="phone">
+                                Total Dias Vacaciones Disponibles
+                            </th>
+                            <th data-hide="phone">
+                                Total Dias Vacaciones Proporcionales
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+
+
+
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        var dataRowtableVacaciones;
+        $("#tableVacaciones").DataTable({
+            sDom: "<'dt-toolbar'<'col-xs-12 col-sm-6 toolboton'f><'col-sm-6 col-xs-12 hidden-xs'l<'toolbar'>>r>" +
+                "t" +
+                "<'dt-toolbar-footer'<'col-sm-6 col-xs-12 hidden-xs'i><'col-xs-12 col-sm-6'p>>",
+            autoWidth: true,
+            scrollX: true,
+            language: {
+                "emptyTable": "No se encontraron resultados.",
+                "search": '<div class="icon-addon addon-md"><label for="search" class="glyphicon glyphicon-search"></label>',
+                "paginate": {
+                    first: "Primero",
+                    previous: "Anterior",
+                    next: "Siguiente",
+                    last: "Ultimo"
+                },
+                //"lengthMenu": " _MENU_ ",
+                "info": "Mostrando registros del _START_ al _END_ de _TOTAL_ registros totales.",
+                "infoEmpty": "No hay registros para mostrar.",
+            },
+            ajax: {
+                url: '@Url.Action("GetListVacaciones","Vacaciones")',
+                method: "Get",
+                dataSrc: function (data) {
+                    return data;
+                }
+            },
+            columns: [
+                {
+                    "className": 'details-control',
+                    "orderable": false,
+                    "data": null,
+                    "defaultContent": ''
+                },
+                { data: "CodigoEmpleado" },
+                { data: "NombreEmpleado" },
+                {
+                    data: null,
+                    render: function (data) {
+                        return moment(data.FechaIngreso).format("DD/MM/YYYY");
+                    }
+                },
+                { data: "TotalDiasLaborables" },
+                {
+                    data: null,
+                    render: function (data) {
+                        return parseFloat(data.TotalAniosLaborables).toFixed(4);
+                    }
+                },
+                { data: "TotalDiasTomados" },
+                { data: "TotalDiasVacacionesDisponibles" },
+                {
+                    data: null,
+                    render: function (data) {
+                        return parseFloat(data.TotalDiasVacacionesProporcionales).toFixed(4);
+                    }
+                }
+            ]
+        });
+
+        $('#tableVacaciones tbody').on('click', 'td.details-control', function () {
+            var table = $.fn.dataTable.Api("#tableVacaciones");
+            var tr = $(this).closest('tr');
+            var row = table.row(tr);
+            dataRowtableVacaciones = row;
+            if (row.child.isShown()) {
+                row.child.hide();
+                tr.removeClass('shown');
+            } else {
+                tr.addClass('shown');
+                tr.removeClass("blink");
+                $.ajax({
+                    url: "/Vacaciones/DetalleVacacionesPorPersona",
+                    method: "Post",
+                    data: { model: row.data() },
+                    success: function (resp) {
+    
+                        row.child(resp).show();
+                    },
+                    error: function (data) {
+                        row.child("Error").show();
+                    }
+                });
+            }
+        });
+    </script>
+}

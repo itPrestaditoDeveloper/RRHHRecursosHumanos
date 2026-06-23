@@ -1,0 +1,222 @@
+﻿@model BaseTemplate.Models.ContratoPersona.RecontratarPersonaViewModel
+
+<h5 class="text-center">Empleado: <strong>@Model.Nombre</strong> </h5>
+
+<form class="smart-form" id="FormRecontratar">
+    <div class="row" style="padding:10px;">
+        <div class="col-lg-12 col-md-12 col-sm-12">
+            <fieldset>
+                @*<legend><i class="fa fa-user fa-fw text-muted"></i> Informacion </legend>*@
+                <div class="row">
+                    <section class="col col-lg-12 col-md-12 col-sm-12 col-xl-12">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.IdCargoLaboral, htmlAttributes: new { @class = "control-label" })
+                            <label class="input">
+                                @Html.DropDownListFor(model => model.IdCargoLaboral, new SelectList(ViewBag.SelectPuesto, "Value", "Text"), "", new { @class = "form-control", @style = "width:100%;" })
+                                @Html.ValidationMessageFor(model => model.IdCargoLaboral, "", new { @class = "text-danger" })
+                            </label>
+                        </div>
+                    </section>
+                </div>
+                <div class="row">
+                    <section class="col col-lg-12 col-md-12 col-sm-12 col-xl-12">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.IdTipoPlanilla, htmlAttributes: new { @class = "control-label" })
+                            <label class="input">
+                                @Html.DropDownListFor(model => model.IdTipoPlanilla, new SelectList(ViewBag.SelectTipoPlanilla, "Value", "Text"), "", new { @class = "form-control", @style = "width:100%;" })
+                                @Html.ValidationMessageFor(model => model.IdTipoPlanilla, "", new { @class = "text-danger" })
+                            </label>
+                        </div>
+                    </section>
+                </div>
+               
+
+                <div class="row">
+                    <section class="col col-6">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.IdTurno, htmlAttributes: new { @class = "control-label" })
+                            <label class="input">
+                                @Html.DropDownListFor(model => model.IdTurno, new SelectList(ViewBag.SelectTurno, "Value", "Text"), "", new { @class = "form-control", @style = "width:100%;" })
+                                @Html.ValidationMessageFor(model => model.IdTurno, "", new { @class = "text-danger" })
+                            </label>
+                        </div>
+                    </section>
+                    <section class="col col-6">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.Salario, htmlAttributes: new { @class = "control-label" })
+                            <label class="input">
+                                @Html.EditorFor(model => model.Salario, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.Salario, "", new { @class = "text-danger" })
+                            </label>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="row">
+                    <hr />
+                    <br />
+                    <section class="col col-lg-12 col-md-12 col-sm-12 col-xl-12">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.IdTipoContrato, htmlAttributes: new { @class = "control-label" })
+                            <label class="input">
+                                @Html.DropDownListFor(model => model.IdTipoContrato, new SelectList(ViewBag.SelectTipoContrato, "Value", "Text"), "", new { @class = "form-control", @style = "width:100%;" })
+                                @Html.ValidationMessageFor(model => model.IdTipoContrato, "", new { @class = "text-danger" })
+                            </label>
+                        </div>
+
+                    </section>
+
+                </div>
+              
+             
+
+                <div class="row">
+                    <section class="col col-6" >
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.FechaContratacionInicial, htmlAttributes: new { @class = "control-label" })
+                            <label class="input">
+                                <i class="icon-append fa fa-calendar-alt"></i>
+                                @Html.EditorFor(model => model.FechaContratacionInicial, new { htmlAttributes = new { @class = "form-control DateTimeClass", @Value = Model.FechaContratacionInicial.ToString("dd/MMMM/yyyy"), @readonly = "readonly" } })
+                                @Html.ValidationMessageFor(model => model.FechaContratacionInicial, "", new { @class = "text-danger" })
+                            </label>
+                        </div>
+                    </section>
+                    <section class="col col-6">
+                     
+                        <div class="form-group" id="ContainerFechaContratacionFinal">
+                            @Html.LabelFor(model => model.FechaContratacionFinal, htmlAttributes: new { @class = "control-label" })
+                            <label class="input">
+                                <i class="icon-append fa fa-calendar-alt"></i>
+                                @Html.EditorFor(model => model.FechaContratacionFinal, new { htmlAttributes = new { @class = "form-control DateTimeClass", @Value = Model.FechaContratacionFinal?.ToString("dd/MMMM/yyyy"), @readonly = "readonly" } })
+                                @Html.ValidationMessageFor(model => model.FechaContratacionFinal, "", new { @class = "text-danger" })
+                            </label>
+                        </div>
+                    </section>
+                </div>
+
+
+                <div class="row">
+                    <section class="col col-lg-12 col-md-12 col-sm-12 col-xl-12">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.Observacion, htmlAttributes: new { @class = "control-label" })
+                            <label class="textarea">
+                                @Html.TextAreaFor(model => model.Observacion, new { @class = "form-control", @rows = "5" })
+                                @Html.ValidationMessageFor(model => model.Observacion, "", new { @class = "text-danger" })
+                            </label>
+                        </div>
+
+                    </section>
+
+                </div>
+
+
+
+            </fieldset>
+     
+        </div>
+
+    </div>
+    <div class="widget-footer" style="border-top:1px solid #ddd; margin:0px; background-color:white; ">
+        <button type="button" data-dismiss="modal" class="btn btn-default btn-lg">Cancelar</button>
+        <button type="submit" class="btn btn-success btn-lg"> Recontratar Empleado</button>
+
+    </div>
+
+</form>
+
+
+@Scripts.Render("~/bundles/jqueryval")
+
+<script>
+
+    $(document).ready(function () {
+        ValidarTipoContrato();
+    });
+
+    $("#Salario").prop("min", 1);
+
+    $("select").select2();
+
+    $('#FechaContratacionInicial').datepicker({
+        dateFormat: 'dd/MM/yy',
+        changeMonth: true,
+        changeYear: true,
+        prevText: '<i class="fa fa-chevron-left"></i>',
+        nextText: '<i class="fa fa-chevron-right"></i>',
+        onSelect: function (selectedDate) {
+            $('#FechaContratacionFinal').datepicker('option', 'minDate', selectedDate);
+        }
+    });
+
+    $('#FechaContratacionFinal').datepicker({
+        dateFormat: 'dd/MM/yy',
+        changeMonth: true,
+        prevText: '<i class="fa fa-chevron-left"></i>',
+        nextText: '<i class="fa fa-chevron-right"></i>',
+        onSelect: function (selectedDate) {
+            $('#FechaContratacionInicial').datepicker('option', 'maxDate', selectedDate);
+        }
+    });
+
+
+    $('#IdTipoContrato').on('select2:select', function (e) {
+        var data = e.params.data;
+         if (@Model.IdTipoContratoTemporal==data.id) {
+              $("#ContainerFechaContratacionFinal").show();
+         } else {
+                $("#ContainerFechaContratacionFinal").hide();
+         }
+    });
+
+    function ValidarTipoContrato() {
+        if (@Model.IdTipoContratoTemporal==@Model.IdTipoContrato) {
+              $("#ContainerFechaContratacionFinal").show();
+         } else {
+                $("#ContainerFechaContratacionFinal").hide();
+         }
+    }
+
+
+    $("#FormRecontratar").submit(function (event)
+    {
+        event.preventDefault();
+        if (!$("#FormRecontratar").valid() || !$("#IdTipoContrato").val() || !$("#IdCargoLaboral").val() || !$("#IdTurno").val() || !$("#IdTipoPlanilla").val()) {
+            ShowboxError("Campos Requeridos", "Revisar campos");
+            return false;
+        }
+        var model = @Html.Raw(Json.Encode(Model));
+        model.IdTipoContrato = $("#IdTipoContrato").val();
+        model.IdCargoLaboral = $("#IdCargoLaboral").val();
+        model.IdTurno = $("#IdTurno").val();
+        model.IdTipoPlanilla = $("#IdTipoPlanilla").val();
+
+        model.FechaContratacionInicial = $("#FechaContratacionInicial").val();
+        model.FechaContratacionFinal = $("#FechaContratacionFinal").val();
+        model.Salario = $("#Salario").val();
+        model.Observacion = $("#Observacion").val();
+
+
+        $.ajax({
+            url: "/ContratoPersona/RecontratarEmpleado",
+            type: 'POST',
+            data: JSON.stringify({ model: model }),
+            contentType: "application/json; charset=utf-8",
+            success: function (data) {
+                AlertaAjax(data);
+                if (data.Success) {
+                    $.fn.dataTable.Api("#tablePersonas").ajax.reload().draw(false);
+                    $.fn.dataTable.Api("#tablePersonasInactivas").ajax.reload().draw(false);
+                    CerrarModal();
+                }
+            },
+            error: function (data) {
+                AlertaError();
+            },
+        });
+
+      });
+
+</script>
+
+
+

@@ -1,0 +1,78 @@
+﻿@model BaseTemplate.Models.Prestamo.CrearPrestamoViewModel
+<form class="smart-form" id="FormCancelar">
+    @Html.HiddenFor(model => model.Pk_IdPrestamo)
+    @*<fieldset>
+        <h4 class="text-center"><i class="fa fa-calendar-alt fa-fw text-muted"></i> Fecha Cancelacion : <b>@Model.FechaSolicitud.ToString("dd/MMMM/yyyy")</b></h4>
+
+    </fieldset>*@
+
+    <fieldset>
+        
+        <div class="row">
+            <section class="col col-lg-12 col-md-12 col-sm-12 col-xs-12">
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.Observaciones, htmlAttributes: new { @class = "control-label" })
+                    <label class="textarea">
+                        @Html.TextAreaFor(model => model.Observaciones, new { @class = "form-control", @rows = "3" })
+                        @Html.ValidationMessageFor(model => model.Observaciones, "", new { @class = "text-danger" })
+                    </label>
+                </div>
+
+
+            </section>
+
+        </div>
+    </fieldset>
+    <div class="widget-footer" style="border-top:1px solid #ddd; margin:0px; background-color:white; ">
+        <button type="button" data-dismiss="modal" class="btn btn-default btn-lg">Cerrar</button>
+        <button type="submit" class="btn btn-success btn-lg"> Cancelar Prestamo</button>
+    </div>
+</form>
+
+
+
+@Scripts.Render("~/bundles/jqueryval")
+
+<script>
+
+
+    $("#FormCancelar").submit(function (event)
+    {
+        event.preventDefault();
+        if (!$("#FormCancelar").valid()) {
+            return false;
+        }
+            swal({
+                html: "<hr>",
+                title: '<span class="text-danger">Esta seguro de Cancelar el Prestamo?</span>',
+                type: "warning",
+                showCancelButton: true,
+                confirmButtonText: 'Si',
+                confirmButtonColor: '#d33',
+                cancelButtonText: 'No',
+                allowOutsideClick: false
+            }).then(function () {
+
+                var model = { Pk_IdPrestamo: @Model.Pk_IdPrestamo, Observacion: $("#Observacion").val()  };
+
+                  $.ajax({
+                      url: '/Prestamos/CancelarPrestamo',
+                      type: 'POST',
+                      data: JSON.stringify({ model: model }),
+                      contentType: "application/json; charset=utf-8",
+                      success: function (data) {
+                          if (data.Success) {
+                              $.fn.dataTable.Api("#TablaPrincipal").ajax.reload().draw(false);
+                              CerrarModal();
+                          }
+                          AlertaAjax(data);
+                      },
+                      error: function (data) {
+                          AlertaError();
+                      },
+                  });
+            });
+      });
+
+</script>

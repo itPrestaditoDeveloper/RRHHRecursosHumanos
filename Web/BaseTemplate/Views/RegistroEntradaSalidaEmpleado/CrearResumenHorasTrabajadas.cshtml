@@ -1,0 +1,278 @@
+﻿@model BaseTemplate.Models.RegistroEntradaSalidaEmpleado.CrearResumenHorasTrabajadasViewModel
+
+<h4 class="text-center">Fecha: @Model.FechaHoraIngreso.ToString("dd/MMMM/yyyy")</h4><br />
+<ul id="widget-tab-1" class="nav nav-tabs">
+
+    <li class="active">
+        <a data-toggle="tab" href="#hr1">Modificar </a>
+    </li>
+    <li>
+        <a data-toggle="tab" href="#hr2"> Registros Biometrico</a>
+    </li>
+
+</ul>
+@*<ul id="myTab1" class="nav nav-tabs bordered">
+    <li class="active">
+        <a href="#nivelEducativo" data-toggle="tab" aria-expanded="true">Nivel Educativo </a>
+    </li>
+    <li class="">
+        <a href="#idiomas" data-toggle="tab" aria-expanded="true"> Idiomas</a>
+    </li>
+
+
+</ul>*@
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="hr1">
+   
+            <form class="smart-form" id="FormCrearHorasTrabajadas">
+                <fieldset>
+                    <section class="col col-lg-12">
+                        @Html.LabelFor(model => model.Fk_IdTurno, htmlAttributes: new { @class = "control-label" })
+                        <div class="input">
+
+                            @Html.DropDownListFor(model => model.Fk_IdTurno, new SelectList(ViewBag.ListaTurno, "Value", "Text"), "", new { @class = "form-control select2", @style = "width:100%;" })
+
+                        </div>
+                    </section>
+                    <section class="col col-6">
+                        @Html.LabelFor(model => model.FechaHoraIngreso, htmlAttributes: new { @class = "control-label" })
+                        <label class="input">
+                            <i class="icon-append fa fa-calendar-alt"></i>
+                            @Html.EditorFor(model => model.FechaHoraIngreso, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly", @Value=Model.FechaHoraIngreso.ToString("dd/MMMM/yyyy") } })
+                        </label>
+                        @Html.ValidationMessageFor(model => model.FechaHoraIngreso, "", new { @class = "text-danger" })
+                    </section>
+                    <section class="col col-6">
+                        @Html.LabelFor(model => model.HoraEntrada, htmlAttributes: new { @class = "control-label" })
+                        <label class="input">
+                            <i class="icon-append fa fa-clock"></i>
+                            @Html.EditorFor(model => model.HoraEntrada, new { htmlAttributes = new { @class = "form-control" } })
+                        </label>
+                        @Html.ValidationMessageFor(model => model.HoraEntrada, "", new { @class = "text-danger" })
+                    </section>
+                    <section class="col col-6">
+                        @Html.LabelFor(model => model.FechaHoraSalida, htmlAttributes: new { @class = "control-label" })
+                        <label class="input">
+                            <i class="icon-append fa fa-calendar-alt"></i>
+                            @Html.EditorFor(model => model.FechaHoraSalida, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly", @Value = Model.FechaHoraSalida.ToString("dd/MMMM/yyyy") } })
+                        </label>
+                        @Html.ValidationMessageFor(model => model.FechaHoraSalida, "", new { @class = "text-danger" })
+                    </section>
+                    <section class="col col-6">
+                        @Html.LabelFor(model => model.HoraSalida, htmlAttributes: new { @class = "control-label" })
+                        <label class="input">
+                            <i class="icon-append fa fa-clock"></i>
+                            @Html.EditorFor(model => model.HoraSalida, new { htmlAttributes = new { @class = "form-control" } })
+                        </label>
+                        @Html.ValidationMessageFor(model => model.HoraSalida, "", new { @class = "text-danger" })
+                    </section>
+
+
+                </fieldset>
+            </form>
+    </div>
+    <div class="tab-pane " id="hr2">
+        <div class="row">
+            <table class="table table-responsive table-hover" style="width:100%;" id="TablaRegistros">
+                <thead>
+                    <tr>
+                        <th></th>
+                        <th>Id</th>
+                        <th>Nombre Usuario</th>
+                        <th>Tipo Planilla</th>
+                        <th>Tipo Registro</th>
+                        <th>Fecha </th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+        
+    </div>
+</div>
+
+
+
+
+
+<div class="row" style="margin-top:20px;">
+
+    <div class="widget-footer" style="margin:10px; border-top:1px solid #ddd; background-color:white; ">
+        <button type="button" class="btn btn-default" onclick="CerrarModal()">Cancelar</button>
+        <button type="button" onclick="GuardarResumenHorasTrabajadas()" class="btn btn-success"> Guardar</button>
+    </div>
+</div>
+
+
+<script>
+    var modelJson = @Html.Raw(Json.Encode(Model));
+    $("#Fk_IdTurno").select2();
+
+    $("#FechaHoraSalida").datepicker({
+        dateFormat: 'dd/MM/yy',
+        changeMonth: true,
+        changeYear: true,
+        prevText: '<i class="fa fa-chevron-left"></i>',
+        nextText: '<i class="fa fa-chevron-right"></i>',
+        minDate: new Date('@Model.FechaHoraIngreso.ToString("yyyy/MM/dd")')
+    });
+
+    //$("#FechaHoraIngresoRedondeada").datepicker({
+    //    dateFormat: 'dd/MM/yy',
+    //    changeMonth: true,
+    //    changeYear: true,
+    //    prevText: '<i class="fa fa-chevron-left"></i>',
+    //    nextText: '<i class="fa fa-chevron-right"></i>'
+    //});
+
+    $("#FormCrearHorasTrabajadas").submit(function (event) {
+        event.preventDefault();
+
+        GuardarResumenHorasTrabajadas();
+
+    });
+
+
+
+    function GuardarResumenHorasTrabajadas() {
+
+        if (!$("#Fk_IdTurno").val()) {
+            ShowboxError("Seleccion de Turno es Requerido", "Seleccionar Turno");
+            return;
+        }
+        //var fecha = moment($("#fecha").val()).format("YYYY/MM/DD");
+        //var hora = $("#HoraProgramada").val();
+        //var fechaProgramada = moment(new Date(fecha + " " + hora)).format("YYYY/MM/DD HH:mm");
+
+
+        var model = {
+            Pk_IdResumenHorasTrabajadas : @Model.Pk_IdResumenHorasTrabajadas,
+            Fk_IdTurno: $("#Fk_IdTurno").val(),
+            FechaHoraIngreso: moment('@Model.FechaHoraIngreso.ToString("yyyy/MM/dd")').format(),
+            FechaHoraSalida: moment($("#FechaHoraSalida").val()).format(),
+            HoraSalida: $("#HoraSalida").val(),
+            HoraEntrada: $("#HoraEntrada").val()
+        };
+
+        swal({
+            html: str2bool('@Model.ConHorasExtrasCalculadas') ? "<span>Registro con horas extra, se tendran que recalcular nuevamente</span><hr>" :"<hr>",
+            title: '<span class="text-danger">Esta seguro de modificar el registro de dia trabajado?</span>',
+            type: "warning",
+            showCancelButton: true,
+            confirmButtonText: 'Si',
+            confirmButtonColor: '#d33',
+            cancelButtonText: 'No',
+            allowOutsideClick: false
+        }).then(function () {
+            $.ajax({
+                url: '/RegistroEntradaSalidaEmpleado/GuardarResumenHorasTrabajadas',
+                type: 'POST',
+                data: JSON.stringify({ model: model }),
+                contentType: "application/json; charset=utf-8",
+                success: function (data) {
+                    if (data.Success) {
+                        //$.fn.dataTable.Api('#TablaPrincipal').ajax.reload().draw("false");
+                        BuscarRegistrosFiltrados();
+                        CerrarModal();
+                    } 
+                    AlertaAjax(data);
+                },
+                error: function (data) {
+                    AlertaError();
+                },
+            });
+        });
+    }
+
+
+         var tabla = $("#TablaRegistros").dataTable({
+            ajax: {
+                url: "@Url.Action("GetListaRegistrosBiometricosUsuarioEnDBPorDiaTrabajado", "UsuarioBiometrico")",
+                data: {id: @Model.Pk_IdResumenHorasTrabajadas},
+                dataSrc: function (data) {
+                    return data;
+                }
+            },
+            sDom: "<'dt-toolbar'<'col-xs-12 col-sm-6 toolboton'B><'col-sm-6 col-xs-12 hidden-xs'f<'toolbar'>>r>" + "t" +
+            "<'dt-toolbar-footer'<'col-sm-6 col-xs-12 hidden-xs'i><'col-xs-12 col-sm-6'p>>",
+            "pageLength": 100,
+            "autoWidth": true,
+            language: TablaLenguaje,
+            order: [[0, "desc"]],
+            "scrollX": true,
+            columns: [
+                {
+                    data: null,
+                    render: function (data) {
+                        return '<div style="display:none;">' + moment(data.DateTimeRecord) + '</div>' + data.MachineNumber;
+                    }
+                },
+                {
+                    data: "IdUser"
+                },
+                {
+                    data: "NameUser"
+                },
+                {
+                    data: "Planilla"
+                },
+                {
+                    data: null,
+                    render: function (data)
+                    {
+                        switch (data.dwInOutMode)
+                        {
+                            case 0:
+                                return '<label class="control-label">Entrada</label>';
+                             
+                            case 1:
+                                return '<label class="control-label">Salida</label>';
+                             
+                            case 4:
+                                return '<label class="control-label">Entrada OT</label>';
+                            
+                            case 5:
+                                return '<label class="control-label">Salida OT</label>';
+                           
+                        }
+                    }
+                },
+                {
+                    data: null,
+                    render: function (data)
+                    {
+                        //'<div style="display:none;">' + moment(data.DateTimeRecord)+'</div>'
+                        return moment(data.DateTimeRecord).format("DD/MM/YYYY hh:mm:ss a");
+                    }
+                },
+            ],
+            initComplete: function () {
+                tabla.fnDraw();
+            },
+            buttons: [
+                //extend: 'copyHtml5',
+                //extend: 'excelHtml5',
+     
+                {
+                    extend: 'copyHtml5',
+                    exportOptions: {
+                        columns: [1, 2, 3, 4, 5]
+                    }
+                },
+                {
+                    extend: 'excelHtml5',
+                    exportOptions: {
+                        columns: [1, 2, 3, 4, 5]
+                    }
+                },
+                {
+                    extend: 'pdfHtml5',
+                    exportOptions: {
+                        columns:[1, 2, 3, 4, 5]
+                    }
+                }
+            ]
+
+        });
+
+</script>

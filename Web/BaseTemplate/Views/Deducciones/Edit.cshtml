@@ -1,0 +1,300 @@
+﻿@model BaseTemplate.Models.Deducciones.EditarDeduccionViewModel
+
+
+<div class="col-lg-12 col-md-12">
+    <div class="row">
+        <div class="jarviswidget jarviswidget-color-darken">
+            <header>
+                <h2>
+                    <span class="fa fa-file-o"></span>
+                    Editar Deducción
+                </h2>
+                <div class="widget-toolbar" role="menu">
+                    <a href="/Deducciones/Index" class="btn btn-primary"><i class="fa fa-list"></i> Listar Deducciones</a>
+                </div>
+            </header>
+            <div>
+                <div class="widget-body no-padding">
+                    <form class="smart-form" id="frm-Crear-Deduccion">
+                        <fieldset>
+                            <section class="col col-5 form-group">
+                                @Html.LabelFor(x => x.Descripcion, htmlAttributes: new { @class = "control-label" })
+                                <label class="input">
+                                    @Html.EditorFor(model => model.Descripcion, new { htmlAttributes = new { @class = "form-control" } })
+                                </label>
+                                @Html.ValidationMessageFor(model => model.Descripcion, "", new { @class = "text-danger" })
+                                @Html.HiddenFor(model => model.IdDeduccion)
+                            </section>
+                            <section class="col col-5 form-group">
+                                @Html.LabelFor(x => x.Leyenda, htmlAttributes: new { @class = "control-label" })
+                                <label class="input">
+                                    @Html.EditorFor(model => model.Leyenda, new { htmlAttributes = new { @class = "form-control" } })
+                                </label>
+                                @Html.ValidationMessageFor(model => model.Leyenda, "", new { @class = "text-danger" })
+                            </section>
+                            <section class="col col-2 form-group">
+                                <br />
+                                <label class="checkbox">
+                                    @Html.CheckBoxFor(model => model.EsAcumulativo)
+                                    @*<input type="checkbox" name="copy" id="copy">*@
+                                    <i></i>Acumulativo
+                                </label>
+                            </section>
+                        </fieldset>
+                    </form>
+                    <table class="table table-responsive table-hover" style="width:100%;" id="tablaDeducciones">
+                        <thead>
+                            <tr>
+                                <th>@Html.LabelFor(model => model.DetalleDeduccion.FirstOrDefault().Descripcion)</th>
+                                <th>@Html.LabelFor(model => model.DetalleDeduccion.FirstOrDefault().Porcentaje)</th>
+                                <th>@Html.LabelFor(model => model.DetalleDeduccion.FirstOrDefault().Monto)</th>
+                                <th style="width:15%;">
+                                    <button class="btn btn-warning btn-xs btn-block" id="addRowTableDeducciones">
+                                        <span class="fa fa-plus"></span> Agregar
+                                    </button>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+
+                    <div class="widget-footer">
+                        <a class="btn btn-danger" href="@Url.Action("Index","Deducciones")">
+                            <span class="fa fa-trash"></span>
+                            Cancelar
+                        </a>
+                        <button class="btn btn-primary" id="updateDeduccion">
+                            <span class="fa fa-save"></span>
+                            Guardar
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+@section Scripts{
+    @Scripts.Render("~/bundles/jqueryval")
+    <script>
+        $("#tablaDeducciones").dataTable({
+            ajax: {
+                url: "/Deducciones/GetEditDetalleDeduccion",
+                data: { id: '@Model.IdDeduccion' },
+                dataSrc: function (data) {
+                    return data;
+                }
+            },
+            "sDom": "<'dt-toolbar'<'col-xs-12 col-sm-6 hidden-xs'f><'col-sm-6 col-xs-12 hidden-xs'<'toolbar'>>r>" +
+                    "t" +
+                    "<'dt-toolbar-footer'<'col-sm-6 col-xs-12 hidden-xs'i><'col-xs-12 col-sm-6'p>>",
+            "autoWidth": true,
+            "language": {
+                "emptyTable": "No se encontraron resultados.",
+                "search": '<div class="icon-addon addon-md"><label for="search" class="glyphicon glyphicon-search"></label>',
+                "paginate": {
+                    first: "Primero",
+                    previous: "Anterior",
+                    next: "Siguiente",
+                    last: "Ultimo"
+                },
+                "lengthMenu": " _MENU_ ",
+                "info": "Mostrando registros del _START_ al _END_ de _TOTAL_ registros totales.",
+                "infoEmpty": "No hay registros para mostrar.",
+            },
+            columns: [
+                {
+                    data: null,
+                    render: function (data) {
+                        return '<input name="Descripcion" value="' + data.Descripcion + '" type="text" class="form-control" style="width:100%;" />';
+                    }
+                },
+                {
+                     data: null,
+                     render: function (data) {
+                         return '<div class="input-group"><span class="input-group-addon"><input type="checkbox" name="ckPorcentaje"  ' + (data.EsPorcentaje ? "checked" : "") + '  aria-label="Checkbox for following text input">' +
+                         '</span>' +
+                          '<input data-class="IsNumeric" min="0" ' + (!data.EsPorcentaje ? 'disabled="disabled"' : '') + '  name="Porcentaje" value="' + data.Porcentaje + '" onchange="SetNumeroDecimal(this)" type="number" class="form-control" style="width:100%;" />' +
+                         '</div>';
+                     }
+                 },
+                {
+                    data: null,
+                    render: function (data) {
+                        return '<div class="input-group"><span class="input-group-addon"><input type="checkbox" name="ckMonto"  ' + (data.EsMonto ? "checked" : "") + ' aria-label="Checkbox for following text input">' +
+                        '</span>' + '<input data-class="IsNumeric" min="0" ' + (!data.EsMonto ? 'disabled="disabled"' : '') + ' name="Monto" value="' + data.Monto + '" onchange="SetNumeroDecimal(this)" type="number" class="form-control" style="width:100%;" />' +
+                            '</div>';
+                    }
+                },
+                {
+                    data: null,
+                    render: function (data) {
+                        return "<button class='btn btn-link text-danger' name='btnQuitarLinea'><i class='fa fa-trash text-danger'></i> Quitar Linea</button>";
+                        //return '';
+                    }
+                }
+            ]
+        });
+
+
+        $("#tablaDeducciones tbody").on("keypress", "tr *[data-class='IsNumeric']", function (e) {
+            if (!isNumberKey(e)) e.preventDefault();
+        });
+
+
+        $("#addRowTableDeducciones").on("click", function () {
+            var tabla = new $.fn.dataTable.Api("#tablaDeducciones");
+            var obj = {
+                Descripcion: "",
+                Porcentaje: 0,
+                Monto: 0,
+                IdDetalleDeduccion: 0
+            };
+            tabla.row.add(obj).draw(false);
+        });
+
+        $("#tablaDeducciones tbody").on("change", "tr input[name=ckPorcentaje]", function () {
+            var tabla = new $.fn.dataTable.Api("#tablaDeducciones");
+            var row = $(this).closest("tr");
+            var data = tabla.row(row).data();
+            data.Monto = 0;
+            data.EsPorcentaje = true;
+            data.EsMonto = false;
+            tabla.row($(this).closest("tr")).data(data).draw(false);
+        });
+
+        $("#tablaDeducciones tbody").on("change", "tr input[name=ckMonto]", function () {
+            var tabla = new $.fn.dataTable.Api("#tablaDeducciones");
+            var row = $(this).closest("tr");
+            var data = tabla.row(row).data();
+            data.Porcentaje = 0;
+            data.EsPorcentaje = false;
+            data.EsMonto = true;
+            tabla.row($(this).closest("tr")).data(data).draw(false);
+        });
+        //$("#tablaDeducciones tbody").on("click", "tr button[name=btnQuitarLinea]", function () {
+        //    var tabla = new $.fn.dataTable.Api("#tablaDeducciones");
+        //    tabla.row($(this).closest("tr")).remove().draw(false);
+        //});
+
+        $("#tablaDeducciones tbody").on("change", "tr input[name=Porcentaje]", function () {
+            var tabla = new $.fn.dataTable.Api("#tablaDeducciones");
+            var data = tabla.row($(this).closest("tr")).data();
+            if (this.value > 100) {
+                ShowboxWarning("Porcentaje no debe sobrepasar el 100%", "Ingresos");
+                data.Porcentaje = 0;
+            } else {
+                data.Porcentaje = this.value;
+            }
+            tabla.row($(this).closest("tr")).data(data).draw(false);
+        });
+        $("#tablaDeducciones tbody").on("change", "tr input[name=Monto]", function () {
+            var tabla = new $.fn.dataTable.Api("#tablaDeducciones");
+            var data = tabla.row($(this).closest("tr")).data();
+            data.Monto = this.value;
+            tabla.row($(this).closest("tr")).data(data).draw(false);
+        });
+        $("#tablaDeducciones tbody").on("change", "tr input[name=Descripcion]", function () {
+            var tabla = new $.fn.dataTable.Api("#tablaDeducciones");
+            var data = tabla.row($(this).closest("tr")).data();
+            data.Descripcion = this.value;
+            tabla.row($(this).closest("tr")).data(data).draw(false);
+        });
+
+        $("#updateDeduccion").on("click", function () {
+            var detalleDeduccion = [];
+            var tabla = new $.fn.dataTable.Api("#tablaDeducciones");
+            $Validator = $("#frm-Crear-Deduccion").validate();
+            $Valid = $("#frm-Crear-Deduccion").valid();
+            if (!$Valid) {
+                $validator.focusInvalid();
+            } else {
+                tabla.rows().every(function () {
+                    detalleDeduccion.push(this.data());
+                });
+                if (detalleDeduccion.length > 0) {
+                    var obj = {
+                        Descripcion: $("#Descripcion").val(),
+                        Leyenda: $("#Leyenda").val(),
+                        DetalleDeduccion: detalleDeduccion,
+                        EsAcumulativo: $("#EsAcumulativo").is(":checked"),
+                        IdDeduccion: $("#IdDeduccion").val()
+                    };
+                    $.ajax({
+                        url: "@Url.Action("Edit","Deducciones")",
+                        data: { model: obj },
+                        type: "POST",
+                        beforeSend: function () {
+                            LoadWaitNotification();
+                        },
+                        success: function (data) {
+                            if (data.Success) {
+                                ShowboxSuccess(data.Message, data.Title);
+                                //SendNotification({ Title: data.Title, Body: data.Message, Footer: "", Status: data.Success });
+                                location.href = "@Url.Action("Index","Deducciones")";
+                            } else {
+                                ShowboxError(data.Message, data.Title);
+                            }
+                        },
+                        complete: function () {
+                            UnloadWaitNotification();
+                        }
+                    });
+                } else {
+                    ShowboxWarning("Debe ingresar un detalle como minimo para ejecutar acción", "Deducciones");
+                }
+            }
+        });
+
+
+
+        $("#tablaDeducciones tbody").on("click", "tr button[name=btnQuitarLinea]", function () {
+            var tabla = new $.fn.dataTable.Api("#tablaDeducciones");
+            var row = $(this).closest("tr");
+            var data = tabla.row($(this).closest("tr")).data();
+            $.SmartMessageBox({
+                title: "Deducciones",
+                content: "Esta seguro de continuar?",
+                buttons: '[No][Yes]'
+            }, function (ButtonPressed) {
+                if (ButtonPressed === "Yes") {
+                    console.log(data);
+                    if (data.IdDetalleDeduccion <= 0) {
+                        tabla.row(row).remove().draw(false);
+                    } else {
+                        $.ajax({
+                            url: "@Url.Action("DeleteDetalle", "Deducciones")",
+                            type: "POST",
+                            cache: false,
+                            data: { id: data.IdDetalleDeduccion },
+                            beforeSend: function () {
+                                LoadWaitNotification();
+                            },
+                            success: function (response) {
+                                if (response) {
+                                    ShowboxSuccess("Se ha ejecutado correctamente.", "Deducciones");
+                                    tabla.row(row).remove().draw(false);
+                                    //new $.fn.dataTable.Api("#tablaDeducciones").ajax.reload();
+                                } else {
+                                    ShowboxError("No se ha completado transacción.", "Deducciones");
+                                }
+                            },
+                            complete: function () {
+                                UnloadWaitNotification();
+                            }
+                        });
+                    }
+
+                }
+                if (ButtonPressed === "No") {
+                }
+            });
+        });
+
+    </script>
+
+}
+
+

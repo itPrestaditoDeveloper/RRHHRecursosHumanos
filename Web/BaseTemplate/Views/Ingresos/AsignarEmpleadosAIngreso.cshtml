@@ -1,0 +1,131 @@
+﻿@model BaseTemplate.Models.Deducciones.InformacionDeduccionParaAsignarEmpleadoViewModel
+
+
+<div style="padding:0px;">
+    <div class="row">
+        <label class="label">
+            @Model.Descripcion
+        </label>
+    </div>
+    <div class="row">
+        <table class="table table-responsive table-bordered table-hover" style="width:100%;" id="tablaDetalle-@Model.Id">
+            <thead>
+                <tr>
+                    <th><div class="smart-form"> <label class="checkbox"><input type="checkbox" id="CheckAll"><i></i></label></div></th>
+                    <th style="width:100%;">Empleados </th> @*Proveedor*@
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+
+    <div class="row" style="margin-top:20px;">
+
+        <div class="widget-footer" style="margin:10px; border-top:1px solid #ddd; background-color:white; ">
+            <button type="button" class="btn btn-default" onclick="CerrarModal()">Cancelar</button>
+            <button type="button" onclick="GuardarSeleccion()" class="btn btn-success"> Guardar</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    var Personas = @Html.Raw(Json.Encode(Model.Personas));
+    //Ingresos
+    $('#tablaDetalle-@Model.Id').DataTable({
+        sDom: "<'dt-toolbar'<'col-xs-12 col-sm-6 toolboton'><'col-sm-6 col-xs-12 hidden-xs'f<'toolbar'>>r>" +
+            "t" +
+            "<'dt-toolbar-footer'<'col-sm-6 col-xs-12 hidden-xs'i><'col-xs-12 col-sm-6'p>>",
+        autoWidth: true,
+        language: {
+                "emptyTable": "No se encontraron resultados.",
+                "search": '<div class="icon-addon addon-md"><label for="search" class="glyphicon glyphicon-search"></label>',
+                "paginate": {
+                    first: "Primero",
+                    previous: "Anterior",
+                    next: "Siguiente",
+                    last: "Ultimo"
+                },
+                "lengthMenu": " _MENU_ ",
+                "info": "Mostrando registros del _START_ al _END_ de _TOTAL_ registros totales.",
+                "infoEmpty": "No hay registros para mostrar.",
+            },
+        scrollX: true,
+        order: [[1, "asc"]],
+        ajax: {
+            url: '@Url.Action("GetPersonasParaSeleccion", "Deducciones")',
+            global: false,
+            method: "Get",
+            dataSrc: function (data) {
+                for (var item of data) {
+                    if (Personas.some(i => i.IdPersona == item.IdPersona)) {
+                        item.Estado = true;
+                    } else {
+                        item.Estado = false;
+                    }
+                }
+                return data;
+            }
+        },
+        columns: [
+        {
+            data: null,
+            render: function (data) {
+
+                return '<div class="smart-form"> <label class="checkbox"><input type="checkbox" '+ (Personas.some(i=>i.IdPersona == data.IdPersona) ?'checked':'') +' name="checkboxItem"><i></i></label></div>';
+            }
+        },
+        {
+            data:'Nombre'
+        }
+        ]
+
+    });
+
+
+    $('#CheckAll').change(function () {
+        var Estado = this.checked;
+        var tabla2 = $.fn.dataTable.Api('#tablaDetalle-@Model.Id');
+        var rows = tabla2.rows({ 'page': 'All', search: 'applied' });
+        $('input[name="checkboxItem"]', rows.nodes()).prop('checked', Estado);
+        rows.every(function (rowIdx, tableLoop, rowLoop) {
+            this.data().Estado = Estado;
+        });
+    });
+
+    $("#tablaDetalle-@Model.Id" + " tbody").on('click', 'input[type="checkbox"]', function (e) {
+        var tabla = $.fn.dataTable.Api('#tablaDetalle-@Model.Id');
+        var $row = $(this).closest('tr');
+        var data = tabla.row($row).data();
+        data.Estado = this.checked
+        e.stopPropagation();
+    });
+
+
+    function GuardarSeleccion() {
+
+        var ListaDetalle = [];
+        var tabla = $.fn.dataTable.Api('#tablaDetalle-@Model.Id');
+        var datos = tabla.rows().data().toArray();
+        var model = {
+            Id:@Model.Id,
+            Personas: datos.filter(z=> z.Estado)
+        };
+        debugger;
+            $.ajax({
+                url: "@Url.Action("GuardarSeleccionEmpleadoPorIngreso", "Ingresos")",
+                type: 'POST',
+                data: { model: model },
+                success: function (data) {
+                    if (data) {
+                        CerrarModal();
+                        swal('Guardado Exitosamente', "", 'success');
+
+                    } else { swal("Error al guardar", "", 'error'); }
+                },
+                error: function (data) {
+                    swal("Error al guardar", data, 'error');
+                },
+            });
+    }
+
+</script>

@@ -1,0 +1,290 @@
+﻿@model BaseTemplate.Models.Vacaciones.ListarVacacionesPorPersonaViewModel
+
+<table class="table table-bordered" style="width:100%;">
+    <tr>
+        <th style="width:3%; text-align:middle; vertical-align:middle; color:#a90329;" class="text-center shown"> <i class="fa fa-folder-open fa-lg"></i></th>
+        <th class="no-padding">
+            <table class="table table-hover table-responsive table-bordered" id="tblDetalleVacaciones-@Model.IdVacaciones" style="width:100%;">
+                <thead>
+                    <tr>
+                        <th></th>
+                        <th>Año Laboral</th>
+                        <th>Dias a tomar</th>
+                        <th>Vacaciones Trabajadas</th>
+                        <th>Fecha Inicio</th>
+                        <th>Fecha Final</th>
+                        <th>Fecha Regreso</th>
+                        <th>Total a Pagar</th>
+                        <th>Observaciones</th>
+                        <th>Aprobado Por</th>
+                        <th>Fecha Aprobacion</th>
+                        <th>Estado General</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </th>
+    </tr>
+</table>
+
+
+<script>
+    var datos_@Model.IdVacaciones = @Html.Raw(Json.Encode(Model));
+    var tableDetalleVacaciones;
+    var rowDetalleVacaciones;
+    $("#tblDetalleVacaciones-@Model.IdVacaciones").DataTable({
+        sDom: "<'dt-toolbar'<'col-xs-12 col-sm-6 toolboton'><'col-sm-6 col-xs-12 hidden-xs'f<'toolbar'>>r>" +
+            "t" +
+            "<'dt-toolbar-footer'<'col-sm-6 col-xs-12 hidden-xs'i><'col-xs-12 col-sm-6'p>>",
+        autoWidth: true,
+        "language": {
+            "emptyTable": "No se encontraron resultados.",
+            "search": '<div class="icon-addon addon-md"><label for="search" class="glyphicon glyphicon-search"></label>',
+            "paginate": {
+                first: "Primero",
+                previous: "Anterior",
+                next: "Siguiente",
+                last: "Ultimo"
+            },
+            "lengthMenu": " _MENU_ ",
+            "info": "Mostrando registros del _START_ al _END_ de _TOTAL_ registros totales.",
+            "infoEmpty": "No hay registros para mostrar.",
+        },
+        scrollX: true,
+        data: (datos_@Model.IdVacaciones).DetalleVacaciones,
+        columns: [
+            {
+                data: null,
+                render: function (data) {
+                    var opciones = '<div class="btn-group"> <button class="btn btn-info btn-xs dropdown-toggle" data-toggle="dropdown" aria-expanded="false" ' + (!data.EstadoDetalleVacaciones || data.EsEstadoCancelado  ? 'disabled' : "") + '> Acciones <i class="fa fa-caret-down fa-lg"></i> </button>';
+                    opciones += '<ul class="dropdown-menu">';
+                    if (data.EsEstadoAprobado) {
+                        opciones += '<li><a href="javascript:void(0);" name="cancelar">Cancelar</a></li>';
+                    } else {
+                        opciones += '<li><a href="@Url.Action("Editar","Vacaciones")?idDetalleVacaciones='+ data.IdDetalleVacaciones +'" name="editar">Editar</a></li>';
+                        opciones += '<li><a href="javascript:void(0);" name="deshabilitar"> Deshabilitar </a></li>';
+                        opciones += '<li><a href="javascript:void(0);" name="autorizar">Autorizar</a></li>';
+                        opciones += '<li><a href="javascript:void(0);" name="imprimirMemorandum">Imprimir Memorandum</a></li>';
+                    }
+
+                    opciones += '</ul></div>';
+                    return opciones;
+                }
+            },
+            { data: "AnioLaboral" },
+            { data: "DiasATomar" },
+            {
+                data: null,
+                render: function (data) {
+                    if (data.VacacionesTrabajadas) {
+                        return '<span class="fa fa-check  text-success" align="center"></span>';
+                    } else {
+                        return '<span class="fa fa-times  text-danger" align="center"></span>';
+                    }
+                }
+            },
+            {
+                data: null,
+                render: function (data) {
+                    return moment(data.FechaInicio).format("DD/MM/YYYY");
+                }
+            },
+            {
+                data: null,
+                render: function (data) {
+                    return moment(data.FechaFinal).format("DD/MM/YYYY");
+                }
+            },
+            {
+                data: null,
+                render: function (data) {
+                    return moment(data.FechaRegreso).format("DD/MM/YYYY");
+                }
+            },
+            {
+                data: null,
+                render: function (data) {
+                    return parseInt(data.TotalAPagar).toFixed(2);
+                }
+            },
+            { data: "Observaciones" },
+            { data: "AprobadoPor" },
+            {
+                data: null,
+                render: function (data) {
+                    return (data.FechaAprobacion == null ? "" : moment(data.FechaAprobacion).format("DD/MM/YYYY"));
+                }
+            },
+            { data: "EstadoGeneral" },
+            {
+                data: null,
+                render: function (data) {
+                     if (data.EstadoDetalleVacaciones) {
+                            return '<span class="padding-5 label label-success"><i class="fa fa-check"></i></span>'
+                        } else {
+                            return '<span class="padding-5 label label-danger"><i class="fa fa-times"></i></span>'
+                    }
+
+                   
+                }
+            }
+
+        ]
+    });
+
+
+    $("#tblDetalleVacaciones-@Model.IdVacaciones tbody").on("click", "tr a[name=autorizar]", function () {
+        var tabla = $.fn.DataTable.Api("#tblDetalleVacaciones-@Model.IdVacaciones");
+        var row = $(this).closest("tr");
+        var dataRow = tabla.row(row).data();
+        var data2 = Object.assign({}, datos_@Model.IdVacaciones);
+
+        tableDetalleVacaciones = "#tblDetalleVacaciones-@Model.IdVacaciones";
+        rowDetalleVacaciones = row;
+
+        data2.DetalleVacaciones = [(datos_@Model.IdVacaciones).DetalleVacaciones.find(i => i.IdDetalleVacaciones == dataRow.IdDetalleVacaciones)];
+        $.ajax({
+            url: "/Vacaciones/AutorizacionVacaciones",
+            method: "Post",
+            data: { model: data2 },
+            success: function (resp) {
+                ShowModal("Autorizacion de Vacaciones", resp);
+            }
+        });
+    });
+
+    $("#tblDetalleVacaciones-@Model.IdVacaciones tbody").on("click", "tr a[name=cancelar]", function () {
+        var tabla = $.fn.DataTable.Api("#tblDetalleVacaciones-@Model.IdVacaciones");
+        var row = $(this).closest("tr");
+        var dataRow = tabla.row(row).data();
+        var data2 = Object.assign({}, datos_@Model.IdVacaciones);
+        data2.DetalleVacaciones = [(datos_@Model.IdVacaciones).DetalleVacaciones.find(i => i.IdDetalleVacaciones == dataRow.IdDetalleVacaciones)];
+
+        if (dataRow.FechaInicio < Date()) {
+            ShowboxInfo("Vacaciones ya iniciadas", "Información");
+            return false;
+        }
+
+        $.SmartMessageBox({
+            title: "<i class='fa fa-ban fa-lg text-danger'></i> ¿Esta seguro en cancelar las vacaciones?",
+            content: "",
+            buttons: '[No][Si]'
+        },
+            function (ButtonPressed) {
+                if (ButtonPressed == "No") {
+                }
+                if (ButtonPressed == "Si") {
+                    $.ajax({
+                        url: "/Vacaciones/CancelarVacaciones",
+                        type: 'Post',
+                        //cache: false,
+                        data: { model:data2 },
+                        beforeSend: function () {
+                            LoadWaitNotification();
+                        },
+                        success: function (data) {
+                            if (data.Estado) {
+                                dataRow.EstadoGeneral = "Cancelado";
+                                dataRow.EsEstadoCancelado = true;
+                                tabla.row(row).data(dataRow).draw(false);
+
+                                var tableVacaciones = $.fn.dataTable.Api("#tableVacaciones");
+                                var dataTableVacaciones = tableVacaciones.row(dataRowtableVacaciones).data();
+                                dataTableVacaciones.TotalDiasTomados -= dataRow.DiasATomar;
+                                tableVacaciones.row(dataRowtableVacaciones).data(dataTableVacaciones).draw(false);
+
+                                ShowboxSuccess(data.Message, "Vacaciones");
+                            }
+                            else {
+                                ShowboxError("Error", data.Message);
+                            }
+                        },
+                        complete: function () {
+                            UnloadWaitNotification();
+                        }
+                    });
+                }
+
+            }
+        );
+    });
+
+    $("#tblDetalleVacaciones-@Model.IdVacaciones tbody").on("click", "tr a[name=deshabilitar]", function () {
+        var tabla = $.fn.DataTable.Api("#tblDetalleVacaciones-@Model.IdVacaciones");
+        var row = $(this).closest("tr");
+        var dataRow = tabla.row(row).data();
+        var data2 = Object.assign({}, datos_@Model.IdVacaciones);
+        data2.DetalleVacaciones = [(datos_@Model.IdVacaciones).DetalleVacaciones.find(i => i.IdDetalleVacaciones == dataRow.IdDetalleVacaciones)];
+        $.SmartMessageBox({
+            title: "<i class='fa fa-ban fa-lg text-danger'></i> ¿Esta seguro en deshbilitar las vacaciones?",
+            content: "",
+            buttons: '[No][Si]'
+        },
+            function (ButtonPressed) {
+                if (ButtonPressed == "No") {
+                }
+                if (ButtonPressed == "Si") {
+                    $.ajax({
+                        url: "/Vacaciones/DeshabilitarVacaciones",
+                        type: 'Post',
+                        //cache: false,
+                        data: { model:data2 },
+                        beforeSend: function () {
+                            LoadWaitNotification();
+                        },
+                        success: function (data) {
+                            if (data.Estado) {
+                                dataRow.EstadoDetalleVacaciones = false;
+                                tabla.row(row).data(dataRow).draw(false);
+
+                                var tableVacaciones = $.fn.dataTable.Api("#tableVacaciones");
+                                var dataTableVacaciones = tableVacaciones.row(dataRowtableVacaciones).data();
+                                dataTableVacaciones.TotalDiasTomados -= dataRow.DiasATomar;
+                                tableVacaciones.row(dataRowtableVacaciones).data(dataTableVacaciones).draw(false);
+
+                                ShowboxSuccess(data.Message, "Vacaciones");
+                            }
+                            else {
+                                ShowboxError("Error", data.Message);
+                            }
+                        },
+                        complete: function () {
+                            UnloadWaitNotification();
+                        }
+                    });
+                }
+
+            }
+        );
+    });
+
+    $("#tblDetalleVacaciones-@Model.IdVacaciones tbody").on("click", "tr a[name = imprimirMemorandum]", function () {
+        debugger;
+        var tabla = $.fn.DataTable.Api("#tblDetalleVacaciones-@Model.IdVacaciones");
+        var row = $(this).closest("tr");
+        var dataRow = tabla.row(row).data();
+        var data2 = Object.assign({}, datos_@Model.IdVacaciones);
+        var detalleVacaciones = (datos_@Model.IdVacaciones).DetalleVacaciones.find(i => i.IdDetalleVacaciones == dataRow.IdDetalleVacaciones);
+        detalleVacaciones.FechaInicio = moment(detalleVacaciones.FechaInicio).format("YYYY-MM-DD");
+        detalleVacaciones.FechaFinal = moment(detalleVacaciones.FechaFinal).format("YYYY-MM-DD");
+        detalleVacaciones.FechaRegreso = moment(detalleVacaciones.FechaRegreso).format("YYYY-MM-DD");
+        detalleVacaciones.FechaCreacion = moment(detalleVacaciones.FechaCreacion).format("YYYY-MM-DD");
+        data2.DetalleVacaciones = [(datos_@Model.IdVacaciones).DetalleVacaciones.find(i => i.IdDetalleVacaciones == dataRow.IdDetalleVacaciones)];
+
+        $.ajax({
+            url: "/Vacaciones/ImprimirMemoramdum",
+            method: "Post",
+            data: { model: data2 },
+            success: function (resp) {
+                if (resp.Estado) {
+                    window.open("@Url.Action("GetReportePdf","Base")");
+                } else {
+                    ShowboxError(resp.Message, "Error");
+                }
+            }
+        });
+
+    });
+
+</script>

@@ -1,0 +1,30 @@
+﻿@model BaseTemplate.Classes.Reflection.ImageSupport
+
+@{
+    byte[] p = { byte.MinValue };
+    var base64 = Convert.ToBase64String(Model.ImageArray == null ? p : Model.ImageArray);
+    var imgSrc = String.Format("data:image/gif;base64,{0}", base64);
+}
+<div class="form-group">
+    <img id="preView" src="@imgSrc" class="img-rounded"  style="width: 140px; height: 140px;" accept="image/gif, image/jpg, image/jpeg, image/png" />
+</div>
+
+@Html.TextBoxFor(x=>x.File,new {@type="file",@id="loadImage"})
+
+
+<script>
+    function readURL(input) {
+            var reader = new FileReader();
+            reader.onload = function (e) {
+                $('#preView').attr('src', e.target.result);
+            }
+            reader.readAsDataURL(input.files[0]);
+        }
+
+    var imagen = document.getElementById("loadImage");
+    loadImage.onchange = function () {
+        readURL(this);
+    }
+    
+
+</script>

@@ -1,0 +1,253 @@
+﻿@model BaseTemplate.Models.Persona.CuentasBancariasViewModel
+
+<style>
+    input[type=number]::-webkit-outer-spin-button,
+    input[type=number]::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+    }
+
+
+
+    input[type=number] {
+        -moz-appearance: textfield;
+    }
+</style>
+
+            <center style="margin:20px;">
+                <h3>
+                    Empleado: @Model.CodigoEmpleado - @Model.Persona
+                   
+                </h3>
+               
+            </center>
+
+           
+
+            <button class="btn btn-primary" id="AgregarCuenta"><i class="fa fa-plus"></i> Agregar Cuenta</button>
+            <table class="table table-responsive table-hover table-bordered" style="width:100%;" id="tablaCuentasBancariasPorPersonas">
+                <thead>
+                    <tr>
+                        <th>Cuenta</th>
+                        <th>Banco</th>
+                        <th>Observacion</th>
+                        <th>Estado</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+
+
+<div class="modal-footer">
+    <button type="button" data-dismiss="modal" class="btn btn-danger">Cancelar</button>
+    <button type="button" id="GuardarCuentas" class="btn btn-success">Guardar</button>
+    
+</div>
+<script>
+
+    $('#tablaCuentasBancariasPorPersonas').on('focus',
+                'input[type=number]',
+                function(e) {
+                    $(this).on('mousewheel.disableScroll',
+                        function(e) {
+                            e.preventDefault();
+                        }
+                    );
+                }
+            );
+    $('#tablaCuentasBancariasPorPersonas').on('blur',
+        'input[type=number]',
+        function(e) {
+            $(this).off('mousewheel.disableScroll');
+        }
+    );
+
+    var cuentas = @Html.Raw(Json.Encode(Model.CuentasBancarias));
+    var bancos = @Html.Raw(Json.Encode(ViewBag.Bancos));
+    console.log(bancos);
+    $("#tablaCuentasBancariasPorPersonas").dataTable({
+        "sDom": "<'dt-toolbar'<'col-xs-12 col-sm-6 hidden-xs'f><'col-sm-6 col-xs-12 hidden-xs'<'toolbar'>l>>" +
+        "t" +
+        "<'dt-toolbar-footer'<'col-sm-6 col-xs-12 hidden-xs'i><'col-xs-12 col-sm-6'p>>",
+        data:cuentas,
+        columns:[
+            {
+                data: null,
+                render:function(data){
+                    return '<input name="NumeroCuenta" type="text" class="form-control no-border" value="'+ data.NumeroCuenta +'" '+ (data.EstadoCuentaBancariaDb == false ? "Disabled" : "") +'></input>';
+                }
+            },
+            {
+                data:null,
+                render:function(data){
+                    return '<select name="Bancos" class="form-control SelectBanco" style="display:none;" '+ (data.EstadoCuentaBancariaDb == false ? "Disabled" : "") +'></select>';
+                }
+            },
+            {
+                data:null,
+                render:function(data){
+                    return '<input name="Observacion" type="text" class="form-control no-border" value="'+ data.Observacion +'" '+ (data.EstadoCuentaBancariaDb == false ? "Disabled" : "") +'></input>';
+                }
+            },
+            {
+                data:null,
+                render:function(data){
+                    var registro = data.EstadoCuentaBancariaDb == false ? '<span class="center-block padding-5 label label-warning">Inactivo</span>' : data.EstadoCuentaBancariaDb == true ? '<span class="center-block padding-5 label label-primary">_Activo_</span>' : '<span class="center-block padding-5 label label-success">_Nuevo_</span>';
+                    return registro;
+                }
+            },
+            {
+                data:null,
+                render:function(data)
+                {
+                    
+                    var opciones =
+                                '<div class="btn-group display-inline pull-right text-align-left">' +
+                                    '<button class="btn btn-xs btn-link dropdown-toggle ';
+                    //opciones += data.EstadoCuentaBancariaDb == false ? "disabled" : "";
+                    opciones += '" data-toggle="dropdown" aria-expanded="false"> Acciones <i class="fa fa-caret-down fa-lg"></i> </button><ul class="dropdown-menu dropdown-menu-xs pull-right">';
+                    opciones += data.EstadoCuentaBancariaDb != false ? '<li><a name="Eliminar"><i class="fa fa-times fa-lg fa-fw"></i> deshabilitar</a></li>' : '<li><a name="Habilitar"><i class="fa fa-check fa-lg fa-fw"></i> habilitar</a></li>' ;
+                    opciones += '</ul></div>';
+                    return opciones;
+                }
+            }
+        ],
+        "createdRow": function (row, data, index) {
+            $(row).find(".SelectBanco").select2({ data: bancos,width:"100%"}).val(data.IdBanco).trigger('change');
+        }
+    });
+
+    $("#AgregarCuenta").click(function(){
+        var tabla = $.fn.dataTable.Api("#tablaCuentasBancariasPorPersonas")
+        var data = tabla.rows().data().toArray();
+        if(!data.some(i => i.EstadoCuentaBancariaDb != false)){
+            var row = [
+            {
+                IdCuentaBancaria:0,
+                IdBanco:0,
+                NumeroCuenta:"",
+                Observacion:"",
+                EstadoCuentaBancariaDb:null
+            }
+            ];
+            //var tabla = $.fn.dataTable.Api("#tablaCuentasBancariasPorPersonas");
+            tabla.rows.add(row).draw(false);
+        }else{
+            ShowboxWarning("Deshabilite todas las cuentas para poder agregar una nueva","Advertencia");
+        }
+        
+    });
+
+    $("#tablaCuentasBancariasPorPersonas tbody").on("click","tr a[name=Eliminar]",
+            function(){
+                var tabla = $.fn.dataTable.Api("#tablaCuentasBancariasPorPersonas");
+                var row = $(this).closest("tr");
+                var data = tabla.row(row).data();
+
+                if(data.EstadoCuentaBancariaDb != null)
+                {
+             
+                    data.EstadoCuentaBancariaDb = false;
+                    tabla.row(row).data(data).draw(false);
+                    $($(row).find(".SelectBanco")).select2({data: bancos,width:"100%", dropdownParent:$("#Modal")}).prop("disabled",true);
+                    $($(row).find("input[name=NumeroCuenta]")).prop("disabled",true);
+                    $($(row).find("input[name=Observacion]")).prop("disabled",true);
+                }
+                else
+                {
+                    tabla.row(row).remove().draw(false);
+
+                }
+            }
+        );
+
+    $("#tablaCuentasBancariasPorPersonas tbody").on("click","tr a[name=Habilitar]",function(){
+        var tabla = $.fn.dataTable.Api("#tablaCuentasBancariasPorPersonas");
+        var row = $(this).closest("tr");
+        var data = tabla.row(row).data();
+        var datos = tabla.rows().data().toArray();
+
+        if(!datos.some(i=>i.EstadoCuentaBancariaDb != false)){
+            data.EstadoCuentaBancariaDb = true;
+            tabla.row(row).data(data).draw(false);
+            $($(row).find(".SelectBanco")).select2({data: bancos,width:"100%", dropdownParent:$("#Modal")}).prop("disabled",false);;
+            $($(row).find("input[name=NumeroCuenta]")).prop("disabled",false);
+            $($(row).find("input[name=Observacion]")).prop("disabled",false);
+        }else{
+            ShowboxWarning("Ya contiene una cuenta activa","Advertencia")
+        }
+        
+    });
+
+    $("#tablaCuentasBancariasPorPersonas tbody").on("change","tr select[name=Bancos]",function(){
+        var tabla = $.fn.dataTable.Api("#tablaCuentasBancariasPorPersonas");
+        var row = $(this).closest("tr");
+        var data = tabla.row(row).data();
+        data.IdBanco = $(this).val();
+    });
+
+    $("#tablaCuentasBancariasPorPersonas tbody").on("keyup","tr input[name=NumeroCuenta]",
+        function()
+    {
+        var tabla = $.fn.dataTable.Api("#tablaCuentasBancariasPorPersonas");
+        var row = $(this).closest("tr");
+        var data = tabla.row(row).data();
+        data.NumeroCuenta = $(this).val();
+    });
+
+
+    $("#tablaCuentasBancariasPorPersonas tbody").on("keyup","tr input[name=Observacion]",function(){
+        var tabla = $.fn.dataTable.Api("#tablaCuentasBancariasPorPersonas");
+        var row = $(this).closest("tr");
+        var data = tabla.row(row).data();
+        data.Observacion = $(this).val();
+    });
+
+    $("#GuardarCuentas").click(function(){
+       
+        var tabla = $.fn.dataTable.Api("#tablaCuentasBancariasPorPersonas");
+        var dataTable = tabla.rows().data().toArray();
+        var data = dataTable.filter(i => i.EstadoCuentaBancariaDb != false);
+        
+        if(data.some(y=>y.NumeroCuenta == 0) || data.some(y=>y.NumeroCuenta == ""))
+        {
+            ShowboxError("Seleccione una cuenta","Error");
+            return false;
+        }
+
+        if(data.some(y=>y.IdBanco == 0))
+        {
+            ShowboxError("Seleccione un Banco","Error");
+            return false;
+        }
+
+        if(data.every(i=>i.EstadoCuentaBancariaDb == false)){
+            ShowboxError("Seleccione una cuenta","Error");
+            return false;
+        }
+
+        var model = @Html.Raw(Json.Encode(Model));
+        model.CuentasBancarias = data;
+        $.ajax({
+            url:"@Url.Action("GuardarCuentasBancarias", "Persona")",
+            method:"Post",
+            data:{ model : model },
+            success:function(resp)
+            {
+                if(resp.Estado)
+                {
+                    ShowboxSuccess(resp.Message,"Cuenta Bancaria");
+                    CerrarModal();
+                }
+                else
+                {
+                    ShowboxError(resp.Message,"Error");
+                }
+            }
+        });
+        
+    });
+
+
+</script>

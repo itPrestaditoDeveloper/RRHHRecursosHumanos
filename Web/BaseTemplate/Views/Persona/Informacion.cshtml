@@ -1,0 +1,17 @@
+﻿
+
+    <fieldset>
+        <div class="col-lg-4 col-md-4">
+            @{
+                Html.RenderAction("Details", "Persona", new { id = ViewBag.IdPersona });
+            }
+        </div>
+        <div class="col-lg-8 col-md-8">
+            @{
+                Html.RenderAction("DetalleCompuesto", "Persona", new { id = ViewBag.IdPersona });
+            }
+        </div>
+    </fieldset>
+    @*<div class="widget-footer">
+        <button type="button" data-dismiss="modal" class="btn btn-default">Cerrar</button>
+    </div>*@

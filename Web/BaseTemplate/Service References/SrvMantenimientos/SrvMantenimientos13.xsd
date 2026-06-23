@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.Mantenimientos.Nacionalidad" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.Mantenimientos.Nacionalidad" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:complexType name="ArrayOfListarNacionalidadWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="ListarNacionalidadWs" nillable="true" type="tns:ListarNacionalidadWs" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfListarNacionalidadWs" nillable="true" type="tns:ArrayOfListarNacionalidadWs" />
+  <xs:complexType name="ListarNacionalidadWs">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:EditarNacionalidadWs">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Estado" type="xs:boolean" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="ListarNacionalidadWs" nillable="true" type="tns:ListarNacionalidadWs" />
+  <xs:complexType name="EditarNacionalidadWs">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:CrearNacionalidadWs">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="IdNacionalidad" type="xs:int" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="EditarNacionalidadWs" nillable="true" type="tns:EditarNacionalidadWs" />
+  <xs:complexType name="CrearNacionalidadWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CreadoPor" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Descripcion" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="FormatoIdentidad" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="FormatoTelefonico" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CrearNacionalidadWs" nillable="true" type="tns:CrearNacionalidadWs" />
+</xs:schema>

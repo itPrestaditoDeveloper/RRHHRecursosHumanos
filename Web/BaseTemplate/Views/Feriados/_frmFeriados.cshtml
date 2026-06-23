@@ -1,0 +1,181 @@
+﻿@using BaseTemplate.Models.Feriados
+@model CrearFeriadosViewModel
+@using System.ComponentModel
+@using BaseTemplate.Helpers.Reflection
+
+<div class="col-lg-4 col-lg-offset-4" id="">
+    <div class="jarviswidget jarviswidget-color-darken">
+        <header role="heading">
+            <h2>
+                <span class="fa fa-cog"></span> @Model.GetLabel()
+            </h2>
+            <div class="widget-toolbar" role="menu">
+                @Html.ActionLink("Lista", "Index", null, new { @class = "btn btn-primary" })
+            </div>
+        </header>
+        <div role="content" class="widget-body">
+            <div>
+                @using (Html.BeginForm())
+                {
+                    @Html.ValidationSummary(true)
+                    <fieldset>
+                        @using (Html.ControlGroupFor("Id", "form-group"))
+                        {
+
+                            @Html.HiddenFor(x => x.Id, new { htmlAttributes = new { @class = "form-control" } })
+                        }
+
+                        @using (Html.ControlGroupFor("Description", "form-group"))
+                        {
+                            <text>Description</text>
+
+                            @Html.EditorFor(x => x.Descripcion, new { htmlAttributes = new { @class = "form-control" } })
+                            @Html.ValidationMessageFor(x => x.Descripcion, null, new { @class = "text-danger" })
+                        }
+
+                        @using (Html.ControlGroupFor("EsRecurrente", "form-group"))
+                        {
+                            <text>Es Recurrente</text>
+
+                            @Html.EditorFor(x => x.EsRecurrente, new { htmlAttributes = new { @class = "form-control" } })
+                            @Html.ValidationMessageFor(x => x.EsRecurrente, null, new { @class = "text-danger" })
+                        }
+
+                        @using (Html.ControlGroupFor("Fecha", "form-group"))
+                        {
+                            <text>Fecha</text>
+
+
+                            @Html.EditorFor(x => x.Fecha, new { htmlAttributes = new { @class = "form-control", @Value = Model.Fecha.ToString("dd/MMMM/yyyy") } })
+                            @Html.ValidationMessageFor(x => x.Fecha, null, new { @class = "text-danger" })
+                        }
+
+                        @using (Html.ControlGroupFor("EsTodoElDia", "form-group"))
+                        {
+                            <text>Es todo el dia</text>
+
+                            @Html.EditorFor(x => x.EsTodoElDia, new { htmlAttributes = new { @class = "form-control" } })
+                            @Html.ValidationMessageFor(x => x.EsTodoElDia, null, new { @class = "text-danger" })
+                        }
+
+                        @using (Html.ControlGroupFor("HoraInicio", "form-group"))
+                        {
+                            <text>Hora Inicio</text>
+
+                            @Html.EditorFor(x => x.HoraInicio, new { htmlAttributes = new { @class = "form-control" } })
+                            @Html.ValidationMessageFor(x => x.HoraInicio, null, new { @class = "text-danger" })
+                        }
+
+                        @using (Html.ControlGroupFor("HoraFinal", "form-group"))
+                        {
+                            <text>Hora Final</text>
+
+                            @Html.EditorFor(x => x.HoraFinal, new { htmlAttributes = new { @class = "form-control" } })
+                            @Html.ValidationMessageFor(x => x.HoraFinal, null, new { @class = "text-danger" })
+                        }
+
+                    </fieldset>
+
+                    <div class="form-actions">
+                        @Html.ActionLink("Cancelar", "Index", null, new { @class = "btn btn-default " })
+                        <button type="button" onclick="GuardarFeriado()" class="btn btn-success"><i class="fa fa-save"></i> Guardar</button>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script>
+        var DiasVacacionesDisponibles = 0;
+        $("select").select2();
+
+        $('#Fecha').datepicker({
+            dateFormat: 'dd/MM/yy',
+            changeMonth: true,
+            prevText: '<i class="fa fa-chevron-left"></i>',
+            nextText: '<i class="fa fa-chevron-right"></i>',
+            onSelect: function (selectedDate) {
+                $('#Fecha').datepicker('option', 'minDate', selectedDate);
+            }
+        });
+
+        function GuardarFeriado() {
+            let model = {
+                Id: $("#Id").val(),
+                Descripcion: $("#Descripcion").val(),
+                EsRecurrente: $("#EsRecurrente").is(":checked"),
+                Fecha: $("#Fecha").val(),
+                EsTodoElDia: $("#EsTodoElDia").is(":checked"),
+                HoraInicio: $("#HoraInicio").val(),
+                HoraFinal: $("#HoraFinal").val()
+            };
+
+            let urlRetorno = "/Feriados/Index";
+            let urlRequest = "/Feriados/Create";
+            @if(Model is EditarFeriadosViewModel)
+            {
+                <text>urlRequest = "/Feriados/Edit";</text>
+            }
+
+            $.ajax({
+                    url: urlRequest,
+                type: 'POST',
+                data: JSON.stringify({ model: model }),
+                contentType: "application/json; charset=utf-8",
+                success: function (data) {
+                    AlertaCrear(data, urlRetorno);
+                },
+                error: function (data) {
+                    AlertaError();
+                },
+            });
+        }
+
+        $validatorFrm = $("#FormCrear").validate({
+            ignore: [],
+            rules: {
+                Fecha: {
+                    required: true
+                },
+                Descripcion: {
+                    required: true
+                },
+                EsRecurrente: {
+                    required: true
+                },
+                HoraInicio: {
+                    required: true
+                },
+                HoraFinal: {
+                    required: true
+                },
+                EsTodoElDia: {
+                    required: true
+                }
+            },
+            messages: {
+                Fecha: { required: "Campo es obligatorio." },
+                Descripcion: { required: "Campo es obligatorio." },
+                EsRecurrente: { required: "Campo es obligatorio." },
+                HoraInicio: { required: "Campo es obligatorio." },
+                HoraFinal: { required: "Campo es obligatorio." },
+                EsTodoElDia: { required: "Campo es obligatorio." }
+
+            },
+            highlight: function (element) {
+                $(element).closest('.form-group').removeClass('has-success').addClass('has-error');
+            },
+            unhighlight: function (element) {
+                $(element).closest('.form-group').removeClass('has-error').addClass('has-success');
+            },
+            errorElement: 'span',
+            errorClass: 'help-block',
+            errorPlacement: function (error, element) {
+                $(element).closest('.form-group').find(".field-validation-valid").html(error);
+            }
+        });
+    </script>
+}

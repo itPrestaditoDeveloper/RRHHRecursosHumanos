@@ -1,0 +1,375 @@
+﻿@model BaseTemplate.Models.Vacaciones.CrearVacacionesViewModel
+@using BaseTemplate.Models.Vacaciones;
+
+<style>
+    input[type=date]::-webkit-inner-spin-button,
+    input[type=date]::-webkit-outer-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+    }
+
+    input[type=date]::-webkit-calendar-picker-indicator {
+        -webkit-appearance: none;
+        margin: 0;
+    }
+
+    input[type=date] {
+        -moz-appearance: textfield;
+    }
+</style>
+
+<div class="jarviswidget jarviswidget-color-darken">
+    <header role="heading">
+        <h2>
+            <span class="fa fa-edit"></span>
+            Vacaciones
+        </h2>
+
+    </header>
+    <div>
+        <div class="widget-body no-padding">
+
+            <div class="smart-form">
+                <fieldset>
+                    <section class="col col-4">
+                        <section>
+                            <div class="form-group">
+                                Empleados
+                                <label class="input">
+                                    <select class="select2" id="Personas"></select>
+                                </label>
+                            </div>
+                        </section>
+
+                        <section>
+                            <div class="form-group">
+                                Fecha de Ingreso:
+                                <label class="control-label" id="fechaIngreso">
+
+                                </label>
+                            </div>
+                        </section>
+                        <section>
+                            <div class="form-group">
+                                Dias Laborales:
+                                <label class="control-label" id="diasLaborales">
+
+                                </label>
+                            </div>
+                        </section>
+                        <section>
+                            <div class="form-group">
+                                No. de Año Laboral:
+                                <label class="control-label" id="aniosLaborales">
+
+                                </label>
+                            </div>
+                        </section>
+
+                        <section>
+                            <div class="form-group">
+                                Dias de Vacaciones Tomados:
+                                <label class="control-label" id="vacacionesTomados">
+
+                                </label>
+                            </div>
+                        </section>
+                        <section>
+                            <div class="form-group">
+                                Dias de Vacaciones Disponibles:
+                                <label class="control-label" id="vacacionesDisponibles">
+
+                                </label>
+                            </div>
+                        </section>
+                        <section>
+                            <div class="form-group">
+                                Dias de Vacaciones Proporcionales:
+                                <label class="control-label" id="vacacionesProporcionales">
+
+                                </label>
+                            </div>
+                        </section>
+                    </section>
+
+                    <section class="col col-8">
+                        <div class="row">
+                            <section class="col col-4">
+                                <div class="form-group">
+                                    Dias a Tomar
+                                    <input type="number" class="form-control" id="DiasATomar" />
+                                </div>
+                            </section>
+                            <section class="col col-4">
+                                <div class="form-group">
+                                    Año Laboral
+                                    <input type="number" class="form-control" id="AnioLaboral" />
+                                </div>
+                            </section>
+
+                            <section class="col col-4">
+                                <br />
+                                <label class="checkbox"><input type="checkbox" id="chkVacacionesTrabajadas" @(Model.DetalleVacaciones.VacacionesTrabajadas ? "checked" : "") /><i></i> Vacaciones Trabajadas</label>
+                            </section>
+                        </div>
+                        <div class="row">
+                            <section class="col col-4">
+                                <div class="form-group">
+                                    Fecha Inicio
+                                    <input readonly class="form-control" id="FechaInicio" value="@DateTime.Now.ToString("dd/MM/yyyy")" />
+                                </div>
+                            </section>
+                            <section class="col col-4">
+                                <div class="form-group">
+                                    Fecha Final
+                                    <input readonly class="form-control" id="FechaFinal" value="@DateTime.Now.ToString("dd/MM/yyyy")" />
+                                </div>
+                            </section>
+
+                            <section class="col col-4">
+                                <div class="form-group">
+                                    Fecha Regreso
+                                    <input readonly class="form-control" id="FechaRegreso" />
+                                </div>
+                            </section>
+                        </div>
+                        <div class="row">
+                            <section class="col col-4">
+                                <div class="form-group">
+                                    Salario Base
+                                    <input readonly class="form-control" id="SalarioBase" />
+                                </div>
+                            </section>
+                            <section class="col col-4">
+                                <div class="form-group">
+                                    Salario Promedio
+                                    <input readonly class="form-control" id="SalarioPromedio" />
+                                </div>
+                            </section>
+                        </div>
+                       
+
+                       
+                     
+                    </section>
+
+
+
+                </fieldset>
+             
+                <fieldset>
+                    <section>
+                        <h1>
+                            Cálculos
+                        </h1>
+                    </section>
+                    <section class="col col-4">
+                        <div class="form-group">
+                            Dias a tomar
+                            <input readonly class="form-control" id="SalarioDiasATomar" />
+                        </div>
+                    </section>
+                    <section class="col col-4">
+                        <div class="form-group">
+                            Monto por Dia
+                            <input readonly class="form-control" id="SalarioDiasATomarMontoPorDia" />
+                        </div>
+                    </section>
+                    <section class="col col-4">
+                        <div class="form-group">
+                            Total por Dias Tomados
+                            <input readonly class="form-control" id="SalarioDiasATomarTotal" />
+                        </div>
+                    </section>
+                    <section class="col col-4">
+                        <div class="form-group">
+                            Domingos
+                            <input readonly class="form-control" id="SalarioDomingos" />
+                        </div>
+                    </section>
+                    <section class="col col-4">
+                        <div class="form-group">
+                            Monto por Dia
+                            <input readonly class="form-control" id="SalarioDomingosMontoPorDia" />
+                        </div>
+                    </section>
+                    <section class="col col-4">
+                        <div class="form-group">
+                            Total Domingos
+                            <input readonly class="form-control" id="SalarioDomingosTotal" />
+                        </div>
+                    </section>
+
+                    <section class="col col-4 pull-right">
+                        <div class="form-group">
+                            Total Vacaciones
+                            <input readonly class="form-control" id="TotalVacaciones" />
+                        </div>
+                    </section>
+                </fieldset>
+                <fieldset>
+                    <section>
+                        <div class="form-group">
+                            Observaciones
+                            <textarea class="form-control" id="observacion" rows="4"></textarea>
+                        </div>
+                    </section>
+                </fieldset>
+            </div>
+
+            <div class="col-lg-12"></div>
+            <div class="widget-footer">
+                <a href="@Url.Action("Index","Vacaciones")" class="btn btn-default btn-lg">
+                    <i class="fa fa-arrow-circle-o-left"></i>
+                    Cancelar
+                </a>
+                <button class="btn btn-primary btn-lg" type="button" id="CrearVacaciones">
+                    <i class="fa fa-save" id=""></i>
+                    Guardar
+                </button>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+@section Scripts{
+    <script>
+        var informacion = @Html.Raw(Json.Encode(ViewBag.ListarPersonas as List<InfoVacacionesPorEmpleadoViewModel>));
+        var personas = informacion.map(x => { return { id: x.IdEmpleado, text: x.ValueSelect } });
+        $("#Personas").select2({ data: personas, width: "100%" });
+      
+        var model = informacion.find(i => i.IdEmpleado == parseInt($("#Personas").val()));
+
+        
+
+        $("#fechaIngreso").text(moment(model.FechaIngreso).format("DD/MM/YYYY"));
+        $("#diasLaborales").text(model.DiasLaborales);
+        $("#aniosLaborales").text(parseFloat(model.AniosLaborales).toFixed(4));
+        $("#vacacionesTomados").text(model.DiasVacacionesTomados);
+        $("#vacacionesDisponibles").text(model.DiasDeVacacionesDisponibles);
+        $("#vacacionesProporcionales").text(parseFloat(model.DiasDeVacacionesProporcionales).toFixed(4));
+        $("#SalarioBase").val((model.SalarioBase).toFixed(2));
+        $("#SalarioPromedio").val(parseFloat(model.SalarioPromedio).toFixed(2));
+        $("#FechaInicio").css("background", "white");
+
+
+
+        $("#FechaInicio").datepicker({
+            dateFormat: 'dd/mm/yy',
+            changeMonth: true,
+            changeYear: true,
+            prevText: '<i class="fa fa-chevron-left"></i>',
+            nextText: '<i class="fa fa-chevron-right"></i>',
+            onSelect: function (dateText) {
+                GetResultados(dateText);
+            }
+        });
+
+        $("#Personas").change(function () {
+            model = informacion.find(i => i.IdEmpleado == parseInt($("#Personas").val()));
+            $("#fechaIngreso").text(moment(model.FechaIngreso).format("DD/MM/YYYY"));
+            $("#diasLaborales").text(model.DiasLaborales);
+            $("#aniosLaborales").text(parseFloat(model.AniosLaborales).toFixed(4));
+            $("#vacacionesTomados").text(model.DiasVacacionesTomados);
+            $("#vacacionesDisponibles").text(model.DiasDeVacacionesDisponibles);
+            $("#vacacionesProporcionales").text(parseFloat(model.DiasDeVacacionesProporcionales).toFixed(4));
+            $("#SalarioBase").val((model.SalarioBase).toFixed(2));
+            $("#SalarioPromedio").val(parseFloat(model.SalarioPromedio).toFixed(2));
+        });
+
+        $("#DiasATomar").change(function () {
+            GetResultados($("#FechaInicio").val());
+            if ($(this).val() > (model.DiasDeVacacionesDisponibles + model.DiasDeVacacionesProporcionales)) {
+                ShowboxWarning("La cantidad de vacaciones soliticitadas es mayor a las disponibles", "Advertencia");
+            }
+        });
+
+        $("#chkVacacionesTrabajadas").change(function () {
+            GetResultados($("#FechaInicio").val());
+        });
+
+        function GetResultados(dateText)
+        {
+            $.ajax({
+                url: "/Vacaciones/GetFechaFinalVacaciones",
+                method: "Get",
+                data: { FechaInicial: moment(dateText, "DD/MM/YYYY").format("YYYY-MM-DD"), DiasATomar: $("#DiasATomar").val() },
+                success: function (resp) {
+                    var vacacionesTrabajadas = $("#chkVacacionesTrabajadas").prop("checked");
+                    $("#FechaFinal").val(moment(resp.FechaFinal).format("DD/MM/YYYY"));
+                    $("#FechaRegreso").val(moment(resp.FechaRegreso).format("DD/MM/YYYY"));
+                    
+                    $("#SalarioDiasATomar").val($("#DiasATomar").val());
+                    $("#SalarioDiasATomarMontoPorDia").val((parseFloat((vacacionesTrabajadas ? model.SalarioBase : model.SalarioPromedio)) / 30).toFixed(2));
+                    $("#SalarioDiasATomarTotal").val(((parseFloat((vacacionesTrabajadas ? model.SalarioBase : model.SalarioPromedio)) / 30) * $("#DiasATomar").val()).toFixed(2));
+
+                    if (vacacionesTrabajadas) $("#SalarioDomingos").val(0); else $("#SalarioDomingos").val(resp.Domingos);
+                    $("#SalarioDomingosMontoPorDia").val((parseFloat((vacacionesTrabajadas ? 0 : model.SalarioBase)) / 30).toFixed(2));
+                    $("#SalarioDomingosTotal").val(((parseFloat((vacacionesTrabajadas ? 0 : model.SalarioBase)) / 30) * resp.Domingos).toFixed(2));
+
+                    $("#TotalVacaciones").val((((parseFloat((vacacionesTrabajadas ? model.SalarioBase : model.SalarioPromedio)) / 30) * $("#DiasATomar").val()) + ((parseFloat((vacacionesTrabajadas ? 0 : model.SalarioBase)) / 30) * resp.Domingos)).toFixed(2));
+                }
+            });
+        }
+
+
+        $("#CrearVacaciones").click(function () {
+            if ($("#DiasATomar").val() == "" || $("#DiasATomar").val() == "0") {
+                ShowboxWarning("Ingrese los dias a tomar", "Advertencia");
+                return false;
+            }
+
+            model = {
+                IdVacaciones: @Model.IdVacaciones,
+                IdPersona: $("#Personas").val(),
+                EsEditar: str2bool('@Model.EsEditar'),
+                DetalleVacaciones: {
+                    IdDetalleVacaciones: @Model.DetalleVacaciones.IdDetalleVacaciones,
+                    DiasATomar: $("#DiasATomar").val(),
+                    FechaInicio: moment($("#FechaInicio").val(), "DD/MM/YYYY").format("YYYY-MM-DD"),
+                    FechaFinal: moment($("#FechaFinal").val(), "DD/MM/YYYY").format("YYYY-MM-DD"),
+                    FechaRegreso: moment($("#FechaRegreso").val(), "DD/MM/YYYY").format("YYYY-MM-DD"),
+                    Domingos: $("#SalarioDomingos").val(),
+                    TotalAPagar: $("#TotalVacaciones").val(),
+                    Observaciones: $("#observacion").val(),
+                    MontoDiasATomar: $("#SalarioDiasATomarTotal").val(),
+                    MontoDomingos: $("#SalarioDomingosTotal").val(),
+                    AnioLaboral: $("#AnioLaboral").val(),
+                    VacacionesTrabajadas : $("#chkVacacionesTrabajadas").prop("checked")
+                }
+            };
+
+            $.ajax({
+                url: "/Vacaciones/CrearVacaciones",
+                method: "Post",
+                data: { model: model },
+                success: function (resp) {
+                    if (resp.Estado)
+                    {
+                        ShowboxSuccess(resp.Message, "Vacaciones");
+                        location.href = "/Vacaciones/Index";
+                    } else {
+                        ShowboxError(resp.Message, "Error");
+                    }
+                }
+            });
+        });
+
+        @if (Model.EsEditar)
+        {
+            <text>
+                $("#AnioLaboral").val('@Model.DetalleVacaciones.AnioLaboral');
+                $("#FechaInicio").val('@Model.DetalleVacaciones.FechaInicio.ToString("dd/MM/yyyy")');
+                $("#DiasATomar").val('@Model.DetalleVacaciones.DiasATomar').change();
+                $("#observacion").val('@Model.DetalleVacaciones.Observaciones');
+            //    $("#Personas").val('@Model.IdPersona').trigger("change");
+            </text>
+        }
+
+       if (@Json.Encode(Model.DetalleVacaciones.VacacionesTrabajadas)) {
+            ShowboxInfo("Domingos no son reflejados ya que el empleado esta trabajando sus vacaciones","Info");
+        }
+
+    </script>
+}

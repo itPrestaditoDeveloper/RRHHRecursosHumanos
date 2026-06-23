@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="17455d21f91e41f386596b6dcaa62fb5" Name="Diagram1">
+        <EntityTypeShape EntityType="CoreAdministrativoModel.Cajas_Movimientos" Width="1.5" PointX="5.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="CoreAdministrativoModel.Catalogo_Contable" Width="1.5" PointX="0.75" PointY="5.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="CoreAdministrativoModel.Catalogo_TipoControlTransferenciaCuenta" Width="1.5" PointX="0.75" PointY="2.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="CoreAdministrativoModel.Control_MesContable" Width="1.5" PointX="2.75" PointY="5.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="CoreAdministrativoModel.Control_MesContable_Bitacora" Width="1.5" PointX="4.75" PointY="6.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="CoreAdministrativoModel.Control_TransferenciasCuenta_ContableFinanciero" Width="1.5" PointX="3" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="CoreAdministrativoModel.CuentasPorCobrar_Agencias_CorrelativoFactura" Width="1.5" PointX="6.75" PointY="6.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="CoreAdministrativoModel.CuentasPorCobrar_Maestro" Width="1.5" PointX="8.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="CoreAdministrativoModel.CuentasPorCobrar_Maestro_Movimientos" Width="1.5" PointX="8.75" PointY="7.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="CoreAdministrativoModel.CuentasPorPagar_Maestro" Width="1.5" PointX="10.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="CoreAdministrativoModel.CuentasPorPagar_Maestro_Movimientos" Width="1.5" PointX="10.75" PointY="7.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="CoreAdministrativoModel.CuentasPorPagar_TranMaestro__no_usar_" Width="1.5" PointX="2.75" PointY="11.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="CoreAdministrativoModel.Diario_Detalle" Width="1.5" PointX="12.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="CoreAdministrativoModel.Diario_Maestro" Width="1.5" PointX="8.75" PointY="12.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="CoreAdministrativoModel.Prestamo_Desembolso_Movimientos" Width="1.5" PointX="12.75" PointY="9.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="CoreAdministrativoModel.SaldosPeriodo_Maestro" Width="1.5" PointX="4.75" PointY="13.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="CoreAdministrativoModel.SaldosPeriodoActual" Width="1.5" PointX="14.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="CoreAdministrativoModel.sysdiagrams" Width="1.5" PointX="10.75" PointY="14.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="CoreAdministrativoModel.Bancos" Width="1.5" PointX="16.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="CoreAdministrativoModel.Bancos_Movimientos" Width="1.5" PointX="16.75" PointY="10.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="CoreAdministrativoModel.Bancos_TipodeDocumentos" Width="1.5" PointX="10.75" PointY="17.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="CoreAdministrativoModel.Catalogo_CentrosdeCosto" Width="1.5" PointX="12.75" PointY="17.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="CoreAdministrativoModel.Catalogo_Fondos" Width="1.5" PointX="14.75" PointY="17.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="CoreAdministrativoModel.Catalogo_Programas" Width="1.5" PointX="16.75" PointY="17.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="CoreAdministrativoModel.Catalogo_TipoDesembolso" Width="1.5" PointX="18.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="CoreAdministrativoModel.Catalogo_TipoPartida" Width="1.5" PointX="18.75" PointY="3.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="CoreAdministrativoModel.CuentasPorCobrar_Clases" Width="1.5" PointX="18.75" PointY="7.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="CoreAdministrativoModel.CuentasPorCobrar_TipoTransaccion" Width="1.5" PointX="18.75" PointY="11.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="CoreAdministrativoModel.CuentasPorCobrar_TranDetalle" Width="1.5" PointX="18.75" PointY="16.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="CoreAdministrativoModel.CuentasPorCobrar_TranMaestro" Width="1.5" PointX="20.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="CoreAdministrativoModel.CuentasPorCobrar_TranPlan" Width="1.5" PointX="0.75" PointY="20.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="CoreAdministrativoModel.CuentasPorCobrar_TranSaldos" Width="1.5" PointX="6.75" PointY="20.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="CoreAdministrativoModel.CuentasPorPagar_Clases" Width="1.5" PointX="20.75" PointY="8.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="CoreAdministrativoModel.CuentasPorPagar_TipoTransaccion" Width="1.5" PointX="20.75" PointY="12.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="CoreAdministrativoModel.CuentasPorPagar_TranDetalle" Width="1.5" PointX="20.75" PointY="17.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="CoreAdministrativoModel.CuentasPorPagar_TranPlan" Width="1.5" PointX="14.75" PointY="21.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="CoreAdministrativoModel.CuentasPorPagar_TranSaldos" Width="1.5" PointX="22.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="CoreAdministrativoModel.Empresas_Maestro" Width="1.5" PointX="22.75" PointY="3.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="CoreAdministrativoModel.ERP_CategoriaClientes" Width="1.5" PointX="8.75" PointY="22.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="CoreAdministrativoModel.ERP_Clientes" Width="1.5" PointX="22.75" PointY="9.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="CoreAdministrativoModel.ERP_Correlativos" Width="1.5" PointX="16.75" PointY="22.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="CoreAdministrativoModel.ERP_Proveedores" Width="1.5" PointX="22.75" PointY="17.75" IsExpanded="true" />
+        <AssociationConnector Association="CoreAdministrativoModel.FK__Control_T__fiTip__02925FBF" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

@@ -1,0 +1,254 @@
+﻿
+
+@using BaseTemplate.Helpers
+@model IEnumerable<BaseTemplate.Models.ApplicationViewModel>
+
+<br />
+<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+    <div class="jarviswidget jarviswidget-color-darken jarviswidget-sortable" data-widget-editbutton="true" id="wid">
+        <header role="heading">
+            <span class="widget-icon"> <i class="fa fa-user"></i> </span>
+            <h2><strong>Applications</strong></h2>
+            <div class="widget-toolbar" role="menu">
+                <a class="btn btn-primary" onclick="ShowCreateApplication()">New Application</a>
+                @*<a class="btn btn-primary" onclick="ShowCreateRole()">New Role</a>*@
+            </div>
+        </header>
+        <!-- widget div-->
+        <div role="content">
+            <!-- widget content -->
+            <div class="jarviswidget-editbox no-padding" style="display: none;" id="containerapp">
+                <!-- This area used as dropdown edit box -->
+                <form action="/User/CreateApplication" method="post" class="smart-form" novalidate="novalidate">
+                    <fieldset>
+                        <div class="row">
+                            <section class="col col-5">
+                                <label class="input">
+                                    <i class="icon-prepend fa fa-user"></i>
+                                    <input placeholder="Application Name" data-val="true" data-val-length="El campo Name Application debe ser una cadena con una longitud máxima de 50." data-val-length-max="50" data-val-required="El campo Name Role es obligatorio." id="Name" name="Name" type="text" value="">
+                                </label>
+                                <span class="field-validation-valid text-danger" data-valmsg-for="Name" data-valmsg-replace="true"></span>
+                            </section>
+                          
+                            <button type="button" class="btn btn-danger btn-sm" onclick="CloseCreate()">
+                                <i class="fa fa-times"></i>
+                            </button>
+                            <button type="submit" class="btn btn-success btn-sm">
+                                <i class="fa fa-check"></i>
+                            </button>
+                        </div>
+                    </fieldset>
+                </form>
+            </div>
+            <div class="widget-body">
+                <div class="widget-body-toolbar">
+                    <div class="row">
+                        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                         
+                            <button type="button" class="btn btn-link dropdown-toggle no-padding" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"> <strong style="color: #3276b1;"><i class="fa fa-print fa-lg"></i> Imprimir</strong> <span class="caret"></span></button>
+                            <ul class="dropdown-menu">
+                              
+                            </ul>
+
+                            <button class="btn btn-link" onclick="ShowDesactivarSeleccion('#TableApplication', 'DesactivateApplication', 'MultiLanguage')"><strong style="color: #3276b1;"><i class="fa fa-ban fa-lg"></i> Desactivar</strong></button>
+
+                        </div>
+                    </div>
+                </div>
+                <table class="table table-bordered table-responsive table-hover" id="TableApplication" width="100%">
+                    <thead>
+                    <tr>
+                        <td class="no-sort">
+                            <div class="smart-form">
+                                <label class="checkbox"><input id="SelectAllCheckBox" type="checkbox" name="checkboxItem"><i></i></label>
+                            </div>
+                        </td>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Id)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Name)
+                        </th>
+
+
+                        <th>Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    @if (Model != null)
+                    {
+                        foreach (var item in Model)
+                        {
+                            <tr id= @item.Id>
+                                <td>
+                                    <div class="smart-form">
+                                        <label class="checkbox"><input class="check" type="checkbox" name="checkboxItem"><i></i></label>
+                                    </div>
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.Id)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.Name)
+                                </td>
+
+
+                                <td>
+                                    <div class="btn-group btn-sm no-padding">
+                                        <button type="button" class="btn btn-link dropdown-toggle no-padding" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Action <span class="caret"></span></button>
+                                        <ul class="dropdown-menu">
+
+                                            <li><a href="#" onclick="ModalEditMessage(@item.Id, '@item.Name')">Editar</a></li>
+                                            <li><a href="#" onclick="ShowDesactivarUnElemento(@item.Id, 'DesactivateApplication', 'MultiLanguage')">Desactivar</a></li>
+                                            <li>@Html.ActionLink("Configuraciones", "CreateConfiguration", "User", new {id = item.Id}, null)</li>
+
+                                        </ul>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    }
+
+                    </tbody>
+
+                </table>
+            </div>
+            <!-- end widget content -->
+        </div>
+        <!-- end widget div -->
+    </div>
+
+</div>
+
+
+@section Scripts {
+
+
+
+    <script>
+
+        $(document).ready(function() {
+            $(document).ready(function () {
+                $("#TableApplication").dataTable({
+                    "scrollX": true,
+                    "autoWidth": true,
+                    columnDefs: [{ targets: 'no-sort', orderable: false }]
+
+                });
+
+            });
+
+            $(".no-sort").attr('class', 'no-sort');
+            $('#SelectAllCheckBox').change(function () {
+                var table = new $.fn.dataTable.Api('#TableApplication');
+                var rows = table.rows({ search: 'applied' }).nodes();
+                $('input[name="checkboxItem"]', rows).prop('checked', this.checked);
+            });
+
+        });
+
+        function ShowCreateApplication() {
+            $("#containerapp").show();
+        }
+
+        function CloseCreate() {
+            $("#containerapp").hide();
+
+        }
+
+        function Delete(id) {
+
+            $.SmartMessageBox({
+                tittle: "Smart Alert!",
+                content: "<h1>Seguro que desea eliminar la aplicacion<h1>",
+                buttons: '[No][Yes]'
+            }, function(ButtonPressed) {
+                if (ButtonPressed == "Yes") {
+                    $.ajax({
+                        url: '/User/DeleteApplication',
+                        type: 'GET',
+                        cache: false,
+                        data: { Id: id },
+                        success: function(data) {
+                            window.location.reload();
+                        },
+                        error: function(data) {
+
+                        },
+                        complete: function(data) {
+
+                        }
+                    });
+                }
+                if (ButtonPressed == "No") {
+
+                }
+            });
+
+        }
+
+
+        function SaveEdit() {
+
+            var app = {
+                Id: $("#validation-form").attr("data-idApp"),
+
+
+                Name: $("#nameApp").val()
+
+            }
+
+            $.ajax({
+                url: '/User/EditApplication',
+                type: "POST",
+                data: { Model: app },
+                cache: false,
+                success: function(data) {
+                    ShowboxSuccess("Editado exitosamente", "Aplicacion");
+                    setTimeout(function () {
+                        window.location.reload();
+                    }, 2000);
+             
+
+
+                },
+                error: function(data) {
+                    alert("error");
+                },
+                complete: function() {
+                }
+            });
+        }
+
+        function ModalEditMessage(id, name) {
+
+
+            $.ajax({
+                url: '/User/EditApplication',
+                type: "Get",
+                data: { Id: id },
+                cache: false,
+                success: function(data) {
+
+
+                    $("#myModalBodyEdit").html(data);
+                    $("#MyModalCleant").modal("show");
+
+                    $("#MyModalBodyClean").html(data);
+                    $("#MyModalClean").modal("show");
+                    console.log(data);
+
+                },
+                error: function(data) {
+                    alert("error");
+                },
+                complete: function() {
+                }
+            });
+        }
+
+
+    </script>
+}
+
+

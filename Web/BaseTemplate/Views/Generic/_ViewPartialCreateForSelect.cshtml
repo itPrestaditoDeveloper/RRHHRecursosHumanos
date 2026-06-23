@@ -1,0 +1,77 @@
+﻿
+@using System.ComponentModel
+@using BaseTemplate.Helpers.Reflection
+
+@model Object
+
+@{
+    Layout = "";
+}
+
+@using (Html.BeginForm(null, null, FormMethod.Post, new { id = "formModal", onsubmit="GuardarModel(); return false;" }))
+{
+    @Html.ValidationSummary(true)
+    <fieldset>
+        @foreach (var property in Model.VisibleProperties())
+        {
+            using (Html.ControlGroupFor(property.Name, "form-group"))
+            {
+
+                @property.GetLabel().ToSeparatedWords()
+                @Html.Editor(property.Name, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessage(property.Name, null, new { @class = "text-danger" })
+
+            }
+        }
+    </fieldset>
+    <div class="form-actions">
+        <button type="button" class="btn btn-default" onclick="CerrarModal()"> Cancelar</button>
+        <button type="button" class="btn btn-success" onclick="GuardarModel()"> Guardar</button>
+    </div>
+}
+
+@Scripts.Render("~/bundles/jqueryval")
+
+<script>
+
+        function GuardarModel()
+        {
+            var $valid = $("#formModal").valid();
+            if (!$valid) { return false; }
+            console.log($("#formModal").serialize());
+            $.ajax({
+                url: "@Request.Url.AbsolutePath",
+                data: $("#formModal").serialize(),
+                type: "POST",
+            success: function (data) {
+                if (data.Success) {
+                    ShowboxSuccess(data.Message,data.Title );
+                    var op = new Option(data.Title, data.Id, true, true);
+                    $("#" + IdSelectActual).append(op).trigger("change");
+                    CerrarModal();
+                }
+                else ShowboxError(data.Message, data.Title );
+            },
+            error: function (data) {
+                ShowboxError("", data.Title);
+            }
+        });
+
+        }
+
+        $("form").attr("enctype", "multipart/form-data");
+        $("select").select2();
+
+        $(".DateTimeClass").datepicker({
+            dateFormat: 'dd/MM/yy',
+            changeMonth: true,
+            changeYear: true,
+            prevText: '<i class="fa fa-chevron-left"></i>',
+            nextText: '<i class="fa fa-chevron-right"></i>',
+        });
+
+
+       // $("#Valor").prop("min", 1);
+
+</script>
+

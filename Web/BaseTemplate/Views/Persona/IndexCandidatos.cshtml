@@ -1,0 +1,485 @@
+﻿@model BaseTemplate.Models.Persona.ListarPersonaViewModel
+
+
+<div class="row">
+    <div class="col-lg-12" id="contentFilter" style="display:none;">
+        <div class="jarviswidget jarviswidget-color-darken">
+            <header role="heading">
+                <h2>
+                    <span class="fa fa-search-plus"></span>
+                    Filtros de Candidatos
+                </h2>
+            </header>
+            <div>
+                <div class="widget-body">
+                   
+                    <div class="widget-footer">
+                       
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-12" id="contentTableCandidatos">
+        <div class="jarviswidget jarviswidget-color-darken">
+            <header role="heading">
+                <h2>
+                    <span class="fa fa-list"></span>
+                    Listado de Candidatos
+                </h2>
+                <div class="widget-toolbar" role="menu">
+                    <a href="/Persona/CreateCandidato" class="btn btn-primary">Crear Nuevo Candidato</a>
+                </div>
+            </header>
+            <div>
+                <div class="widget-body no-padding">
+                    <div class="widget-body-toolbar">
+
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                                <button class="btn btn-default" type="button" id="btnImprimir" onclick="ImprimirPersonasFiltradas('Pdf')"><i class="fa fa-file-pdf"></i> Exportar PDF</button>
+                                <button class="btn btn-default" type="button" id="btnImprimir" onclick="ImprimirPersonasFiltradas('Excel')"><i class="fa fa-file-excel"></i> Exportar Excel</button>
+
+                                <button class="btn btn-default" type="button" id="btnFiltros"><i class="fa fa-search-plus" id="iconFiltro"></i> Filtros</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-12">
+                        <fieldset id="ContainerFiltros" style="display:none;">
+                            <form class="smart-form">
+                                <div>
+                                    <section class="col col-6">
+                                        <label class="control-label">Profesión</label>
+                                        <label class="input">
+                                            @Html.DropDownList("SelectProfesiones", new SelectList(ViewBag.SelectProfesiones, "Value", "Text"), "--Todos--", new { @class = "form-control", @style = "width:100%;" })
+                                        </label>
+                                    </section>
+                                    <section class="col col-6">
+                                        <label class="control-label">Genero</label>
+                                        <label class="input">
+                                            @Html.DropDownList("SelectGenero", new SelectList(ViewBag.SelectGeneros, "Value", "Text"), "--Todos--", new { @class = "form-control", @style = "width:100%;" })
+                                        </label>
+                                    </section>
+                                </div>
+                                <section></section>
+                            </form>
+                            <div class="col-lg-12" style="margin-bottom:20px;">
+                                <div class="">
+                                    <button class="btn btn-default" type="button" id="btnLimpiarFiltros"><i class="fa fa-eraser"></i> Limpiar Filtro</button>
+                                    <button class="btn btn-primary" type="button" id="btnAplicarFiltros"><i class="fa fa-magic"></i> Aplicar</button>
+                                </div>
+                            </div>
+
+
+                        </fieldset>
+                    </div>
+
+                    <table class="table table-responsive table-bordered table-hover" id="tablaCandidatos" style="width:100%;">
+                        <thead>
+                            <tr>
+
+                                <th></th>
+                                <th><button id="btnLimpiarFiltrosRow" class="btn btn-default" title="Limpiar Filtros"><i class="fa fa-eraser fa-fw"></i> Filtros</button></th>
+                    
+                                <th><input type="text" class="form-control" placeholder="Cod"></th>
+                                <th><input type="text" class="form-control" placeholder="Empleado"></th>
+                                <th><input type="text" class="form-control" placeholder="Identidad"></th>
+                                <th><input type="text" class="form-control" placeholder="Profesiones"></th>
+                                <th><input type="text" class="form-control" placeholder="Telefono"></th>
+                                <th><input type="text" class="form-control" placeholder="Genero"></th>
+                                <th><input type="text" class="form-control" placeholder="Direccion"></th>
+                               
+                            </tr>
+                            <tr>
+                                <th><form class="smart-form"><label class="checkbox"><input id="selectall" type="checkbox" name="checkbox"><i></i> </label></form></th>
+                                <th></th>
+                                <th>Cod</th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.Nombre)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.NroIdentidad)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.Profesiones)
+                                </th>
+
+
+                                <th data-hide="phone,tablet">
+                                    @Html.DisplayNameFor(model => model.TelefonoMovil)
+                                </th>
+                                <th data-hide="phone,tablet">
+                                    @Html.DisplayNameFor(model => model.Genero)
+                                </th>
+                                <th data-hide="phone,tablet">
+                                    @Html.DisplayNameFor(model => model.Direccion)
+                                </th>
+
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                   
+ 
+                  
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="modal fade" id="Modal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" data-keyboard="false">
+    <div class="modal-dialog modal-lg" role="document" id="BodyModal">
+
+    </div>
+</div>
+
+<div class="modal fade" id="MyModalImage" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" id="">
+        <div class="modal-content" id="bodyModalCuentasBancarias">
+            <div class="modal-body">
+                <img id="ImageBig" src="" class="img-responsive img-thumbnail" style="width:auto; height:auto;" />
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts{
+    <script>
+        $("#btnLimpiarFiltrosRow").click(function () {
+            var $row = $(this).closest("tr");
+            $row.find('input').val('').trigger('change');
+        });
+
+
+        $("#tablaCandidatos thead th input[type=text]").on('keyup change', function () {
+            var tabla = new $.fn.dataTable.Api("#tablaCandidatos");
+            tabla.column($(this).parent().index() + ':visible').search(this.value).draw();
+
+        });
+
+
+        $("#btnFiltros").click(function () {
+            $("#ContainerFiltros").slideToggle("fast");
+            $("#iconFiltro").toggleClass("fa-search-plus fa-search-minus");
+
+        });
+        function ShowBigImage(boton) {
+            var sourc = $(boton).attr('src');
+
+            $('#ImageBig').attr('src', sourc);
+            $('#MyModalImage').modal("show");
+        }
+
+        $("select").select2();
+        var responsiveHelper_dt_basic = undefined;
+        var responsiveHelper_datatable_fixed_column = undefined;
+        var responsiveHelper_datatable_col_reorder = undefined;
+        var responsiveHelper_datatable_tabletools = undefined;
+
+        var breakpointDefinition = {
+            monitor: 1700,
+            tablet: 1400,
+            phone: 600
+        };
+
+        $("#tablaCandidatos").dataTable({
+            ajax: {
+                url: "/Persona/GetListaCandidatos",
+                type: "GET",
+                dataSrc: function (data) {
+                    return data;
+                }
+            },
+            "sDom": "<'dt-toolbar'<'col-xs-12 col-sm-6 hidden-xs'f><'col-sm-6 col-xs-12 hidden-xs'<'toolbar'>l>>" +
+                               "t" +
+                               "<'dt-toolbar-footer'<'col-sm-6 col-xs-12 hidden-xs'i><'col-xs-12 col-sm-6'p>>",
+            "autoWidth": true,
+            "preDrawCallback": function () {
+                // Initialize the responsive datatables helper once.
+                if (!responsiveHelper_dt_basic) {
+                    responsiveHelper_dt_basic = new ResponsiveDatatablesHelper($('#tablaCandidatos'), breakpointDefinition);
+                }
+            },
+            "rowCallback": function (nRow) {
+                responsiveHelper_dt_basic.createExpandIcon(nRow);
+                //$(nRow).after('<tr>\r\n    <table class="table table-bordered">\r\n        <thead>\r\n            <tr>\r\n                <th>CodContratoSub</th>\r\n                <th>Cantidad Sacos</th>\r\n            </tr>\r\n        </thead>\r\n        <tbody>\r\n            <tr>\r\n                <td>asdadsasdadsasd</td>\r\n                <td>10</td>\r\n            </tr>\r\n        </tbody>\r\n    </table>\r\n</tr>');
+
+            },
+            "drawCallback": function (oSettings) {
+                responsiveHelper_dt_basic.respond();
+            },
+            "language": {
+                "emptyTable": "No se encontraron resultados.",
+                "search": '<div class="icon-addon addon-md"><label for="search" class="glyphicon glyphicon-search"></label>',
+                "paginate": {
+                    first: "Primero",
+                    previous: "Anterior",
+                    next: "Siguiente",
+                    last: "Ultimo"
+                },
+                "lengthMenu": " _MENU_ ",
+                "info": "Mostrando registros del _START_ al _END_ de _TOTAL_ registros totales.",
+                "infoEmpty": "No hay registros para mostrar.",
+            },
+            "scrollX": true,
+            columns: [
+                {
+                    data: null,
+                    render: function (data) {
+                        return '<div class="smart-form"> <label class="checkbox"><input type="checkbox" name="checkboxItem"><i></i></label></div>';
+                    }
+                },
+                {
+                    data: null,
+                    render: function (data) {
+                        var opciones =
+                            '<div class="btn-group display-inline pull-left text-align-left">' +
+                            '<button class="btn btn-primary dropdown-toggle btn-xs';
+                        opciones += !data.Estado ? "disabled" : "";
+                        opciones += '" data-toggle="dropdown" aria-expanded="false"> Acciones <i class="fa fa-caret-down fa-lg"></i> </button><ul class="dropdown-menu dropdown-menu-xs">';
+                        opciones += '<li><a href="javascript:void(0);" name="info"><i class="fa fa-user fa-fw"></i> Ver Perfil</a></li>';
+                        opciones += '<li><a href="#" name="ExpedientePersonal"><i class="fa fa-print fa-fw"></i> Expediente Personal</a></li>';
+
+                        opciones += '<li><a href="/Persona/EditCandidatos?id=' + data.IdPersona + '" name="edit"><i class="fa fa-edit fa-fw"></i> Editar Candidato</a></li>';
+                        opciones += '<li><a href="/Persona/CambiarEstatusRecurso?id=' + data.IdPersona + '" name="edit"><i class="fa fa-suitcase fa-fw"></i> Contratar Candidato</a></li>';
+                        opciones += '<li><a name="documentacion" href="javascript:void(0);"><i class="fa fa-file-alt fa-fw"></i> Documentación</a></li>'
+                        opciones += '</ul></div>';
+                        return opciones;
+                    }
+                },
+                {
+                    data: "CodigoEmpleado"
+                },
+                {
+                    data: "Nombre"
+                },
+                {
+                    data: "NroIdentidad"
+                },
+                 {
+                     data: "Profesiones"
+                 },
+
+
+                {
+                    data: "TelefonoMovil"
+                },
+                {
+                    data: "Genero"
+                },
+                {
+                    data: "Direccion"
+                }
+
+            ]
+        });
+
+        $("#tablaCandidatos tbody").on("click", "tr a[name=ExpedientePersonal]", function () {
+            var tabla = $.fn.dataTable.Api("#tablaCandidatos");
+            var row = $(this).closest("tr");
+            var data = tabla.row(row).data();
+            $.ajax({
+                url: '/Persona/GetRptExpedientePersonal',
+                method: 'Post',
+                data: { IdPersona: data.IdPersona },
+                success: function (resp) {
+                    if (resp) {
+                        window.open("@Url.Action("GetReportePdf","Base")", "_blank");
+                    }
+                }
+            });
+        });
+
+
+        $("#tablaCandidatos tbody").on("click", "tr a[name=info]", function () {
+            var tabla = new $.fn.dataTable.Api("#tablaCandidatos");
+            var row = $(this).closest("tr");
+            var data = tabla.row(row).data();
+
+            $.ajax({
+                url: "/Persona/InformacionCandidato",
+                type: 'GET',
+                cache: false,
+                data: { id: data.IdPersona },
+                beforeSend: function () {
+                    LoadWaitNotification();
+                },
+                success: function (data) {
+                    ShowModalBig("Informacion del Candidato", data);
+
+                    //$("#Modal").modal().show();
+                    //$("#BodyModal").html(data);
+                }, complete: function () {
+                    UnloadWaitNotification();
+                }
+            });
+
+        });
+
+        $("#tablaCandidatos tbody").on("dblclick", "tr", function () {
+            var tabla = new $.fn.dataTable.Api("#tablaCandidatos");
+            var row = $(this).closest("tr");
+            var data = tabla.row(row).data();
+            $.ajax({
+                url: "/Persona/InformacionCandidato",
+                type: 'GET',
+                cache: false,
+                data: { id: data.IdPersona },
+                beforeSend: function () {
+                    LoadWaitNotification();
+                },
+                success: function (data) {
+                    ShowModalBig("Informacion del Candidato", data);
+
+                    //$("#Modal").modal().show();
+                    //$("#BodyModal").html(data);
+                }, complete: function () {
+                    UnloadWaitNotification();
+                }
+            });
+        });
+
+
+        $("a[data-filter]").on("click",
+            function () {
+                if ($("#contentFilter").is(":hidden")) {
+                    $("#contentFilter").show("drop");
+                    //$("#contentTableCandidatos").addClass("col-lg-9");
+                    //$("#contentTableCandidatos").removeClass("col-lg-12");
+                } else {
+                    $("#contentFilter").hide("drop");
+                    //$("#contentTableCandidatos").removeClass("col-lg-9");
+                    //$("#contentTableCandidatos").addClass("col-lg-12");
+                }
+            });
+
+
+        $("#btnAplicarFiltros").on("click", function () {
+            var tabla = new $.fn.dataTable.Api("#tablaCandidatos");
+            if (!$("#SelectProfesiones").val()) {
+                tabla.column(5).search("", true, false).draw();
+            } else {
+                tabla.column(5).search($("#SelectProfesiones option:selected").text(), true, false).draw();
+            }
+
+            if (!$("#SelectGenero").val()) {
+                tabla.column(7).search("", true, false).draw();
+            } else {
+                tabla.column(7).search($("#SelectGenero option:selected").text(), true, false).draw();
+
+            }
+
+        });
+        $("#btnLimpiarFiltros").on("click", function () {
+            var tabla = new $.fn.dataTable.Api("#tablaCandidatos");
+            tabla.column(5).search("", true, false).draw();
+            tabla.column(7).search("", true, false).draw();
+        });
+
+
+        $("#tablaCandidatos tbody").on("click", "tr a[name=documentacion]", function () {
+            var tabla = new $.fn.dataTable.Api("#tablaCandidatos");
+            var row = $(this).closest("tr");
+            var data = tabla.row(row).data();
+
+            $.ajax({
+                url: '/Persona/_Documentacion',
+                method: 'Get',
+                data: {
+                    IdPersona: data.IdPersona,
+                    CodigoEmpleado: 0,
+                    Nombre: data.Nombre
+                },
+                success: function (resp) {
+                    ShowModalLG("Documentacion", resp);
+
+                }
+            });
+
+        });
+
+
+
+        $('#selectall').change(function () {
+            var table = new $.fn.dataTable.Api('#tablaCandidatos');
+            var rows = table.rows({ search: 'applied' }).nodes();
+            $('input[name="checkboxItem"]', rows).prop('checked', this.checked);
+        });
+
+            function ImprimirPersonasFiltradas() {
+                var table = new $.fn.dataTable.Api("#tablaCandidatos");
+                var ListaPersonas = [];
+                table.rows({ search: 'applied' }).every(function (rowIdx, tableLoop, rowLoop) {
+                    var nodo = this.node();
+                    var data = this.data();
+                    if ($(nodo).find('input').is(':checked')) {
+                        ListaPersonas.push(data.IdPersona);
+                    } else {
+                        $(nodo).find('input').prop("checked", false);
+                    }
+                });
+                if (ListaPersonas.length > 0) {
+
+                        $.ajax({
+                            url: "@Url.Action("GetReporteCandidatos", "Persona")",
+                            type: "POST",
+                            data: {
+                               List : ListaPersonas
+                            },
+
+                            success: function(data) {
+                                if (data) {
+                                    window.open("@Url.Action("GetReportePdf","Persona")", "_blank");
+                                }
+                            }
+                        });
+
+                } else {
+                    ShowboxError('Seleccionar Personas para Imprimir', 'Seleccion Vacia');
+                }
+        }
+
+            function ImprimirPersonasFiltradas(tipoDoc)
+            {
+                var table = new $.fn.dataTable.Api("#tablaCandidatos");
+                    var ListaPersonas = [];
+                    table.rows({ search: 'applied' }).every(function (rowIdx, tableLoop, rowLoop) {
+                        var nodo = this.node();
+                        var data = this.data();
+                        if ($(nodo).find('input').is(':checked')) {
+                            ListaPersonas.push(data.IdPersona);
+                        } else {
+                            $(nodo).find('input').prop("checked", false);
+                        }
+                    });
+                    if (ListaPersonas.length > 0) {
+                        var Accion = "GetReportePdfCandidatos";
+                        if (tipoDoc == "Excel") { Accion = "GetReporteExcelCandidatos"}
+
+                            $.ajax({
+                                url: "/Persona/"+Accion,
+                                type: "POST",
+                                data: {List : ListaPersonas
+                                },
+                                success: function(data) {
+                                    if (data) {
+                                        if (tipoDoc == "Excel") {
+                                             window.open("@Url.Action("GetReporteExcel","Persona")", "_blank");
+                                        } else {
+                                              window.open("@Url.Action("GetReportePdf","Persona")", "_blank");
+                                        }
+
+                                    }
+                                }
+                            });
+
+                    } else {
+                        ShowboxError('Seleccionar Personas para Imprimir', 'Seleccion Vacia');
+                    }
+            }
+
+    </script>
+
+}

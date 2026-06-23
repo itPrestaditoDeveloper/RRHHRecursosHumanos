@@ -1,0 +1,66 @@
+﻿@model BaseTemplate.Models.Prestamo.VerInfoEmpleadoParaPrestamoViewModel
+<style>
+    .bot-border {
+        border-bottom: 1px #f8f8f8 solid;
+        margin: 5px 0 5px 0
+    }
+</style>
+
+<div class="panel panel-default">
+    <div class="panel-body">
+        <div class="box box-info">
+            <div class="box-body">
+              
+                    <fieldset style="padding:10px;">
+                        <div class="col-lg-12 col-md-12">
+                            <b class="col-sm-5 col-xs-6 ">  Fecha Contratacion : </b><div class="col-sm-7 col-xs-6">@Model.FechaContratacion.ToShortDateString()</div>
+                            <div class="clearfix"></div>
+                            <div class="bot-border"></div>
+
+                        </div>
+                        <div class="col-lg-12 col-md-12">
+                            <b class="col-sm-5 col-xs-6 ">  Puesto : </b><div class="col-sm-7 col-xs-6">@Model.Puesto</div>
+                            <div class="clearfix"></div>
+                            <div class="bot-border"></div>
+                        </div>
+                        <div class="col-lg-12 col-md-12">
+
+
+                            <b class="col-sm-5 col-xs-6 "> Tipo Contrato : </b><div class="col-sm-7 col-xs-6">@Model.TipoContrato</div>
+                            <div class="clearfix"></div>
+                            <div class="bot-border"></div>
+
+                        </div>
+                        <div class="col-lg-12 col-md-12">
+                            <b class="col-sm-5 col-xs-6 ">  Sueldo Base : </b><div class="col-sm-7 col-xs-6">@Model.SueldoBase.ToString("n")</div>
+                            <div class="clearfix"></div>
+                            <div class="bot-border"></div>
+
+                           
+                        </div>
+                        <div class="col-lg-12 col-md-12">
+                           
+                            <b class="col-sm-5 col-xs-6 "> Total Prestaciones Disponible : </b><div class="col-sm-7 col-xs-6">@Model.TotalPrestaciones.ToString("n") <br /><span class="text-muted text-xs">(Cesantia, preaviso, decimocuarto, decimotercero y vacaciones)</span></div>
+                            <div class="clearfix"></div>
+                            <div class="bot-border"></div>
+                        </div>
+
+                        <div class="col-lg-12 col-md-12">
+
+                            <b class="col-sm-5 col-xs-6 "> Saldo Pendientes : </b><div class="col-sm-7 col-xs-6">@Model.TotalSaldosPendientesDeOtrosPrestamos.ToString("n")</div>
+                            <div class="clearfix"></div>
+                            <div class="bot-border"></div>
+                        </div>
+                        
+                     
+                    </fieldset>
+              
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    TotalPrestacion = @Model.TotalPrestaciones;
+    TotalSueldoBase = @Model.SueldoBase;
+</script>

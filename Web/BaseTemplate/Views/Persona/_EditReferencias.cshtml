@@ -1,0 +1,74 @@
+﻿@model BaseTemplate.Models.Persona.ReferenciasLaboralesPorPersonaViewModel
+
+
+<div class="jarviswidget jarviswidget-color-darken">
+    <header role="heading">
+        <h2>
+            <span class="fa fa-edit"></span>
+            Editar Familiar
+        </h2>
+        <div class="jarviswidget-ctrls" role="menu">
+            <a href="javascript:void(0);" class="button-icon jarviswidget-delete-btn" rel="tooltip" title="" data-placement="bottom" data-original-title="Delete" aria-describedby="tooltip705740" data-dismiss="modal"><i class="fa fa-times"></i></a>
+        </div>
+    </header>
+    <div>
+        <div class="widget-body">
+            <fieldset>
+                <form id="frmReferencias" class="smart-form">
+                    <fieldset>
+                        <section class="col col-4">
+                            <div class="form-group">
+                                @Html.Label("Nombre", htmlAttributes: new { @class = "control-label" })
+                                <label class="input">
+                                    @Html.EditorFor(model => model.Nombre, new { htmlAttributes = new { @class = "form-control" } })
+                                </label>
+                            </div>
+                        </section>
+                        <section class="col col-4">
+                            <div class="form-group">
+                                @Html.Label("Apeliido", htmlAttributes: new { @class = "control-label" })
+                                <label class="input">
+                                    @Html.EditorFor(model => model.Apellido, new { htmlAttributes = new { @class = "form-control" } })
+                                </label>
+                            </div>
+                        </section>
+                        <section class="col col-4">
+                            <div class="form-group">
+                                @Html.Label("Telefono", htmlAttributes: new { @class = "control-label" })
+                                <label class="input">
+                                    @Html.EditorFor(model => model.Telefono, new { htmlAttributes = new { @class = "form-control" } })
+                                </label>
+                            </div>
+                        </section>
+                        <section class="col col-lg-12">
+                            <div class="form-group">
+                                @Html.Label("Direccion", htmlAttributes: new { @class = "control-label col-md-2" })
+                                <label class="textarea">
+                                    @Html.TextAreaFor(n=>n.Direccion, new { @class = "form-control", @rows = "3" })
+                                </label>
+                            </div>
+                        </section>
+                    </fieldset>
+                </form>
+            </fieldset>
+            <div class="widget-footer">
+                <button class="btn btn-primary" type="button" id="GuardarReferencias"> <span class="fa fa-edit"></span> Guardar</button>
+                <button class="btn btn-default" type="button" data-dismiss="modal"> <span class="fa fa-trash"></span> Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $("#GuardarReferencias").click(
+        function () {
+            modelSeleccion.data.Nombre = $("#frmReferencias #Nombre").val();
+            modelSeleccion.data.Apellido = $("#frmReferencias #Apellido").val();
+            modelSeleccion.data.Telefono = $("#frmReferencias #Telefono").val();
+            modelSeleccion.data.Direccion = $("#frmReferencias #Direccion").val();
+
+            modelSeleccion.draw();
+            $("#Modal").modal("toggle");
+        }
+    );
+</script>

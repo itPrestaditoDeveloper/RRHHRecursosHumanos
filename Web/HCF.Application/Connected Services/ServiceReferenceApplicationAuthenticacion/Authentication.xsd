@@ -1,0 +1,1077 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://tempuri.org/" elementFormDefault="qualified" targetNamespace="http://tempuri.org/" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://center.middlewarehn.com/Services/Authentication.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses.Roles" />
+  <xs:import schemaLocation="http://center.middlewarehn.com/Services/Authentication.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses" />
+  <xs:import schemaLocation="http://center.middlewarehn.com/Services/Authentication.svc?xsd=xsd5" namespace="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses.Aplication" />
+  <xs:import schemaLocation="http://center.middlewarehn.com/Services/Authentication.svc?xsd=xsd6" namespace="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses.User" />
+  <xs:import schemaLocation="http://center.middlewarehn.com/Services/Authentication.svc?xsd=xsd7" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+  <xs:import schemaLocation="http://center.middlewarehn.com/Services/Authentication.svc?xsd=xsd8" namespace="http://schemas.datacontract.org/2004/07/System" />
+  <xs:import schemaLocation="http://center.middlewarehn.com/Services/Authentication.svc?xsd=xsd9" namespace="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses.User.AspUser" />
+  <xs:import schemaLocation="http://center.middlewarehn.com/Services/Authentication.svc?xsd=xsd10" namespace="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses.UserAndRole" />
+  <xs:import schemaLocation="http://center.middlewarehn.com/Services/Authentication.svc?xsd=xsd11" namespace="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses.Privilege" />
+  <xs:import schemaLocation="http://center.middlewarehn.com/Services/Authentication.svc?xsd=xsd12" namespace="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses.Company" />
+  <xs:import schemaLocation="http://center.middlewarehn.com/Services/Authentication.svc?xsd=xsd13" namespace="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses.Department" />
+  <xs:import schemaLocation="http://center.middlewarehn.com/Services/Authentication.svc?xsd=xsd14" namespace="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses.Charge" />
+  <xs:import schemaLocation="http://center.middlewarehn.com/Services/Authentication.svc?xsd=xsd15" namespace="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses.AspRole" />
+  <xs:element name="DoWork">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="DoWorkResponse">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ListRole">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ListRoleResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses.Roles" minOccurs="0" name="ListRoleResult" nillable="true" type="q1:ArrayOfRoleModel" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CreateRole">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses.Roles" minOccurs="0" name="newRole" nillable="true" type="q2:RoleModel" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CreateRoleResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q3="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses" minOccurs="0" name="CreateRoleResult" nillable="true" type="q3:ResponseData" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="EditRole">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q4="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses.Roles" minOccurs="0" name="editRole" nillable="true" type="q4:RoleModel" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="EditRoleResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q5="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses" minOccurs="0" name="EditRoleResult" nillable="true" type="q5:ResponseData" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetRole">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="id" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetRoleResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q6="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses.Roles" minOccurs="0" name="GetRoleResult" nillable="true" type="q6:RoleModel" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetListRolesToUser">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="id" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetListRolesToUserResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q7="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses.Roles" minOccurs="0" name="GetListRolesToUserResult" nillable="true" type="q7:ArrayOfRoleOwnerModel" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="DeleteRole">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="id" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="DeleteRoleResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q8="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses" minOccurs="0" name="DeleteRoleResult" nillable="true" type="q8:ResponseData" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ListApplication">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ListApplicationResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q9="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses.Aplication" minOccurs="0" name="ListApplicationResult" nillable="true" type="q9:ArrayOfApplicationModel" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CreateApplication">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q10="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses.Aplication" minOccurs="0" name="newApplication" nillable="true" type="q10:ApplicationModel" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CreateApplicationResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q11="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses" minOccurs="0" name="CreateApplicationResult" nillable="true" type="q11:ResponseData" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="EditApplication">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q12="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses.Aplication" minOccurs="0" name="editApplication" nillable="true" type="q12:ApplicationModel" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="EditApplicationResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q13="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses" minOccurs="0" name="EditApplicationResult" nillable="true" type="q13:ResponseData" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetApplication">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="id" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetApplicationResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q14="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses.Aplication" minOccurs="0" name="GetApplicationResult" nillable="true" type="q14:ApplicationModel" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="DeleteApplication">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="id" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="DeleteApplicationResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q15="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses" minOccurs="0" name="DeleteApplicationResult" nillable="true" type="q15:ResponseData" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CreateApplicationConfig">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q16="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses.Aplication" minOccurs="0" name="model" nillable="true" type="q16:ConfigurationAppModel" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CreateApplicationConfigResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q17="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses" minOccurs="0" name="CreateApplicationConfigResult" nillable="true" type="q17:ResponseData" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CreateApplicationConfigValue">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q18="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses.Aplication" minOccurs="0" name="model" nillable="true" type="q18:ConfigurationAppModel" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CreateApplicationConfigValueResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q19="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses" minOccurs="0" name="CreateApplicationConfigValueResult" nillable="true" type="q19:ResponseData" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetConfigurationApp">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="id" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetConfigurationAppResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q20="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses.Aplication" minOccurs="0" name="GetConfigurationAppResult" nillable="true" type="q20:ConfigurationAppModel" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ListConfigurationToApplication">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="app" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ListConfigurationToApplicationResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q21="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses.Aplication" minOccurs="0" name="ListConfigurationToApplicationResult" nillable="true" type="q21:ArrayOfConfigurationAppModel" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetConfigurationValueOfApplication">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="IdApplication" type="xs:int" />
+        <xs:element minOccurs="0" name="ConfigurationName" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetConfigurationValueOfApplicationResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="GetConfigurationValueOfApplicationResult" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetConfigurationValueOfApplication">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="IdApplication" type="xs:int" />
+        <xs:element minOccurs="0" name="ConfigurationName" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="NewValue" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetConfigurationValueOfApplicationResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="SetConfigurationValueOfApplicationResult" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="DeleteApplicationConfig">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="id" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="DeleteApplicationConfigResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q22="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses" minOccurs="0" name="DeleteApplicationConfigResult" nillable="true" type="q22:ResponseData" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="EditConfigurationApp">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q23="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses.Aplication" minOccurs="0" name="model" nillable="true" type="q23:ConfigurationAppModel" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="EditConfigurationAppResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q24="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses" minOccurs="0" name="EditConfigurationAppResult" nillable="true" type="q24:ResponseData" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetApplicationToPrivilege">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="name" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="id" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetApplicationToPrivilegeResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q25="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses" minOccurs="0" name="SetApplicationToPrivilegeResult" nillable="true" type="q25:ResponseData" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CheckIfNameConfigurationExist">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="name" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="idApp" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CheckIfNameConfigurationExistResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q26="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses" minOccurs="0" name="CheckIfNameConfigurationExistResult" nillable="true" type="q26:ResponseData" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ListUser">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ListUserResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q27="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses.User" minOccurs="0" name="ListUserResult" nillable="true" type="q27:ArrayOfUserModel" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetListUserNamesByAspRole">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="AspRole" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetListUserNamesByAspRoleResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q28="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="GetListUserNamesByAspRoleResult" nillable="true" type="q28:ArrayOfstring" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetUserByUsername">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="username" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetUserByUsernameResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q29="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses.User" minOccurs="0" name="GetUserByUsernameResult" nillable="true" type="q29:UserModel" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CreateUser">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q30="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses.User" minOccurs="0" name="model" nillable="true" type="q30:UserModel" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CreateUserResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q31="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses" minOccurs="0" name="CreateUserResult" nillable="true" type="q31:ResponseData" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="EditUser">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q32="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses.User" minOccurs="0" name="model" nillable="true" type="q32:UserModel" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="EditUserResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q33="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses" minOccurs="0" name="EditUserResult" nillable="true" type="q33:ResponseData" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetUser">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="id" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetUserResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q34="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses.User" minOccurs="0" name="GetUserResult" nillable="true" type="q34:UserModel" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="DeleteUser">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="id" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="DeleteUserResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q35="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses" minOccurs="0" name="DeleteUserResult" nillable="true" type="q35:ResponseData" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="DisableUser">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="id" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="DisableUserResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q36="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses" minOccurs="0" name="DisableUserResult" nillable="true" type="q36:ResponseData" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActivateUser">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="id" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActivateUserResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q37="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses" minOccurs="0" name="ActivateUserResult" nillable="true" type="q37:ResponseData" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="DisableRole">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="id" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="DisableRoleResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q38="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses" minOccurs="0" name="DisableRoleResult" nillable="true" type="q38:ResponseData" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActivateRole">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="id" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActivateRoleResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q39="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses" minOccurs="0" name="ActivateRoleResult" nillable="true" type="q39:ResponseData" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CreateUserRole">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="idUser" type="xs:int" />
+        <xs:element xmlns:q40="http://schemas.datacontract.org/2004/07/System" minOccurs="0" name="idRole" nillable="true" type="q40:ArrayOfNullableOfint" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CreateUserRoleResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q41="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses" minOccurs="0" name="CreateUserRoleResult" nillable="true" type="q41:ResponseData" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ListUserAsp">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ListUserAspResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q42="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses.User.AspUser" minOccurs="0" name="ListUserAspResult" nillable="true" type="q42:ArrayOfAspUserModel" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CreateUserAsp">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q43="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses.User.AspUser" minOccurs="0" name="model" nillable="true" type="q43:AspUserModel" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CreateUserAspResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q44="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses" minOccurs="0" name="CreateUserAspResult" nillable="true" type="q44:ResponseData" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="EditAspUser">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q45="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses.User.AspUser" minOccurs="0" name="model" nillable="true" type="q45:AspUserModel" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="EditAspUserResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q46="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses" minOccurs="0" name="EditAspUserResult" nillable="true" type="q46:ResponseData" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetAspUser">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="id" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetAspUserResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q47="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses.User.AspUser" minOccurs="0" name="GetAspUserResult" nillable="true" type="q47:AspUserModel" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="DeleteAspUser">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="id" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="DeleteAspUserResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q48="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses" minOccurs="0" name="DeleteAspUserResult" nillable="true" type="q48:ResponseData" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ListUserAndRol">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ListUserAndRolResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q49="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses.UserAndRole" minOccurs="0" name="ListUserAndRolResult" nillable="true" type="q49:ArrayOfUserAndRoleModel" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CreateUserAndRol">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q50="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses.UserAndRole" minOccurs="0" name="newUserAndRol" nillable="true" type="q50:UserAndRoleModel" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CreateUserAndRolResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q51="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses" minOccurs="0" name="CreateUserAndRolResult" nillable="true" type="q51:ResponseData" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="EditUserAndRol">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q52="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses.UserAndRole" minOccurs="0" name="editUserAndRol" nillable="true" type="q52:UserAndRoleModel" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="EditUserAndRolResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q53="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses" minOccurs="0" name="EditUserAndRolResult" nillable="true" type="q53:ResponseData" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetUserAndRole">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="id" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetUserAndRoleResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q54="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses.UserAndRole" minOccurs="0" name="GetUserAndRoleResult" nillable="true" type="q54:UserAndRoleModel" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ListPrivilegeAndRole">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ListPrivilegeAndRoleResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q55="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses" minOccurs="0" name="ListPrivilegeAndRoleResult" nillable="true" type="q55:ArrayOfPrivilegeAndRoleModel" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CreatePrivilegeAndRol">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q56="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses" minOccurs="0" name="newPriviligeAndRole" nillable="true" type="q56:PrivilegeAndRoleModel" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CreatePrivilegeAndRolResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q57="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses" minOccurs="0" name="CreatePrivilegeAndRolResult" nillable="true" type="q57:ResponseData" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="EditPrivilegeAndRol">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q58="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses" minOccurs="0" name="editPriviligeAndRole" nillable="true" type="q58:PrivilegeAndRoleModel" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="EditPrivilegeAndRolResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q59="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses" minOccurs="0" name="EditPrivilegeAndRolResult" nillable="true" type="q59:ResponseData" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetPrivilegeAndRol">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="id" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetPrivilegeAndRolResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q60="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses" minOccurs="0" name="GetPrivilegeAndRolResult" nillable="true" type="q60:PrivilegeAndRoleModel" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetListPrivilegeToRole">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="idRole" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetListPrivilegeToRoleResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q61="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses.Privilege" minOccurs="0" name="GetListPrivilegeToRoleResult" nillable="true" type="q61:ArrayOfPrivilegeOwnerModel" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ListCompany">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ListCompanyResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q62="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses.Company" minOccurs="0" name="ListCompanyResult" nillable="true" type="q62:ArrayOfCompanyModel" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="DisableCompany">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="id" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="DisableCompanyResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q63="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses" minOccurs="0" name="DisableCompanyResult" nillable="true" type="q63:ResponseData" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActivateCompany">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="id" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActivateCompanyResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q64="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses" minOccurs="0" name="ActivateCompanyResult" nillable="true" type="q64:ResponseData" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CreateCompany">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q65="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses.Company" minOccurs="0" name="model" nillable="true" type="q65:CompanyModel" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CreateCompanyResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q66="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses" minOccurs="0" name="CreateCompanyResult" nillable="true" type="q66:ResponseData" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="EditCompany">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q67="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses.Company" minOccurs="0" name="model" nillable="true" type="q67:CompanyModel" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="EditCompanyResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q68="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses" minOccurs="0" name="EditCompanyResult" nillable="true" type="q68:ResponseData" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetCompany">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="id" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetCompanyResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q69="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses.Company" minOccurs="0" name="GetCompanyResult" nillable="true" type="q69:CompanyModel" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="DeleteCompany">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="id" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="DeleteCompanyResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q70="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses" minOccurs="0" name="DeleteCompanyResult" nillable="true" type="q70:ResponseData" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ListDepartment">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ListDepartmentResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q71="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses.Department" minOccurs="0" name="ListDepartmentResult" nillable="true" type="q71:ArrayOfDepartmentModel" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="DisableDepartment">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="id" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="DisableDepartmentResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q72="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses" minOccurs="0" name="DisableDepartmentResult" nillable="true" type="q72:ResponseData" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActivateDepartment">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="id" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActivateDepartmentResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q73="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses" minOccurs="0" name="ActivateDepartmentResult" nillable="true" type="q73:ResponseData" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CreateDepartment">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q74="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses.Department" minOccurs="0" name="model" nillable="true" type="q74:DepartmentModel" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CreateDepartmentResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q75="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses" minOccurs="0" name="CreateDepartmentResult" nillable="true" type="q75:ResponseData" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="EditDepartment">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q76="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses.Department" minOccurs="0" name="model" nillable="true" type="q76:DepartmentModel" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="EditDepartmentResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q77="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses" minOccurs="0" name="EditDepartmentResult" nillable="true" type="q77:ResponseData" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetDepartment">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="id" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetDepartmentResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q78="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses.Department" minOccurs="0" name="GetDepartmentResult" nillable="true" type="q78:DepartmentModel" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="DeleteDepartment">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="id" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="DeleteDepartmentResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q79="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses" minOccurs="0" name="DeleteDepartmentResult" nillable="true" type="q79:ResponseData" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ListCharge">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ListChargeResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q80="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses.Charge" minOccurs="0" name="ListChargeResult" nillable="true" type="q80:ArrayOfChargeModel" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="DisableCharge">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="id" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="DisableChargeResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q81="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses" minOccurs="0" name="DisableChargeResult" nillable="true" type="q81:ResponseData" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActivateCharge">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="id" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActivateChargeResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q82="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses" minOccurs="0" name="ActivateChargeResult" nillable="true" type="q82:ResponseData" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CreateCharge">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q83="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses.Charge" minOccurs="0" name="model" nillable="true" type="q83:ChargeModel" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CreateChargeResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q84="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses" minOccurs="0" name="CreateChargeResult" nillable="true" type="q84:ResponseData" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="EditCharge">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q85="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses.Charge" minOccurs="0" name="model" nillable="true" type="q85:ChargeModel" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="EditChargeResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q86="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses" minOccurs="0" name="EditChargeResult" nillable="true" type="q86:ResponseData" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetCharge">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="id" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetChargeResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q87="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses.Charge" minOccurs="0" name="GetChargeResult" nillable="true" type="q87:ChargeModel" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="DeleteCharget">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="id" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="DeleteChargetResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q88="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses" minOccurs="0" name="DeleteChargetResult" nillable="true" type="q88:ResponseData" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ListAspRole">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ListAspRoleResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q89="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses.AspRole" minOccurs="0" name="ListAspRoleResult" nillable="true" type="q89:ArrayOfAspRoleModel" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="DisableAspRole">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="id" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="DisableAspRoleResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q90="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses" minOccurs="0" name="DisableAspRoleResult" nillable="true" type="q90:ResponseData" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActivateAspRole">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="id" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActivateAspRoleResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q91="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses" minOccurs="0" name="ActivateAspRoleResult" nillable="true" type="q91:ResponseData" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CreateAspRole">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q92="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses.AspRole" minOccurs="0" name="model" nillable="true" type="q92:AspRoleModel" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CreateAspRoleResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q93="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses" minOccurs="0" name="CreateAspRoleResult" nillable="true" type="q93:ResponseData" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="EditAspRole">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q94="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses.AspRole" minOccurs="0" name="model" nillable="true" type="q94:AspRoleModel" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="EditAspRoleResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q95="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses" minOccurs="0" name="EditAspRoleResult" nillable="true" type="q95:ResponseData" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetAspRole">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="id" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetAspRoleResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q96="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses.AspRole" minOccurs="0" name="GetAspRoleResult" nillable="true" type="q96:AspRoleModel" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="DeleteAspRole">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="id" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="DeleteAspRoleResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q97="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses" minOccurs="0" name="DeleteAspRoleResult" nillable="true" type="q97:ResponseData" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CreateRolePrivilege">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="idRole" type="xs:int" />
+        <xs:element xmlns:q98="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="idAspNetRole" nillable="true" type="q98:ArrayOfstring" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CreateRolePrivilegeResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q99="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses" minOccurs="0" name="CreateRolePrivilegeResult" nillable="true" type="q99:ResponseData" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

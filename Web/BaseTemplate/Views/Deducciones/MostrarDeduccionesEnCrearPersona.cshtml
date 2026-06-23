@@ -1,0 +1,112 @@
+﻿
+<div class="jarviswidget jarviswidget-color-darken">
+    <header role="heading">
+        <h2>
+            <span class="fa fa-edit"></span>
+            Deducciones
+        </h2>
+        <div class="jarviswidget-ctrls" role="menu">
+            <a href="javascript:void(0);" class="button-icon jarviswidget-delete-btn" rel="tooltip" title="" data-placement="bottom" data-original-title="Delete" aria-describedby="tooltip705740" data-dismiss="modal"><i class="fa fa-times"></i></a>
+        </div>
+    </header>
+    <div>
+        <div class="widget-body no-padding">
+            <table class="table table-responsive table-hover table-bordered" style="width:100%;" id="tablaDeduccionesActivas">
+                <thead>
+                    <tr>
+                        <th></th>
+                        <th>Descripción</th>
+                        <th>Leyenda</th>
+                        <th>Es Acumulativo</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+            <div class="widget-footer">
+                <button type="button" data-dismiss="modal" class="btn btn-default">Cancelar</button>
+                <button type="button" class="btn btn-primary" id="addTablaDeduccionesConfirmacion"><i class="fa fa-check"></i> Seleccionar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script>
+    var dataTablaDeduccionesPorPersona = new $.fn.dataTable.Api("#tablaDeducciones").rows().data();
+
+    $("#tablaDeduccionesActivas").dataTable({
+        ajax: {
+            url: "/Deducciones/GetDeducciones",
+            dataSrc: function (data) {
+                return data;
+            }
+        },
+        "sDom": "<'dt-toolbar'<'col-xs-12 col-sm-6 hidden-xs'f><'col-sm-6 col-xs-12 hidden-xs'<'toolbar'>>r>" +
+                "t" +
+                "<'dt-toolbar-footer'<'col-sm-6 col-xs-12 hidden-xs'i><'col-xs-12 col-sm-6'p>>",
+        "autoWidth": true,
+        "language": {
+            "emptyTable": "No se encontraron resultados.",
+            "search": '<div class="icon-addon addon-md"><label for="search" class="glyphicon glyphicon-search"></label>',
+            "paginate": {
+                first: "Primero",
+                previous: "Anterior",
+                next: "Siguiente",
+                last: "Ultimo"
+            },
+            "lengthMenu": " _MENU_ ",
+            "info": "Mostrando registros del _START_ al _END_ de _TOTAL_ registros totales.",
+            "infoEmpty": "No hay registros para mostrar.",
+        },
+        columns: [
+            {
+                data: null,
+                render: function (data) {
+                    if (dataTablaDeduccionesPorPersona.length > 0) {
+                        var existe = false;
+                        $.each(dataTablaDeduccionesPorPersona, function (idx, dt) {
+                            if (dt.IdDeduccion == data.IdDeduccion) {
+                                existe = true;
+                            }
+                        });
+                        if (existe) {
+                            return '<div class="smart-form"> <label class="checkbox"><input type="checkbox" checked name="checkboxItem"><i></i></label></div>';
+                        } else {
+                            return '<div class="smart-form"> <label class="checkbox"><input type="checkbox" name="checkboxItem"><i></i></label></div>';
+                        }
+                    } else {
+                        return '<div class="smart-form"> <label class="checkbox"><input type="checkbox" name="checkboxItem"><i></i></label></div>';
+                    }
+                }
+            },
+            {
+                data: "Descripcion"
+            },
+            {
+                data: "Leyenda"
+            },
+            {
+                data: null,
+                render: function (data) {
+                    var registro = !data.EsAcumulativo ? '<span class="fa fa-remove text-danger" align="center"></span>' : '<span class="fa fa-check text-success" align="center"></span>';
+                    return registro;
+                }
+            }
+        ]
+    });
+    $("#addTablaDeduccionesConfirmacion").on("click", function () {
+        var tablaDeducciones = new $.fn.dataTable.Api("#tablaDeducciones");
+        var tablaSeleccion = new $.fn.dataTable.Api("#tablaDeduccionesActivas");
+        tablaDeducciones.rows().remove().draw(false);
+        tablaSeleccion.rows()
+                    .every(function (rowIdx, tableLoop, rowLoop) {
+                        var nodo = this.node();
+                        var data = this.data();
+                        var checkbox_cell_is_checked = $(nodo).find('input[name=checkboxItem]').is(':checked');
+                        if (checkbox_cell_is_checked) {
+                            tablaDeducciones.row.add(data).draw(false);
+                        }
+                    });
+        $("#Modal").modal("hide");
+    });
+</script>

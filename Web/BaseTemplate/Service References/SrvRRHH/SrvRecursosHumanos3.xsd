@@ -1,0 +1,410 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.RecursosHumanos.Personas" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.RecursosHumanos.Personas" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:complexType name="ArrayOfReferenciaPorPersonaWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="ReferenciaPorPersonaWs" nillable="true" type="tns:ReferenciaPorPersonaWs" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfReferenciaPorPersonaWs" nillable="true" type="tns:ArrayOfReferenciaPorPersonaWs" />
+  <xs:complexType name="ReferenciaPorPersonaWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Apellido" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CreadoPor" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Direccion" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="EstadoReferenciaPorPersonaWs" type="xs:boolean" />
+      <xs:element minOccurs="0" name="IdReferenciasLaboralesPorPersona" type="xs:int" />
+      <xs:element minOccurs="0" name="Nombre" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Telefono" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ReferenciaPorPersonaWs" nillable="true" type="tns:ReferenciaPorPersonaWs" />
+  <xs:complexType name="ArrayOfParientesPorPersonaWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="ParientesPorPersonaWs" nillable="true" type="tns:ParientesPorPersonaWs" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfParientesPorPersonaWs" nillable="true" type="tns:ArrayOfParientesPorPersonaWs" />
+  <xs:complexType name="ParientesPorPersonaWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CreadoPor" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="EstadoParientesPorPersonaWs" type="xs:boolean" />
+      <xs:element minOccurs="0" name="IdParentesco" type="xs:int" />
+      <xs:element minOccurs="0" name="IdPariente" type="xs:int" />
+      <xs:element minOccurs="0" name="IdParientesPorPersona" type="xs:int" />
+      <xs:element minOccurs="0" name="Nombre" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Parentesco" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ParientesPorPersonaWs" nillable="true" type="tns:ParientesPorPersonaWs" />
+  <xs:complexType name="ArrayOfAntecedentesPorPersonaWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="AntecedentesPorPersonaWs" nillable="true" type="tns:AntecedentesPorPersonaWs" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfAntecedentesPorPersonaWs" nillable="true" type="tns:ArrayOfAntecedentesPorPersonaWs" />
+  <xs:complexType name="AntecedentesPorPersonaWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CreadoPor" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DescripcionDeActividades" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Direccion" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Empresa" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="EstadoAntecedentesPorPersonaWs" type="xs:boolean" />
+      <xs:element minOccurs="0" name="FechaEgreso" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="FechaIngreso" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="IdAntecedentesPorPersona" type="xs:int" />
+      <xs:element minOccurs="0" name="IdMotivo" type="xs:int" />
+      <xs:element minOccurs="0" name="IdPuesto" type="xs:int" />
+      <xs:element minOccurs="0" name="IdTipoEmpresa" type="xs:int" />
+      <xs:element minOccurs="0" name="Motivo" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="NombreJefe" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Puesto" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Telefono" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TipoEmpresa" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="AntecedentesPorPersonaWs" nillable="true" type="tns:AntecedentesPorPersonaWs" />
+  <xs:complexType name="ArrayOfFamiliaresPorPersonaWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="FamiliaresPorPersonaWs" nillable="true" type="tns:FamiliaresPorPersonaWs" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfFamiliaresPorPersonaWs" nillable="true" type="tns:ArrayOfFamiliaresPorPersonaWs" />
+  <xs:complexType name="FamiliaresPorPersonaWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Apellido" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CreadoPor" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Direccion" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="EstadoFamiliaresPorPersonaWs" type="xs:boolean" />
+      <xs:element minOccurs="0" name="IdFamiliaresPorPersona" type="xs:int" />
+      <xs:element minOccurs="0" name="IdParentesco" type="xs:int" />
+      <xs:element minOccurs="0" name="Nombre" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Parentesco" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Telefono" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="FamiliaresPorPersonaWs" nillable="true" type="tns:FamiliaresPorPersonaWs" />
+  <xs:complexType name="ArrayOfNivelEducativoPorPersonaWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="NivelEducativoPorPersonaWs" nillable="true" type="tns:NivelEducativoPorPersonaWs" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfNivelEducativoPorPersonaWs" nillable="true" type="tns:ArrayOfNivelEducativoPorPersonaWs" />
+  <xs:complexType name="NivelEducativoPorPersonaWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CentroEducativo" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CreadoPor" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="EstadoNivelEducativoPorPersonaWs" type="xs:boolean" />
+      <xs:element minOccurs="0" name="IdCentroEducativo" type="xs:int" />
+      <xs:element minOccurs="0" name="IdNivelEducativo" type="xs:int" />
+      <xs:element minOccurs="0" name="IdNivelEducativoPorPersona" type="xs:int" />
+      <xs:element minOccurs="0" name="IdProfesion" type="xs:int" />
+      <xs:element minOccurs="0" name="NivelEducativo" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Profesion" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="NivelEducativoPorPersonaWs" nillable="true" type="tns:NivelEducativoPorPersonaWs" />
+  <xs:complexType name="ArrayOfDocumentosPorPersonaWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="DocumentosPorPersonaWs" nillable="true" type="tns:DocumentosPorPersonaWs" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfDocumentosPorPersonaWs" nillable="true" type="tns:ArrayOfDocumentosPorPersonaWs" />
+  <xs:complexType name="DocumentosPorPersonaWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Adjunto" nillable="true" type="xs:base64Binary" />
+      <xs:element minOccurs="0" name="CreadoPor" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Descripcion" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="EstadoDocumentosPorPersonaWs" type="xs:boolean" />
+      <xs:element minOccurs="0" name="IdDocumento" type="xs:int" />
+      <xs:element minOccurs="0" name="IdDocumentosPorPersona" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="DocumentosPorPersonaWs" nillable="true" type="tns:DocumentosPorPersonaWs" />
+  <xs:complexType name="ArrayOfListarPersonaWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="ListarPersonaWs" nillable="true" type="tns:ListarPersonaWs" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfListarPersonaWs" nillable="true" type="tns:ArrayOfListarPersonaWs" />
+  <xs:complexType name="ListarPersonaWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CodigoEmpleado" type="xs:int" />
+      <xs:element minOccurs="0" name="Direccion" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Estado" type="xs:boolean" />
+      <xs:element minOccurs="0" name="EstadoCivil" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="EstadoContratado" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Genero" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="HistorialEmpresas" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="IdPersona" type="xs:int" />
+      <xs:element minOccurs="0" name="Nombre" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="NroCuenta" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="NroIdentidad" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Profesiones" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Puesto" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="SueldoBase" type="xs:decimal" />
+      <xs:element minOccurs="0" name="TelefonoFijo" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TelefonoMovil" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TipoPersona" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="UrlImagen" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ListarPersonaWs" nillable="true" type="tns:ListarPersonaWs" />
+  <xs:complexType name="CrearPersonaWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Antecedentes" nillable="true" type="tns:ArrayOfAntecedentesPorPersonaWs" />
+      <xs:element minOccurs="0" name="Apellido" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CodigoEmpleado" type="xs:int" />
+      <xs:element minOccurs="0" name="ContactoEmergencia" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ContratoEspecial" type="xs:boolean" />
+      <xs:element minOccurs="0" name="CorreoElectronicoLaboral" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CorreoElectronicoPersonal" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CreadoPor" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Deducciones" nillable="true" type="tns:ArrayOfDeduccionesPorPersonaWs" />
+      <xs:element minOccurs="0" name="Direccion" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Documentos" nillable="true" type="tns:ArrayOfDocumentosPorPersonaWs" />
+      <xs:element minOccurs="0" name="Enfermedades" nillable="true" type="tns:EnfermedadesPorPersonaWs" />
+      <xs:element minOccurs="0" name="EstadoContrato" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Familiares" nillable="true" type="tns:ArrayOfFamiliaresPorPersonaWs" />
+      <xs:element minOccurs="0" name="FechaContratacionFinal" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="FechaContratacionInicial" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="FechaNacimiento" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="Fotografia" nillable="true" type="xs:base64Binary" />
+      <xs:element minOccurs="0" name="IdCompania" type="xs:int" />
+      <xs:element minOccurs="0" name="IdEstadoCivil" type="xs:int" />
+      <xs:element minOccurs="0" name="IdGenero" type="xs:int" />
+      <xs:element minOccurs="0" name="IdNacionalidad" type="xs:int" />
+      <xs:element minOccurs="0" name="IdPuesto" type="xs:int" />
+      <xs:element minOccurs="0" name="IdTipoContrato" type="xs:int" />
+      <xs:element minOccurs="0" name="IdTipoPanilla" type="xs:int" />
+      <xs:element minOccurs="0" name="IdTipoPersona" type="xs:int" />
+      <xs:element minOccurs="0" name="IdTurno" type="xs:int" />
+      <xs:element minOccurs="0" name="Idiomas" nillable="true" type="tns:ArrayOfIdiomasPorPersonaWs" />
+      <xs:element minOccurs="0" name="Ingresos" nillable="true" type="tns:ArrayOfIngresosPorPersonaWs" />
+      <xs:element minOccurs="0" name="NivelesEducativos" nillable="true" type="tns:ArrayOfNivelEducativoPorPersonaWs" />
+      <xs:element minOccurs="0" name="Nombre" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="NumeroIdentidad" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ParentezcoEmergencia" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Parientes" nillable="true" type="tns:ArrayOfParientesPorPersonaWs" />
+      <xs:element minOccurs="0" name="PoseeVehiculo" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Referencias" nillable="true" type="tns:ArrayOfReferenciaPorPersonaWs" />
+      <xs:element minOccurs="0" name="SalarioBase" type="xs:decimal" />
+      <xs:element minOccurs="0" name="TelefonoEmergencia" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TelefonoFijo" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TelefonoMovil" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="UsuarioCoreSeguridad" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CrearPersonaWs" nillable="true" type="tns:CrearPersonaWs" />
+  <xs:complexType name="ArrayOfDeduccionesPorPersonaWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="DeduccionesPorPersonaWs" nillable="true" type="tns:DeduccionesPorPersonaWs" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfDeduccionesPorPersonaWs" nillable="true" type="tns:ArrayOfDeduccionesPorPersonaWs" />
+  <xs:complexType name="DeduccionesPorPersonaWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CreadoPor" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Descripcion" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="EsAcumulativo" type="xs:boolean" />
+      <xs:element minOccurs="0" name="EstadoDeduccionesPorPersonaWs" type="xs:boolean" />
+      <xs:element minOccurs="0" name="IdDeduccion" type="xs:int" />
+      <xs:element minOccurs="0" name="IdDeduccionesPorPersona" type="xs:int" />
+      <xs:element minOccurs="0" name="Leyenda" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="DeduccionesPorPersonaWs" nillable="true" type="tns:DeduccionesPorPersonaWs" />
+  <xs:complexType name="EnfermedadesPorPersonaWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Alergia" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Enfermedad" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PadeceAlergia" type="xs:boolean" />
+      <xs:element minOccurs="0" name="PadeceEnfermedad" type="xs:boolean" />
+      <xs:element minOccurs="0" name="TipoSangre" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="EnfermedadesPorPersonaWs" nillable="true" type="tns:EnfermedadesPorPersonaWs" />
+  <xs:complexType name="ArrayOfIdiomasPorPersonaWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="IdiomasPorPersonaWs" nillable="true" type="tns:IdiomasPorPersonaWs" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfIdiomasPorPersonaWs" nillable="true" type="tns:ArrayOfIdiomasPorPersonaWs" />
+  <xs:complexType name="IdiomasPorPersonaWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CreadoPor" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="EstadoIdiomaPorPersonaWs" type="xs:boolean" />
+      <xs:element minOccurs="0" name="IdIdioma" type="xs:int" />
+      <xs:element minOccurs="0" name="IdIdiomaPorPersona" type="xs:int" />
+      <xs:element minOccurs="0" name="Nombre" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="IdiomasPorPersonaWs" nillable="true" type="tns:IdiomasPorPersonaWs" />
+  <xs:complexType name="ArrayOfIngresosPorPersonaWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="IngresosPorPersonaWs" nillable="true" type="tns:IngresosPorPersonaWs" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfIngresosPorPersonaWs" nillable="true" type="tns:ArrayOfIngresosPorPersonaWs" />
+  <xs:complexType name="IngresosPorPersonaWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CreadoPor" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Descripcion" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="EstadoIngresosPorPersonaWs" type="xs:boolean" />
+      <xs:element minOccurs="0" name="IdIngreso" type="xs:int" />
+      <xs:element minOccurs="0" name="IdIngresosPorPersona" type="xs:int" />
+      <xs:element minOccurs="0" name="Leyenda" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="IngresosPorPersonaWs" nillable="true" type="tns:IngresosPorPersonaWs" />
+  <xs:complexType name="ArrayOfListaDeduccionesPorPersonaWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="ListaDeduccionesPorPersonaWs" nillable="true" type="tns:ListaDeduccionesPorPersonaWs" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfListaDeduccionesPorPersonaWs" nillable="true" type="tns:ArrayOfListaDeduccionesPorPersonaWs" />
+  <xs:complexType name="ListaDeduccionesPorPersonaWs">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:DeduccionesPorPersonaWs">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Estado" type="xs:boolean" />
+          <xs:element minOccurs="0" name="IdPersona" type="xs:int" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="ListaDeduccionesPorPersonaWs" nillable="true" type="tns:ListaDeduccionesPorPersonaWs" />
+  <xs:complexType name="DetallePersonaWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Apellido" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CodigoEmpleado" type="xs:int" />
+      <xs:element minOccurs="0" name="CorreoElectronicoLaboral" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CorreoElectronicoPersonal" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Direccion" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="EstadoCivil" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="FechaNacimiento" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="Genero" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="IdPersona" type="xs:int" />
+      <xs:element minOccurs="0" name="Identidad" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Nacionalidad" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Nombre" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PoseeVehiculo" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Puesto" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TelefonoFijo" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TelefonoMovil" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="UrlImagen" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="DetallePersonaWs" nillable="true" type="tns:DetallePersonaWs" />
+  <xs:complexType name="AccionesDeEstadoPersonasWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Id" type="xs:int" />
+      <xs:element minOccurs="0" name="IdPersona" type="xs:int" />
+      <xs:element minOccurs="0" name="ModificadoPor" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="AccionesDeEstadoPersonasWs" nillable="true" type="tns:AccionesDeEstadoPersonasWs" />
+  <xs:complexType name="EditarPersonaWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Antecedentes" nillable="true" type="tns:ArrayOfAntecedentesPorPersonaWs" />
+      <xs:element minOccurs="0" name="Apellido" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CodigoEmpleado" type="xs:int" />
+      <xs:element minOccurs="0" name="ContactoEmergencia" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CorreoElectronicoLaboral" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CorreoElectronicoPersonal" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CreadoPor" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Deducciones" nillable="true" type="tns:ArrayOfDeduccionesPorPersonaWs" />
+      <xs:element minOccurs="0" name="Direccion" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Documentos" nillable="true" type="tns:ArrayOfDocumentosPorPersonaWs" />
+      <xs:element minOccurs="0" name="Enfermedades" nillable="true" type="tns:EnfermedadesPorPersonaWs" />
+      <xs:element minOccurs="0" name="EstadoContrato" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Familiares" nillable="true" type="tns:ArrayOfFamiliaresPorPersonaWs" />
+      <xs:element minOccurs="0" name="FechaContratacionFinal" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="FechaContratacionInicial" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="FechaNacimiento" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="Fotografia" nillable="true" type="xs:base64Binary" />
+      <xs:element minOccurs="0" name="IdCompania" type="xs:int" />
+      <xs:element minOccurs="0" name="IdEstadoCivil" type="xs:int" />
+      <xs:element minOccurs="0" name="IdGenero" type="xs:int" />
+      <xs:element minOccurs="0" name="IdNacionalidad" type="xs:int" />
+      <xs:element minOccurs="0" name="IdPersona" type="xs:int" />
+      <xs:element minOccurs="0" name="IdPuesto" type="xs:int" />
+      <xs:element minOccurs="0" name="IdTipoContrato" type="xs:int" />
+      <xs:element minOccurs="0" name="IdTipoPanilla" type="xs:int" />
+      <xs:element minOccurs="0" name="IdTipoPersona" type="xs:int" />
+      <xs:element minOccurs="0" name="IdTurno" type="xs:int" />
+      <xs:element minOccurs="0" name="Idiomas" nillable="true" type="tns:ArrayOfIdiomasPorPersonaWs" />
+      <xs:element minOccurs="0" name="Ingresos" nillable="true" type="tns:ArrayOfIngresosPorPersonaWs" />
+      <xs:element minOccurs="0" name="MontoPorHora" type="xs:decimal" />
+      <xs:element minOccurs="0" name="NivelesEducativos" nillable="true" type="tns:ArrayOfNivelEducativoPorPersonaWs" />
+      <xs:element minOccurs="0" name="Nombre" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="NumeroIdentidad" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ObservacionHistoricoPuesto" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ObservacionHistoricoSueldo" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ParentezcoEmergencia" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Parientes" nillable="true" type="tns:ArrayOfParientesPorPersonaWs" />
+      <xs:element minOccurs="0" name="PoseeVehiculo" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Referencias" nillable="true" type="tns:ArrayOfReferenciaPorPersonaWs" />
+      <xs:element minOccurs="0" name="SalarioBase" type="xs:decimal" />
+      <xs:element minOccurs="0" name="TelefonoEmergencia" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TelefonoFijo" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TelefonoMovil" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="UrlImagen" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="EditarPersonaWs" nillable="true" type="tns:EditarPersonaWs" />
+  <xs:complexType name="DetalleCompuestoWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Antecedentes" nillable="true" type="tns:ArrayOfAntecedentesPorPersonaWs" />
+      <xs:element minOccurs="0" name="ConDemanda" type="xs:boolean" />
+      <xs:element minOccurs="0" name="ConPrestamo" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Contratado" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Deducciones" nillable="true" type="tns:ArrayOfDeduccionesPorPersonaWs" />
+      <xs:element minOccurs="0" name="Documentos" nillable="true" type="tns:ArrayOfDocumentosPorPersonaWs" />
+      <xs:element minOccurs="0" name="Familiares" nillable="true" type="tns:ArrayOfFamiliaresPorPersonaWs" />
+      <xs:element minOccurs="0" name="FechaContratacion" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="FechaFinalContratacion" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="Idiomas" nillable="true" type="tns:ArrayOfIdiomasPorPersonaWs" />
+      <xs:element minOccurs="0" name="Ingresos" nillable="true" type="tns:ArrayOfIngresosPorPersonaWs" />
+      <xs:element minOccurs="0" name="NivelesEducativos" nillable="true" type="tns:ArrayOfNivelEducativoPorPersonaWs" />
+      <xs:element minOccurs="0" name="Parientes" nillable="true" type="tns:ArrayOfParientesPorPersonaWs" />
+      <xs:element minOccurs="0" name="Puesto" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Referencias" nillable="true" type="tns:ArrayOfReferenciaPorPersonaWs" />
+      <xs:element minOccurs="0" name="SueldoBase" type="xs:decimal" />
+      <xs:element minOccurs="0" name="TipoContrato" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TipoPlanilla" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Turno" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="DetalleCompuestoWs" nillable="true" type="tns:DetalleCompuestoWs" />
+  <xs:complexType name="GetInfoPersonasWs">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:EditarPersonaWs">
+        <xs:sequence />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="GetInfoPersonasWs" nillable="true" type="tns:GetInfoPersonasWs" />
+  <xs:complexType name="CambiarEstatusRecursoWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CodigoEmpleado" type="xs:int" />
+      <xs:element minOccurs="0" name="CreadoPor" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="EstadoContrato" type="xs:boolean" />
+      <xs:element minOccurs="0" name="FechaCreacion" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="FechaInicio" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="FechaModificacion" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="FechaPlanilla" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="FechaSalida" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="Fk_IdCompania" type="xs:int" />
+      <xs:element minOccurs="0" name="Fk_IdPersona" type="xs:int" />
+      <xs:element minOccurs="0" name="Fk_IdPuesto" type="xs:int" />
+      <xs:element minOccurs="0" name="Fk_IdTipoContrato" type="xs:int" />
+      <xs:element minOccurs="0" name="Fk_IdTipoPersona" type="xs:int" />
+      <xs:element minOccurs="0" name="Fk_IdTipoPlanilla" type="xs:int" />
+      <xs:element minOccurs="0" name="Fk_IdTurno" type="xs:int" />
+      <xs:element minOccurs="0" name="ModificadoPor" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Monto" type="xs:decimal" />
+      <xs:element minOccurs="0" name="MontoPorHora" type="xs:decimal" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CambiarEstatusRecursoWs" nillable="true" type="tns:CambiarEstatusRecursoWs" />
+</xs:schema>

@@ -1,0 +1,160 @@
+﻿<div class="row" style="padding:15px; padding-top:0px; padding-bottom:0px;">
+    <table class="table table-responsive table-bordered table-hover" style="width:100%;" id="tablaDetalle-@ViewBag.Id">
+        <thead>
+            <tr>
+                <th>Descripcion</th>
+                @*<th>Monto Contrato Permanente</th>
+                <th>Monto Contrato Temporal</th>*@
+                <th>Porcentaje</th>
+                <th>Inicio HoraExtra </th>
+                <th>Final HoraExtra</th>
+                <th>Lun</th>
+                <th>Mart</th>
+                <th>Mierc</th>
+                <th>Juev</th>
+                <th>Vier</th>
+                <th>Sab</th>
+                <th>Dom</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+</div>
+
+
+
+<script>
+    $('#tablaDetalle-@ViewBag.Id').DataTable({
+        sDom: "<'dt-toolbar'<'col-xs-12 col-sm-6 toolboton'><'col-sm-6 col-xs-12 hidden-xs'f<'toolbar'>>r>" +
+            "t" +
+            "<'dt-toolbar-footer'<'col-sm-6 col-xs-12 hidden-xs'i><'col-xs-12 col-sm-6'p>>",
+        autoWidth: true,
+            "language": {
+                "emptyTable": "No se encontraron resultados.",
+                "search": '<div class="icon-addon addon-md"><label for="search" class="glyphicon glyphicon-search"></label>',
+                "paginate": {
+                    first: "Primero",
+                    previous: "Anterior",
+                    next: "Siguiente",
+                    last: "Ultimo"
+                },
+                "lengthMenu": " _MENU_ ",
+                "info": "Mostrando registros del _START_ al _END_ de _TOTAL_ registros totales.",
+                "infoEmpty": "No hay registros para mostrar.",
+            },
+        scrollX: true,
+
+        ajax: {
+            url: '@Url.Action("CargarListaDetalleTurno", "Turno")',
+            global: false,
+            data: { Id: '@ViewBag.Id' },
+            method: "Get",
+            dataSrc: function (data) {
+                return data;
+            }
+        },
+        "createdRow": function (row, data, index) {
+
+            if (data.ListaDias != null) {
+                $(row).find("[type=checkbox]").each(function () {
+                    var check = $(this);
+                    $.each(data.ListaDias, function (index, value) {
+                        if (check.data("val") == value) {
+                            check.attr('checked', true);
+                        }
+                    });
+                });
+            }
+
+        },
+
+   columns: [
+
+                {
+                    data: null,
+                    render: function (data) {
+                        return  data.Descripción;
+                    }
+                },
+
+                //{
+                //    data: null,
+                //    render: function (data) {
+                //        return  data.MontoPermanente;
+                //    }
+                //},
+                //{
+                //    data: null,
+                //    render: function (data) {
+                //        return data.MontoTemporal;
+                //    }
+                //},
+                {
+                    data: null,
+                    render: function (data) {
+                        return  data.Porcentaje + "%";
+                    }
+                },
+                {
+                    data: null,
+                    render: function (data) {
+                        return moment(data.InicioHoraExtra).format("HH:mm");
+                    }
+                },
+                {
+                    data: null,
+                    render: function (data) {
+                        return moment(data.FinalHoraExtra).format("HH:mm");
+                    }
+                },
+                {
+                    data: null,
+                    render: function (data) {
+                        return '<div class="smart-form"> <label class="checkbox" ><input disabled type="checkbox" data-val="1" name="CheckLunes"><i></i></label></div>';
+                    }
+                },
+                {
+                    data: null,
+                    render: function (data) {
+                        return '<div class="smart-form"> <label class="checkbox"><input disabled type="checkbox" data-val="2" name="CheckMartes"><i></i></label></div>';
+                    }
+                },
+                {
+                    data: null,
+                    render: function (data) {
+                        return '<div class="smart-form"> <label class="checkbox"><input disabled type="checkbox" data-val="3" name="CheckMiercoles"><i></i></label></div>';
+                    }
+                },
+                {
+                    data: null,
+                    render: function (data) {
+                        return '<div class="smart-form"> <label class="checkbox"><input disabled type="checkbox" data-val="4" name="CheckJueves"><i></i></label></div>';
+                    }
+                },
+                {
+                    data: null,
+                    render: function (data) {
+                        return '<div class="smart-form"> <label class="checkbox"><input disabled type="checkbox" data-val="5" name="CheckViernes"><i></i></label></div>';
+                    }
+                },
+                {
+                    data: null,
+                    render: function (data) {
+                        return '<div class="smart-form"> <label class="checkbox"><input disabled type="checkbox" data-val="6" name="CheckSabado"><i></i></label></div>';
+                    }
+                },
+                {
+                    data: null,
+                    render: function (data) {
+                        return '<div class="smart-form"> <label class="checkbox"><input disabled type="checkbox" data-val="0" name="CheckDomingo"><i></i></label></div>';
+                    }
+                },
+            ],
+
+       
+
+    });
+
+
+
+</script>

@@ -1,0 +1,37 @@
+﻿@model IEnumerable<BaseTemplate.Models.UserRolesViewModel>
+
+
+                <table class="table table-bordered table-responsive" cellspacing="0" width="100%" id="tableRolesUser">          
+                        <thead>
+                            <tr>
+                                <th class="text-center"> <div class="smart-form pull-left"> <label class="checkbox"><input id="SelectAllUserRole" type="checkbox" name="checkboxItem"><i></i></label></div>Roles</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        @if (Model != null)
+                        {
+                            foreach (var item in Model)
+                            {
+                                @*<tr id="@item.IdRole" @{if (item.HasRole == true) { <text> class="success" </text>     } }>*@
+                                <tr id="@item.IdRole">
+                                    <td>
+                                        <div class="smart-form">
+                                            <label class="checkbox" style="padding-left:20px">
+                                                @Html.EditorFor(modelItem => item.HasRole)<i></i>
+                                                @Html.DisplayFor(modelItem => item.NameRole)
+                                            </label>
+                                        </div>
+                                    </td>
+                                </tr>
+                         }
+                      }
+
+                        </tbody>
+                </table>
+<hr />
+                <div class="form-group pull-right" style="padding-bottom:50px;">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                    @if (@Model != null){<button type="button" onclick="SaveListRoles('@ViewBag.IdUser')" class="btn btn-success">Save</button>}
+                </div>
+<br />
+<br />

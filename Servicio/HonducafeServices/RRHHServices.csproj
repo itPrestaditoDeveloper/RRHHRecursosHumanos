@@ -1,0 +1,797 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{55FF5702-A115-4E59-8A5A-CDD86F90891B}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>HonducafeServices</RootNamespace>
+    <AssemblyName>HonducafeServices</AssemblyName>
+    <TargetFrameworkVersion>v4.5.2</TargetFrameworkVersion>
+    <WcfConfigValidationEnabled>True</WcfConfigValidationEnabled>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <UseIISExpress>true</UseIISExpress>
+    <IISExpressSSLPort />
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+    <Use64BitIISExpress />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="AutoMapper, Version=4.2.1.0, Culture=neutral, PublicKeyToken=be96cd2c38ef1005, processorArchitecture=MSIL">
+      <HintPath>..\packages\AutoMapper.4.2.1\lib\net45\AutoMapper.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.0.0\lib\net45\EntityFramework.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.0.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.AI.Agent.Intercept, Version=1.2.0.1011, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ApplicationInsights.Agent.Intercept.1.2.0\lib\net45\Microsoft.AI.Agent.Intercept.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.AI.DependencyCollector, Version=1.2.3.246, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ApplicationInsights.DependencyCollector.1.2.3\lib\net45\Microsoft.AI.DependencyCollector.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.AI.PerfCounterCollector, Version=1.2.3.246, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ApplicationInsights.PerfCounterCollector.1.2.3\lib\net45\Microsoft.AI.PerfCounterCollector.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.AI.ServerTelemetryChannel, Version=1.2.3.246, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ApplicationInsights.WindowsServer.TelemetryChannel.1.2.3\lib\net45\Microsoft.AI.ServerTelemetryChannel.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.AI.Web, Version=1.2.3.246, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ApplicationInsights.Web.1.2.3\lib\net45\Microsoft.AI.Web.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.AI.WindowsServer, Version=1.2.3.246, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ApplicationInsights.WindowsServer.1.2.3\lib\net45\Microsoft.AI.WindowsServer.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.ApplicationInsights, Version=1.2.3.490, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ApplicationInsights.1.2.3\lib\net45\Microsoft.ApplicationInsights.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.ServiceModel.Web" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Xml.Linq" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Db\ModelRRHH.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>ModelRRHH.edmx</DependentUpon>
+      <LastGenOutput>ModelRRHH.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="Db\ModelRRHH.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>ModelRRHH.edmx</DependentUpon>
+      <LastGenOutput>ModelRRHH.cs</LastGenOutput>
+    </Content>
+    <Content Include="scripts\ai.0.15.0-build58334.js" />
+    <Content Include="scripts\ai.0.15.0-build58334.min.js" />
+    <Content Include="Services\SrvMantenimientos.svc" />
+    <Content Include="Services\SrvRecursosHumanos.svc" />
+    <Content Include="Services\SrvUtilities.svc" />
+    <Content Include="Web.config">
+      <SubType>Designer</SubType>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Clases\Basculas\Bascula\CreateBasculasWS.cs" />
+    <Compile Include="Clases\Basculas\Bascula\EditBasculasWS.cs" />
+    <Compile Include="Clases\Basculas\Bascula\ListBasculasWS.cs" />
+    <Compile Include="Clases\Basculas\EstadoTransaccion\CreateEstadoTransaccionWS.cs" />
+    <Compile Include="Clases\Basculas\EstadoTransaccion\EditEstadoTransaccionWS.cs" />
+    <Compile Include="Clases\Basculas\EstadoTransaccion\ListEstadoTransaccionWS.cs" />
+    <Compile Include="Clases\Basculas\TipoTransaccion\CreateTipoTransaccionWs.cs" />
+    <Compile Include="Clases\Basculas\TipoTransaccion\EditTipoTransaccionWs.cs" />
+    <Compile Include="Clases\Basculas\TipoTransaccion\ListTipoTransaccionWs.cs" />
+    <Compile Include="Clases\Basculas\Ubicaciones\CreateUbicacionesWS.cs" />
+    <Compile Include="Clases\Basculas\Ubicaciones\EditUbicacionesWS.cs" />
+    <Compile Include="Clases\Basculas\Ubicaciones\ListUbicacionesWS.cs" />
+    <Compile Include="Clases\Basculas\Vehiculos\CreateVehiculosWs.cs" />
+    <Compile Include="Clases\Basculas\Vehiculos\EditVehiculosWs.cs" />
+    <Compile Include="Clases\Basculas\Vehiculos\ListVehiculosWs.cs" />
+    <Compile Include="Clases\Base\ResponseMessageWs.cs" />
+    <Compile Include="Clases\Com\Descuentos\CreateDescuentoWs.cs" />
+    <Compile Include="Clases\Com\Descuentos\EditDescuentoWs.cs" />
+    <Compile Include="Clases\Com\Descuentos\ListDescuentoWs.cs" />
+    <Compile Include="Clases\Com\TipoCafe\CreateTipoCafeWs.cs" />
+    <Compile Include="Clases\Com\TipoCafe\EditTipoCafeWs.cs" />
+    <Compile Include="Clases\Com\TipoCafe\ListTipoCafeWs.cs" />
+    <Compile Include="Clases\DropDownList\DropDownListAreaPuestoWs.cs" />
+    <Compile Include="Clases\DropDownList\DropDownListCentroEducativoWs.cs" />
+    <Compile Include="Clases\DropDownList\DropDownListEmpresasWs.cs" />
+    <Compile Include="Clases\DropDownList\DropDownListEstadoCivilWs.cs" />
+    <Compile Include="Clases\DropDownList\DropDownListMotivosRetiroWs.cs" />
+    <Compile Include="Clases\DropDownList\DropDownListNacionalidadWs.cs" />
+    <Compile Include="Clases\DropDownList\DropDownListNivelEducativoWs.cs" />
+    <Compile Include="Clases\DropDownList\DropDownListParentescoWs.cs" />
+    <Compile Include="Clases\DropDownList\DropDownListPersonasWs.cs" />
+    <Compile Include="Clases\DropDownList\DropDownListProfesionesWs.cs" />
+    <Compile Include="Clases\DropDownList\DropDownListPuestoWs.cs" />
+    <Compile Include="Clases\DropDownList\DropDownListTipoContratosWs.cs" />
+    <Compile Include="Clases\DropDownList\DropDownListTipoEmpresa.cs" />
+    <Compile Include="Clases\DropDownList\DropDownListTipoGeneroWs.cs" />
+    <Compile Include="Clases\DropDownList\DropDownListTipoPlanillaWs.cs" />
+    <Compile Include="Clases\DropDownList\DropDownListTurnosWs.cs" />
+    <Compile Include="Clases\DropDownList\DropDownListWs.cs" />
+    <Compile Include="Clases\DropDownList\DropDownListTipoPersonaWs.cs" />
+    <Compile Include="Clases\Mantenimientos\Biometrico\CambiarEstadoBiometricoWs.cs" />
+    <Compile Include="Clases\Mantenimientos\Biometrico\CrearBiometricoResponse.cs" />
+    <Compile Include="Clases\Mantenimientos\Biometrico\CrearBiometricoWs.cs" />
+    <Compile Include="Clases\Mantenimientos\Biometrico\EditarBiometricoResponse.cs" />
+    <Compile Include="Clases\Mantenimientos\Biometrico\EditarBiometricoWs.cs" />
+    <Compile Include="Clases\Mantenimientos\Biometrico\ListarBiometricoWs.cs" />
+    <Compile Include="Clases\Mantenimientos\ConfiguracionHorasExtras\CambiarEstadoConfiguracionHorasExtrasWs.cs" />
+    <Compile Include="Clases\Mantenimientos\ConfiguracionHorasExtras\CrearConfiguracionHorasExtrasWs.cs" />
+    <Compile Include="Clases\Mantenimientos\ConfiguracionHorasExtras\CrearConfiguracionHorasExtrasResponse.cs" />
+    <Compile Include="Clases\Mantenimientos\ConfiguracionHorasExtras\EditarConfiguracionHorasExtrasResponse.cs" />
+    <Compile Include="Clases\Mantenimientos\ConfiguracionHorasExtras\EditarConfirguracionHorasExtrasWs.cs" />
+    <Compile Include="Clases\Mantenimientos\ConfiguracionHorasExtras\ListarConfiguracionHorasExtrasWs.cs" />
+    <Compile Include="Clases\Mantenimientos\Deducciones\CambiarEstadoDeduccionesWs.cs" />
+    <Compile Include="Clases\Mantenimientos\Deducciones\CrearDeduccionesResponse.cs" />
+    <Compile Include="Clases\Mantenimientos\Deducciones\CrearDeduccionesWs.cs" />
+    <Compile Include="Clases\Mantenimientos\Deducciones\CrearDetalleDeduccionWs.cs" />
+    <Compile Include="Clases\Mantenimientos\Deducciones\EditarDeduccionesResponse.cs" />
+    <Compile Include="Clases\Mantenimientos\Deducciones\EditarDeduccionesWs.cs" />
+    <Compile Include="Clases\Mantenimientos\Deducciones\EditarDetalleDeduccionWs.cs" />
+    <Compile Include="Clases\Mantenimientos\Deducciones\ListarDeduccionesWs.cs" />
+    <Compile Include="Clases\Mantenimientos\Deducciones\ListarDetalleDeduccionesWs.cs" />
+    <Compile Include="Clases\Mantenimientos\Documento\CambiarEstadoDocumentoWs.cs" />
+    <Compile Include="Clases\Mantenimientos\Documento\CrearDocumentoResponse.cs" />
+    <Compile Include="Clases\Mantenimientos\Documento\CrearDocumentoWs.cs" />
+    <Compile Include="Clases\Mantenimientos\Documento\EditarDocumentoResponse.cs" />
+    <Compile Include="Clases\Mantenimientos\Documento\EditarDocumentoWs.cs" />
+    <Compile Include="Clases\Mantenimientos\Documento\ListarDocumentoWs.cs" />
+    <Compile Include="Clases\Mantenimientos\EstadoCivil\CambiarEstadoEstadoCivilWs.cs" />
+    <Compile Include="Clases\Mantenimientos\EstadoCivil\CrearEstadoCivilResponse.cs" />
+    <Compile Include="Clases\Mantenimientos\EstadoCivil\CrearEstadoCivilWs.cs" />
+    <Compile Include="Clases\Mantenimientos\EstadoCivil\EditarEstadoCivilResponse.cs" />
+    <Compile Include="Clases\Mantenimientos\EstadoCivil\EditarEstadoCivilWs.cs" />
+    <Compile Include="Clases\Mantenimientos\EstadoCivil\ListarEstadoCivilWs.cs" />
+    <Compile Include="Clases\Mantenimientos\Idiomas\CambiarEstadoIdiomaWs.cs" />
+    <Compile Include="Clases\Mantenimientos\Idiomas\CrearIdiomaResponse.cs" />
+    <Compile Include="Clases\Mantenimientos\Idiomas\CrearIdiomaWs.cs" />
+    <Compile Include="Clases\Mantenimientos\Idiomas\EditarIdiomaResponse.cs" />
+    <Compile Include="Clases\Mantenimientos\Idiomas\EditarIdiomaWs.cs" />
+    <Compile Include="Clases\Mantenimientos\Idiomas\ListarIdiomaWs.cs" />
+    <Compile Include="Clases\Mantenimientos\Ingresos\CambiarEstadoIngresosWs.cs" />
+    <Compile Include="Clases\Mantenimientos\Ingresos\CrearDetalleIngresosWs.cs" />
+    <Compile Include="Clases\Mantenimientos\Ingresos\CrearIngresosResponse.cs" />
+    <Compile Include="Clases\Mantenimientos\Ingresos\CrearIngresosWs.cs" />
+    <Compile Include="Clases\Mantenimientos\Ingresos\EditarDetalleIngresosWs.cs" />
+    <Compile Include="Clases\Mantenimientos\Ingresos\EditarIngresosResponse.cs" />
+    <Compile Include="Clases\Mantenimientos\Ingresos\EditarIngresosWs.cs" />
+    <Compile Include="Clases\Mantenimientos\Ingresos\ListarDetalleIngresosWs.cs" />
+    <Compile Include="Clases\Mantenimientos\Ingresos\ListarIngresosWs.cs" />
+    <Compile Include="Clases\Mantenimientos\Nacionalidad\CrearNacionalidadWs.cs" />
+    <Compile Include="Clases\Mantenimientos\Nacionalidad\EditarNacionalidadWs.cs" />
+    <Compile Include="Clases\Mantenimientos\Nacionalidad\ListarNacionalidadWs.cs" />
+    <Compile Include="Clases\Mantenimientos\NivelEducativo\CambiarEstadoNivelEducativoWs.cs" />
+    <Compile Include="Clases\Mantenimientos\NivelEducativo\CrearNivelEducativoResponse.cs" />
+    <Compile Include="Clases\Mantenimientos\NivelEducativo\CrearNivelEducativoWs.cs" />
+    <Compile Include="Clases\Mantenimientos\NivelEducativo\EditarNivelEducativoResponse.cs" />
+    <Compile Include="Clases\Mantenimientos\NivelEducativo\EditarNivelEducativoWs.cs" />
+    <Compile Include="Clases\Mantenimientos\NivelEducativo\ListarNivelEducativoWs.cs" />
+    <Compile Include="Clases\Mantenimientos\Profesiones\CambiarEstadoProfesionWs.cs" />
+    <Compile Include="Clases\Mantenimientos\Profesiones\CrearProfesionResponse.cs" />
+    <Compile Include="Clases\Mantenimientos\Profesiones\CrearProfesionWs.cs" />
+    <Compile Include="Clases\Mantenimientos\Profesiones\EditarProfesionResponse.cs" />
+    <Compile Include="Clases\Mantenimientos\Profesiones\EditarProfesionWs.cs" />
+    <Compile Include="Clases\Mantenimientos\Profesiones\ListarProfesionWs.cs" />
+    <Compile Include="Clases\Mantenimientos\TipoAccionPersonal\CambioEstadoTipoAccionPersonalWs.cs" />
+    <Compile Include="Clases\Mantenimientos\TipoAccionPersonal\CrearTipoAccionPersonalResponse.cs" />
+    <Compile Include="Clases\Mantenimientos\TipoAccionPersonal\CrearTipoAccionPersonalWs.cs" />
+    <Compile Include="Clases\Mantenimientos\TipoAccionPersonal\EditarTipoAccionPersonalResponse.cs" />
+    <Compile Include="Clases\Mantenimientos\TipoAccionPersonal\EditarTipoAccionPersonalWs.cs" />
+    <Compile Include="Clases\Mantenimientos\TipoAccionPersonal\ListarTipoAccionPersonalWs.cs" />
+    <Compile Include="Clases\Mantenimientos\TipoContrato\CambioEstadoTipoContratoWs.cs" />
+    <Compile Include="Clases\Mantenimientos\TipoContrato\CrearTipoContratoResponse.cs" />
+    <Compile Include="Clases\Mantenimientos\TipoContrato\CrearTipoContratoWs.cs" />
+    <Compile Include="Clases\Mantenimientos\TipoContrato\EditarTipoContratoResponse.cs" />
+    <Compile Include="Clases\Mantenimientos\TipoContrato\EditarTipoContratoWs.cs" />
+    <Compile Include="Clases\Mantenimientos\TipoContrato\ListarTipoContratoWs.cs" />
+    <Compile Include="Clases\Mantenimientos\TipoEmpresa\CambiarEstadoTipoEmpresaWs.cs" />
+    <Compile Include="Clases\Mantenimientos\TipoEmpresa\CrearTipoEmpresaResponse.cs" />
+    <Compile Include="Clases\Mantenimientos\TipoEmpresa\CrearTipoEmpresaWs.cs" />
+    <Compile Include="Clases\Mantenimientos\TipoEmpresa\EditarTipoEmpresaResponse.cs" />
+    <Compile Include="Clases\Mantenimientos\TipoEmpresa\EditarTipoEmpresaWs.cs" />
+    <Compile Include="Clases\Mantenimientos\TipoEmpresa\ListarTipoEmpresaWs.cs" />
+    <Compile Include="Clases\Mantenimientos\TipoGenero\CambiarEstadoTipoGeneroWs.cs" />
+    <Compile Include="Clases\Mantenimientos\TipoGenero\CrearTipoGeneroResponse.cs" />
+    <Compile Include="Clases\Mantenimientos\TipoGenero\CrearTipoGeneroWs.cs" />
+    <Compile Include="Clases\Mantenimientos\TipoGenero\EditTipoGeneroResponse.cs" />
+    <Compile Include="Clases\Mantenimientos\TipoGenero\EditTipoGeneroWs.cs" />
+    <Compile Include="Clases\Mantenimientos\TipoGenero\ListTipoGeneroWs.cs" />
+    <Compile Include="Clases\Mantenimientos\TipoMotivoRetiro\CambiarEstadoTipoMotivoRetiroWs.cs" />
+    <Compile Include="Clases\Mantenimientos\TipoMotivoRetiro\CrearTipoMotivoRetiroResponse.cs" />
+    <Compile Include="Clases\Mantenimientos\TipoMotivoRetiro\CrearTipoMotivoRetiroWs.cs" />
+    <Compile Include="Clases\Mantenimientos\TipoMotivoRetiro\EditarTipoMotivoRetiroResponse.cs" />
+    <Compile Include="Clases\Mantenimientos\TipoMotivoRetiro\EditarTipoMotivoRetiroWs.cs" />
+    <Compile Include="Clases\Mantenimientos\TipoMotivoRetiro\ListarTipoMotivoRetiroWs.cs" />
+    <Compile Include="Clases\Mantenimientos\TipoParentesco\CambiarEstadoTipoParentescoWs.cs" />
+    <Compile Include="Clases\Mantenimientos\TipoParentesco\CrearTipoParentescoWs.cs" />
+    <Compile Include="Clases\Mantenimientos\TipoParentesco\CreaTipoParentescoResponse.cs" />
+    <Compile Include="Clases\Mantenimientos\TipoParentesco\EditTipoParentescoResponse.cs" />
+    <Compile Include="Clases\Mantenimientos\TipoParentesco\EditTipoParentescoWs.cs" />
+    <Compile Include="Clases\Mantenimientos\TipoParentesco\ListTipoParentescoWs.cs" />
+    <Compile Include="Clases\Mantenimientos\TipoPersona\CambiarEstadoTipoPersonaWs.cs" />
+    <Compile Include="Clases\Mantenimientos\TipoPersona\CrearTipoPersonaResponse.cs" />
+    <Compile Include="Clases\Mantenimientos\TipoPersona\CrearTipoPersonaWs.cs" />
+    <Compile Include="Clases\Mantenimientos\TipoPersona\EditarTipoPersonaResponse.cs" />
+    <Compile Include="Clases\Mantenimientos\TipoPersona\EditarTipoPersonaWs.cs" />
+    <Compile Include="Clases\Mantenimientos\TipoPersona\ListarTipoPersonaWs.cs" />
+    <Compile Include="Clases\Mantenimientos\TipoPlanilla\CambiarEstadoTipoPlanillaWs.cs" />
+    <Compile Include="Clases\Mantenimientos\TipoPlanilla\CrearTipoPlanillaResponse.cs" />
+    <Compile Include="Clases\Mantenimientos\TipoPlanilla\CrearTipoPlanillaWs.cs" />
+    <Compile Include="Clases\Mantenimientos\TipoPlanilla\EditarTipoPlanillaResponse.cs" />
+    <Compile Include="Clases\Mantenimientos\TipoPlanilla\EditarTipoPlanillaWs.cs" />
+    <Compile Include="Clases\Mantenimientos\TipoPlanilla\ListarTipoPlanillaWs.cs" />
+    <Compile Include="Clases\Mantenimientos\Turno\CambiarEstadoTurnoWs.cs" />
+    <Compile Include="Clases\Mantenimientos\Turno\CrearTurnoResponse.cs" />
+    <Compile Include="Clases\Mantenimientos\Turno\CrearTurnoWs.cs" />
+    <Compile Include="Clases\Mantenimientos\Turno\EditarTurnoResponse.cs" />
+    <Compile Include="Clases\Mantenimientos\Turno\EditarTurnoWs.cs" />
+    <Compile Include="Clases\Mantenimientos\Turno\ListarTurnoWs.cs" />
+    <Compile Include="Clases\RecursosHumanos\Personas\AccionesDeEstadoPersonasWs.cs" />
+    <Compile Include="Clases\RecursosHumanos\Personas\AntecedentesPorPersonaWs.cs" />
+    <Compile Include="Clases\RecursosHumanos\Personas\CambiarEstatusRecursoWs.cs" />
+    <Compile Include="Clases\RecursosHumanos\Personas\CrearPersonaWs.cs" />
+    <Compile Include="Clases\RecursosHumanos\Personas\DeduccionesPorPersonaWs.cs" />
+    <Compile Include="Clases\RecursosHumanos\Personas\DetalleCompuestoWs.cs" />
+    <Compile Include="Clases\RecursosHumanos\Personas\DetallePersonaWs.cs" />
+    <Compile Include="Clases\RecursosHumanos\Personas\DocumentosPorPersonaWs.cs" />
+    <Compile Include="Clases\RecursosHumanos\Personas\EditarPersonaWs.cs" />
+    <Compile Include="Clases\RecursosHumanos\Personas\EnfermedadesPorPersonaWs.cs" />
+    <Compile Include="Clases\RecursosHumanos\Personas\FamiliaresPorPersonaWs.cs" />
+    <Compile Include="Clases\RecursosHumanos\Personas\GetInfoPersonasWs.cs" />
+    <Compile Include="Clases\RecursosHumanos\Personas\IdiomasPorPersonaWs.cs" />
+    <Compile Include="Clases\RecursosHumanos\Personas\IngresosPorPersonaWs.cs" />
+    <Compile Include="Clases\RecursosHumanos\Personas\ListaDeduccionesPorPersonaWs.cs" />
+    <Compile Include="Clases\RecursosHumanos\Personas\ListarPersonaWs.cs" />
+    <Compile Include="Clases\RecursosHumanos\Personas\NivelEducativoPorPersonaWs.cs" />
+    <Compile Include="Clases\RecursosHumanos\Personas\ParientesPorPersonaWs.cs" />
+    <Compile Include="Clases\RecursosHumanos\Personas\ReferenciaPorPersonaWs.cs" />
+    <Compile Include="Db\AccinesPorPersona.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\Adjuntos.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\Aplicaciones.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\Area.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\AumentoSalarialPorPersona.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\BancoRRHH.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\Bancos.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\Biometrico.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\BiometricoPorPersona.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\CambioDolar.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\CambioTurno.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\CargoLaboral.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\CentroEducativo.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\Ciudad.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\Clientes.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\Compania.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\CompaniaRRHH.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\Configuraciones.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\ConfiguracionHorasExtras.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\ConfiguracionHorasExtrasPorPersona.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\ConocidosPorPersona.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\CorrelativosDocumentosFiscales.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\CuentaBancaria.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\C__EFMigrationsHistory.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\DeduccionCuotaDePrestamoPorPlanilla.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\Deducciones.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\DeduccionesPorDetallePlanilla.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\DeduccionesPorPersona.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\DeduccionesPorRecurrenciaTipoPlanilla.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\Demanda.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\Departament.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\Departamento.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\DetalleDeducciones.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\DetalleEntidadComercial.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\DetalleIngresos.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\DetallePlanilla.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\DetallePrestamo.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\DetalleTurno.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\DetalleTurnoPorDia.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\DetalleVacaciones.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\Dia.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\DiasPorIncapacidad.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\Documento.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\Documentos.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\DocumentosPorIncapacidad.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\DocumentosPorLlamadosAtencion.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\DocumentosPorPersona.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\EntidadComercial.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\EstadoCivil.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\EstadoGeneral.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\Feriado.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\Filter.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\FilterCriteria.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\FormaPago.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\HistoricoContratoPorPersona.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\HistoricoEmpleoPorPersona.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\HistoricoEmpresaPorPersonas.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\HistoricoPuestoPorPersona.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\HistoricoSueldoPorPersona.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\HistoricoTurnoPorPersona.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\HoraEntradaPorTurno.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\HuellaDigitalPorPersona.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\Idiomas.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\IdiomasPorPersona.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\Imagenes.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\Incapacidades.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\Ingresos.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\IngresosPorDetallePlanilla.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\IngresosPorPersona.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\IngresosPorRecurrenciaTipoPlanilla.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\Inspectores.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\Lineas.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\LlamadosDeAtencion.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\LogCambioTurno.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\LogDetalleTurno.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\LogEnvioArchivoPlanilla.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\LogPrestamo.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\Materiales.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\Meses.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\ModelRRHH.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ModelRRHH.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\ModelRRHH.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\ModelRRHH.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ModelRRHH.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="Db\Nacionalidad.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\NivelDeGravedad.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\NivelEducativo.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\NivelEducativoPorPersona.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\NotificacionRRHH.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\NotificacionRRHHPorUsuario.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\Notification.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\NotificationSent.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\NotificationXNotificatorType.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\Paises.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\ParientesPorPersonas.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\Permisos.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\Personas.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\Planilla.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\Prestaciones.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\Prestamo.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\Profesiones.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\ReferenciaPorPersona.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\RegistroBiometricoPorPersonas.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\Reportes.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\ResumenHorasTrabajadas.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\ResumenHorasTrabajadasPorFeriado.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\ResumenHorasTrabajadasPorPlanilla.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\ResumenPagoHorasExtra.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\ResumenPagoHorasExtraPorPlanilla.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\ResumenRegistroDiario.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\RetirosPorEmpleado.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\sysdiagrams.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\TipoAccionPersonal.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\TipoCalculo.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\TipoContrato.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\TipoCuota.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\TipoDemanda.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\TipoDocumento.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\TipoDocumentosFicales.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\TipoEmpresa.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\TipoGenero.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\TipoIndice.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\TipoInstitucionMedica.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\TipoMotivoRetiro.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\TipoNotificacionRRHH.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\TipoParentesco.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\TipoPermiso.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\TipoPersona.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\TipoPlanilla.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\TipoPrecio.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\TipoPrestamo.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\TipoPresuncionDeRiesgo.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\TipoRegistroDiario.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\TipoReportes.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\TiposLlamadosDeAtencion.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\Turno.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\UnidadesDeConversion.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\Vacaciones.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Db\Variable.cs">
+      <DependentUpon>ModelRRHH.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Infraestructura\AutoMapperConfiguration.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Services\ISrvMantenimientos.cs" />
+    <Compile Include="Services\ISrvRecursosHumanos.cs" />
+    <Compile Include="Services\ISrvUtilities.cs" />
+    <Compile Include="Services\SrvMantenimientos.svc.cs">
+      <DependentUpon>SrvMantenimientos.svc</DependentUpon>
+    </Compile>
+    <Compile Include="Services\SrvRecursosHumanos.svc.cs">
+      <DependentUpon>SrvRecursosHumanos.svc</DependentUpon>
+    </Compile>
+    <Compile Include="Services\SrvUtilities.svc.cs">
+      <DependentUpon>SrvUtilities.svc</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="App_Data\" />
+    <Folder Include="Clases\Mantenimientos\CentroEducativo\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="packages.config" />
+    <Content Include="ApplicationInsights.config">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <EntityDeploy Include="Db\ModelRRHH.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>ModelRRHH.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <Content Include="Db\ModelRRHH.edmx.diagram">
+      <DependentUpon>ModelRRHH.edmx</DependentUpon>
+    </Content>
+    <None Include="Properties\PublishProfiles\LOCALPC.pubxml" />
+    <None Include="Properties\PublishProfiles\MW Local.pubxml" />
+    <None Include="Properties\PublishProfiles\ServerDesa.pubxml" />
+    <None Include="Properties\PublishProfiles\Server_Produccion.pubxml" />
+    <None Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+    <None Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>60117</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>http://localhost:60117/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

@@ -1,0 +1,288 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="eb183ed86bb041f59e538d10a4e01b45" Name="Diagram1" ZoomLevel="48">
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.AccinesPorPersona" Width="1.5" PointX="5.25" PointY="86.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.AumentoSalarialPorPersona" Width="1.5" PointX="8.25" PointY="86.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.BancoRRHH" Width="1.5" PointX="9" PointY="67.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.Biometrico" Width="1.5" PointX="1.5" PointY="65.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.BiometricoPorPersona" Width="1.5" PointX="5.25" PointY="81.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.CambioTurno" Width="1.5" PointX="8.25" PointY="81.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.ConfiguracionHorasExtras" Width="1.5" PointX="6" PointY="110" IsExpanded="true" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.ConfiguracionHorasExtrasPorPersona" Width="1.5" PointX="8.25" PointY="91.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.ConocidosPorPersona" Width="1.5" PointX="11.25" PointY="86.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.CuentaBancaria" Width="1.5" PointX="11.25" PointY="81.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.DeduccionCuotaDePrestamoPorPlanilla" Width="1.5" PointX="16.5" PointY="122.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.DeduccionesPorPersona" Width="1.5" PointX="11.25" PointY="91" IsExpanded="true" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.DeduccionesPorRecurrenciaTipoPlanilla" Width="1.5" PointX="16.5" PointY="67.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.Demanda" Width="1.5" PointX="14.25" PointY="86.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.DetalleVacaciones" Width="1.5" PointX="7.5" PointY="192.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.EstadoCivil" Width="1.5" PointX="0.75" PointY="87.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.EstadoGeneral" Width="1.5" PointX="6" PointY="97.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.HistoricoContratoPorPersona" Width="1.5" PointX="11.25" PointY="95.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.HistoricoEmpleoPorPersona" Width="1.5" PointX="5.25" PointY="100.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.HistoricoTurnoPorPersona" Width="1.5" PointX="8.25" PointY="78" IsExpanded="true" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.Incapacidades" Width="1.5" PointX="5.25" PointY="128.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.IngresosPorPersona" Width="1.5" PointX="5.25" PointY="137" IsExpanded="true" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.LlamadosDeAtencion" Width="1.5" PointX="5.25" PointY="140.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.Nacionalidad" Width="1.5" PointX="0.75" PointY="82.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.NivelEducativoPorPersona" Width="1.5" PointX="5.25" PointY="145.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.ParientesPorPersonas" Width="1.5" PointX="5.25" PointY="154" IsExpanded="true" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.ReferenciaPorPersona" Width="1.5" PointX="5.25" PointY="169.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.RegistroBiometricoPorPersonas" Width="1.5" PointX="5.25" PointY="173.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.TipoAccionPersonal" Width="1.5" PointX="3" PointY="97.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.TipoCalculo" Width="1.5" PointX="12" PointY="65.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.TipoDemanda" Width="1.5" PointX="12" PointY="78.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.TipoGenero" Width="1.5" PointX="0.75" PointY="91.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.TipoParentesco" Width="1.5" PointX="9" PointY="102.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.TipoPermiso" Width="1.5" PointX="6" PointY="114.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.Vacaciones" Width="1.5" PointX="5.25" PointY="193.625" IsExpanded="true" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK_AccinesPorPersona_TipoAccionPersonal_FK_IdTipoAccionPersonal" ManuallyRouted="false" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__AumentoSa__Fk_Id__43A1090D" ManuallyRouted="false" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__CuentaBan__IdBan__5006DFF2" ManuallyRouted="false" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__Biometric__Fk_Id__44952D46" ManuallyRouted="false" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__Configura__Fk_Id__4B422AD5" ManuallyRouted="false" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__Conocidos__Fk_Id__4D2A7347" ManuallyRouted="false" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__Demanda__Fk_IdTi__65F62111" ManuallyRouted="false" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__DetalleVa__Fk_Id__6ABAD62E" ManuallyRouted="false" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__DetalleVa__Fk_Id__6BAEFA67" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.Idiomas" Width="1.5" PointX="3" PointY="101.25" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.IdiomasPorPersona" Width="1.5" PointX="5.25" PointY="91" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__IdiomasPo__Fk_Id__6F7F8B4B" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.Area" Width="1.5" PointX="3.75" PointY="68.125" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.Departament" Width="1.5" PointX="6" PointY="68.125" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__Departame__IdAre__79FD19BE" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.DetalleIngresos" Width="1.5" PointX="16.875" PointY="76" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.DiasPorIncapacidad" Width="1.5" PointX="16.875" PointY="106.25" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.DocumentosPorIncapacidad" Width="1.5" PointX="7.875" PointY="131.625" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.DocumentosPorLlamadosAtencion" Width="1.5" PointX="7.875" PointY="141.5" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.HoraEntradaPorTurno" Width="1.5" PointX="19.375" PointY="68.625" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.IngresosPorRecurrenciaTipoPlanilla" Width="2.375" PointX="19.875" PointY="72.875" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.NotificacionRRHHPorUsuario" Width="1.5" PointX="7.875" PointY="150.375" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.TipoInstitucionMedica" Width="1.5" PointX="3.375" PointY="133.375" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.TipoPresuncionDeRiesgo" Width="1.5" PointX="3.375" PointY="130.125" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__DiasPorIn__Fk_Id__6CA31EA0" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__Documento__Fk_Id__7AF13DF7" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__Documento__Fk_Id__7BE56230" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__Incapacid__Fk_Id__093F5D4E" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__Incapacid__Fk_Id__075714DC" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__Incapacid__Fk_Id__084B3915" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.C__EFMigrationsHistory" Width="1.5" PointX="4.375" PointY="7.75" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.Adjuntos" Width="1.5" PointX="12.375" PointY="4.75" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.Aplicaciones" Width="1.5" PointX="9.375" PointY="10.75" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.CambioDolar" Width="1.5" PointX="12.375" PointY="9.75" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.CargoLaboral" Width="1.5" PointX="0.75" PointY="108.75" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.CentroEducativo" Width="1.5" PointX="5" PointY="160.25" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.Ciudad" Width="1.5" PointX="4.375" PointY="11.75" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.Clientes" Width="1.5" PointX="6.625" PointY="11" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.Configuraciones" Width="1.5" PointX="14.375" PointY="4.75" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.CorrelativosDocumentosFiscales" Width="1.5" PointX="9.625" PointY="1" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.Departamento" Width="1.5" PointX="14.375" PointY="11.75" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.DetalleDeducciones" Width="1.5" PointX="18.5" PointY="62.75" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.DetalleEntidadComercial" Width="1.5" PointX="2.375" PointY="7.125" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.DetallePrestamo" Width="1.5" PointX="21.5" PointY="98.125" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.DetalleTurno" Width="1.5" PointX="10.25" PointY="62.75" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.DetalleTurnoPorDia" Width="1.5" PointX="12.5" PointY="61.125" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.Dia" Width="1.5" PointX="10.25" PointY="58.375" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.Documento" Width="1.5" PointX="8" PointY="163" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.Documentos" Width="1.5" PointX="9.625" PointY="6" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.DocumentosPorPersona" Width="1.5" PointX="10.25" PointY="135.5" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.EntidadComercial" Width="1.5" PointX="4.625" PointY="1.125" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.Feriado" Width="1.5" PointX="11.375" PointY="13.75" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.Filter" Width="1.5" PointX="12.375" PointY="1.125" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.FilterCriteria" Width="1.5" PointX="14.625" PointY="1" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.FormaPago" Width="1.5" PointX="16.375" PointY="4.75" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.Imagenes" Width="1.5" PointX="16.375" PointY="8.75" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.Inspectores" Width="1.5" PointX="16.375" PointY="12.75" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.Lineas" Width="1.5" PointX="17.375" PointY="0.75" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.LogCambioTurno" Width="1.5" PointX="2.375" PointY="15.75" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.LogDetalleTurno" Width="1.5" PointX="13.375" PointY="15.75" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.LogEnvioArchivoPlanilla" Width="1.5" PointX="16.25" PointY="59" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.LogPrestamo" Width="1.5" PointX="4.375" PointY="16.75" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.Materiales" Width="1.5" PointX="18.375" PointY="4.75" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.Meses" Width="1.5" PointX="6.375" PointY="16.75" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.NivelDeGravedad" Width="1.5" PointX="8.375" PointY="16.75" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.NivelEducativo" Width="1.5" PointX="2.75" PointY="155.125" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.Notification" Width="1.5" PointX="18.375" PointY="8.75" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.NotificationSent" Width="1.5" PointX="18.375" PointY="12.75" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.NotificationXNotificatorType" Width="1.5" PointX="15.375" PointY="16.75" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.Paises" Width="1.5" PointX="18.375" PointY="15.75" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.Prestamo" Width="1.5" PointX="10.25" PointY="115.125" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.Profesiones" Width="1.5" PointX="5" PointY="164.25" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.Reportes" Width="1.5" PointX="19.375" PointY="0.75" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.TipoCuota" Width="1.5" PointX="19.25" PointY="98.75" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.TipoDocumento" Width="1.5" PointX="7.375" PointY="6.25" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.TipoDocumentosFicales" Width="1.5" PointX="7.375" PointY="1.75" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.TipoEmpresa" Width="1.5" PointX="5" PointY="110.125" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.TipoNotificacionRRHH" Width="1.5" PointX="1" PointY="150.75" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.TipoPrecio" Width="1.5" PointX="10.375" PointY="18.75" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.TipoPrestamo" Width="1.5" PointX="8" PointY="158.75" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.TipoRegistroDiario" Width="1.5" PointX="8" PointY="117.625" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.TipoReportes" Width="1.5" PointX="20.375" PointY="12.75" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.TiposLlamadosDeAtencion" Width="1.5" PointX="20.375" PointY="16.75" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.UnidadesDeConversion" Width="1.5" PointX="21.375" PointY="0.75" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.Variable" Width="1.5" PointX="12.375" PointY="19.75" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__CargoLabo__IdDep__477199F1" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__Historico__Fk_Id__7FB5F314" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__CentroEdu__Fk_Id__4865BE2A" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__NivelEduc__Fk_Id__15A53433" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__Clientes__IdCiud__4959E263" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__Correlati__IdTip__4E1E9780" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__Deduccion__Fk_Id__50FB042B" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__EntidadCo__IdCla__7DCDAAA2" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__DetallePr__Fk_Id__7720AD13" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__DetallePr__Fk_Id__7908F585" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__DetalleTu__Fk_Id__68D28DBC" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__DetalleTu__Fk_Id__69C6B1F5" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__Documento__Fk_Id__7073AF84" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__Documento__IdTip__6E8B6712" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__Prestamo__Fk_IdE__725BF7F6" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__FilterCri__idFil__7EC1CEDB" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__Historico__Fk_Id__00AA174D" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__NivelEduc__Fk_Id__13BCEBC1" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__Profesion__Fk_Id__1699586C" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__NivelEduc__Fk_Id__14B10FFA" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__Prestamo__Fk_IdT__7167D3BD" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.Compania" Width="1.5" PointX="0.75" PointY="11.75" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.HistoricoEmpresaPorPersonas" Width="1.5" PointX="12.375" PointY="101" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__LogCambio__Fk_Id__26CFC035" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__LlamadosD__Fk_Id__25DB9BFC" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__LlamadosD__IdTip__24E777C3" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.HuellaDigitalPorPersona" Width="1.5" PointX="10.25" PointY="130.625" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.NotificacionRRHH" Width="1.5" PointX="10.25" PointY="141" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.TipoIndice" Width="1.5" PointX="8" PointY="127.875" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__HuellaDig__Fk_Id__0662F0A3" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__LogPresta__Fk_Id__28B808A7" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__Notificac__Fk_Id__10E07F16" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__Notificac__Fk_Id__11D4A34F" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__Notificat__idNot__2B947552" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__Parientes__Fk_Ti__2C88998B" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__Reportes__IdTipo__2F650636" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.Permisos" Width="1.5" PointX="13.25" PointY="124.375" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.Prestaciones" Width="1.5" PointX="19.5" PointY="111.875" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.ResumenRegistroDiario" Width="1.5" PointX="13.25" PointY="114.125" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.TipoContrato" Width="1.5" PointX="9" PointY="96.25" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.TipoMotivoRetiro" Width="1.5" PointX="3" PointY="104.875" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.TipoPersona" Width="1.5" PointX="0.75" PointY="134" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.TipoPlanilla" Width="1.5" PointX="0.75" PointY="78.625" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.Turno" Width="1.5" PointX="3" PointY="90.5" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__CambioTur__Fk_Id__4589517F" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__Deduccion__Fk_Id__61316BF4" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__DetalleTu__Fk_Id__67DE6983" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__Historico__Fk_Id__56B3DD81" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__Prestacio__Fk_Id__5D60DB10" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__Historico__Fk_Id__019E3B86" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__Historico__Fk_Id__5C6CB6D7" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__HoraEntra__Fk_Id__038683F8" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__HoraEntra__Fk_Id__047AA831" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__IngresosP__Fk_Id__0EF836A4" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__Permisos__Fk_IdT__2E70E1FD" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__Prestacio__IdTip__5F492382" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__ResumenRe__Fk_Id__3335971A" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__ResumenRe__Fk_Id__3429BB53" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.ResumenHorasTrabajadas" Width="1.5" PointX="13.625" PointY="129.625" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.ResumenHorasTrabajadasPorFeriado" Width="1.5" PointX="22.875" PointY="68.375" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.ResumenHorasTrabajadasPorPlanilla" Width="1.5" PointX="16.875" PointY="118.125" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.ResumenPagoHorasExtra" Width="1.5" PointX="19.125" PointY="57.5" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.ResumenPagoHorasExtraPorPlanilla" Width="1.5" PointX="21.375" PointY="83.5" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.sysdiagrams" Width="1.5" PointX="0.75" PointY="19.75" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__ResumenPa__Fk_Id__1D4655FB" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__ResumenHo__Fk_Id__314D4EA8" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__ResumenHo__Fk_Id__1A69E950" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__ResumenHo__Fk_Id__1B5E0D89" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__ResumenHo__Fk_Id__1881A0DE" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__ResumenHo__Fk_Id__1975C517" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__ResumenHo__Fk_Id__23F3538A" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__ResumenHo__Fk_Id__30592A6F" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__ResumenPa__Fk_Id__1C5231C2" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__ResumenPa__Fk_Id__4277DAAA" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.RetirosPorEmpleado" Width="1.5" PointX="15.5" PointY="113.25" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__RetirosPo__Fk_Id__45544755" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__RetirosPo__Fk_Id__4460231C" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.CompaniaRRHH" Width="1.5" PointX="3.75" PointY="64" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__Area__IdCompania__41B8C09B" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__CompaniaR__Fk_Id__4A4E069C" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__Historico__Fk_Id__02925FBF" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.Personas" Width="1.5" PointX="17" PointY="88.75" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK_AccinesPorPersona_Personas_Fk_IdPersonas" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK_AumentoSalarialPorPersona_Personas_PersonasPk_IdPersonas" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK_BiometricoPorPersona_Personas_Fk_IdPersonas" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK_CambioTurno_Personas_Fk_IdPersona" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__Personas__Fk_IdC__1E3A7A34" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK_ConfiguracionHorasExtrasPorPersona_Personas_Fk_IdPersonas" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK_ConocidosPorPersona_Personas_Fk_IdPersona" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK_ConocidosPorPersona_Personas_Fk_IdPersona1" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__CuentaBan__IdPer__4F12BBB9" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK_DeduccionesPorPersona_Personas_Fk_IdPersonas" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK_Demanda_Personas_Fk_IdPersona" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK_DocumentosPorPersona_Personas_Fk_IdPersonas" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK_Personas_EstadoCivil_Fk_IdEstadoCivil" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK_HistoricoContratoPorPersona_Personas_Fk_IdPersonas" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK_HistoricoEmpleoPorPersona_Personas_Fk_IdPersonas" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK_HistoricoEmpresaPorPersonas_Personas_Fk_IdPersonas" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK_HistoricoTurnoPorPersona_Personas_Fk_IdPersona" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__HuellaDig__IdPer__056ECC6A" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK_IdiomasPorPersona_Personas_Fk_IdPersonas" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK_Incapacidades_Personas_Fk_IdPersonas" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK_IngresosPorPersona_Personas_Fk_IdPersonas" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK_LlamadosDeAtencion_Personas_Fk_IdPersona" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK_Personas_Nacionalidad_Fk_IdNacionalidad" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK_NivelEducativoPorPersona_Personas_Fk_IdPersonas" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__Notificac__Fk_Id__12C8C788" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK_ParientesPorPersonas_Personas_Fk_IdPersonas" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__Permisos__Fk_IdE__2D7CBDC4" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__Prestacio__IdPer__5E54FF49" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__ResumenHo__Fk_Id__178D7CA5" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__ResumenRe__Fk_Id__324172E1" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__RetirosPo__Fk_Id__436BFEE3" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK_Personas_TipoGenero_Fk_IdTipoGenero" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK_Personas_TipoPersona_Fk_IdTipoPersona" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK_Prestamo_Personas_Fk_IdPersona" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK_ReferenciaPorPersona_Personas_Fk_IdPersonas" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK_RegistroBiometricoPorPersonas_Personas_Fk_IdPersona" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK_Vacaciones_Personas_Fk_IdPersonas" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.CuentaContablePorPlanilla" Width="1.5" PointX="12" PointY="69" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.Deducciones" Width="1.5" PointX="14.25" PointY="65" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.Ingresos" Width="1.5" PointX="14.25" PointY="71.875" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK_Deducciones_CuentaContablePorPlanilla" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK_Ingresos_CuentaContablePorPlanilla" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__Deduccion__Fk_Id__52E34C9D" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__Deduccion__Fk_Id__603D47BB" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__Deduccion__Fk_Id__6501FCD8" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__DetalleDe__Fk_Id__6225902D" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__DetalleIn__Fk_Id__66EA454A" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__Ingresos__Fk_IdT__0A338187" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__IngresosP__Fk_Id__0D0FEE32" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__IngresosP__Fk_Id__0E04126B" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.Planilla" Width="1.5" PointX="6" PointY="59.5" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK_AccinesPorPersona_Planillas_FK_IdPlanilla" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__Planilla__IdArea__5A4F643B" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__LogEnvioA__Fk_Id__0FEC5ADD" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__Planilla__Fk_IdT__54CB950F" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.DeduccionesPorDetallePlanilla" Width="1.5" PointX="16.5" PointY="84.125" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.IngresosPorDetallePlanilla" Width="1.5" PointX="19.5" PointY="90.625" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__Deduccion__Fk_Id__640DD89F" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__IngresosP__Fk_Id__0C1BC9F9" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.DetallePlanilla" Width="1.5" PointX="23.25" PointY="74" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__Deduccion__Fk_Id__51EF2864" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__Deduccion__Fk_Id__6319B466" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__DetallePl__Fk_Id__53D770D6" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__DetallePr__Fk_Id__7814D14C" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__DiasPorIn__Fk_Id__6D9742D9" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__IngresosP__Fk_Id__0B27A5C0" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__ResumenHo__Fk_Id__22FF2F51" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__ResumenPa__Fk_Id__29AC2CE0" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK_DetallePlanilla_Personas_Fk_IdPersonas" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.HistoricoPuestoPorPersona" Width="1.5" PointX="19.25" PointY="102.75" />
+        <EntityTypeShape EntityType="CoreRecursosHumanosModel.HistoricoSueldoPorPersona" Width="1.5" PointX="22.25" PointY="87.75" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__Historico__Fk_Id__55BFB948" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK_HistoricoPuestoPorPersona_Personas_Fk_IdPersonas" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK__Historico__Fk_Id__57A801BA" />
+        <AssociationConnector Association="CoreRecursosHumanosModel.FK_HistoricoSueldoPorPersona_Personas_Fk_IdPersonas" />
+        </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

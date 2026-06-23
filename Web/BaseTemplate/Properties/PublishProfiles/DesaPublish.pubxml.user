@@ -1,0 +1,2855 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+Este archivo se usa en el proceso de publicación y empaquetado del proyecto web. Para personalizar el comportamiento de este proceso,
+edite el archivo MSBuild. Visite https://go.microsoft.com/fwlink/?LinkID=208121 para obtener más información. 
+-->
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <_PublishTargetUrl>ftp://192.168.0.56:40</_PublishTargetUrl>
+    <TimeStampOfAssociatedLegacyPublishXmlFile />
+    <EncryptedPassword />
+  </PropertyGroup>
+  <ItemGroup>
+    <File Include="ApplicationInsights.config">
+      <publishTime>01/24/2018 08:34:44</publishTime>
+    </File>
+    <File Include="bin/Antlr3.Runtime.dll">
+      <publishTime>01/24/2018 11:31:07</publishTime>
+    </File>
+    <File Include="bin/Antlr3.Runtime.pdb">
+      <publishTime>01/24/2018 11:31:07</publishTime>
+    </File>
+    <File Include="bin/ApplicationInsights.config">
+      <publishTime>01/24/2018 08:34:44</publishTime>
+    </File>
+    <File Include="bin/AutoMapper.dll">
+      <publishTime>01/24/2018 11:31:09</publishTime>
+    </File>
+    <File Include="bin/BaseTemplate.dll">
+      <publishTime>04/16/2018 08:23:48</publishTime>
+    </File>
+    <File Include="bin/BaseTemplate.pdb">
+      <publishTime>04/16/2018 08:23:48</publishTime>
+    </File>
+    <File Include="bin/EntityFramework.dll">
+      <publishTime>01/24/2018 11:31:10</publishTime>
+    </File>
+    <File Include="bin/EntityFramework.SqlServer.dll">
+      <publishTime>01/24/2018 11:31:10</publishTime>
+    </File>
+    <File Include="bin/Microsoft.AI.Agent.Intercept.dll">
+      <publishTime>01/24/2018 11:31:07</publishTime>
+    </File>
+    <File Include="bin/Microsoft.AI.DependencyCollector.dll">
+      <publishTime>01/24/2018 11:31:08</publishTime>
+    </File>
+    <File Include="bin/Microsoft.AI.PerfCounterCollector.dll">
+      <publishTime>01/24/2018 11:31:08</publishTime>
+    </File>
+    <File Include="bin/Microsoft.AI.ServerTelemetryChannel.dll">
+      <publishTime>01/24/2018 11:31:09</publishTime>
+    </File>
+    <File Include="bin/Microsoft.AI.Web.dll">
+      <publishTime>01/24/2018 11:31:09</publishTime>
+    </File>
+    <File Include="bin/Microsoft.AI.WindowsServer.dll">
+      <publishTime>01/24/2018 11:31:08</publishTime>
+    </File>
+    <File Include="bin/Microsoft.ApplicationInsights.dll">
+      <publishTime>01/24/2018 11:31:08</publishTime>
+    </File>
+    <File Include="bin/Microsoft.AspNet.Identity.Core.dll">
+      <publishTime>01/24/2018 11:31:07</publishTime>
+    </File>
+    <File Include="bin/Microsoft.AspNet.Identity.EntityFramework.dll">
+      <publishTime>01/24/2018 11:31:09</publishTime>
+    </File>
+    <File Include="bin/Microsoft.AspNet.Identity.Owin.dll">
+      <publishTime>01/24/2018 11:31:09</publishTime>
+    </File>
+    <File Include="bin/Microsoft.AspNet.SignalR.Core.dll">
+      <publishTime>01/24/2018 11:31:11</publishTime>
+    </File>
+    <File Include="bin/Microsoft.AspNet.SignalR.SystemWeb.dll">
+      <publishTime>01/24/2018 11:31:11</publishTime>
+    </File>
+    <File Include="bin/Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll">
+      <publishTime>01/24/2018 11:31:11</publishTime>
+    </File>
+    <File Include="bin/Microsoft.Owin.dll">
+      <publishTime>01/24/2018 11:31:11</publishTime>
+    </File>
+    <File Include="bin/Microsoft.Owin.Host.SystemWeb.dll">
+      <publishTime>01/24/2018 11:31:11</publishTime>
+    </File>
+    <File Include="bin/Microsoft.Owin.Security.Cookies.dll">
+      <publishTime>01/24/2018 11:31:11</publishTime>
+    </File>
+    <File Include="bin/Microsoft.Owin.Security.dll">
+      <publishTime>01/24/2018 11:31:11</publishTime>
+    </File>
+    <File Include="bin/Microsoft.Owin.Security.Facebook.dll">
+      <publishTime>01/24/2018 11:31:12</publishTime>
+    </File>
+    <File Include="bin/Microsoft.Owin.Security.Google.dll">
+      <publishTime>01/24/2018 11:31:12</publishTime>
+    </File>
+    <File Include="bin/Microsoft.Owin.Security.MicrosoftAccount.dll">
+      <publishTime>01/24/2018 11:31:12</publishTime>
+    </File>
+    <File Include="bin/Microsoft.Owin.Security.OAuth.dll">
+      <publishTime>01/24/2018 11:31:11</publishTime>
+    </File>
+    <File Include="bin/Microsoft.Owin.Security.Twitter.dll">
+      <publishTime>01/24/2018 11:31:13</publishTime>
+    </File>
+    <File Include="bin/Microsoft.Web.Infrastructure.dll">
+      <publishTime>01/24/2018 11:31:12</publishTime>
+    </File>
+    <File Include="bin/Newtonsoft.Json.dll">
+      <publishTime>01/24/2018 11:31:14</publishTime>
+    </File>
+    <File Include="bin/Owin.dll">
+      <publishTime>01/24/2018 11:31:13</publishTime>
+    </File>
+    <File Include="bin/roslyn/csc.exe">
+      <publishTime>01/24/2018 11:31:16</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.Build.Tasks.CodeAnalysis.dll">
+      <publishTime>01/24/2018 11:31:16</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.CodeAnalysis.CSharp.dll">
+      <publishTime>01/24/2018 11:31:16</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.CodeAnalysis.dll">
+      <publishTime>01/24/2018 11:31:17</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.CodeAnalysis.VisualBasic.dll">
+      <publishTime>01/24/2018 11:31:17</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.CSharp.Core.targets">
+      <publishTime>01/24/2018 11:31:17</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.VisualBasic.Core.targets">
+      <publishTime>01/24/2018 11:31:17</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Collections.Immutable.dll">
+      <publishTime>01/24/2018 11:31:17</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Reflection.Metadata.dll">
+      <publishTime>01/24/2018 11:31:17</publishTime>
+    </File>
+    <File Include="bin/roslyn/vbc.exe">
+      <publishTime>01/24/2018 11:31:17</publishTime>
+    </File>
+    <File Include="bin/roslyn/VBCSCompiler.exe">
+      <publishTime>01/24/2018 11:31:17</publishTime>
+    </File>
+    <File Include="bin/roslyn/VBCSCompiler.exe.config">
+      <publishTime>01/24/2018 11:31:17</publishTime>
+    </File>
+    <File Include="bin/System.DirectoryServices.dll">
+      <publishTime>01/24/2018 11:31:12</publishTime>
+    </File>
+    <File Include="bin/System.Web.Helpers.dll">
+      <publishTime>01/24/2018 11:31:10</publishTime>
+    </File>
+    <File Include="bin/System.Web.Mvc.dll">
+      <publishTime>01/24/2018 11:31:10</publishTime>
+    </File>
+    <File Include="bin/System.Web.Optimization.dll">
+      <publishTime>01/24/2018 11:31:10</publishTime>
+    </File>
+    <File Include="bin/System.Web.Razor.dll">
+      <publishTime>01/24/2018 11:31:10</publishTime>
+    </File>
+    <File Include="bin/System.Web.WebPages.Deployment.dll">
+      <publishTime>01/24/2018 11:31:10</publishTime>
+    </File>
+    <File Include="bin/System.Web.WebPages.dll">
+      <publishTime>01/24/2018 11:31:11</publishTime>
+    </File>
+    <File Include="bin/System.Web.WebPages.Razor.dll">
+      <publishTime>01/24/2018 11:31:11</publishTime>
+    </File>
+    <File Include="bin/WebGrease.dll">
+      <publishTime>01/24/2018 11:31:13</publishTime>
+    </File>
+    <File Include="Content/bootstrap-datetimepicker-build.less">
+      <publishTime>01/24/2018 08:34:44</publishTime>
+    </File>
+    <File Include="Content/bootstrap-datetimepicker.css">
+      <publishTime>01/24/2018 08:34:44</publishTime>
+    </File>
+    <File Include="Content/bootstrap-datetimepicker.min.css">
+      <publishTime>01/24/2018 08:34:44</publishTime>
+    </File>
+    <File Include="Content/bootstrap-theme.css">
+      <publishTime>01/24/2018 08:34:44</publishTime>
+    </File>
+    <File Include="Content/bootstrap-theme.css.map">
+      <publishTime>01/24/2018 08:34:44</publishTime>
+    </File>
+    <File Include="Content/bootstrap-theme.min.css">
+      <publishTime>01/24/2018 08:34:44</publishTime>
+    </File>
+    <File Include="Content/bootstrap-theme.min.css.map">
+      <publishTime>01/24/2018 08:34:44</publishTime>
+    </File>
+    <File Include="Content/bootstrap.css">
+      <publishTime>01/24/2018 08:34:44</publishTime>
+    </File>
+    <File Include="Content/bootstrap.min.css">
+      <publishTime>01/24/2018 08:34:44</publishTime>
+    </File>
+    <File Include="Content/bootstrap.min.css.map">
+      <publishTime>01/24/2018 08:34:44</publishTime>
+    </File>
+    <File Include="Content/DateTimePickerJquery/jquery.datetimepicker.css">
+      <publishTime>01/24/2018 08:34:44</publishTime>
+    </File>
+    <File Include="Content/login.css">
+      <publishTime>01/24/2018 08:34:44</publishTime>
+    </File>
+    <File Include="Content/Site.css">
+      <publishTime>01/24/2018 08:34:44</publishTime>
+    </File>
+    <File Include="Content/_bootstrap-datetimepicker.less">
+      <publishTime>01/24/2018 08:34:44</publishTime>
+    </File>
+    <File Include="css/bootstrap.min.css">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="css/font-awesome.min.css">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="css/jarvis.widget.min.css">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="css/Layout.css">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="css/lockscreen.min.css">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="css/smartadmin-production-plugins.min.css">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="css/smartadmin-production.min.css">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="css/smartadmin-rtl.min.css">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="css/smartadmin-skins.min.css">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="css/your_style.css">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="DB/ModelHCF.edmx.diagram">
+      <publishTime>03/26/2018 13:24:26</publishTime>
+    </File>
+    <File Include="favicon.ico">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="fonts/fontawesome-webfont.eot">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="fonts/fontawesome-webfont.svg">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="fonts/fontawesome-webfont.ttf">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="fonts/fontawesome-webfont.woff">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="fonts/fontawesome-webfont.woff2">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="fonts/FontAwesome.otf">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="fonts/glyphicons-halflings-regular.eot">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="fonts/glyphicons-halflings-regular.svg">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="fonts/glyphicons-halflings-regular.ttf">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="fonts/glyphicons-halflings-regular.woff">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="fonts/glyphicons-halflings-regular.woff2">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="Global.asax">
+      <publishTime>01/24/2018 08:34:45</publishTime>
+    </File>
+    <File Include="img/ajax-loader.gif">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/alpha.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/avatars/1.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/avatars/2.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/avatars/3.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/avatars/4.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/avatars/5.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/avatars/copyright.txt">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/avatars/female.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/avatars/male.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/avatars/sunny-big.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/avatars/sunny.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/blank.gif">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/clear.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/coffeehd.jpg">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/colorblind-friendly/pt1.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/colorblind-friendly/pt2.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/colorblind-friendly/pt3.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/demo/64x64.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/demo/basic.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/demo/chat.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/demo/copyright.txt">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/demo/demo-smartbig-alert.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/demo/demo-smartmedium-alert.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/demo/demo-smartsmall-alert.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/demo/hero.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/demo/image-placeholder-64x64.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/demo/iphoneview.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/demo/m1.jpg">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/demo/m2.jpg">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/demo/m3.jpg">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/demo/newsletter.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/demo/responseimg.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/demo/s1.jpg">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/demo/s2.jpg">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/demo/s3.jpg">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/demo/sa-demo.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/demo/sample.jpg">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/demo/sidebar.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/demo/sidebarhero.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/demo/site-1.jpg">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/demo/site-2.jpg">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/demo/video.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/demo/widget-colorpicker.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/favicon/favicon.ico">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/favicon/favicon.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/flags/flags.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/glass-image-copyright.txt">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/glass.jpg">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/gradient/login.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/hue.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/invoice/americanexpress.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/invoice/license.txt">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/invoice/mastercard.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/invoice/paypal.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/invoice/visa.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/jcrop/Jcrop.gif">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/loading.gif">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/logo-blacknwhite.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/logo-blue.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/logo-o.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/logo-pale.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/logo-white.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/logo.jpg">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/logo.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/logo2.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/mappin-default.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/minus.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/mybg.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/pattern/divider.jpg">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/pattern/graphy-xs.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/pattern/graphy.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/pattern/license-info.txt">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/pattern/lightpaperfibers.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/pattern/movable.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/pattern/nistri-xs.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/pattern/nistri.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/pattern/overlay-pattern.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/pattern/paper-xs.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/pattern/paper.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/pattern/pattern.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/pattern/sneaker_mesh_fabric-xs.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/pattern/sneaker_mesh_fabric.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/pattern/tileable_wood_texture-xs.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/pattern/tileable_wood_texture.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/plus.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/ribbon.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/sa-dark.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/sa-default.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/saturation.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/select2-spinner.gif">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/sort_asc.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/sort_asc_disabled.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/sort_both.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/sort_desc.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/sort_desc_disabled.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/splash/ipad-landscape.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/splash/ipad-portrait.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/splash/iphone.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/splash/sptouch-icon-iphone.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/splash/touch-icon-ipad-retina.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/splash/touch-icon-ipad.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/splash/touch-icon-iphone-retina.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="img/user1.png">
+      <publishTime>04/16/2018 08:15:34</publishTime>
+    </File>
+    <File Include="img/vt-menu.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/app.config.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/app.config.seed.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/app.min.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/app.seed.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/bootbox.min.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/bootstrap/bootstrap.min.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/demo.min.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/Hubs/NotificationHubs.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/Layout.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/libs/jquery-2.1.1.min.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/libs/jquery-2.1.1.min.map">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/libs/jquery-ui-1.10.3.min.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/notification/SmartNotification.min.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/Persona/CrearPersona.js">
+      <publishTime>04/16/2018 08:15:34</publishTime>
+    </File>
+    <File Include="js/plugin/bootstrap-duallistbox/jquery.bootstrap-duallistbox.min.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/bootstrap-progressbar/bootstrap-progressbar.min.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/bootstrap-slider/bootstrap-slider.min.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/bootstrap-tags/bootstrap-tagsinput-angular.min.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/bootstrap-tags/bootstrap-tagsinput.min.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/bootstrap-tags/dist/bootstrap-tagsinput.min.js.map">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/bootstrap-timepicker/bootstrap-timepicker.min.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/bootstrap-wizard/jquery.bootstrap.wizard.min.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/bootstraptree/bootstrap-tree.min.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/bootstrapvalidator/bootstrapValidator.min.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/bootstrapvalidator/language/ar_MA.min.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/bootstrapvalidator/language/be_NL.min.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/bootstrapvalidator/language/bg_BG.min.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/bootstrapvalidator/language/cs_CZ.min.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/bootstrapvalidator/language/da_DK.min.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/bootstrapvalidator/language/de_DE.min.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/bootstrapvalidator/language/en_US.min.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/bootstrapvalidator/language/es_CL.min.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/bootstrapvalidator/language/es_ES.min.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/bootstrapvalidator/language/fr_FR.min.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/bootstrapvalidator/language/gr_EL.min.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/bootstrapvalidator/language/hu_HU.min.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/bootstrapvalidator/language/it_IT.min.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/bootstrapvalidator/language/nl_NL.min.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/bootstrapvalidator/language/pl_PL.min.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/bootstrapvalidator/language/pt_BR.min.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/bootstrapvalidator/language/tr_TR.min.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/bootstrapvalidator/language/vi_VN.min.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/bootstrapvalidator/language/zh_CN.min.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/bootstrapvalidator/language/zh_TW.min.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/chartjs/chart.min.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/adapters/jquery.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/build-config.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/CHANGES.md">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/ckeditor.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/config.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/contents.css">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/lang/af.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/lang/ar.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/lang/bg.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/lang/bn.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/lang/bs.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/lang/ca.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/lang/cs.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/lang/cy.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/lang/da.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/lang/de.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/lang/el.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/lang/en-au.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/lang/en-ca.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/lang/en-gb.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/lang/en.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/lang/eo.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/lang/es.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/lang/et.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/lang/eu.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/lang/fa.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/lang/fi.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/lang/fo.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/lang/fr-ca.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/lang/fr.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/lang/gl.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/lang/gu.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/lang/he.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/lang/hi.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/lang/hr.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/lang/hu.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/lang/id.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/lang/is.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/lang/it.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/lang/ja.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/lang/ka.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/lang/km.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/lang/ko.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/lang/ku.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/lang/lt.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/lang/lv.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/lang/mk.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/lang/mn.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/lang/ms.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/lang/nb.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/lang/nl.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/lang/no.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/lang/pl.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/lang/pt-br.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/lang/pt.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/lang/ro.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/lang/ru.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/lang/si.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/lang/sk.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/lang/sl.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/lang/sq.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/lang/sr-latn.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/lang/sr.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/lang/sv.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/lang/th.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/lang/tr.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/lang/ug.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/lang/uk.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/lang/vi.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/lang/zh-cn.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/lang/zh.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/LICENSE.md">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/a11yhelp/dialogs/a11yhelp.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/a11yhelp/dialogs/lang/ar.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/a11yhelp/dialogs/lang/bg.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/a11yhelp/dialogs/lang/ca.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/a11yhelp/dialogs/lang/cs.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/a11yhelp/dialogs/lang/cy.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/a11yhelp/dialogs/lang/da.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/a11yhelp/dialogs/lang/de.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/a11yhelp/dialogs/lang/el.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/a11yhelp/dialogs/lang/en.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/a11yhelp/dialogs/lang/eo.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/a11yhelp/dialogs/lang/es.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/a11yhelp/dialogs/lang/et.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/a11yhelp/dialogs/lang/fa.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/a11yhelp/dialogs/lang/fi.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/a11yhelp/dialogs/lang/fr-ca.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/a11yhelp/dialogs/lang/fr.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/a11yhelp/dialogs/lang/gl.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/a11yhelp/dialogs/lang/gu.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/a11yhelp/dialogs/lang/he.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/a11yhelp/dialogs/lang/hi.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/a11yhelp/dialogs/lang/hr.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/a11yhelp/dialogs/lang/hu.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/a11yhelp/dialogs/lang/id.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/a11yhelp/dialogs/lang/it.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/a11yhelp/dialogs/lang/ja.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/a11yhelp/dialogs/lang/km.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/a11yhelp/dialogs/lang/ko.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/a11yhelp/dialogs/lang/ku.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/a11yhelp/dialogs/lang/lt.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/a11yhelp/dialogs/lang/lv.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/a11yhelp/dialogs/lang/mk.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/a11yhelp/dialogs/lang/mn.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/a11yhelp/dialogs/lang/nb.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/a11yhelp/dialogs/lang/nl.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/a11yhelp/dialogs/lang/no.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/a11yhelp/dialogs/lang/pl.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/a11yhelp/dialogs/lang/pt-br.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/a11yhelp/dialogs/lang/pt.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/a11yhelp/dialogs/lang/ro.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/a11yhelp/dialogs/lang/ru.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/a11yhelp/dialogs/lang/si.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/a11yhelp/dialogs/lang/sk.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/a11yhelp/dialogs/lang/sl.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/a11yhelp/dialogs/lang/sq.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/a11yhelp/dialogs/lang/sr-latn.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/a11yhelp/dialogs/lang/sr.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/a11yhelp/dialogs/lang/sv.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/a11yhelp/dialogs/lang/th.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/a11yhelp/dialogs/lang/tr.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/a11yhelp/dialogs/lang/ug.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/a11yhelp/dialogs/lang/uk.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/a11yhelp/dialogs/lang/vi.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/a11yhelp/dialogs/lang/zh-cn.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/a11yhelp/dialogs/lang/_translationstatus.txt">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/about/dialogs/about.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/about/dialogs/hidpi/logo_ckeditor.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/about/dialogs/logo_ckeditor.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/clipboard/dialogs/paste.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/colordialog/dialogs/colordialog.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/dialog/dialogDefinition.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/div/dialogs/div.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/fakeobjects/images/spacer.gif">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/find/dialogs/find.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/flash/dialogs/flash.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/flash/images/placeholder.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/forms/dialogs/button.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/forms/dialogs/checkbox.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/forms/dialogs/form.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/forms/dialogs/hiddenfield.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/forms/dialogs/radio.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/forms/dialogs/select.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/forms/dialogs/textarea.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/forms/dialogs/textfield.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/forms/images/hiddenfield.gif">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/icons.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/icons_hidpi.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/iframe/dialogs/iframe.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/iframe/images/placeholder.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/image/dialogs/image.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/image/images/noimage.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/link/dialogs/anchor.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/link/dialogs/link.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/link/images/anchor.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/link/images/hidpi/anchor.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/liststyle/dialogs/liststyle.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/magicline/images/hidpi/icon.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/magicline/images/icon.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/pagebreak/images/pagebreak.gif">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/pastefromword/filter/default.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/preview/preview.html">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/scayt/dialogs/options.js">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/scayt/dialogs/toolbar.css">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/scayt/LICENSE.md">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/scayt/README.md">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/showblocks/images/block_address.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/showblocks/images/block_blockquote.png">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/showblocks/images/block_div.png">
+      <publishTime>01/24/2018 08:34:48</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/showblocks/images/block_h1.png">
+      <publishTime>01/24/2018 08:34:48</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/showblocks/images/block_h2.png">
+      <publishTime>01/24/2018 08:34:48</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/showblocks/images/block_h3.png">
+      <publishTime>01/24/2018 08:34:48</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/showblocks/images/block_h4.png">
+      <publishTime>01/24/2018 08:34:48</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/showblocks/images/block_h5.png">
+      <publishTime>01/24/2018 08:34:48</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/showblocks/images/block_h6.png">
+      <publishTime>01/24/2018 08:34:48</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/showblocks/images/block_p.png">
+      <publishTime>01/24/2018 08:34:48</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/showblocks/images/block_pre.png">
+      <publishTime>01/24/2018 08:34:48</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/smiley/dialogs/smiley.js">
+      <publishTime>01/24/2018 08:34:48</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/smiley/images/angel_smile.gif">
+      <publishTime>01/24/2018 08:34:48</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/smiley/images/angry_smile.gif">
+      <publishTime>01/24/2018 08:34:48</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/smiley/images/broken_heart.gif">
+      <publishTime>01/24/2018 08:34:48</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/smiley/images/confused_smile.gif">
+      <publishTime>01/24/2018 08:34:48</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/smiley/images/cry_smile.gif">
+      <publishTime>01/24/2018 08:34:48</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/smiley/images/devil_smile.gif">
+      <publishTime>01/24/2018 08:34:48</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/smiley/images/embaressed_smile.gif">
+      <publishTime>01/24/2018 08:34:48</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/smiley/images/embarrassed_smile.gif">
+      <publishTime>01/24/2018 08:34:48</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/smiley/images/envelope.gif">
+      <publishTime>01/24/2018 08:34:48</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/smiley/images/heart.gif">
+      <publishTime>01/24/2018 08:34:48</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/smiley/images/kiss.gif">
+      <publishTime>01/24/2018 08:34:48</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/smiley/images/lightbulb.gif">
+      <publishTime>01/24/2018 08:34:48</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/smiley/images/omg_smile.gif">
+      <publishTime>01/24/2018 08:34:48</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/smiley/images/regular_smile.gif">
+      <publishTime>01/24/2018 08:34:48</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/smiley/images/sad_smile.gif">
+      <publishTime>01/24/2018 08:34:48</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/smiley/images/shades_smile.gif">
+      <publishTime>01/24/2018 08:34:48</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/smiley/images/teeth_smile.gif">
+      <publishTime>01/24/2018 08:34:48</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/smiley/images/thumbs_down.gif">
+      <publishTime>01/24/2018 08:34:48</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/smiley/images/thumbs_up.gif">
+      <publishTime>01/24/2018 08:34:48</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/smiley/images/tongue_smile.gif">
+      <publishTime>01/24/2018 08:34:48</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/smiley/images/tounge_smile.gif">
+      <publishTime>01/24/2018 08:34:48</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/smiley/images/whatchutalkingabout_smile.gif">
+      <publishTime>01/24/2018 08:34:48</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/smiley/images/wink_smile.gif">
+      <publishTime>01/24/2018 08:34:48</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/specialchar/dialogs/lang/ar.js">
+      <publishTime>01/24/2018 08:34:48</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/specialchar/dialogs/lang/bg.js">
+      <publishTime>01/24/2018 08:34:48</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/specialchar/dialogs/lang/ca.js">
+      <publishTime>01/24/2018 08:34:48</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/specialchar/dialogs/lang/cs.js">
+      <publishTime>01/24/2018 08:34:48</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/specialchar/dialogs/lang/cy.js">
+      <publishTime>01/24/2018 08:34:48</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/specialchar/dialogs/lang/de.js">
+      <publishTime>01/24/2018 08:34:48</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/specialchar/dialogs/lang/el.js">
+      <publishTime>01/24/2018 08:34:48</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/specialchar/dialogs/lang/en.js">
+      <publishTime>01/24/2018 08:34:48</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/specialchar/dialogs/lang/eo.js">
+      <publishTime>01/24/2018 08:34:48</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/specialchar/dialogs/lang/es.js">
+      <publishTime>01/24/2018 08:34:48</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/specialchar/dialogs/lang/et.js">
+      <publishTime>01/24/2018 08:34:48</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/specialchar/dialogs/lang/fa.js">
+      <publishTime>01/24/2018 08:34:48</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/specialchar/dialogs/lang/fi.js">
+      <publishTime>01/24/2018 08:34:48</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/specialchar/dialogs/lang/fr-ca.js">
+      <publishTime>01/24/2018 08:34:48</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/specialchar/dialogs/lang/fr.js">
+      <publishTime>01/24/2018 08:34:48</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/specialchar/dialogs/lang/gl.js">
+      <publishTime>01/24/2018 08:34:48</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/specialchar/dialogs/lang/he.js">
+      <publishTime>01/24/2018 08:34:48</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/specialchar/dialogs/lang/hr.js">
+      <publishTime>01/24/2018 08:34:48</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/specialchar/dialogs/lang/hu.js">
+      <publishTime>01/24/2018 08:34:48</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/specialchar/dialogs/lang/id.js">
+      <publishTime>01/24/2018 08:34:48</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/specialchar/dialogs/lang/it.js">
+      <publishTime>01/24/2018 08:34:48</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/specialchar/dialogs/lang/ja.js">
+      <publishTime>01/24/2018 08:34:48</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/specialchar/dialogs/lang/ku.js">
+      <publishTime>01/24/2018 08:34:48</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/specialchar/dialogs/lang/lv.js">
+      <publishTime>01/24/2018 08:34:48</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/specialchar/dialogs/lang/nb.js">
+      <publishTime>01/24/2018 08:34:48</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/specialchar/dialogs/lang/nl.js">
+      <publishTime>01/24/2018 08:34:48</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/specialchar/dialogs/lang/no.js">
+      <publishTime>01/24/2018 08:34:48</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/specialchar/dialogs/lang/pl.js">
+      <publishTime>01/24/2018 08:34:48</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/specialchar/dialogs/lang/pt-br.js">
+      <publishTime>01/24/2018 08:34:48</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/specialchar/dialogs/lang/pt.js">
+      <publishTime>01/24/2018 08:34:49</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/specialchar/dialogs/lang/ru.js">
+      <publishTime>01/24/2018 08:34:49</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/specialchar/dialogs/lang/si.js">
+      <publishTime>01/24/2018 08:34:49</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/specialchar/dialogs/lang/sk.js">
+      <publishTime>01/24/2018 08:34:49</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/specialchar/dialogs/lang/sl.js">
+      <publishTime>01/24/2018 08:34:49</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/specialchar/dialogs/lang/sq.js">
+      <publishTime>01/24/2018 08:34:49</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/specialchar/dialogs/lang/sv.js">
+      <publishTime>01/24/2018 08:34:49</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/specialchar/dialogs/lang/th.js">
+      <publishTime>01/24/2018 08:34:49</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/specialchar/dialogs/lang/tr.js">
+      <publishTime>01/24/2018 08:34:49</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/specialchar/dialogs/lang/ug.js">
+      <publishTime>01/24/2018 08:34:49</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/specialchar/dialogs/lang/uk.js">
+      <publishTime>01/24/2018 08:34:49</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/specialchar/dialogs/lang/vi.js">
+      <publishTime>01/24/2018 08:34:49</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/specialchar/dialogs/lang/zh-cn.js">
+      <publishTime>01/24/2018 08:34:49</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/specialchar/dialogs/lang/_translationstatus.txt">
+      <publishTime>01/24/2018 08:34:48</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/specialchar/dialogs/specialchar.js">
+      <publishTime>01/24/2018 08:34:49</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/table/dialogs/table.js">
+      <publishTime>01/24/2018 08:34:49</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/tabletools/dialogs/tableCell.js">
+      <publishTime>01/24/2018 08:34:49</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/templates/dialogs/templates.css">
+      <publishTime>01/24/2018 08:34:49</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/templates/dialogs/templates.js">
+      <publishTime>01/24/2018 08:34:49</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/templates/templates/default.js">
+      <publishTime>01/24/2018 08:34:49</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/templates/templates/images/template1.gif">
+      <publishTime>01/24/2018 08:34:49</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/templates/templates/images/template2.gif">
+      <publishTime>01/24/2018 08:34:49</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/templates/templates/images/template3.gif">
+      <publishTime>01/24/2018 08:34:49</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/wsc/dialogs/ciframe.html">
+      <publishTime>01/24/2018 08:34:49</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/wsc/dialogs/tmp.html">
+      <publishTime>01/24/2018 08:34:49</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/wsc/dialogs/tmpFrameset.html">
+      <publishTime>01/24/2018 08:34:49</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/wsc/dialogs/wsc.css">
+      <publishTime>01/24/2018 08:34:49</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/wsc/dialogs/wsc.js">
+      <publishTime>01/24/2018 08:34:49</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/wsc/dialogs/wsc_ie.js">
+      <publishTime>01/24/2018 08:34:49</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/wsc/LICENSE.md">
+      <publishTime>01/24/2018 08:34:49</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/plugins/wsc/README.md">
+      <publishTime>01/24/2018 08:34:49</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/README.md">
+      <publishTime>01/24/2018 08:34:47</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/samples/ajax.html">
+      <publishTime>01/24/2018 08:34:49</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/samples/api.html">
+      <publishTime>01/24/2018 08:34:49</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/samples/appendto.html">
+      <publishTime>01/24/2018 08:34:49</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/samples/assets/inlineall/logo.png">
+      <publishTime>01/24/2018 08:34:49</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/samples/assets/outputxhtml/outputxhtml.css">
+      <publishTime>01/24/2018 08:34:49</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/samples/assets/posteddata.php">
+      <publishTime>01/24/2018 08:34:49</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/samples/assets/sample.css">
+      <publishTime>01/24/2018 08:34:49</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/samples/assets/sample.jpg">
+      <publishTime>01/24/2018 08:34:49</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/samples/assets/uilanguages/languages.js">
+      <publishTime>01/24/2018 08:34:49</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/samples/datafiltering.html">
+      <publishTime>01/24/2018 08:34:49</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/samples/divreplace.html">
+      <publishTime>01/24/2018 08:34:49</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/samples/index.html">
+      <publishTime>01/24/2018 08:34:49</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/samples/inlineall.html">
+      <publishTime>01/24/2018 08:34:49</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/samples/inlinebycode.html">
+      <publishTime>01/24/2018 08:34:49</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/samples/inlinetextarea.html">
+      <publishTime>01/24/2018 08:34:49</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/samples/jquery.html">
+      <publishTime>01/24/2018 08:34:49</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/samples/plugins/dialog/assets/my_dialog.js">
+      <publishTime>01/24/2018 08:34:49</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/samples/plugins/dialog/dialog.html">
+      <publishTime>01/24/2018 08:34:49</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/samples/plugins/enterkey/enterkey.html">
+      <publishTime>01/24/2018 08:34:49</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/samples/plugins/htmlwriter/assets/outputforflash/outputforflash.fla">
+      <publishTime>01/24/2018 08:34:49</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/samples/plugins/htmlwriter/assets/outputforflash/outputforflash.swf">
+      <publishTime>01/24/2018 08:34:49</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/samples/plugins/htmlwriter/assets/outputforflash/swfobject.js">
+      <publishTime>01/24/2018 08:34:49</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/samples/plugins/htmlwriter/outputforflash.html">
+      <publishTime>01/24/2018 08:34:49</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/samples/plugins/htmlwriter/outputhtml.html">
+      <publishTime>01/24/2018 08:34:49</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/samples/plugins/magicline/magicline.html">
+      <publishTime>01/24/2018 08:34:49</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/samples/plugins/toolbar/toolbar.html">
+      <publishTime>01/24/2018 08:34:49</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/samples/plugins/wysiwygarea/fullpage.html">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/samples/readonly.html">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/samples/replacebyclass.html">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/samples/replacebycode.html">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/samples/sample.css">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/samples/sample.js">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/samples/sample_posteddata.php">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/samples/tabindex.html">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/samples/uicolor.html">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/samples/uilanguages.html">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/samples/xhtmlstyle.html">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/skins/moono/dialog.css">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/skins/moono/dialog_ie.css">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/skins/moono/dialog_ie7.css">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/skins/moono/dialog_ie8.css">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/skins/moono/dialog_iequirks.css">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/skins/moono/dialog_opera.css">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/skins/moono/editor.css">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/skins/moono/editor_gecko.css">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/skins/moono/editor_ie.css">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/skins/moono/editor_ie7.css">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/skins/moono/editor_ie8.css">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/skins/moono/editor_iequirks.css">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/skins/moono/icons.png">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/skins/moono/icons_hidpi.png">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/skins/moono/images/arrow.png">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/skins/moono/images/close.png">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/skins/moono/images/hidpi/close.png">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/skins/moono/images/hidpi/lock-open.png">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/skins/moono/images/hidpi/lock.png">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/skins/moono/images/hidpi/refresh.png">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/skins/moono/images/lock-open.png">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/skins/moono/images/lock.png">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/skins/moono/images/refresh.png">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/skins/moono/readme.md">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/ckeditor/styles.js">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/clockpicker/clockpicker.min.js">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/colorpicker/bootstrap-colorpicker.min.js">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/cssemotions/jquery.cssemoticons.min.js">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/datatable-responsive/datatables.responsive.min.js">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/datatables/dataTables.bootstrap.min.js">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/datatables/dataTables.colReorder.min.js">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/datatables/dataTables.colVis.min.js">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/datatables/dataTables.tableTools.min.js">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/datatables/jquery.dataTables.min.js">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/datatables/swf/copy_csv_xls.swf">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/datatables/swf/copy_csv_xls_pdf.swf">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/delete-table-row/delete-table-row.min.js">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/dropzone/dropzone-amd-module.min.js">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/dropzone/dropzone.min.js">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/dygraphs/demo-data.min.js">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/dygraphs/dygraph-combined.min.js">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/easy-pie-chart/jquery.easy-pie-chart.min.js">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/fastclick/fastclick.min.js">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/flot/jquery.colorhelpers.min.js">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/flot/jquery.flot.canvas.min.js">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/flot/jquery.flot.categories.min.js">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/flot/jquery.flot.crosshair.min.js">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/flot/jquery.flot.cust.min.js">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/flot/jquery.flot.errorbars.min.js">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/flot/jquery.flot.fillbetween.min.js">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/flot/jquery.flot.image.min.js">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/flot/jquery.flot.navigate.min.js">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/flot/jquery.flot.orderBar.min.js">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/flot/jquery.flot.pie.min.js">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/flot/jquery.flot.resize.min.js">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/flot/jquery.flot.selection.min.js">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/flot/jquery.flot.stack.min.js">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/flot/jquery.flot.symbol.min.js">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/flot/jquery.flot.threshold.min.js">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/flot/jquery.flot.time.min.js">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/flot/jquery.flot.tooltip.min.js">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/fuelux/wizard/wizard.min.js">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/fullcalendar/-jquery.fullcalendar.min.js">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/fullcalendar/jquery.fullcalendar.min.js">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/gmap3/gmap3.min.js">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/highChartCore/highcharts-custom.min.js">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/highchartTable/jquery.highchartTable.min.js">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/ie-placeholder_/jquery.placeholder.min.js">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/ion-slider/ion.rangeSlider-backup.min.js">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/ion-slider/ion.rangeSlider.min.js">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/jcrop/jquery.color.min.js">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/jcrop/jquery.Jcrop.min.js">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/jqgrid/grid.locale-en.min.js">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/jqgrid/jquery.jqGrid.min.js">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/jquery-form/jquery-form.min.js">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/jquery-nestable/jquery.nestable.min.js">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/jquery-touch/jquery.ui.touch-punch.min.js">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/jquery-validate/jquery.validate.min.js">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/js-migrate/jquery-migrate-1.2.1.min.js">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/knob/jquery.knob.min.js">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/markdown/bootstrap-markdown.min.js">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/markdown/markdown.min.js">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/markdown/to-markdown.min.js">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/masked-input/jquery.maskedinput.min.js">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/maxlength/bootstrap-maxlength.min.js">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/moment/moment.min.js">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/morris/morris-chart-settings.min.js">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/morris/morris.min.js">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/morris/raphael.min.js">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/msie-fix/jquery.mb.browser.min.js">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/multiselect/bootstrap-multiselect.min.js">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/noUiSlider/jquery.nouislider.css">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/noUiSlider/jquery.nouislider.min.js">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/pace/pace.min.js">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/select2/readme.txt">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/select2/select2.min.js">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/selectToUISlider/selectToUISlider.jQuery.min.js">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/slimscroll/jquery.slimscroll.min.js">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/sparkline/jquery.sparkline.min.js">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/summernote/summernote.min.js">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/superbox/superbox.min.js">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/throttle-denounce/jquery.ba-throttle-debounce.min.js">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/typeahead/typeahead.min.js">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/typeahead/typeaheadjs.min.js">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/vectormap/jquery-jvectormap-1.1.1.css">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/vectormap/jquery-jvectormap-1.1.1.min.js">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/vectormap/jquery-jvectormap-1.2.2.css">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/vectormap/jquery-jvectormap-1.2.2.min.js">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/vectormap/jquery-jvectormap-world-mill-en.js">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/x-editable/jquery.mockjax.min.js">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/x-editable/moment.min.js">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/plugin/x-editable/x-editable.min.js">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/smart-chat-ui/smart.chat.manager.min.js">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/smart-chat-ui/smart.chat.ui.min.js">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/smartwidgets/jarvis.widget.min.js">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="js/speech/voicecommand.min.js">
+      <publishTime>01/24/2018 08:34:50</publishTime>
+    </File>
+    <File Include="packages.config">
+      <publishTime>01/24/2018 08:34:52</publishTime>
+    </File>
+    <File Include="Scripts/bootstrap-datetimepicker.js">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Scripts/bootstrap-datetimepicker.min.js">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Scripts/bootstrap.js">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Scripts/bootstrap.min.js">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Scripts/jquery-1.10.2.js">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Scripts/jquery-1.10.2.min.js">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Scripts/jquery-1.10.2.min.map">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Scripts/jquery-1.9.0.js">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Scripts/jquery-1.9.0.min.js">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Scripts/jquery-1.9.0.min.map">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Scripts/jquery-1.9.1.js">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Scripts/jquery-1.9.1.min.js">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Scripts/jquery-1.9.1.min.map">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Scripts/jquery.signalR-2.2.2.js">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Scripts/jquery.signalR-2.2.2.min.js">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Scripts/jquery.validate.js">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Scripts/jquery.validate.min.js">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Scripts/jquery.validate.unobtrusive.js">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Scripts/jquery.validate.unobtrusive.min.js">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Scripts/modernizr-2.6.2.js">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Scripts/moment-with-locales.js">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Scripts/moment-with-locales.min.js">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Scripts/moment.js">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Scripts/moment.min.js">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Scripts/npm.js">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Scripts/respond.js">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Scripts/respond.min.js">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Service References/SrvCentralManagement/BaseTemplate.SrvCentralManagement.ApplicationModel.datasource">
+      <publishTime>04/16/2018 08:23:17</publishTime>
+    </File>
+    <File Include="Service References/SrvCentralManagement/BaseTemplate.SrvCentralManagement.AspRoleModel.datasource">
+      <publishTime>04/16/2018 08:23:17</publishTime>
+    </File>
+    <File Include="Service References/SrvCentralManagement/BaseTemplate.SrvCentralManagement.AspUserModel.datasource">
+      <publishTime>04/16/2018 08:23:17</publishTime>
+    </File>
+    <File Include="Service References/SrvCentralManagement/BaseTemplate.SrvCentralManagement.ChargeModel.datasource">
+      <publishTime>04/16/2018 08:23:17</publishTime>
+    </File>
+    <File Include="Service References/SrvCentralManagement/BaseTemplate.SrvCentralManagement.CompanyModel.datasource">
+      <publishTime>04/16/2018 08:23:17</publishTime>
+    </File>
+    <File Include="Service References/SrvCentralManagement/BaseTemplate.SrvCentralManagement.ConfigurationAppModel.datasource">
+      <publishTime>04/16/2018 08:23:17</publishTime>
+    </File>
+    <File Include="Service References/SrvCentralManagement/BaseTemplate.SrvCentralManagement.DepartmentModel.datasource">
+      <publishTime>04/16/2018 08:23:17</publishTime>
+    </File>
+    <File Include="Service References/SrvCentralManagement/BaseTemplate.SrvCentralManagement.PrivilegeAndRoleModel.datasource">
+      <publishTime>04/16/2018 08:23:17</publishTime>
+    </File>
+    <File Include="Service References/SrvCentralManagement/BaseTemplate.SrvCentralManagement.PrivilegeOwnerModel.datasource">
+      <publishTime>04/16/2018 08:23:17</publishTime>
+    </File>
+    <File Include="Service References/SrvCentralManagement/BaseTemplate.SrvCentralManagement.ResponseData.datasource">
+      <publishTime>04/16/2018 08:23:17</publishTime>
+    </File>
+    <File Include="Service References/SrvCentralManagement/BaseTemplate.SrvCentralManagement.RoleModel.datasource">
+      <publishTime>04/16/2018 08:23:17</publishTime>
+    </File>
+    <File Include="Service References/SrvCentralManagement/BaseTemplate.SrvCentralManagement.RoleOwnerModel.datasource">
+      <publishTime>04/16/2018 08:23:17</publishTime>
+    </File>
+    <File Include="Service References/SrvCentralManagement/BaseTemplate.SrvCentralManagement.UserAndRoleModel.datasource">
+      <publishTime>04/16/2018 08:23:17</publishTime>
+    </File>
+    <File Include="Service References/SrvCentralManagement/BaseTemplate.SrvCentralManagement.UserModel.datasource">
+      <publishTime>04/16/2018 08:23:17</publishTime>
+    </File>
+    <File Include="Service References/SrvMantenimientos/BaseTemplate.SrvMantenimientos.CambiarEstadoBiometricoWs.datasource">
+      <publishTime>04/16/2018 08:22:59</publishTime>
+    </File>
+    <File Include="Service References/SrvMantenimientos/BaseTemplate.SrvMantenimientos.CambiarEstadoConfiguracionHorasExtrasWs.datasource">
+      <publishTime>04/16/2018 08:22:59</publishTime>
+    </File>
+    <File Include="Service References/SrvMantenimientos/BaseTemplate.SrvMantenimientos.CambiarEstadoDeduccionesWs.datasource">
+      <publishTime>04/16/2018 08:22:59</publishTime>
+    </File>
+    <File Include="Service References/SrvMantenimientos/BaseTemplate.SrvMantenimientos.CambiarEstadoDocumentoWs.datasource">
+      <publishTime>04/16/2018 08:22:59</publishTime>
+    </File>
+    <File Include="Service References/SrvMantenimientos/BaseTemplate.SrvMantenimientos.CambiarEstadoEstadoCivilWs.datasource">
+      <publishTime>04/16/2018 08:22:58</publishTime>
+    </File>
+    <File Include="Service References/SrvMantenimientos/BaseTemplate.SrvMantenimientos.CambiarEstadoIdiomaWs.datasource">
+      <publishTime>04/16/2018 08:22:59</publishTime>
+    </File>
+    <File Include="Service References/SrvMantenimientos/BaseTemplate.SrvMantenimientos.CambiarEstadoIngresosWs.datasource">
+      <publishTime>04/16/2018 08:22:59</publishTime>
+    </File>
+    <File Include="Service References/SrvMantenimientos/BaseTemplate.SrvMantenimientos.CambiarEstadoNivelEducativoWs.datasource">
+      <publishTime>04/16/2018 08:22:59</publishTime>
+    </File>
+    <File Include="Service References/SrvMantenimientos/BaseTemplate.SrvMantenimientos.CambiarEstadoProfesionWs.datasource">
+      <publishTime>04/16/2018 08:22:59</publishTime>
+    </File>
+    <File Include="Service References/SrvMantenimientos/BaseTemplate.SrvMantenimientos.CambiarEstadoTipoEmpresaWs.datasource">
+      <publishTime>04/16/2018 08:22:59</publishTime>
+    </File>
+    <File Include="Service References/SrvMantenimientos/BaseTemplate.SrvMantenimientos.CambiarEstadoTipoGeneroWs.datasource">
+      <publishTime>04/16/2018 08:22:58</publishTime>
+    </File>
+    <File Include="Service References/SrvMantenimientos/BaseTemplate.SrvMantenimientos.CambiarEstadoTipoMotivoRetiroWs.datasource">
+      <publishTime>04/16/2018 08:22:59</publishTime>
+    </File>
+    <File Include="Service References/SrvMantenimientos/BaseTemplate.SrvMantenimientos.CambiarEstadoTipoParentescoWs.datasource">
+      <publishTime>04/16/2018 08:22:58</publishTime>
+    </File>
+    <File Include="Service References/SrvMantenimientos/BaseTemplate.SrvMantenimientos.CambiarEstadoTipoPersonaWs.datasource">
+      <publishTime>04/16/2018 08:22:58</publishTime>
+    </File>
+    <File Include="Service References/SrvMantenimientos/BaseTemplate.SrvMantenimientos.CambiarEstadoTipoPlanillaWs.datasource">
+      <publishTime>04/16/2018 08:22:58</publishTime>
+    </File>
+    <File Include="Service References/SrvMantenimientos/BaseTemplate.SrvMantenimientos.CambiarEstadoTurnoWs.datasource">
+      <publishTime>04/16/2018 08:22:58</publishTime>
+    </File>
+    <File Include="Service References/SrvMantenimientos/BaseTemplate.SrvMantenimientos.CambioEstadoTipoAccionPersonalWs.datasource">
+      <publishTime>04/16/2018 08:22:58</publishTime>
+    </File>
+    <File Include="Service References/SrvMantenimientos/BaseTemplate.SrvMantenimientos.CambioEstadoTipoContratoWs.datasource">
+      <publishTime>04/16/2018 08:22:58</publishTime>
+    </File>
+    <File Include="Service References/SrvMantenimientos/BaseTemplate.SrvMantenimientos.CrearBiometricoResponse.datasource">
+      <publishTime>04/16/2018 08:22:59</publishTime>
+    </File>
+    <File Include="Service References/SrvMantenimientos/BaseTemplate.SrvMantenimientos.CrearConfiguracionHorasExtrasResponse.datasource">
+      <publishTime>04/16/2018 08:22:59</publishTime>
+    </File>
+    <File Include="Service References/SrvMantenimientos/BaseTemplate.SrvMantenimientos.CrearDeduccionesResponse.datasource">
+      <publishTime>04/16/2018 08:22:59</publishTime>
+    </File>
+    <File Include="Service References/SrvMantenimientos/BaseTemplate.SrvMantenimientos.CrearDocumentoResponse.datasource">
+      <publishTime>04/16/2018 08:22:59</publishTime>
+    </File>
+    <File Include="Service References/SrvMantenimientos/BaseTemplate.SrvMantenimientos.CrearEstadoCivilResponse.datasource">
+      <publishTime>04/16/2018 08:22:58</publishTime>
+    </File>
+    <File Include="Service References/SrvMantenimientos/BaseTemplate.SrvMantenimientos.CrearIdiomaResponse.datasource">
+      <publishTime>04/16/2018 08:22:59</publishTime>
+    </File>
+    <File Include="Service References/SrvMantenimientos/BaseTemplate.SrvMantenimientos.CrearIngresosResponse.datasource">
+      <publishTime>04/16/2018 08:22:59</publishTime>
+    </File>
+    <File Include="Service References/SrvMantenimientos/BaseTemplate.SrvMantenimientos.CrearNivelEducativoResponse.datasource">
+      <publishTime>04/16/2018 08:22:59</publishTime>
+    </File>
+    <File Include="Service References/SrvMantenimientos/BaseTemplate.SrvMantenimientos.CrearProfesionResponse.datasource">
+      <publishTime>04/16/2018 08:22:59</publishTime>
+    </File>
+    <File Include="Service References/SrvMantenimientos/BaseTemplate.SrvMantenimientos.CrearTipoAccionPersonalResponse.datasource">
+      <publishTime>04/16/2018 08:22:58</publishTime>
+    </File>
+    <File Include="Service References/SrvMantenimientos/BaseTemplate.SrvMantenimientos.CrearTipoContratoResponse.datasource">
+      <publishTime>04/16/2018 08:22:58</publishTime>
+    </File>
+    <File Include="Service References/SrvMantenimientos/BaseTemplate.SrvMantenimientos.CrearTipoEmpresaResponse.datasource">
+      <publishTime>04/16/2018 08:22:59</publishTime>
+    </File>
+    <File Include="Service References/SrvMantenimientos/BaseTemplate.SrvMantenimientos.CrearTipoGeneroResponse.datasource">
+      <publishTime>04/16/2018 08:22:58</publishTime>
+    </File>
+    <File Include="Service References/SrvMantenimientos/BaseTemplate.SrvMantenimientos.CrearTipoMotivoRetiroResponse.datasource">
+      <publishTime>04/16/2018 08:22:59</publishTime>
+    </File>
+    <File Include="Service References/SrvMantenimientos/BaseTemplate.SrvMantenimientos.CrearTipoPersonaResponse.datasource">
+      <publishTime>04/16/2018 08:22:58</publishTime>
+    </File>
+    <File Include="Service References/SrvMantenimientos/BaseTemplate.SrvMantenimientos.CrearTipoPlanillaResponse.datasource">
+      <publishTime>04/16/2018 08:22:58</publishTime>
+    </File>
+    <File Include="Service References/SrvMantenimientos/BaseTemplate.SrvMantenimientos.CrearTurnoResponse.datasource">
+      <publishTime>04/16/2018 08:22:58</publishTime>
+    </File>
+    <File Include="Service References/SrvMantenimientos/BaseTemplate.SrvMantenimientos.CreaTipoParentescoResponse.datasource">
+      <publishTime>04/16/2018 08:22:58</publishTime>
+    </File>
+    <File Include="Service References/SrvMantenimientos/BaseTemplate.SrvMantenimientos.EditarBiometricoResponse.datasource">
+      <publishTime>04/16/2018 08:22:59</publishTime>
+    </File>
+    <File Include="Service References/SrvMantenimientos/BaseTemplate.SrvMantenimientos.EditarConfiguracionHorasExtrasResponse.datasource">
+      <publishTime>04/16/2018 08:22:59</publishTime>
+    </File>
+    <File Include="Service References/SrvMantenimientos/BaseTemplate.SrvMantenimientos.EditarDeduccionesResponse.datasource">
+      <publishTime>04/16/2018 08:22:59</publishTime>
+    </File>
+    <File Include="Service References/SrvMantenimientos/BaseTemplate.SrvMantenimientos.EditarDeduccionesWs.datasource">
+      <publishTime>04/16/2018 08:22:59</publishTime>
+    </File>
+    <File Include="Service References/SrvMantenimientos/BaseTemplate.SrvMantenimientos.EditarDetalleDeduccionWs.datasource">
+      <publishTime>04/16/2018 08:22:59</publishTime>
+    </File>
+    <File Include="Service References/SrvMantenimientos/BaseTemplate.SrvMantenimientos.EditarDetalleIngresosWs.datasource">
+      <publishTime>04/16/2018 08:22:59</publishTime>
+    </File>
+    <File Include="Service References/SrvMantenimientos/BaseTemplate.SrvMantenimientos.EditarDocumentoResponse.datasource">
+      <publishTime>04/16/2018 08:22:59</publishTime>
+    </File>
+    <File Include="Service References/SrvMantenimientos/BaseTemplate.SrvMantenimientos.EditarEstadoCivilResponse.datasource">
+      <publishTime>04/16/2018 08:22:58</publishTime>
+    </File>
+    <File Include="Service References/SrvMantenimientos/BaseTemplate.SrvMantenimientos.EditarIdiomaResponse.datasource">
+      <publishTime>04/16/2018 08:22:59</publishTime>
+    </File>
+    <File Include="Service References/SrvMantenimientos/BaseTemplate.SrvMantenimientos.EditarIngresosResponse.datasource">
+      <publishTime>04/16/2018 08:22:59</publishTime>
+    </File>
+    <File Include="Service References/SrvMantenimientos/BaseTemplate.SrvMantenimientos.EditarIngresosWs.datasource">
+      <publishTime>04/16/2018 08:22:59</publishTime>
+    </File>
+    <File Include="Service References/SrvMantenimientos/BaseTemplate.SrvMantenimientos.EditarNacionalidadWs.datasource">
+      <publishTime>04/16/2018 08:23:00</publishTime>
+    </File>
+    <File Include="Service References/SrvMantenimientos/BaseTemplate.SrvMantenimientos.EditarNivelEducativoResponse.datasource">
+      <publishTime>04/16/2018 08:22:59</publishTime>
+    </File>
+    <File Include="Service References/SrvMantenimientos/BaseTemplate.SrvMantenimientos.EditarProfesionResponse.datasource">
+      <publishTime>04/16/2018 08:22:59</publishTime>
+    </File>
+    <File Include="Service References/SrvMantenimientos/BaseTemplate.SrvMantenimientos.EditarTipoAccionPersonalResponse.datasource">
+      <publishTime>04/16/2018 08:22:58</publishTime>
+    </File>
+    <File Include="Service References/SrvMantenimientos/BaseTemplate.SrvMantenimientos.EditarTipoContratoResponse.datasource">
+      <publishTime>04/16/2018 08:22:58</publishTime>
+    </File>
+    <File Include="Service References/SrvMantenimientos/BaseTemplate.SrvMantenimientos.EditarTipoMotivoRetiroResponse.datasource">
+      <publishTime>04/16/2018 08:22:59</publishTime>
+    </File>
+    <File Include="Service References/SrvMantenimientos/BaseTemplate.SrvMantenimientos.EditarTipoPersonaResponse.datasource">
+      <publishTime>04/16/2018 08:22:58</publishTime>
+    </File>
+    <File Include="Service References/SrvMantenimientos/BaseTemplate.SrvMantenimientos.EditarTipoPlanillaResponse.datasource">
+      <publishTime>04/16/2018 08:22:58</publishTime>
+    </File>
+    <File Include="Service References/SrvMantenimientos/BaseTemplate.SrvMantenimientos.EditarTurnoResponse.datasource">
+      <publishTime>04/16/2018 08:22:58</publishTime>
+    </File>
+    <File Include="Service References/SrvMantenimientos/BaseTemplate.SrvMantenimientos.EditTipoGeneroResponse.datasource">
+      <publishTime>04/16/2018 08:22:58</publishTime>
+    </File>
+    <File Include="Service References/SrvMantenimientos/BaseTemplate.SrvMantenimientos.EditTipoParentescoResponse.datasource">
+      <publishTime>04/16/2018 08:22:58</publishTime>
+    </File>
+    <File Include="Service References/SrvMantenimientos/BaseTemplate.SrvMantenimientos.ListarBiometricoWs.datasource">
+      <publishTime>04/16/2018 08:22:59</publishTime>
+    </File>
+    <File Include="Service References/SrvMantenimientos/BaseTemplate.SrvMantenimientos.ListarConfiguracionHorasExtrasWs.datasource">
+      <publishTime>04/16/2018 08:22:59</publishTime>
+    </File>
+    <File Include="Service References/SrvMantenimientos/BaseTemplate.SrvMantenimientos.ListarDeduccionesWs.datasource">
+      <publishTime>04/16/2018 08:22:59</publishTime>
+    </File>
+    <File Include="Service References/SrvMantenimientos/BaseTemplate.SrvMantenimientos.ListarDetalleDeduccionesWs.datasource">
+      <publishTime>04/16/2018 08:23:00</publishTime>
+    </File>
+    <File Include="Service References/SrvMantenimientos/BaseTemplate.SrvMantenimientos.ListarDetalleIngresosWs.datasource">
+      <publishTime>04/16/2018 08:22:59</publishTime>
+    </File>
+    <File Include="Service References/SrvMantenimientos/BaseTemplate.SrvMantenimientos.ListarDocumentoWs.datasource">
+      <publishTime>04/16/2018 08:22:59</publishTime>
+    </File>
+    <File Include="Service References/SrvMantenimientos/BaseTemplate.SrvMantenimientos.ListarEstadoCivilWs.datasource">
+      <publishTime>04/16/2018 08:22:58</publishTime>
+    </File>
+    <File Include="Service References/SrvMantenimientos/BaseTemplate.SrvMantenimientos.ListarIdiomaWs.datasource">
+      <publishTime>04/16/2018 08:22:59</publishTime>
+    </File>
+    <File Include="Service References/SrvMantenimientos/BaseTemplate.SrvMantenimientos.ListarIngresosWs.datasource">
+      <publishTime>04/16/2018 08:22:59</publishTime>
+    </File>
+    <File Include="Service References/SrvMantenimientos/BaseTemplate.SrvMantenimientos.ListarNacionalidadWs.datasource">
+      <publishTime>04/16/2018 08:23:00</publishTime>
+    </File>
+    <File Include="Service References/SrvMantenimientos/BaseTemplate.SrvMantenimientos.ListarNivelEducativoWs.datasource">
+      <publishTime>04/16/2018 08:22:59</publishTime>
+    </File>
+    <File Include="Service References/SrvMantenimientos/BaseTemplate.SrvMantenimientos.ListarProfesionWs.datasource">
+      <publishTime>04/16/2018 08:22:59</publishTime>
+    </File>
+    <File Include="Service References/SrvMantenimientos/BaseTemplate.SrvMantenimientos.ListarTipoAccionPersonalWs.datasource">
+      <publishTime>04/16/2018 08:22:58</publishTime>
+    </File>
+    <File Include="Service References/SrvMantenimientos/BaseTemplate.SrvMantenimientos.ListarTipoContratoWs.datasource">
+      <publishTime>04/16/2018 08:22:58</publishTime>
+    </File>
+    <File Include="Service References/SrvMantenimientos/BaseTemplate.SrvMantenimientos.ListarTipoEmpresaWs.datasource">
+      <publishTime>04/16/2018 08:22:59</publishTime>
+    </File>
+    <File Include="Service References/SrvMantenimientos/BaseTemplate.SrvMantenimientos.ListarTipoMotivoRetiroWs.datasource">
+      <publishTime>04/16/2018 08:22:59</publishTime>
+    </File>
+    <File Include="Service References/SrvMantenimientos/BaseTemplate.SrvMantenimientos.ListarTipoPersonaWs.datasource">
+      <publishTime>04/16/2018 08:22:58</publishTime>
+    </File>
+    <File Include="Service References/SrvMantenimientos/BaseTemplate.SrvMantenimientos.ListarTipoPlanillaWs.datasource">
+      <publishTime>04/16/2018 08:22:58</publishTime>
+    </File>
+    <File Include="Service References/SrvMantenimientos/BaseTemplate.SrvMantenimientos.ListarTurnoWs.datasource">
+      <publishTime>04/16/2018 08:22:58</publishTime>
+    </File>
+    <File Include="Service References/SrvMantenimientos/BaseTemplate.SrvMantenimientos.ListTipoGeneroWs.datasource">
+      <publishTime>04/16/2018 08:22:58</publishTime>
+    </File>
+    <File Include="Service References/SrvMantenimientos/BaseTemplate.SrvMantenimientos.ListTipoParentescoWs.datasource">
+      <publishTime>04/16/2018 08:22:58</publishTime>
+    </File>
+    <File Include="Service References/SrvMantenimientos/BaseTemplate.SrvMantenimientos.ResponseMessageWs.datasource">
+      <publishTime>04/16/2018 08:23:00</publishTime>
+    </File>
+    <File Include="Service References/SrvMultilanguage/BaseTemplate.SrvMultilanguage.ApplicationModel.datasource">
+      <publishTime>04/16/2018 08:23:12</publishTime>
+    </File>
+    <File Include="Service References/SrvMultilanguage/BaseTemplate.SrvMultilanguage.DictionaryModel.datasource">
+      <publishTime>04/16/2018 08:23:12</publishTime>
+    </File>
+    <File Include="Service References/SrvMultilanguage/BaseTemplate.SrvMultilanguage.FlagClassModel.datasource">
+      <publishTime>04/16/2018 08:23:12</publishTime>
+    </File>
+    <File Include="Service References/SrvMultilanguage/BaseTemplate.SrvMultilanguage.LanguageModel.datasource">
+      <publishTime>04/16/2018 08:23:12</publishTime>
+    </File>
+    <File Include="Service References/SrvMultilanguage/BaseTemplate.SrvMultilanguage.MessageModel.datasource">
+      <publishTime>04/16/2018 08:23:12</publishTime>
+    </File>
+    <File Include="Service References/SrvMultilanguage/BaseTemplate.SrvMultilanguage.ResponseData.datasource">
+      <publishTime>04/16/2018 08:23:12</publishTime>
+    </File>
+    <File Include="Service References/SrvRRHH/BaseTemplate.SrvRRHH.AntecedentesPorPersonaWs.datasource">
+      <publishTime>04/16/2018 08:22:45</publishTime>
+    </File>
+    <File Include="Service References/SrvRRHH/BaseTemplate.SrvRRHH.DetalleCompuestoWs.datasource">
+      <publishTime>04/16/2018 08:22:46</publishTime>
+    </File>
+    <File Include="Service References/SrvRRHH/BaseTemplate.SrvRRHH.DetallePersonaWs.datasource">
+      <publishTime>04/16/2018 08:22:45</publishTime>
+    </File>
+    <File Include="Service References/SrvRRHH/BaseTemplate.SrvRRHH.DocumentosPorPersonaWs.datasource">
+      <publishTime>04/16/2018 08:22:45</publishTime>
+    </File>
+    <File Include="Service References/SrvRRHH/BaseTemplate.SrvRRHH.DropDownListAreaPuestoWs.datasource">
+      <publishTime>04/16/2018 08:22:45</publishTime>
+    </File>
+    <File Include="Service References/SrvRRHH/BaseTemplate.SrvRRHH.DropDownListEmpresasWs.datasource">
+      <publishTime>04/16/2018 08:22:45</publishTime>
+    </File>
+    <File Include="Service References/SrvRRHH/BaseTemplate.SrvRRHH.DropDownListEstadoCivilWs.datasource">
+      <publishTime>04/16/2018 08:22:45</publishTime>
+    </File>
+    <File Include="Service References/SrvRRHH/BaseTemplate.SrvRRHH.DropDownListMotivosRetiroWs.datasource">
+      <publishTime>04/16/2018 08:22:45</publishTime>
+    </File>
+    <File Include="Service References/SrvRRHH/BaseTemplate.SrvRRHH.DropDownListNacionalidadWs.datasource">
+      <publishTime>04/16/2018 08:22:45</publishTime>
+    </File>
+    <File Include="Service References/SrvRRHH/BaseTemplate.SrvRRHH.DropDownListNivelEducativoWs.datasource">
+      <publishTime>04/16/2018 08:22:45</publishTime>
+    </File>
+    <File Include="Service References/SrvRRHH/BaseTemplate.SrvRRHH.DropDownListParentescoWs.datasource">
+      <publishTime>04/16/2018 08:22:45</publishTime>
+    </File>
+    <File Include="Service References/SrvRRHH/BaseTemplate.SrvRRHH.DropDownListPersonasWs.datasource">
+      <publishTime>04/16/2018 08:22:45</publishTime>
+    </File>
+    <File Include="Service References/SrvRRHH/BaseTemplate.SrvRRHH.DropDownListProfesionesWs.datasource">
+      <publishTime>04/16/2018 08:22:45</publishTime>
+    </File>
+    <File Include="Service References/SrvRRHH/BaseTemplate.SrvRRHH.DropDownListPuestoWs.datasource">
+      <publishTime>04/16/2018 08:22:45</publishTime>
+    </File>
+    <File Include="Service References/SrvRRHH/BaseTemplate.SrvRRHH.DropDownListTipoContratosWs.datasource">
+      <publishTime>04/16/2018 08:22:45</publishTime>
+    </File>
+    <File Include="Service References/SrvRRHH/BaseTemplate.SrvRRHH.DropDownListTipoEmpresa.datasource">
+      <publishTime>04/16/2018 08:22:45</publishTime>
+    </File>
+    <File Include="Service References/SrvRRHH/BaseTemplate.SrvRRHH.DropDownListTipoGeneroWs.datasource">
+      <publishTime>04/16/2018 08:22:45</publishTime>
+    </File>
+    <File Include="Service References/SrvRRHH/BaseTemplate.SrvRRHH.DropDownListTipoPersonaWs.datasource">
+      <publishTime>04/16/2018 08:22:45</publishTime>
+    </File>
+    <File Include="Service References/SrvRRHH/BaseTemplate.SrvRRHH.DropDownListTipoPlanillaWs.datasource">
+      <publishTime>04/16/2018 08:22:45</publishTime>
+    </File>
+    <File Include="Service References/SrvRRHH/BaseTemplate.SrvRRHH.DropDownListTurnosWs.datasource">
+      <publishTime>04/16/2018 08:22:45</publishTime>
+    </File>
+    <File Include="Service References/SrvRRHH/BaseTemplate.SrvRRHH.EditarPersonaWs.datasource">
+      <publishTime>04/16/2018 08:22:45</publishTime>
+    </File>
+    <File Include="Service References/SrvRRHH/BaseTemplate.SrvRRHH.FamiliaresPorPersonaWs.datasource">
+      <publishTime>04/16/2018 08:22:45</publishTime>
+    </File>
+    <File Include="Service References/SrvRRHH/BaseTemplate.SrvRRHH.GetInfoPersonasWs.datasource">
+      <publishTime>04/16/2018 08:22:46</publishTime>
+    </File>
+    <File Include="Service References/SrvRRHH/BaseTemplate.SrvRRHH.ListaDeduccionesPorPersonaWs.datasource">
+      <publishTime>04/16/2018 08:22:45</publishTime>
+    </File>
+    <File Include="Service References/SrvRRHH/BaseTemplate.SrvRRHH.ListarDeduccionesWs.datasource">
+      <publishTime>04/16/2018 08:22:45</publishTime>
+    </File>
+    <File Include="Service References/SrvRRHH/BaseTemplate.SrvRRHH.ListarIngresosWs.datasource">
+      <publishTime>04/16/2018 08:22:45</publishTime>
+    </File>
+    <File Include="Service References/SrvRRHH/BaseTemplate.SrvRRHH.ListarPersonaWs.datasource">
+      <publishTime>04/16/2018 08:22:45</publishTime>
+    </File>
+    <File Include="Service References/SrvRRHH/BaseTemplate.SrvRRHH.ListarProfesionWs.datasource">
+      <publishTime>04/16/2018 08:22:45</publishTime>
+    </File>
+    <File Include="Service References/SrvRRHH/BaseTemplate.SrvRRHH.NivelEducativoPorPersonaWs.datasource">
+      <publishTime>04/16/2018 08:22:45</publishTime>
+    </File>
+    <File Include="Service References/SrvRRHH/BaseTemplate.SrvRRHH.ParientesPorPersonaWs.datasource">
+      <publishTime>04/16/2018 08:22:45</publishTime>
+    </File>
+    <File Include="Service References/SrvRRHH/BaseTemplate.SrvRRHH.ReferenciaPorPersonaWs.datasource">
+      <publishTime>04/16/2018 08:22:45</publishTime>
+    </File>
+    <File Include="Service References/SrvRRHH/BaseTemplate.SrvRRHH.ResponseMessageWs.datasource">
+      <publishTime>04/16/2018 08:22:45</publishTime>
+    </File>
+    <File Include="sound/bigbox.mp3">
+      <publishTime>01/24/2018 08:34:52</publishTime>
+    </File>
+    <File Include="sound/bigbox.ogg">
+      <publishTime>01/24/2018 08:34:52</publishTime>
+    </File>
+    <File Include="sound/license.txt">
+      <publishTime>01/24/2018 08:34:52</publishTime>
+    </File>
+    <File Include="sound/messagebox.mp3">
+      <publishTime>01/24/2018 08:34:52</publishTime>
+    </File>
+    <File Include="sound/messagebox.ogg">
+      <publishTime>01/24/2018 08:34:52</publishTime>
+    </File>
+    <File Include="sound/smallbox.mp3">
+      <publishTime>01/24/2018 08:34:52</publishTime>
+    </File>
+    <File Include="sound/smallbox.ogg">
+      <publishTime>01/24/2018 08:34:52</publishTime>
+    </File>
+    <File Include="sound/voice_alert.mp3">
+      <publishTime>01/24/2018 08:34:52</publishTime>
+    </File>
+    <File Include="sound/voice_alert.ogg">
+      <publishTime>01/24/2018 08:34:52</publishTime>
+    </File>
+    <File Include="sound/voice_off.mp3">
+      <publishTime>01/24/2018 08:34:52</publishTime>
+    </File>
+    <File Include="sound/voice_off.ogg">
+      <publishTime>01/24/2018 08:34:52</publishTime>
+    </File>
+    <File Include="sound/voice_on.mp3">
+      <publishTime>01/24/2018 08:34:52</publishTime>
+    </File>
+    <File Include="sound/voice_on.ogg">
+      <publishTime>01/24/2018 08:34:52</publishTime>
+    </File>
+    <File Include="Views/Account/ConfirmEmail.cshtml">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Views/Account/ExternalLoginConfirmation.cshtml">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Views/Account/ExternalLoginFailure.cshtml">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Views/Account/ForgotPassword.cshtml">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Views/Account/ForgotPasswordConfirmation.cshtml">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Views/Account/Login-original.cshtml">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Views/Account/Login.cshtml">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Views/Account/Login2.cshtml">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Views/Account/Register.cshtml">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Views/Account/ResetPassword.cshtml">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Views/Account/ResetPasswordConfirmation.cshtml">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Views/Account/SendCode.cshtml">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Views/Account/VerifyCode.cshtml">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Views/Account/_ExternalLoginsListPartial.cshtml">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Views/Base/GetLanguages.cshtml">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Views/Deducciones/Create.cshtml">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Views/Deducciones/Details.cshtml">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Views/Deducciones/Edit.cshtml">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Views/Deducciones/Index.cshtml">
+      <publishTime>04/12/2018 08:11:37</publishTime>
+    </File>
+    <File Include="Views/Deducciones/MostrarDeduccionesEnCrearPersona.cshtml">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Views/Documentos/MostrarDocumentosEnCrearPersona.cshtml">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Views/Generic/_ViewGenCreate.cshtml">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Views/Generic/_ViewGenEdit.cshtml">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Views/Generic/_ViewGenList.cshtml">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Views/Home/About.cshtml">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Views/Home/Contact.cshtml">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Views/Home/Index.cshtml">
+      <publishTime>04/16/2018 08:15:34</publishTime>
+    </File>
+    <File Include="Views/Ingresos/Create.cshtml">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Views/Ingresos/Details.cshtml">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Views/Ingresos/Edit.cshtml">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Views/Ingresos/Index.cshtml">
+      <publishTime>04/12/2018 08:11:37</publishTime>
+    </File>
+    <File Include="Views/Ingresos/MostrarIngresosEnCrearPersona.cshtml">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Views/ListarHistorial/DetalleListaHistorial.cshtml">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Views/ListarHistorial/Index.cshtml">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Views/ListarHistorial/ListarHistorialTurno.cshtml">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Views/ListarHistorial/ModalHistoricoContrato.cshtml">
+      <publishTime>01/29/2018 13:56:45</publishTime>
+    </File>
+    <File Include="Views/ListarHistorial/ModalHistoricoEmpleo.cshtml">
+      <publishTime>01/29/2018 13:56:45</publishTime>
+    </File>
+    <File Include="Views/ListarHistorial/ModalHistoricoPuesto.cshtml">
+      <publishTime>01/29/2018 13:56:45</publishTime>
+    </File>
+    <File Include="Views/ListarHistorial/ModalHistoricoSueldo.cshtml">
+      <publishTime>01/29/2018 13:56:45</publishTime>
+    </File>
+    <File Include="Views/ListarHistorial/ModalHistoricoTurno.cshtml">
+      <publishTime>01/29/2018 13:56:45</publishTime>
+    </File>
+    <File Include="Views/ListarHistorial/Puesto.cshtml">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Views/ListarHistorial/TipoContrato.cshtml">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Views/Manage/AddPhoneNumber.cshtml">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Views/Manage/ChangePassword.cshtml">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Views/Manage/Index.cshtml">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Views/Manage/ManageLogins.cshtml">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Views/Manage/SetPassword.cshtml">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Views/Manage/VerifyPhoneNumber.cshtml">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Views/Persona/CambiarEstatusRecurso.cshtml">
+      <publishTime>04/16/2018 08:15:34</publishTime>
+    </File>
+    <File Include="Views/Persona/Create.cshtml">
+      <publishTime>04/16/2018 08:15:34</publishTime>
+    </File>
+    <File Include="Views/Persona/CreateCandidato.cshtml">
+      <publishTime>04/16/2018 08:15:34</publishTime>
+    </File>
+    <File Include="Views/Persona/Details.cshtml">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Views/Persona/DetalleCompuesto.cshtml">
+      <publishTime>04/16/2018 08:15:34</publishTime>
+    </File>
+    <File Include="Views/Persona/Edit.cshtml">
+      <publishTime>04/16/2018 08:15:34</publishTime>
+    </File>
+    <File Include="Views/Persona/EditCandidatos.cshtml">
+      <publishTime>04/16/2018 08:15:34</publishTime>
+    </File>
+    <File Include="Views/Persona/EditDeduccionesPorPersona.cshtml">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Views/Persona/Index.cshtml">
+      <publishTime>04/16/2018 08:15:34</publishTime>
+    </File>
+    <File Include="Views/Persona/IndexCandidatos.cshtml">
+      <publishTime>04/12/2018 08:11:37</publishTime>
+    </File>
+    <File Include="Views/Persona/Informacion.cshtml">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Views/Persona/InformacionCandidato.cshtml">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Views/Persona/_AntecedentesLaborales.cshtml">
+      <publishTime>04/16/2018 08:15:34</publishTime>
+    </File>
+    <File Include="Views/Persona/_CuentasBancarias.cshtml">
+      <publishTime>02/09/2018 07:29:14</publishTime>
+    </File>
+    <File Include="Views/Persona/_Deducciones.cshtml">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Views/Persona/_Documentacion.cshtml">
+      <publishTime>04/05/2018 09:57:24</publishTime>
+    </File>
+    <File Include="Views/Persona/_Documentos.cshtml">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Views/Persona/_EditAntecedentesLaborales.cshtml">
+      <publishTime>01/30/2018 13:31:45</publishTime>
+    </File>
+    <File Include="Views/Persona/_EditFamiliares.cshtml">
+      <publishTime>02/07/2018 08:53:32</publishTime>
+    </File>
+    <File Include="Views/Persona/_EditNivelEducativo.cshtml">
+      <publishTime>01/29/2018 14:28:54</publishTime>
+    </File>
+    <File Include="Views/Persona/_EditParientes.cshtml">
+      <publishTime>01/29/2018 14:28:54</publishTime>
+    </File>
+    <File Include="Views/Persona/_EditReferencias.cshtml">
+      <publishTime>01/29/2018 14:28:54</publishTime>
+    </File>
+    <File Include="Views/Persona/_Familiares.cshtml">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Views/Persona/_Idiomas.cshtml">
+      <publishTime>04/16/2018 08:15:34</publishTime>
+    </File>
+    <File Include="Views/Persona/_Ingresos.cshtml">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Views/Persona/_NivelEducativo.cshtml">
+      <publishTime>04/16/2018 08:15:34</publishTime>
+    </File>
+    <File Include="Views/Persona/_Parientes.cshtml">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Views/Persona/_Referencias.cshtml">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Views/Shared/DisplayTemplates/byte[].cshtml">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Views/Shared/DisplayTemplates/DateTime.cshtml">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Views/Shared/DisplayTemplates/EstadoBoolean.cshtml">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Views/Shared/DisplayTemplates/StatusSupport.cshtml">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Views/Shared/EditorTemplates/Decimal.cshtml">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Views/Shared/EditorTemplates/DropDownListSupport.cshtml">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Views/Shared/EditorTemplates/ImageSupport.cshtml">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Views/Shared/EditorTemplates/KeyConfigurationSupport.cshtml">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Views/Shared/EditorTemplates/MaskedImputSupport.cshtml">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Views/Shared/EditorTemplates/TextAreaSupport.cshtml">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Views/Shared/EditorTemplates/TimeSpan.cshtml">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Views/Shared/Error.cshtml">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Views/Shared/Lockout.cshtml">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Views/Shared/_Layout.cshtml">
+      <publishTime>04/16/2018 08:15:34</publishTime>
+    </File>
+    <File Include="Views/Shared/_LoginPartial.cshtml">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Views/User/ChangeUserPassword.cshtml">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Views/User/CreateConfiguration.cshtml">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Views/User/CreatePrivilege.cshtml">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Views/User/CreateRole.cshtml">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Views/User/CreateUser.cshtml">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Views/User/EditApplication.cshtml">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Views/User/EditConfigurationApp.cshtml">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Views/User/EditPrivilege.cshtml">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Views/User/EditRole.cshtml">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Views/User/EditUser.cshtml">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Views/User/GetPrivilegeRole.cshtml">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Views/User/GetRolesUser.cshtml">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Views/User/ListApplication.cshtml">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Views/User/ListPrivilege.cshtml">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Views/User/ListRoles.cshtml">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Views/User/ListUser.cshtml">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Views/User/ListUser.cshtml.orig">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Views/User/ListUser_BACKUP_9672.cshtml">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Views/User/ListUser_BASE_9672.cshtml">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Views/User/ListUser_LOCAL_9672.cshtml">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Views/User/ListUser_REMOTE_9672.cshtml">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Views/Web.config">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Views/_ViewStart.cshtml">
+      <publishTime>01/24/2018 08:34:46</publishTime>
+    </File>
+    <File Include="Web.config">
+      <publishTime>04/16/2018 08:23:58</publishTime>
+    </File>
+  </ItemGroup>
+</Project>

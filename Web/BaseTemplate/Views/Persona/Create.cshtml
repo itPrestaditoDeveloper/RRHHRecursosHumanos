@@ -1,0 +1,514 @@
+﻿@model BaseTemplate.Models.Persona.CreatePersonaViewModel
+
+<div class="jarviswidget jarviswidget-color-darken">
+    <header role="heading">
+        <h2>
+            <span class="fa fa-edit"></span>
+            Crear Empleado
+        </h2>
+        <div class="widget-toolbar" role="menu">
+            <a href="/Persona/Index" class="btn btn-primary"> Lista de Personal</a>
+        </div>
+    </header>
+    <div>
+        <div class="widget-body no-padding">
+            <div class="col-lg-12" style="padding:0px;">
+                <form class="smart-form" id="frmPersonas" method="post" enctype="multipart/form-data">
+                    @Html.AntiForgeryToken()
+                    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                    <fieldset style="margin-top:-20px;">
+
+                        <div class="alert alert-info fade in">
+                            <i class="fa-fw fa fa-info"></i>
+                            <strong>Información Personal</strong>
+                        </div><br />
+                        <div class="col-lg-3 col-md-3 col-sm-12 col-xs-12">
+                            <section class="col col-lg-12 text-center">
+                                <label>Agregar Fotografía</label>
+                                <br />
+                                <br />
+                                <img id="preViewImg" src="~/img/user1.png" class="img-responsive img-thumbnail" style="width: auto; height:213px;" />
+
+                                <br />
+                                <br />
+                                <label for="Fotografia" class="input input-file">
+                                    <div class="button">
+                                        <input type="file" accept="image/*" name="Fotografia" id="Fotografia" onchange="this.parentNode.nextSibling.value = this.value">Buscar Imagen
+                                    </div><input type="text" placeholder="Incluir Imagen" readonly="">
+                                </label>
+                            </section>
+                        </div>
+
+                        <div class="col-lg-9 col-md-9 col-sm-12 col-xs-12">
+                            <div class="row">
+                                <section class="col col-4">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.Nombre, htmlAttributes: new { @class = "control-label" })
+                                        <label class="input">
+                                            @Html.EditorFor(model => model.Nombre, new { htmlAttributes = new { @class = "form-control" } })
+
+                                            @Html.ValidationMessageFor(model => model.Nombre, "", new { @class = "text-danger" })
+                                        </label>
+                                    </div>
+                                </section>
+                                <section class="col col-4">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.Apellido, htmlAttributes: new { @class = "control-label" })
+                                        <label class="input">
+                                            @Html.EditorFor(model => model.Apellido, new { htmlAttributes = new { @class = "form-control" } })
+                                            @Html.ValidationMessageFor(model => model.Apellido, "", new { @class = "text-danger" })
+                                        </label>
+                                    </div>
+                                </section>
+                                <section class="col col-4">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.FechaNacimiento, htmlAttributes: new { @class = "control-label" })
+                                        <label class="input">
+                                            <i class="icon-append fa fa-calendar-alt"></i>
+                                            @Html.EditorFor(model => model.FechaNacimiento, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly" } })
+                                            @Html.ValidationMessageFor(model => model.FechaNacimiento, "", new { @class = "text-danger" })
+                                        </label>
+                                    </div>
+                                </section>
+                            </div>
+                            <div class="row">
+                                <section class="col col-4">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.IdNacionalidad, htmlAttributes: new { @class = "control-label" })
+                                        <label class="input">
+                                            @Html.DropDownListFor(model => model.IdNacionalidad, new SelectList(ViewBag.SelectNacionalidades, "Value", "Text"), "", new { @class = "form-control select2", @style = "width:100%;" })
+                                            @*  @Html.EditorFor(model => model.IdTipoPersona, new { htmlAttributes = new { @class = "form-control" } })*@
+                                            @Html.ValidationMessageFor(model => model.IdNacionalidad, "", new { @class = "text-danger" })
+                                        </label>
+                                    </div>
+                                </section>
+                                <section class="col col-4">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.NumeroIdentidad, htmlAttributes: new { @class = "control-label" })
+                                        <label class="input">
+                                            @Html.EditorFor(model => model.NumeroIdentidad, new { htmlAttributes = new { @class = "form-control" } })
+                                            @Html.ValidationMessageFor(model => model.NumeroIdentidad, "", new { @class = "text-danger" })
+                                        </label>
+                                    </div>
+                                </section>
+                                <section class="col col-4">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.IdGenero, htmlAttributes: new { @class = "control-label" })
+                                        <label class="input">
+                                            @Html.DropDownListFor(model => model.IdGenero, new SelectList(ViewBag.SelectGeneros, "Value", "Text"), "", new { @class = "form-control", @style = "width:100%;" })
+                                            @*@Html.EditorFor(model => model.IdCiudad, new { htmlAttributes = new { @class = "form-control" } })*@
+                                            @Html.ValidationMessageFor(model => model.IdGenero, "", new { @class = "text-danger" })
+                                        </label>
+                                    </div>
+                                </section>
+                            </div>
+
+                            <div class="row">
+
+
+                                <section class="col col-4">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.IdEstadoCivil, htmlAttributes: new { @class = "control-label" })
+                                        <label class="input">
+                                            @Html.DropDownListFor(model => model.IdEstadoCivil, new SelectList(ViewBag.SelectEstadoCivil, "Value", "Text"), "", new { @class = "form-control", @style = "width:100%;" })
+                                            @*@Html.EditorFor(model => model.IdEstadoCivil, new { htmlAttributes = new { @class = "form-control" } })*@
+                                            @Html.ValidationMessageFor(model => model.IdEstadoCivil, "", new { @class = "text-danger" })
+                                        </label>
+                                    </div>
+                                </section>
+                                <section class="col col-4">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.TelefonoMovil, htmlAttributes: new { @class = "control-label" })
+                                        <label class="input">
+                                            <i class="icon-append fa fa-mobile-alt"></i>
+                                            @Html.EditorFor(model => model.TelefonoMovil, new { htmlAttributes = new { @class = "form-control" } })
+                                            @Html.ValidationMessageFor(model => model.TelefonoMovil, "", new { @class = "text-danger" })
+                                        </label>
+                                    </div>
+                                </section>
+                                <section class="col col-4">
+                                    <div class="form-group" style="">
+                                        @Html.LabelFor(model => model.TelefonoFijo, htmlAttributes: new { @class = "control-label" })
+                                        <label class="input">
+                                            <i class="icon-append fa fa-phone"></i>
+                                            @Html.EditorFor(model => model.TelefonoFijo, new { htmlAttributes = new { @class = "form-control" } })
+                                            @Html.ValidationMessageFor(model => model.TelefonoFijo, "", new { @class = "text-danger" })
+                                        </label>
+                                    </div>
+                                </section>
+                            </div>
+                            <div class="row">
+                                <section class="col col-8">
+
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.Direccion, htmlAttributes: new { @class = "control-label col-md-2" })
+                                        <label class="textarea">
+                                            @Html.TextAreaFor(model => model.Direccion, new { @class = "form-control", @rows = "5" })
+                                            @Html.ValidationMessageFor(model => model.Direccion, "", new { @class = "text-danger" })
+                                        </label>
+                                    </div>
+
+
+                                </section>
+                                <section class="col col-4">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.CorreoElectronicoPersonal, htmlAttributes: new { @class = "control-label" })
+                                        <label class="input">
+                                            <i class="icon-prepend"><i class="fa fa-envelope"></i></i>
+                                            @Html.EditorFor(model => model.CorreoElectronicoPersonal, new { htmlAttributes = new { @class = "form-control" } })
+                                            @Html.ValidationMessageFor(model => model.CorreoElectronicoPersonal, "", new { @class = "text-danger" })
+                                        </label>
+                                    </div>
+                                    <br />
+                                    <label class="checkbox">
+                                        @Html.CheckBoxFor(model => model.PoseeVehiculo)
+                                        <i></i>@Html.DisplayNameFor(model => model.PoseeVehiculo)
+                                    </label>
+                                    <br />
+
+
+
+                                </section>
+                            </div>
+                        </div>
+
+                    </fieldset>
+                </form>
+            </div>
+            <div class="col-lg-12" style="padding:0px;">
+                <form class="smart-form" id="frmPerfilLaboral">
+                    <fieldset>
+
+                        <div class="alert alert-info fade in">
+                            <i class="fa-fw fa fa-info"></i>
+                            <strong>Perfil Laboral</strong>
+                        </div>
+                        <br />
+
+                        <div class="row">
+
+                            <section class="col col-4">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.CodigoEmpleado, htmlAttributes: new { @class = "control-label" })
+                                    <label class="input">
+                                        <i class="icon-append fa fa-hashtag"></i>
+                                        @Html.EditorFor(model => model.CodigoEmpleado, new { htmlAttributes = new { @class = "form-control", @readonly=true } })
+                                        @Html.ValidationMessageFor(model => model.CodigoEmpleado, "", new { @class = "text-danger" })
+                                    </label>
+                                </div>
+                            </section>
+                            <section class="col col-4">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.IdPuesto, htmlAttributes: new { @class = "control-label" }) <button class="pull-right btn btn-link" type="button" onclick="VerModalCrearParaSelect('CrearPuestoAntecedentes','IdPuesto')"><i class="fa fa-plus"></i></button>
+                                    <label class="input">
+                                        @Html.DropDownListFor(model => model.IdPuesto, new SelectList(ViewBag.SelectPuesto, "Value", "Text"), "", new { @class = "form-control", @style = "width:100%;" })
+                                        @Html.ValidationMessageFor(model => model.IdPuesto, "", new { @class = "text-danger" })
+                                    </label>
+                                </div>
+                            </section>
+
+                            <section class="col col-4">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.IdCompania, htmlAttributes: new { @class = "control-label" })
+                                    <label class="input">
+                                        @Html.DropDownListFor(model => model.IdCompania, new SelectList(ViewBag.SelectCompania, "Value", "Text"), "", new { @class = "form-control select2 ValidateRequired", @style = "width:100%;" })
+                                        @Html.ValidationMessageFor(model => model.IdCompania, "", new { @class = "text-danger" })
+                                    </label>
+                                </div>
+                            </section>
+
+                        </div>
+                        <div class="row">
+
+
+                            <section class="col col-4">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.IdTipoPanilla, htmlAttributes: new { @class = "control-label" })
+                                    <label class="input">
+                                        @Html.DropDownListFor(model => model.IdTipoPanilla, new SelectList(ViewBag.SelectTipoPlanilla, "Value", "Text"), "", new { @class = "form-control", @style = "width:100%;" })
+                                        @Html.ValidationMessageFor(model => model.IdTipoPanilla, "", new { @class = "text-danger" })
+                                    </label>
+                                </div>
+                            </section>
+
+                            <section class="col col-4">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.IdTurno, htmlAttributes: new { @class = "control-label" })
+                                    <label class="input">
+                                        @Html.DropDownListFor(model => model.IdTurno, new SelectList(ViewBag.SelectTurno, "Value", "Text"), "", new { @class = "form-control", @style = "width:100%;" })
+                                        @*@Html.EditorFor(model => model.IdCiudad, new { htmlAttributes = new { @class = "form-control" } })*@
+                                        @Html.ValidationMessageFor(model => model.IdTurno, "", new { @class = "text-danger" })
+                                    </label>
+                                </div>
+                            </section>
+
+                            <section class="col col-4">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.CorreoElectronicoLaboral, htmlAttributes: new { @class = "control-label" })
+                                    <label class="input">
+                                        <i class="icon-prepend"><i class="fa fa-envelope"></i></i>
+                                        @Html.EditorFor(model => model.CorreoElectronicoLaboral, new { htmlAttributes = new { @class = "form-control" } })
+                                        @Html.ValidationMessageFor(model => model.CorreoElectronicoLaboral, "", new { @class = "text-danger" })
+                                    </label>
+                                </div>
+
+                            </section>
+                          
+                        </div>
+
+                        <div class="row">
+
+                            <section class="col col-4">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.SalarioBase, htmlAttributes: new { @class = "control-label" })
+                                    <label class="input">
+                                        <i class="icon-prepend">Lps</i>
+                                        @Html.EditorFor(model => model.SalarioBase, new { htmlAttributes = new { @class = "form-control" } })
+                                        @Html.ValidationMessageFor(model => model.SalarioBase, "", new { @class = "text-danger" })
+                                    </label>
+                                </div>
+                            </section>
+                        </div>
+
+
+
+
+                    </fieldset>
+                    <fieldset>
+
+
+
+                        <legend>Contrato</legend>
+                        <div class="row">
+                            <section class="col col-4">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.IdTipoContrato, htmlAttributes: new { @class = "control-label" })
+                                    <label class="input">
+                                        @Html.DropDownListFor(model => model.IdTipoContrato, new SelectList(ViewBag.SelectTipoContrato, "Value", "Text"), "", new { @class = "form-control", @style = "width:100%;" })
+                                        @*@Html.EditorFor(model => model.IdCiudad, new { htmlAttributes = new { @class = "form-control" } })*@
+                                        @Html.ValidationMessageFor(model => model.IdTipoContrato, "", new { @class = "text-danger" })
+                                    </label>
+                                </div>
+                            </section>
+
+                            <section class="col col-4">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.FechaContratacionInicial, htmlAttributes: new { @class = "control-label" })
+                                    <label class="input">
+                                        <i class="icon-append fa fa-calendar-alt"></i>
+                                        @Html.EditorFor(model => model.FechaContratacionInicial, new { htmlAttributes = new { @class = "form-control", @Value = Model.FechaContratacionInicial.ToString("dd/MMMM/yyyy"), @readonly = "readonly" } })
+                                        @Html.ValidationMessageFor(model => model.FechaContratacionInicial, "", new { @class = "text-danger" })
+                                    </label>
+                                </div>
+                            </section>
+
+                            <section class="col col-4" id="ContainerFechaContratacionFinal" style="display:none;">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.FechaContratacionFinal, htmlAttributes: new { @class = "control-label" })
+                                    <label class="input">
+                                        <i class="icon-append fa fa-calendar-alt"></i>
+                                        @Html.EditorFor(model => model.FechaContratacionFinal, new { htmlAttributes = new { @class = "form-control", @Value = Model.FechaContratacionFinal.GetValueOrDefault().ToString("dd/MMMM/yyyy"), @readonly = "readonly" } })
+                                        @Html.ValidationMessageFor(model => model.FechaContratacionFinal, "", new { @class = "text-danger" })
+                                    </label>
+                                </div>
+                            </section>
+
+
+                        </div>
+
+                        <div class="row" style="display:none;">
+                            <section class="col col-6">
+                                <br />
+                                <label class="checkbox">
+                                    @Html.CheckBoxFor(model => model.EstadoContrato)
+                                    <i></i>@Html.DisplayNameFor(model => model.EstadoContrato)
+                                </label>
+                            </section>
+
+                        </div>
+
+
+
+                    </fieldset>
+                </form>
+            </div>
+            <div class="col-lg-12">
+
+                <fieldset>
+                    <div class="alert alert-info fade in">
+                        <i class="fa-fw fa fa-info"></i>
+                        <strong>Información Adicional</strong>
+                    </div><br />
+                    <section>
+                        <ul id="myTab1" class="nav nav-tabs bordered">
+                            <li class="active">
+                                <a href="#nivelEducativo" data-toggle="tab" aria-expanded="true">Nivel Educativo </a>
+                            </li>
+                            <li class="">
+                                <a href="#idiomas" data-toggle="tab" aria-expanded="true"> Idiomas</a>
+                            </li>
+
+                            <li class="">
+                                <a href="#familiares" data-toggle="tab" aria-expanded="true"> Familiares</a>
+                            </li>
+                            <li class="">
+                                <a href="#antecedentesLaborales" data-toggle="tab" aria-expanded="true"> Antecedentes Lab.</a>
+                            </li>
+                            <li class="">
+                                <a href="#parientes" data-toggle="tab" aria-expanded="true"> Parientes Lab.</a>
+                            </li>
+                            <li class="">
+                                <a href="#referencias" data-toggle="tab" aria-expanded="true"> Referencias Lab.</a>
+                            </li>
+                            <li class="">
+                                <a href="#enfermedades" data-toggle="tab" aria-expanded="true"> Antecedentes Medicos</a>
+                            </li>
+                            <li class="">
+                                <a href="#contactoEmergencia" data-toggle="tab" aria-expanded="true"> Contacto de Emergencia</a>
+                            </li>
+                        </ul>
+                        <div id="myTabContent1" class="tab-content">
+
+                            <div class="tab-pane fade active in" id="nivelEducativo">
+                                @{
+                                    Html.RenderPartial("_NivelEducativo");
+                                }
+
+                            </div>
+                            <div class="tab-pane fade" id="idiomas">
+                                @{
+                                    Html.RenderPartial("_Idiomas");
+                                }
+                            </div>
+
+                            <div class="tab-pane fade" id="familiares">
+                                @{
+                                    Html.RenderPartial("_Familiares");
+                                }
+                            </div>
+                            <div class="tab-pane fade" id="antecedentesLaborales">
+                                @{
+                                    Html.RenderPartial("_AntecedentesLaborales");
+                                }
+                            </div>
+                            <div class="tab-pane fade" id="parientes">
+                                @{
+                                    Html.RenderPartial("_Parientes");
+                                }
+                            </div>
+                            <div class="tab-pane fade" id="referencias">
+                                @{
+                                    Html.RenderPartial("_Referencias");
+                                }
+                            </div>
+                            <div class="tab-pane fade" id="enfermedades">
+                                @{
+                                    Html.RenderPartial("_Enfermedades", Model.Enfermedades);
+                                }
+                            </div>
+                            <div class="tab-pane fade" id="contactoEmergencia">
+                                <form id="frmContactoEmergencias" class="smart-form">
+                                    <fieldset>
+
+                                        <section class="col col-lg-4">
+                                            <div class="form-group">
+                                                @Html.Label("Contacto", htmlAttributes: new { @class = "control-label" })
+                                                <label class="input">
+                                                    @Html.EditorFor(model => model.ContactoEmergencia, new { @class = "form-control" })
+                                                </label>
+                                            </div>
+                                        </section>
+
+                                        <section class="col col-lg-4">
+                                            <div class="form-group">
+                                                @Html.Label("Parentezco", htmlAttributes: new { @class = "control-label" })
+                                                <label class="input">
+                                                    @Html.EditorFor(model => model.ParentezcoEmergencia, new { htmlAttributes = new { @class = "form-control" } })
+                                                </label>
+                                            </div>
+                                        </section>
+
+                                        <section class="col col-lg-4 ">
+                                            <div class="form-group">
+                                                @Html.Label("Telefono", htmlAttributes: new { @class = "control-label" })
+                                                <label class="input">
+                                                    @Html.EditorFor(model => model.TelefonoEmergencia, new { htmlAttributes = new { @class = "form-control" } })
+                                                </label>
+                                            </div>
+                                        </section>
+                                    </fieldset>
+                                </form>
+                            </div>
+                        </div>
+                        <br />
+                    </section>
+
+                </fieldset>
+
+
+
+            </div>
+            <div class="row" style="margin:20px;"></div>
+
+            <div class="widget-footer">
+                <a href="@Url.Action("Index","Persona")" class="btn btn-default btn-lg">
+                    <i class="fa fa-arrow-circle-o-left"></i>
+                    Cancelar
+                </a>
+                <button class="btn btn-primary btn-lg" type="button" id="addPersonas">
+                    <i class="fa fa-save" id=""></i>
+                    Crear Empleado
+                </button>
+
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="modal fade" tabindex="-1" role="dialog" id="Modal">
+    <div class="modal-dialog" role="document" id="BodyModal">
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script src="~/js/Persona/CrearPersona.js"></script>
+    <script src="~/js/Persona/CargaTablasCrearPersona.js"></script>
+    <script src="~/js/Persona/ValidacionesFormularioPersona.js"></script>
+    <script src="~/js/Persona/_NivelEducativo.js"></script>
+    <script src="~/js/Persona/_Idiomas.js"></script>
+    <script src="~/js/Persona/_Familiares.js"></script>
+    <script src="~/js/Persona/_AntecedentesLaborales.js"></script>
+    <script src="~/js/Persona/_ParientesLaborales.js"></script>
+    <script src="~/js/Persona/_Referencias.js"></script>
+    <script>
+
+        $("#PuestoAntecedentes").val("@ViewBag.CargoLaboral_IdParaHistoricoLaboral").trigger("change");
+        $("#addPersonas").on("click", function () {
+            var $valid = $("#frmPersonas").valid();
+            var $valid2 = $("#frmPerfilLaboral").valid();
+
+            if (!($valid && $valid2)) return false;
+
+            $.ajax({
+                url: "/Persona/Create",
+                type: 'POST',
+                data: GetFormData(),
+                cache: false,
+                contentType: false,
+                processData: false,
+                enctype: "multipart/form-data",
+                success: function (data) {
+                    AlertaCrear(data, "/Persona/Index");
+                }, error: function () {
+                    AlertaError();
+                }
+            });
+
+        });
+
+    </script>
+
+
+}

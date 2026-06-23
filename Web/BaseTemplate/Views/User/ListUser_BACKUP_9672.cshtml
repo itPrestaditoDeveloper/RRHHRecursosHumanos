@@ -1,0 +1,283 @@
+﻿@using BaseTemplate.Models.Base
+@model IEnumerable<BaseTemplate.Models.UserListViewModel>
+
+<br />
+<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+    <div class="jarviswidget jarviswidget-color-darken jarviswidget-sortable" id="wid">
+        <header role="heading">
+            <span class="widget-icon"> <i class="fa fa-user"></i> </span>
+            <h2><strong>List</strong> <i>  User</i></h2>
+            <div class="widget-toolbar" role="menu">
+                <a href="/User/CreateUser" class="btn btn-primary">New User</a>
+            </div>
+        </header>
+        <!-- widget div-->
+        <div role="">
+            <!-- widget content -->
+            <div class="widget-body no-padding">
+                <div class="widget-body-toolbar">
+
+                    <div class="row">
+                        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                            @*<button class="btn btn-success"><i class="fa fa-plus"></i> <span class="hidden-mobile">Add New Row</span></button>*@
+                            <button type="button" class="btn btn-link dropdown-toggle no-padding" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"> <strong style="color: #3276b1;"><i class="fa fa-print fa-lg"></i>  Imprimir</strong>  <span class="caret"></span></button>
+                            <ul class="dropdown-menu">
+<<<<<<< HEAD
+                                <li><a href="#" onclick="PrintSelected('#TableUser','ImprimirUsuarios','User',1)"><i class="fa fa-file-pdf-o fa-fw"></i>  PDF</a></li>
+                                <li><a href="#" onclick="PrintSelected('#TableUser','ImprimirUsuarios','User',2)"><i class="fa fa-file-excel-o fa-fw"></i> EXCEL</a></li>
+=======
+                                <li><a href="/User/ImprimirUsuarios/1" onclick="PrintSelected('#TableUser','ImprimirUsuarios','User',1)"><i class="fa fa-file-pdf-o fa-fw"></i> PDF</a></li>
+                                <li><a href="#" onclick="PrintSelected('#TableUser','ImprimirUsuarios','User',2)"><i class="fa fa-file-excel-o fa-fw"></i> EXCEL</a></li>                              
+>>>>>>> NewFixUser
+                            </ul>
+
+                            <button class="btn btn-link" onclick="ShowDesactivarSeleccion('#TableUser', 'DesactivarUsuarios', 'User')"><strong style="color: #3276b1;"><i class="fa fa-ban fa-lg"></i>  Desactivar</strong></button>
+
+                        </div>
+                    </div>
+                </div>
+
+                <table data-class="datatable" class="table table-bordered table-responsive table-hover" id="TableUser" width="100%">
+                    <thead>
+                        <tr>
+                            <td class="no-sort">
+                                <div class="smart-form"> <label class="checkbox"><input id="SelectAllCheckBox" type="checkbox" name="checkboxItem"><i></i></label></div>
+                            </td>
+                             @*<th>
+                               @Html.DisplayNameFor(model => model.Id)
+                             </th>*@
+                            <th>
+                                @Html.DisplayNameFor(model => model.UserName)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.FirstName)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.LastName)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.BirthDate)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.Email)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.NameCompany)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.NameDepartment)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.NameCharge)
+                            </th>
+                            <th>Status </th> 
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model != null)
+                        {
+                           foreach (var item in Model)
+                            {
+                                <tr  id="@item.Id">
+                                    <td>
+                                        <div class="smart-form"> <label class="checkbox"><input class="check" type="checkbox" name="checkboxItem"><i></i></label></div>    
+                                    </td>
+                                    @*<td>
+                                        @Html.DisplayFor(modelItem => item.Id)
+                                    </td>*@
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.UserName)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.FirstName)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.LastName)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.BirthDate)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.Email)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.NameCompany)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.NameDepartment)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.NameCharge)
+                                    </td>
+                                   
+                                    <td>
+                                       
+                                       @if (item.Active)
+                                       {<span class="center-block padding-5 label label-success">Activo</span> }
+                                       else
+                                       {<span class="center-block padding-5 label label-danger">Desactivado</span>
+                                       }
+                                          
+                                    </td>
+
+                                    <td>
+                                        <div class="btn-group btn-sm no-padding">
+                                            <button type = "button" class="btn btn-link dropdown-toggle no-padding" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Action<span class="caret"></span></button>
+                                            <ul class="dropdown-menu pull-right">
+
+                                                    <li><a href="#" onclick="ShowModalRole(@item.Id)"> Ver Roles</a></li>
+                                                    <li><a href="#" onclick="ShowModalEditUser(@item.Id)"> Editar Usuario</a></li>
+                                                    <li><a href="#" onclick="ShowChangeUserPassword(@item.Id)"> Cambiar Contrasena</a></li>
+                                                    <li><a href="#" onclick="ShowDesactivarUnElemento(@item.Id, 'DesactivarUsuarios', 'User')">Desactivar</a></li>
+                                               
+                                                
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+
+                    </tbody>
+
+                </table>
+            </div>
+            <!-- end widget content -->
+        </div>
+        <!-- end widget div -->
+    </div>
+
+</div>
+
+
+@section Scripts {
+
+ 
+
+    <script>
+
+    $(document).ready(function () {
+        AplicarDataTable("TableUser");
+        $("#TableUser_length").html('<label><select  id="SelectOnly" name="DataTables_Table_0_length" aria-controls="DataTables_Table_0" class="form-control input-sm"><option value="1">' + 'Todos' + '</option><option value="2">' + 'Activo' + '</option><option value="3">' + 'Desactivo' + '</option></select></label>');
+        $(".no-sort").attr('class', 'no-sort');
+        $("#SelectOnly").change(function () {
+            var option = $("#SelectOnly option:selected").val();
+            var table = new $.fn.dataTable.Api('#TableUser');
+            table.search('').columns().search('');
+            if (option == 1) table.draw(); //All
+            if (option == 2) table.column(9).search("Activo", true).draw(); //
+            if (option == 3) table.column(9).search("Desactivado", true).draw(); //
+        });
+    //    $("#TableUser").dataTable({
+    //        "scrollX": true,
+    //        "autoWidth": true,
+    //        columnDefs: [{ targets: 'no-sort', orderable: false }],
+
+    //        dom: 'Bfrtip',
+    //        buttons: [
+    //{
+    //    extend: 'print',
+    //    customize: function (win) {
+    //        $(win.document.body)
+    //            .css('font-size', '10pt')
+    //            .prepend(
+    //                '<img src="~/img/logo.png" style="position:absolute; top:0; left:0;" />'
+    //            );
+
+    //        $(win.document.body).find('table')
+    //            .addClass('compact')
+    //            .css('font-size', 'inherit');
+    //    }
+    //}
+    //        ]
+    //    });
+
+    
+        $('#SelectAllCheckBox').change(function () {
+               var table = new $.fn.dataTable.Api('#TableUser');
+               var rows = table.rows({ search: 'applied' }).nodes();
+               $('input[name="checkboxItem"]', rows).prop('checked', this.checked);
+        });
+
+    });
+
+    function ShowModalRole(id) {
+        $.ajax({
+            url: "@Url.Action("GetRolesUser", "User")",
+            type: "GET",
+            data: { idUser: id },
+            success: function(data) {
+                $("#MyModalTitle").html("<b>Check Roles to User</b>");
+                $("#MyModalBody").html(data);
+                $("#MyModal").modal("show");
+               // AplicarDataTable("tableRolesUser");
+                var table1 = $("#tableRolesUser").dataTable();
+                $('input[type="checkbox"]').change(function () {
+                    var checked = $(this).prop('checked');
+                    //if (checked)  $(this).parents("tr").addClass('success');
+                    //else  $(this).parents("tr").removeClass('success');
+                });
+
+
+                $('#SelectAllUserRole').change(function () {
+                    var table = new $.fn.dataTable.Api('#tableRolesUser');
+                    var rows = table.rows({ search: 'applied' }).nodes();
+                    $('input[type="checkbox"]', rows).prop('checked', this.checked);
+                });
+        },
+        error: function(data) {
+            alert("error");
+        }
+    });
+    }
+
+        function SaveListRoles(idUser)
+        {          
+            var listcheckedrows = [];
+            var table = new $.fn.dataTable.Api("#tableRolesUser");
+            table.rows().every(function(rowIdx, tableLoop, rowLoop) {
+                var nodo = this.node();
+                if ($(nodo).find('input').is(':checked')) listcheckedrows.push($(nodo).attr("id")); 
+            });
+                $.ajax({
+                    url: "@Url.Action("SetRolesToUser", "User")",
+                    type: "POST",
+                data: { RoleList: listcheckedrows, IdUser: idUser },
+                success: function(data) {
+                  
+                    if (data.response) {
+                        $("#MyModal").modal("hide");
+                        ShowboxSuccess("Se guardo Satisfactoriamente", "Check Roles")
+                    }
+                    else ShowboxError("Error", "Check Roles");
+                },
+                error: function(data) {
+                    console.log("error");
+                }
+            });
+
+        }
+
+
+        function ShowModalEditUser(id)
+        {
+            $.ajax({
+                url: "@Url.Action("EditUser", "User")",
+                type: "GET",
+            data: {id : id},
+            success: function(data) {
+                $("#MyModalBodyClean").html(data);
+                $("#MyModalClean").modal("show");   
+               
+            },
+            error: function(data) {
+                alert("error");
+            }
+        });
+        }
+
+    </script>
+}
+
+

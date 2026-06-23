@@ -1,0 +1,113 @@
+﻿<header id="header">
+    <div id="logo-group">
+        <span id="logo" class="text-center"><big><b style="color:white;">Recursos Humanos</b></big> </span>
+
+        @if (User.IsInRole("rrhh_AccesoNotificaciones"))
+        {
+            <span id="activity" class="activity-dropdown"> <i class="fa fa-envelope"></i> <b class="badge bg-color-red bounceIn animated"><i class="fa fa-sync fa-spin animated"></i>  </b> </span>
+            <div class="ajax-dropdown" style="padding:0px; width:365px; background-color: #ffffff;">
+                <div class="ajax-notifications custom-scroll" style="opacity: 1; background-color: #ffffff;">
+
+                    <ul class="notification-body" id="ContenidoNotificaciones"></ul>
+                </div>
+                <div class="text-center">
+                    <a href="/Notificaciones/VerTodasNotificaciones" class="btn btn-link" id="BtnReadNotification">
+                        Ver Todas
+                    </a>
+                </div>
+
+            </div>
+        }
+
+
+
+    </div>
+    <div class="project-context hidden-xs">
+
+        <span class="label">Descarga:</span>
+        <span class="project-selector dropdown-toggle" data-toggle="dropdown" aria-expanded="false">Documentos <i class="fa fa-angle-down"></i></span>
+
+     
+        <ul class="dropdown-menu">
+            @*<li>
+                <a href="~/Files/ReglamentoInterno.pdf" target="_blank"><i class="fa fa-file-pdf fa-fw"></i> Reglamento Interno</a>
+            </li>
+          *@
+
+          
+        </ul>
+     
+
+    </div>
+
+
+    <!-- pulled right: nav area -->
+    <div class="pull-right">
+
+        <!-- collapse menu button -->
+        <div id="hide-menu" class="btn-header pull-right">
+            <span> <a href="javascript:void(0);" data-action="toggleMenu" title="Collapse Menu"><i class="fa fa-bars"></i></a> </span>
+        </div>
+
+        <ul id="mobile-profile-img" class="header-dropdown-list hidden-xs padding-5">
+            <li class="">
+                <a href="#" class="dropdown-toggle no-margin userdropdown" data-toggle="dropdown">
+                    <img src="~/img/avatars/sunny.png" alt="MW" class="online" />  <span class="margin-top-10"><strong>@User.Identity.Name</strong></span>
+                </a>
+                <ul class="dropdown-menu pull-right">
+                    <li>
+                        <a href="javascript:void(0);" class="padding-10 padding-top-0 padding-bottom-0" data-action="toggleShortcut"><i class="fa fa-arrow-down"></i> Opciones</a>
+                    </li>
+                    <li class="divider"></li>
+                    <li>
+                        <a href="javascript:void(0);" class="padding-10 padding-top-0 padding-bottom-0" data-action="launchFullscreen"><i class="fa fa-arrows-alt"></i> Pantalla Completa</a>
+                    </li>
+                    <li class="divider"></li>
+                    <li>
+                        <a href="@Url.Action("LogOff", "Account")" class="padding-10 padding-top-0 padding-bottom-0" data-action="userLogout"><i class="fa fa-sign-out fa-lg"></i> <strong>Cerrar Sesion</strong></a>
+                    </li>
+                </ul>
+            </li>
+        </ul>
+
+
+
+
+
+        <!-- pulled right: nav area -->
+        <div class="pull-right">
+
+            <!-- logout button -->
+            <div id="logout" class="btn-header transparent pull-right">
+                <span> <a href="@Url.Action("LogOff", "Account")" title="Sign Out" data-action="userLogout" data-logout-msg="Esta seguro que desea cerrar sesion?"><i class="fa fa-sign-out-alt"></i></a> </span>
+            </div>
+
+
+            @*<div id="search-mobile" class="btn-header transparent pull-right">
+                    <span> <a href="javascript:void(0)" title="Search"><i class="fa fa-search"></i></a> </span>
+                </div>
+
+                <form action="#ajax/search.html" class="header-search pull-right">
+                    <input id="search-fld" type="text" name="param" title="Buscar" placeholder="Buscar Empleado">
+                    <button type="submit">
+                        <i class="fa fa-search"></i>
+                    </button>
+                    <a href="javascript:void(0);" id="cancel-search-js" title="Cancelar Busqueda"><i class="fa fa-times"></i></a>
+                </form>*@
+
+            <div id="fullscreen" class="btn-header transparent pull-right">
+                <span> <a href="javascript:void(0);" data-action="launchFullscreen" title="Full Screen"><i class="fa fa-arrows-alt"></i></a> </span>
+            </div>
+
+
+        </div>
+        <!-- end pulled right: nav area -->
+
+
+
+    </div>
+    <!-- end pulled right: nav area -->
+
+</header>
+
+

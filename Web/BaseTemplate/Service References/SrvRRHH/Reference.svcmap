@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" ID="11ec0a11-c237-4931-9c50-faaacb31e9bb" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings>
+      <CollectionMapping TypeName="System.Collections.Generic.List`1" Category="List" />
+    </CollectionMappings>
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://rrhhwebservice.prestadito.corp/Services/SrvRecursosHumanos.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="SrvRecursosHumanos.xsd" MetadataType="Schema" ID="c8e3ba0d-305a-4464-be73-d9244bd8b386" SourceId="1" SourceUrl="http://rrhhwebservice.prestadito.corp/Services/SrvRecursosHumanos.svc?xsd=xsd6" />
+    <MetadataFile FileName="SrvRecursosHumanos1.xsd" MetadataType="Schema" ID="5ac57a1f-7073-4470-a21a-51126e0fa078" SourceId="1" SourceUrl="http://rrhhwebservice.prestadito.corp/Services/SrvRecursosHumanos.svc?xsd=xsd4" />
+    <MetadataFile FileName="SrvRecursosHumanos2.xsd" MetadataType="Schema" ID="5bb0d3c5-1bcc-4e61-b9a4-5dc5d2bb60bd" SourceId="1" SourceUrl="http://rrhhwebservice.prestadito.corp/Services/SrvRecursosHumanos.svc?xsd=xsd7" />
+    <MetadataFile FileName="SrvRecursosHumanos3.xsd" MetadataType="Schema" ID="96fa528a-1e84-4f0e-bd73-cae2b2085033" SourceId="1" SourceUrl="http://rrhhwebservice.prestadito.corp/Services/SrvRecursosHumanos.svc?xsd=xsd5" />
+    <MetadataFile FileName="SrvRecursosHumanos4.xsd" MetadataType="Schema" ID="972d3e4c-7d12-4a61-b3cc-cc384d21e99d" SourceId="1" SourceUrl="http://rrhhwebservice.prestadito.corp/Services/SrvRecursosHumanos.svc?xsd=xsd1" />
+    <MetadataFile FileName="SrvRecursosHumanos.disco" MetadataType="Disco" ID="6024140c-c020-4400-87bc-b73d3578ea05" SourceId="1" SourceUrl="http://rrhhwebservice.prestadito.corp/Services/SrvRecursosHumanos.svc?disco" />
+    <MetadataFile FileName="SrvRecursosHumanos5.xsd" MetadataType="Schema" ID="9e3ce273-b14b-4f12-9c42-2873e649f344" SourceId="1" SourceUrl="http://rrhhwebservice.prestadito.corp/Services/SrvRecursosHumanos.svc?xsd=xsd2" />
+    <MetadataFile FileName="SrvRecursosHumanos6.xsd" MetadataType="Schema" ID="31a3d116-ccaa-48a1-91ce-5f5db22aa12e" SourceId="1" SourceUrl="http://rrhhwebservice.prestadito.corp/Services/SrvRecursosHumanos.svc?xsd=xsd3" />
+    <MetadataFile FileName="SrvRecursosHumanos.wsdl" MetadataType="Wsdl" ID="3a37562c-f2d4-4bf4-b6f0-6bccdce36b9e" SourceId="1" SourceUrl="http://rrhhwebservice.prestadito.corp/Services/SrvRecursosHumanos.svc?wsdl" />
+    <MetadataFile FileName="SrvRecursosHumanos7.xsd" MetadataType="Schema" ID="15a9e14f-3b57-40f5-96b1-7a0601a333ac" SourceId="1" SourceUrl="http://rrhhwebservice.prestadito.corp/Services/SrvRecursosHumanos.svc?xsd=xsd0" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

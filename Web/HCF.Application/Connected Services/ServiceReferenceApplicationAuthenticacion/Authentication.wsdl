@@ -1,0 +1,1496 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:tns="http://tempuri.org/" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsx="http://schemas.xmlsoap.org/ws/2004/09/mex" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="Authentication" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://tempuri.org/Imports">
+      <xsd:import schemaLocation="http://center.middlewarehn.com/Services/Authentication.svc?xsd=xsd0" namespace="http://tempuri.org/" />
+      <xsd:import schemaLocation="http://center.middlewarehn.com/Services/Authentication.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import schemaLocation="http://center.middlewarehn.com/Services/Authentication.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses.Roles" />
+      <xsd:import schemaLocation="http://center.middlewarehn.com/Services/Authentication.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses" />
+      <xsd:import schemaLocation="http://center.middlewarehn.com/Services/Authentication.svc?xsd=xsd4" namespace="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.MultiLanguage" />
+      <xsd:import schemaLocation="http://center.middlewarehn.com/Services/Authentication.svc?xsd=xsd5" namespace="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses.Aplication" />
+      <xsd:import schemaLocation="http://center.middlewarehn.com/Services/Authentication.svc?xsd=xsd6" namespace="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses.User" />
+      <xsd:import schemaLocation="http://center.middlewarehn.com/Services/Authentication.svc?xsd=xsd7" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+      <xsd:import schemaLocation="http://center.middlewarehn.com/Services/Authentication.svc?xsd=xsd8" namespace="http://schemas.datacontract.org/2004/07/System" />
+      <xsd:import schemaLocation="http://center.middlewarehn.com/Services/Authentication.svc?xsd=xsd9" namespace="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses.User.AspUser" />
+      <xsd:import schemaLocation="http://center.middlewarehn.com/Services/Authentication.svc?xsd=xsd10" namespace="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses.UserAndRole" />
+      <xsd:import schemaLocation="http://center.middlewarehn.com/Services/Authentication.svc?xsd=xsd11" namespace="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses.Privilege" />
+      <xsd:import schemaLocation="http://center.middlewarehn.com/Services/Authentication.svc?xsd=xsd12" namespace="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses.Company" />
+      <xsd:import schemaLocation="http://center.middlewarehn.com/Services/Authentication.svc?xsd=xsd13" namespace="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses.Department" />
+      <xsd:import schemaLocation="http://center.middlewarehn.com/Services/Authentication.svc?xsd=xsd14" namespace="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses.Charge" />
+      <xsd:import schemaLocation="http://center.middlewarehn.com/Services/Authentication.svc?xsd=xsd15" namespace="http://schemas.datacontract.org/2004/07/MwCentralService.WcfApplication.Classes.Responses.AspRole" />
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="IAuthentication_DoWork_InputMessage">
+    <wsdl:part name="parameters" element="tns:DoWork" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_DoWork_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DoWorkResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_ListRole_InputMessage">
+    <wsdl:part name="parameters" element="tns:ListRole" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_ListRole_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ListRoleResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_CreateRole_InputMessage">
+    <wsdl:part name="parameters" element="tns:CreateRole" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_CreateRole_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CreateRoleResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_EditRole_InputMessage">
+    <wsdl:part name="parameters" element="tns:EditRole" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_EditRole_OutputMessage">
+    <wsdl:part name="parameters" element="tns:EditRoleResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_GetRole_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetRole" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_GetRole_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetRoleResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_GetListRolesToUser_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetListRolesToUser" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_GetListRolesToUser_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetListRolesToUserResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_DeleteRole_InputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteRole" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_DeleteRole_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteRoleResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_ListApplication_InputMessage">
+    <wsdl:part name="parameters" element="tns:ListApplication" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_ListApplication_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ListApplicationResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_CreateApplication_InputMessage">
+    <wsdl:part name="parameters" element="tns:CreateApplication" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_CreateApplication_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CreateApplicationResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_EditApplication_InputMessage">
+    <wsdl:part name="parameters" element="tns:EditApplication" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_EditApplication_OutputMessage">
+    <wsdl:part name="parameters" element="tns:EditApplicationResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_GetApplication_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetApplication" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_GetApplication_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetApplicationResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_DeleteApplication_InputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteApplication" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_DeleteApplication_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteApplicationResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_CreateApplicationConfig_InputMessage">
+    <wsdl:part name="parameters" element="tns:CreateApplicationConfig" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_CreateApplicationConfig_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CreateApplicationConfigResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_CreateApplicationConfigValue_InputMessage">
+    <wsdl:part name="parameters" element="tns:CreateApplicationConfigValue" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_CreateApplicationConfigValue_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CreateApplicationConfigValueResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_GetConfigurationApp_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetConfigurationApp" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_GetConfigurationApp_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetConfigurationAppResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_ListConfigurationToApplication_InputMessage">
+    <wsdl:part name="parameters" element="tns:ListConfigurationToApplication" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_ListConfigurationToApplication_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ListConfigurationToApplicationResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_GetConfigurationValueOfApplication_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetConfigurationValueOfApplication" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_GetConfigurationValueOfApplication_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetConfigurationValueOfApplicationResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_SetConfigurationValueOfApplication_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetConfigurationValueOfApplication" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_SetConfigurationValueOfApplication_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetConfigurationValueOfApplicationResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_DeleteApplicationConfig_InputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteApplicationConfig" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_DeleteApplicationConfig_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteApplicationConfigResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_EditConfigurationApp_InputMessage">
+    <wsdl:part name="parameters" element="tns:EditConfigurationApp" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_EditConfigurationApp_OutputMessage">
+    <wsdl:part name="parameters" element="tns:EditConfigurationAppResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_SetApplicationToPrivilege_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetApplicationToPrivilege" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_SetApplicationToPrivilege_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetApplicationToPrivilegeResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_CheckIfNameConfigurationExist_InputMessage">
+    <wsdl:part name="parameters" element="tns:CheckIfNameConfigurationExist" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_CheckIfNameConfigurationExist_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CheckIfNameConfigurationExistResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_ListUser_InputMessage">
+    <wsdl:part name="parameters" element="tns:ListUser" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_ListUser_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ListUserResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_GetListUserNamesByAspRole_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetListUserNamesByAspRole" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_GetListUserNamesByAspRole_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetListUserNamesByAspRoleResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_GetUserByUsername_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetUserByUsername" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_GetUserByUsername_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetUserByUsernameResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_CreateUser_InputMessage">
+    <wsdl:part name="parameters" element="tns:CreateUser" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_CreateUser_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CreateUserResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_EditUser_InputMessage">
+    <wsdl:part name="parameters" element="tns:EditUser" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_EditUser_OutputMessage">
+    <wsdl:part name="parameters" element="tns:EditUserResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_GetUser_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetUser" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_GetUser_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetUserResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_DeleteUser_InputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteUser" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_DeleteUser_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteUserResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_DisableUser_InputMessage">
+    <wsdl:part name="parameters" element="tns:DisableUser" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_DisableUser_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DisableUserResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_ActivateUser_InputMessage">
+    <wsdl:part name="parameters" element="tns:ActivateUser" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_ActivateUser_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ActivateUserResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_DisableRole_InputMessage">
+    <wsdl:part name="parameters" element="tns:DisableRole" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_DisableRole_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DisableRoleResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_ActivateRole_InputMessage">
+    <wsdl:part name="parameters" element="tns:ActivateRole" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_ActivateRole_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ActivateRoleResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_CreateUserRole_InputMessage">
+    <wsdl:part name="parameters" element="tns:CreateUserRole" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_CreateUserRole_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CreateUserRoleResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_ListUserAsp_InputMessage">
+    <wsdl:part name="parameters" element="tns:ListUserAsp" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_ListUserAsp_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ListUserAspResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_CreateUserAsp_InputMessage">
+    <wsdl:part name="parameters" element="tns:CreateUserAsp" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_CreateUserAsp_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CreateUserAspResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_EditAspUser_InputMessage">
+    <wsdl:part name="parameters" element="tns:EditAspUser" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_EditAspUser_OutputMessage">
+    <wsdl:part name="parameters" element="tns:EditAspUserResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_GetAspUser_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetAspUser" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_GetAspUser_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetAspUserResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_DeleteAspUser_InputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteAspUser" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_DeleteAspUser_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteAspUserResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_ListUserAndRol_InputMessage">
+    <wsdl:part name="parameters" element="tns:ListUserAndRol" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_ListUserAndRol_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ListUserAndRolResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_CreateUserAndRol_InputMessage">
+    <wsdl:part name="parameters" element="tns:CreateUserAndRol" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_CreateUserAndRol_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CreateUserAndRolResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_EditUserAndRol_InputMessage">
+    <wsdl:part name="parameters" element="tns:EditUserAndRol" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_EditUserAndRol_OutputMessage">
+    <wsdl:part name="parameters" element="tns:EditUserAndRolResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_GetUserAndRole_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetUserAndRole" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_GetUserAndRole_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetUserAndRoleResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_ListPrivilegeAndRole_InputMessage">
+    <wsdl:part name="parameters" element="tns:ListPrivilegeAndRole" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_ListPrivilegeAndRole_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ListPrivilegeAndRoleResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_CreatePrivilegeAndRol_InputMessage">
+    <wsdl:part name="parameters" element="tns:CreatePrivilegeAndRol" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_CreatePrivilegeAndRol_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CreatePrivilegeAndRolResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_EditPrivilegeAndRol_InputMessage">
+    <wsdl:part name="parameters" element="tns:EditPrivilegeAndRol" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_EditPrivilegeAndRol_OutputMessage">
+    <wsdl:part name="parameters" element="tns:EditPrivilegeAndRolResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_GetPrivilegeAndRol_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetPrivilegeAndRol" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_GetPrivilegeAndRol_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetPrivilegeAndRolResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_GetListPrivilegeToRole_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetListPrivilegeToRole" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_GetListPrivilegeToRole_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetListPrivilegeToRoleResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_ListCompany_InputMessage">
+    <wsdl:part name="parameters" element="tns:ListCompany" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_ListCompany_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ListCompanyResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_DisableCompany_InputMessage">
+    <wsdl:part name="parameters" element="tns:DisableCompany" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_DisableCompany_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DisableCompanyResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_ActivateCompany_InputMessage">
+    <wsdl:part name="parameters" element="tns:ActivateCompany" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_ActivateCompany_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ActivateCompanyResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_CreateCompany_InputMessage">
+    <wsdl:part name="parameters" element="tns:CreateCompany" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_CreateCompany_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CreateCompanyResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_EditCompany_InputMessage">
+    <wsdl:part name="parameters" element="tns:EditCompany" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_EditCompany_OutputMessage">
+    <wsdl:part name="parameters" element="tns:EditCompanyResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_GetCompany_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetCompany" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_GetCompany_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetCompanyResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_DeleteCompany_InputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteCompany" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_DeleteCompany_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteCompanyResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_ListDepartment_InputMessage">
+    <wsdl:part name="parameters" element="tns:ListDepartment" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_ListDepartment_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ListDepartmentResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_DisableDepartment_InputMessage">
+    <wsdl:part name="parameters" element="tns:DisableDepartment" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_DisableDepartment_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DisableDepartmentResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_ActivateDepartment_InputMessage">
+    <wsdl:part name="parameters" element="tns:ActivateDepartment" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_ActivateDepartment_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ActivateDepartmentResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_CreateDepartment_InputMessage">
+    <wsdl:part name="parameters" element="tns:CreateDepartment" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_CreateDepartment_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CreateDepartmentResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_EditDepartment_InputMessage">
+    <wsdl:part name="parameters" element="tns:EditDepartment" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_EditDepartment_OutputMessage">
+    <wsdl:part name="parameters" element="tns:EditDepartmentResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_GetDepartment_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetDepartment" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_GetDepartment_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetDepartmentResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_DeleteDepartment_InputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteDepartment" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_DeleteDepartment_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteDepartmentResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_ListCharge_InputMessage">
+    <wsdl:part name="parameters" element="tns:ListCharge" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_ListCharge_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ListChargeResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_DisableCharge_InputMessage">
+    <wsdl:part name="parameters" element="tns:DisableCharge" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_DisableCharge_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DisableChargeResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_ActivateCharge_InputMessage">
+    <wsdl:part name="parameters" element="tns:ActivateCharge" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_ActivateCharge_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ActivateChargeResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_CreateCharge_InputMessage">
+    <wsdl:part name="parameters" element="tns:CreateCharge" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_CreateCharge_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CreateChargeResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_EditCharge_InputMessage">
+    <wsdl:part name="parameters" element="tns:EditCharge" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_EditCharge_OutputMessage">
+    <wsdl:part name="parameters" element="tns:EditChargeResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_GetCharge_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetCharge" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_GetCharge_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetChargeResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_DeleteCharget_InputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteCharget" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_DeleteCharget_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteChargetResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_ListAspRole_InputMessage">
+    <wsdl:part name="parameters" element="tns:ListAspRole" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_ListAspRole_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ListAspRoleResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_DisableAspRole_InputMessage">
+    <wsdl:part name="parameters" element="tns:DisableAspRole" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_DisableAspRole_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DisableAspRoleResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_ActivateAspRole_InputMessage">
+    <wsdl:part name="parameters" element="tns:ActivateAspRole" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_ActivateAspRole_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ActivateAspRoleResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_CreateAspRole_InputMessage">
+    <wsdl:part name="parameters" element="tns:CreateAspRole" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_CreateAspRole_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CreateAspRoleResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_EditAspRole_InputMessage">
+    <wsdl:part name="parameters" element="tns:EditAspRole" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_EditAspRole_OutputMessage">
+    <wsdl:part name="parameters" element="tns:EditAspRoleResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_GetAspRole_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetAspRole" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_GetAspRole_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetAspRoleResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_DeleteAspRole_InputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteAspRole" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_DeleteAspRole_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteAspRoleResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_CreateRolePrivilege_InputMessage">
+    <wsdl:part name="parameters" element="tns:CreateRolePrivilege" />
+  </wsdl:message>
+  <wsdl:message name="IAuthentication_CreateRolePrivilege_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CreateRolePrivilegeResponse" />
+  </wsdl:message>
+  <wsdl:portType name="IAuthentication">
+    <wsdl:operation name="DoWork">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAuthentication/DoWork" message="tns:IAuthentication_DoWork_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAuthentication/DoWorkResponse" message="tns:IAuthentication_DoWork_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ListRole">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAuthentication/ListRole" message="tns:IAuthentication_ListRole_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAuthentication/ListRoleResponse" message="tns:IAuthentication_ListRole_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CreateRole">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAuthentication/CreateRole" message="tns:IAuthentication_CreateRole_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAuthentication/CreateRoleResponse" message="tns:IAuthentication_CreateRole_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="EditRole">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAuthentication/EditRole" message="tns:IAuthentication_EditRole_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAuthentication/EditRoleResponse" message="tns:IAuthentication_EditRole_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetRole">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAuthentication/GetRole" message="tns:IAuthentication_GetRole_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAuthentication/GetRoleResponse" message="tns:IAuthentication_GetRole_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetListRolesToUser">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAuthentication/GetListRolesToUser" message="tns:IAuthentication_GetListRolesToUser_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAuthentication/GetListRolesToUserResponse" message="tns:IAuthentication_GetListRolesToUser_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteRole">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAuthentication/DeleteRole" message="tns:IAuthentication_DeleteRole_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAuthentication/DeleteRoleResponse" message="tns:IAuthentication_DeleteRole_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ListApplication">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAuthentication/ListApplication" message="tns:IAuthentication_ListApplication_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAuthentication/ListApplicationResponse" message="tns:IAuthentication_ListApplication_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CreateApplication">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAuthentication/CreateApplication" message="tns:IAuthentication_CreateApplication_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAuthentication/CreateApplicationResponse" message="tns:IAuthentication_CreateApplication_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="EditApplication">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAuthentication/EditApplication" message="tns:IAuthentication_EditApplication_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAuthentication/EditApplicationResponse" message="tns:IAuthentication_EditApplication_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetApplication">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAuthentication/GetApplication" message="tns:IAuthentication_GetApplication_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAuthentication/GetApplicationResponse" message="tns:IAuthentication_GetApplication_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteApplication">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAuthentication/DeleteApplication" message="tns:IAuthentication_DeleteApplication_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAuthentication/DeleteApplicationResponse" message="tns:IAuthentication_DeleteApplication_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CreateApplicationConfig">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAuthentication/CreateApplicationConfig" message="tns:IAuthentication_CreateApplicationConfig_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAuthentication/CreateApplicationConfigResponse" message="tns:IAuthentication_CreateApplicationConfig_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CreateApplicationConfigValue">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAuthentication/CreateApplicationConfigValue" message="tns:IAuthentication_CreateApplicationConfigValue_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAuthentication/CreateApplicationConfigValueResponse" message="tns:IAuthentication_CreateApplicationConfigValue_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetConfigurationApp">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAuthentication/GetConfigurationApp" message="tns:IAuthentication_GetConfigurationApp_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAuthentication/GetConfigurationAppResponse" message="tns:IAuthentication_GetConfigurationApp_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ListConfigurationToApplication">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAuthentication/ListConfigurationToApplication" message="tns:IAuthentication_ListConfigurationToApplication_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAuthentication/ListConfigurationToApplicationResponse" message="tns:IAuthentication_ListConfigurationToApplication_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetConfigurationValueOfApplication">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAuthentication/GetConfigurationValueOfApplication" message="tns:IAuthentication_GetConfigurationValueOfApplication_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAuthentication/GetConfigurationValueOfApplicationResponse" message="tns:IAuthentication_GetConfigurationValueOfApplication_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetConfigurationValueOfApplication">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAuthentication/SetConfigurationValueOfApplication" message="tns:IAuthentication_SetConfigurationValueOfApplication_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAuthentication/SetConfigurationValueOfApplicationResponse" message="tns:IAuthentication_SetConfigurationValueOfApplication_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteApplicationConfig">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAuthentication/DeleteApplicationConfig" message="tns:IAuthentication_DeleteApplicationConfig_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAuthentication/DeleteApplicationConfigResponse" message="tns:IAuthentication_DeleteApplicationConfig_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="EditConfigurationApp">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAuthentication/EditConfigurationApp" message="tns:IAuthentication_EditConfigurationApp_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAuthentication/EditConfigurationAppResponse" message="tns:IAuthentication_EditConfigurationApp_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetApplicationToPrivilege">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAuthentication/SetApplicationToPrivilege" message="tns:IAuthentication_SetApplicationToPrivilege_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAuthentication/SetApplicationToPrivilegeResponse" message="tns:IAuthentication_SetApplicationToPrivilege_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckIfNameConfigurationExist">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAuthentication/CheckIfNameConfigurationExist" message="tns:IAuthentication_CheckIfNameConfigurationExist_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAuthentication/CheckIfNameConfigurationExistResponse" message="tns:IAuthentication_CheckIfNameConfigurationExist_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ListUser">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAuthentication/ListUser" message="tns:IAuthentication_ListUser_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAuthentication/ListUserResponse" message="tns:IAuthentication_ListUser_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetListUserNamesByAspRole">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAuthentication/GetListUserNamesByAspRole" message="tns:IAuthentication_GetListUserNamesByAspRole_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAuthentication/GetListUserNamesByAspRoleResponse" message="tns:IAuthentication_GetListUserNamesByAspRole_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUserByUsername">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAuthentication/GetUserByUsername" message="tns:IAuthentication_GetUserByUsername_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAuthentication/GetUserByUsernameResponse" message="tns:IAuthentication_GetUserByUsername_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CreateUser">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAuthentication/CreateUser" message="tns:IAuthentication_CreateUser_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAuthentication/CreateUserResponse" message="tns:IAuthentication_CreateUser_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="EditUser">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAuthentication/EditUser" message="tns:IAuthentication_EditUser_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAuthentication/EditUserResponse" message="tns:IAuthentication_EditUser_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUser">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAuthentication/GetUser" message="tns:IAuthentication_GetUser_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAuthentication/GetUserResponse" message="tns:IAuthentication_GetUser_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteUser">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAuthentication/DeleteUser" message="tns:IAuthentication_DeleteUser_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAuthentication/DeleteUserResponse" message="tns:IAuthentication_DeleteUser_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DisableUser">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAuthentication/DisableUser" message="tns:IAuthentication_DisableUser_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAuthentication/DisableUserResponse" message="tns:IAuthentication_DisableUser_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ActivateUser">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAuthentication/ActivateUser" message="tns:IAuthentication_ActivateUser_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAuthentication/ActivateUserResponse" message="tns:IAuthentication_ActivateUser_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DisableRole">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAuthentication/DisableRole" message="tns:IAuthentication_DisableRole_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAuthentication/DisableRoleResponse" message="tns:IAuthentication_DisableRole_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ActivateRole">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAuthentication/ActivateRole" message="tns:IAuthentication_ActivateRole_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAuthentication/ActivateRoleResponse" message="tns:IAuthentication_ActivateRole_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CreateUserRole">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAuthentication/CreateUserRole" message="tns:IAuthentication_CreateUserRole_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAuthentication/CreateUserRoleResponse" message="tns:IAuthentication_CreateUserRole_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ListUserAsp">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAuthentication/ListUserAsp" message="tns:IAuthentication_ListUserAsp_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAuthentication/ListUserAspResponse" message="tns:IAuthentication_ListUserAsp_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CreateUserAsp">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAuthentication/CreateUserAsp" message="tns:IAuthentication_CreateUserAsp_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAuthentication/CreateUserAspResponse" message="tns:IAuthentication_CreateUserAsp_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="EditAspUser">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAuthentication/EditAspUser" message="tns:IAuthentication_EditAspUser_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAuthentication/EditAspUserResponse" message="tns:IAuthentication_EditAspUser_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAspUser">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAuthentication/GetAspUser" message="tns:IAuthentication_GetAspUser_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAuthentication/GetAspUserResponse" message="tns:IAuthentication_GetAspUser_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteAspUser">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAuthentication/DeleteAspUser" message="tns:IAuthentication_DeleteAspUser_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAuthentication/DeleteAspUserResponse" message="tns:IAuthentication_DeleteAspUser_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ListUserAndRol">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAuthentication/ListUserAndRol" message="tns:IAuthentication_ListUserAndRol_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAuthentication/ListUserAndRolResponse" message="tns:IAuthentication_ListUserAndRol_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CreateUserAndRol">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAuthentication/CreateUserAndRol" message="tns:IAuthentication_CreateUserAndRol_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAuthentication/CreateUserAndRolResponse" message="tns:IAuthentication_CreateUserAndRol_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="EditUserAndRol">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAuthentication/EditUserAndRol" message="tns:IAuthentication_EditUserAndRol_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAuthentication/EditUserAndRolResponse" message="tns:IAuthentication_EditUserAndRol_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUserAndRole">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAuthentication/GetUserAndRole" message="tns:IAuthentication_GetUserAndRole_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAuthentication/GetUserAndRoleResponse" message="tns:IAuthentication_GetUserAndRole_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ListPrivilegeAndRole">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAuthentication/ListPrivilegeAndRole" message="tns:IAuthentication_ListPrivilegeAndRole_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAuthentication/ListPrivilegeAndRoleResponse" message="tns:IAuthentication_ListPrivilegeAndRole_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CreatePrivilegeAndRol">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAuthentication/CreatePrivilegeAndRol" message="tns:IAuthentication_CreatePrivilegeAndRol_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAuthentication/CreatePrivilegeAndRolResponse" message="tns:IAuthentication_CreatePrivilegeAndRol_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="EditPrivilegeAndRol">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAuthentication/EditPrivilegeAndRol" message="tns:IAuthentication_EditPrivilegeAndRol_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAuthentication/EditPrivilegeAndRolResponse" message="tns:IAuthentication_EditPrivilegeAndRol_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPrivilegeAndRol">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAuthentication/GetPrivilegeAndRol" message="tns:IAuthentication_GetPrivilegeAndRol_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAuthentication/GetPrivilegeAndRolResponse" message="tns:IAuthentication_GetPrivilegeAndRol_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetListPrivilegeToRole">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAuthentication/GetListPrivilegeToRole" message="tns:IAuthentication_GetListPrivilegeToRole_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAuthentication/GetListPrivilegeToRoleResponse" message="tns:IAuthentication_GetListPrivilegeToRole_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ListCompany">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAuthentication/ListCompany" message="tns:IAuthentication_ListCompany_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAuthentication/ListCompanyResponse" message="tns:IAuthentication_ListCompany_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DisableCompany">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAuthentication/DisableCompany" message="tns:IAuthentication_DisableCompany_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAuthentication/DisableCompanyResponse" message="tns:IAuthentication_DisableCompany_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ActivateCompany">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAuthentication/ActivateCompany" message="tns:IAuthentication_ActivateCompany_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAuthentication/ActivateCompanyResponse" message="tns:IAuthentication_ActivateCompany_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CreateCompany">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAuthentication/CreateCompany" message="tns:IAuthentication_CreateCompany_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAuthentication/CreateCompanyResponse" message="tns:IAuthentication_CreateCompany_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="EditCompany">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAuthentication/EditCompany" message="tns:IAuthentication_EditCompany_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAuthentication/EditCompanyResponse" message="tns:IAuthentication_EditCompany_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCompany">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAuthentication/GetCompany" message="tns:IAuthentication_GetCompany_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAuthentication/GetCompanyResponse" message="tns:IAuthentication_GetCompany_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteCompany">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAuthentication/DeleteCompany" message="tns:IAuthentication_DeleteCompany_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAuthentication/DeleteCompanyResponse" message="tns:IAuthentication_DeleteCompany_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ListDepartment">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAuthentication/ListDepartment" message="tns:IAuthentication_ListDepartment_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAuthentication/ListDepartmentResponse" message="tns:IAuthentication_ListDepartment_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DisableDepartment">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAuthentication/DisableDepartment" message="tns:IAuthentication_DisableDepartment_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAuthentication/DisableDepartmentResponse" message="tns:IAuthentication_DisableDepartment_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ActivateDepartment">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAuthentication/ActivateDepartment" message="tns:IAuthentication_ActivateDepartment_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAuthentication/ActivateDepartmentResponse" message="tns:IAuthentication_ActivateDepartment_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CreateDepartment">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAuthentication/CreateDepartment" message="tns:IAuthentication_CreateDepartment_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAuthentication/CreateDepartmentResponse" message="tns:IAuthentication_CreateDepartment_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="EditDepartment">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAuthentication/EditDepartment" message="tns:IAuthentication_EditDepartment_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAuthentication/EditDepartmentResponse" message="tns:IAuthentication_EditDepartment_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDepartment">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAuthentication/GetDepartment" message="tns:IAuthentication_GetDepartment_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAuthentication/GetDepartmentResponse" message="tns:IAuthentication_GetDepartment_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteDepartment">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAuthentication/DeleteDepartment" message="tns:IAuthentication_DeleteDepartment_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAuthentication/DeleteDepartmentResponse" message="tns:IAuthentication_DeleteDepartment_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ListCharge">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAuthentication/ListCharge" message="tns:IAuthentication_ListCharge_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAuthentication/ListChargeResponse" message="tns:IAuthentication_ListCharge_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DisableCharge">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAuthentication/DisableCharge" message="tns:IAuthentication_DisableCharge_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAuthentication/DisableChargeResponse" message="tns:IAuthentication_DisableCharge_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ActivateCharge">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAuthentication/ActivateCharge" message="tns:IAuthentication_ActivateCharge_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAuthentication/ActivateChargeResponse" message="tns:IAuthentication_ActivateCharge_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CreateCharge">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAuthentication/CreateCharge" message="tns:IAuthentication_CreateCharge_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAuthentication/CreateChargeResponse" message="tns:IAuthentication_CreateCharge_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="EditCharge">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAuthentication/EditCharge" message="tns:IAuthentication_EditCharge_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAuthentication/EditChargeResponse" message="tns:IAuthentication_EditCharge_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCharge">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAuthentication/GetCharge" message="tns:IAuthentication_GetCharge_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAuthentication/GetChargeResponse" message="tns:IAuthentication_GetCharge_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteCharget">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAuthentication/DeleteCharget" message="tns:IAuthentication_DeleteCharget_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAuthentication/DeleteChargetResponse" message="tns:IAuthentication_DeleteCharget_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ListAspRole">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAuthentication/ListAspRole" message="tns:IAuthentication_ListAspRole_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAuthentication/ListAspRoleResponse" message="tns:IAuthentication_ListAspRole_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DisableAspRole">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAuthentication/DisableAspRole" message="tns:IAuthentication_DisableAspRole_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAuthentication/DisableAspRoleResponse" message="tns:IAuthentication_DisableAspRole_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ActivateAspRole">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAuthentication/ActivateAspRole" message="tns:IAuthentication_ActivateAspRole_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAuthentication/ActivateAspRoleResponse" message="tns:IAuthentication_ActivateAspRole_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CreateAspRole">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAuthentication/CreateAspRole" message="tns:IAuthentication_CreateAspRole_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAuthentication/CreateAspRoleResponse" message="tns:IAuthentication_CreateAspRole_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="EditAspRole">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAuthentication/EditAspRole" message="tns:IAuthentication_EditAspRole_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAuthentication/EditAspRoleResponse" message="tns:IAuthentication_EditAspRole_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAspRole">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAuthentication/GetAspRole" message="tns:IAuthentication_GetAspRole_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAuthentication/GetAspRoleResponse" message="tns:IAuthentication_GetAspRole_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteAspRole">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAuthentication/DeleteAspRole" message="tns:IAuthentication_DeleteAspRole_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAuthentication/DeleteAspRoleResponse" message="tns:IAuthentication_DeleteAspRole_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CreateRolePrivilege">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAuthentication/CreateRolePrivilege" message="tns:IAuthentication_CreateRolePrivilege_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAuthentication/CreateRolePrivilegeResponse" message="tns:IAuthentication_CreateRolePrivilege_OutputMessage" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="BasicHttpBinding_IAuthentication" type="tns:IAuthentication">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="DoWork">
+      <soap:operation soapAction="http://tempuri.org/IAuthentication/DoWork" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ListRole">
+      <soap:operation soapAction="http://tempuri.org/IAuthentication/ListRole" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateRole">
+      <soap:operation soapAction="http://tempuri.org/IAuthentication/CreateRole" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EditRole">
+      <soap:operation soapAction="http://tempuri.org/IAuthentication/EditRole" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetRole">
+      <soap:operation soapAction="http://tempuri.org/IAuthentication/GetRole" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetListRolesToUser">
+      <soap:operation soapAction="http://tempuri.org/IAuthentication/GetListRolesToUser" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteRole">
+      <soap:operation soapAction="http://tempuri.org/IAuthentication/DeleteRole" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ListApplication">
+      <soap:operation soapAction="http://tempuri.org/IAuthentication/ListApplication" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateApplication">
+      <soap:operation soapAction="http://tempuri.org/IAuthentication/CreateApplication" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EditApplication">
+      <soap:operation soapAction="http://tempuri.org/IAuthentication/EditApplication" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetApplication">
+      <soap:operation soapAction="http://tempuri.org/IAuthentication/GetApplication" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteApplication">
+      <soap:operation soapAction="http://tempuri.org/IAuthentication/DeleteApplication" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateApplicationConfig">
+      <soap:operation soapAction="http://tempuri.org/IAuthentication/CreateApplicationConfig" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateApplicationConfigValue">
+      <soap:operation soapAction="http://tempuri.org/IAuthentication/CreateApplicationConfigValue" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetConfigurationApp">
+      <soap:operation soapAction="http://tempuri.org/IAuthentication/GetConfigurationApp" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ListConfigurationToApplication">
+      <soap:operation soapAction="http://tempuri.org/IAuthentication/ListConfigurationToApplication" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetConfigurationValueOfApplication">
+      <soap:operation soapAction="http://tempuri.org/IAuthentication/GetConfigurationValueOfApplication" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetConfigurationValueOfApplication">
+      <soap:operation soapAction="http://tempuri.org/IAuthentication/SetConfigurationValueOfApplication" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteApplicationConfig">
+      <soap:operation soapAction="http://tempuri.org/IAuthentication/DeleteApplicationConfig" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EditConfigurationApp">
+      <soap:operation soapAction="http://tempuri.org/IAuthentication/EditConfigurationApp" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetApplicationToPrivilege">
+      <soap:operation soapAction="http://tempuri.org/IAuthentication/SetApplicationToPrivilege" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckIfNameConfigurationExist">
+      <soap:operation soapAction="http://tempuri.org/IAuthentication/CheckIfNameConfigurationExist" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ListUser">
+      <soap:operation soapAction="http://tempuri.org/IAuthentication/ListUser" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetListUserNamesByAspRole">
+      <soap:operation soapAction="http://tempuri.org/IAuthentication/GetListUserNamesByAspRole" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUserByUsername">
+      <soap:operation soapAction="http://tempuri.org/IAuthentication/GetUserByUsername" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateUser">
+      <soap:operation soapAction="http://tempuri.org/IAuthentication/CreateUser" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EditUser">
+      <soap:operation soapAction="http://tempuri.org/IAuthentication/EditUser" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUser">
+      <soap:operation soapAction="http://tempuri.org/IAuthentication/GetUser" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteUser">
+      <soap:operation soapAction="http://tempuri.org/IAuthentication/DeleteUser" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DisableUser">
+      <soap:operation soapAction="http://tempuri.org/IAuthentication/DisableUser" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ActivateUser">
+      <soap:operation soapAction="http://tempuri.org/IAuthentication/ActivateUser" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DisableRole">
+      <soap:operation soapAction="http://tempuri.org/IAuthentication/DisableRole" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ActivateRole">
+      <soap:operation soapAction="http://tempuri.org/IAuthentication/ActivateRole" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateUserRole">
+      <soap:operation soapAction="http://tempuri.org/IAuthentication/CreateUserRole" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ListUserAsp">
+      <soap:operation soapAction="http://tempuri.org/IAuthentication/ListUserAsp" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateUserAsp">
+      <soap:operation soapAction="http://tempuri.org/IAuthentication/CreateUserAsp" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EditAspUser">
+      <soap:operation soapAction="http://tempuri.org/IAuthentication/EditAspUser" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAspUser">
+      <soap:operation soapAction="http://tempuri.org/IAuthentication/GetAspUser" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteAspUser">
+      <soap:operation soapAction="http://tempuri.org/IAuthentication/DeleteAspUser" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ListUserAndRol">
+      <soap:operation soapAction="http://tempuri.org/IAuthentication/ListUserAndRol" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateUserAndRol">
+      <soap:operation soapAction="http://tempuri.org/IAuthentication/CreateUserAndRol" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EditUserAndRol">
+      <soap:operation soapAction="http://tempuri.org/IAuthentication/EditUserAndRol" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUserAndRole">
+      <soap:operation soapAction="http://tempuri.org/IAuthentication/GetUserAndRole" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ListPrivilegeAndRole">
+      <soap:operation soapAction="http://tempuri.org/IAuthentication/ListPrivilegeAndRole" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreatePrivilegeAndRol">
+      <soap:operation soapAction="http://tempuri.org/IAuthentication/CreatePrivilegeAndRol" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EditPrivilegeAndRol">
+      <soap:operation soapAction="http://tempuri.org/IAuthentication/EditPrivilegeAndRol" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPrivilegeAndRol">
+      <soap:operation soapAction="http://tempuri.org/IAuthentication/GetPrivilegeAndRol" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetListPrivilegeToRole">
+      <soap:operation soapAction="http://tempuri.org/IAuthentication/GetListPrivilegeToRole" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ListCompany">
+      <soap:operation soapAction="http://tempuri.org/IAuthentication/ListCompany" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DisableCompany">
+      <soap:operation soapAction="http://tempuri.org/IAuthentication/DisableCompany" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ActivateCompany">
+      <soap:operation soapAction="http://tempuri.org/IAuthentication/ActivateCompany" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateCompany">
+      <soap:operation soapAction="http://tempuri.org/IAuthentication/CreateCompany" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EditCompany">
+      <soap:operation soapAction="http://tempuri.org/IAuthentication/EditCompany" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCompany">
+      <soap:operation soapAction="http://tempuri.org/IAuthentication/GetCompany" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteCompany">
+      <soap:operation soapAction="http://tempuri.org/IAuthentication/DeleteCompany" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ListDepartment">
+      <soap:operation soapAction="http://tempuri.org/IAuthentication/ListDepartment" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DisableDepartment">
+      <soap:operation soapAction="http://tempuri.org/IAuthentication/DisableDepartment" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ActivateDepartment">
+      <soap:operation soapAction="http://tempuri.org/IAuthentication/ActivateDepartment" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateDepartment">
+      <soap:operation soapAction="http://tempuri.org/IAuthentication/CreateDepartment" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EditDepartment">
+      <soap:operation soapAction="http://tempuri.org/IAuthentication/EditDepartment" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDepartment">
+      <soap:operation soapAction="http://tempuri.org/IAuthentication/GetDepartment" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteDepartment">
+      <soap:operation soapAction="http://tempuri.org/IAuthentication/DeleteDepartment" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ListCharge">
+      <soap:operation soapAction="http://tempuri.org/IAuthentication/ListCharge" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DisableCharge">
+      <soap:operation soapAction="http://tempuri.org/IAuthentication/DisableCharge" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ActivateCharge">
+      <soap:operation soapAction="http://tempuri.org/IAuthentication/ActivateCharge" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateCharge">
+      <soap:operation soapAction="http://tempuri.org/IAuthentication/CreateCharge" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EditCharge">
+      <soap:operation soapAction="http://tempuri.org/IAuthentication/EditCharge" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCharge">
+      <soap:operation soapAction="http://tempuri.org/IAuthentication/GetCharge" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteCharget">
+      <soap:operation soapAction="http://tempuri.org/IAuthentication/DeleteCharget" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ListAspRole">
+      <soap:operation soapAction="http://tempuri.org/IAuthentication/ListAspRole" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DisableAspRole">
+      <soap:operation soapAction="http://tempuri.org/IAuthentication/DisableAspRole" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ActivateAspRole">
+      <soap:operation soapAction="http://tempuri.org/IAuthentication/ActivateAspRole" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateAspRole">
+      <soap:operation soapAction="http://tempuri.org/IAuthentication/CreateAspRole" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EditAspRole">
+      <soap:operation soapAction="http://tempuri.org/IAuthentication/EditAspRole" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAspRole">
+      <soap:operation soapAction="http://tempuri.org/IAuthentication/GetAspRole" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteAspRole">
+      <soap:operation soapAction="http://tempuri.org/IAuthentication/DeleteAspRole" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateRolePrivilege">
+      <soap:operation soapAction="http://tempuri.org/IAuthentication/CreateRolePrivilege" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="Authentication">
+    <wsdl:port name="BasicHttpBinding_IAuthentication" binding="tns:BasicHttpBinding_IAuthentication">
+      <soap:address location="http://center.middlewarehn.com/Services/Authentication.svc" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

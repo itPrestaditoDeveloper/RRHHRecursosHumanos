@@ -1,0 +1,33 @@
+﻿@model IEnumerable<BaseTemplate.Models.Historial.ListaHistorialPuestoViewModel>
+
+@{
+    ViewBag.Title = "Puesto";
+}
+
+<h2>Puesto</h2>
+
+
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.FechaInicio)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.DescripcionPuesto)
+        </th>
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.FechaInicio)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.DescripcionPuesto)
+        </td>
+        <td></td>
+    </tr>
+}
+
+</table>

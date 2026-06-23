@@ -1,0 +1,220 @@
+﻿<div class="col-lg-12 ">
+    <div class="jarviswidget jarviswidget-color-darken">
+        <header role="heading">
+            <h2>
+                <span class="fa fa-cloud-upload"></span> Carga de Datos Horas Trabajadas
+            </h2>
+        </header>
+        <div>
+            <div class="widget-body">
+                <div class="tab-content">
+                    <form id="formCargaMasiva" enctype="multipart/form-data">
+                        <div class="tab-content">
+                            <div class="smart-form">
+                                <section>
+                                    <strong>Seleccione Archivo</strong>
+                                    <div class="input input-file">
+                                        <span class="button"> <input type="file" name="File" id="File" onchange="this.parentNode.nextSibling.value = this.value">Buscar Archivo</span><input type="text" placeholder="Cargar Archivo" readonly="">
+                                    </div>
+                                </section>
+                            </div>
+                            <input class="btn btn-primary" type="submit" value="Carga Archivo" />
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="col-lg-12" id="">
+    <div class="jarviswidget jarviswidget-color-darken">
+        <header role="heading">
+            <h2>
+                <span class="fa fa-file-excel-o"></span> Información de la Carga
+            </h2>
+            <div class="widget-toolbar" role="menu">
+            </div>
+        </header>
+        <div role="content">
+            <div class="widget-body no-padding">
+                <div class="row" style="margin:0 auto;">
+                    <div>
+                        <section>
+                            <table class="table table-responsive table-bordered" id="tblCargaMasiva" width="100%" style="width: 100%;">
+                                <thead>
+                                    <tr>
+                                        <th>Observacion</th>
+                                        <th>Codigo</th>
+                                        <th>Empleado</th>
+                                        <th>Entrada</th>
+                                        @*<th>Entrada Redondeado</th>*@
+                                        <th>Salida</th>
+                                        @*<th>Salida Redondeado</th>*@
+                                       
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </section>
+
+                    </div>
+
+                </div>
+                <section class="widget-footer">
+                    <button type="button" class="btn btn-success btn-lg" onclick="GuardarHorasTrabajadas()" id="btnConfirmarCargaMasivo">
+                        <i class="fa fa-save"></i>
+                        Confirmar Carga
+                    </button>
+                </section>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function GuardarHorasTrabajadas() {
+            var tabla = $.fn.dataTable.Api("#tblCargaMasiva");
+            var data = tabla.rows().data();
+            var dataArray = data.toArray();
+            var listMalEstado = [];
+            if (!dataArray.some(l => l)) {
+                ShowboxWarning("Seleccione un archivo", "Advertencia")
+                return false;
+            }
+
+            for (let item of dataArray) {
+                item.FechaHoraIngreso = moment(item.FechaHoraIngreso).format("YYYY-MM-DD HH:mm");
+                item.FechaHoraSalida = moment(item.FechaHoraSalida).format("YYYY-MM-DD HH:mm");
+                item.FechaHoraIngresoRedondeada = moment(item.FechaHoraIngresoRedondeada).format("YYYY-MM-DD HH:mm");
+                item.FechaHoraSalidaRedondeada = moment(item.FechaHoraSalidaRedondeada).format("YYYY-MM-DD HH:mm");
+            }
+
+            $.ajax({
+                url: "/RegistroEntradaSalidaEmpleado/GuardarCargaMasivaHorasTrabajadas",
+                method: "Post",
+                data: { ListaHorasTrabajadas: dataArray },
+                success: function (resp) {
+                  
+                //    AlertaCrear(resp.Respuesta, "/RegistroEntradaSalidaEmpleado/VerListaResumenHorasTrabajadas");
+
+                    AlertaAjax(resp.Respuesta);
+                    //if (resp.Respuesta.Success) {
+                    //    ShowboxSuccess(Message, Title);
+                    //} else {
+                    //    ShowboxSuccess(Message, Title);
+                    //}
+                    tabla.rows().remove().draw();
+                    tabla.rows.add(resp.Lista).draw();
+
+                },
+                error: function (data) {
+                    AlertaError();
+                },
+            });
+
+
+
+
+        }
+
+
+
+
+        $("#formCargaMasiva").submit(function (e) {
+            LoadWaitNotification();
+            e.preventDefault();
+            contador = 0;
+            var formData = new FormData($(this)[0]);
+            var table = new $.fn.dataTable.Api("#tblCargaMasiva");
+            table.rows().remove().draw();
+            $.ajax({
+                url: "/RegistroEntradaSalidaEmpleado/CrearCargaMasivoHorasTrabajadas",
+                method: 'post',
+                data: formData,
+                cache: false,
+                contentType: false,
+                processData: false,
+                success: function (e) {
+                    if (e.Cargada !== undefined) {
+                        ShowboxError("Seleccione un Archivo", "Error");
+                    } else {
+                        table.rows.add(e).draw();
+                    }
+                }, complete: function () {
+                    UnloadWaitNotification();
+                }
+            });
+        });
+
+
+        $("#tblCargaMasiva").DataTable({
+            "sDom": "<'dt-toolbar'<'col-xs-12 col-sm-6 hidden-xs'f><'col-sm-6 col-xs-12 hidden-xs'l<'toolbar'>>r>" +
+                "t" +
+                "<'dt-toolbar-footer'<'col-sm-6 col-xs-12 hidden-xs'i><'col-xs-12 col-sm-6'p>>",
+            "autoWidth": true,
+            "scrollX": true,
+            "language": {
+                "emptyTable": "No se encontraron resultados.",
+                "sSearch": '<span class="input-group-addon"><i class="glyphicon glyphicon-search"></i></span>',
+                "paginate": {
+                    first: "Primero",
+                    previous: "Anterior",
+                    next: "Siguiente",
+                    last: "Ultimo"
+                },
+                "info": "Mostrando registros del _START_ al _END_ de _TOTAL_ registros totales.",
+                "infoEmpty": "No hay registros para mostrar.",
+            },
+            "createdRow": function (row, data, index) {
+                var $row = $(row);
+                if (!data.EsValido){
+                    $row.css("background", "#FDDBDB");
+                }
+               
+
+            },
+            columns: [
+                {
+                    data: null,
+                    render: function (data) {
+                        if (!data.EsValido) return '<strong class="text-danger">' + data.Observacion + '</strong>';
+                        else return '<strong class="text-success"> Fila ingresada correctamente</strong>';
+                      
+                    }
+                },
+                { data: "CodEmpleado" },
+                { data: "Empleado" },
+                {
+                    data: null,
+                    render: function (data)
+                    {
+                        return moment(data.FechaHoraIngreso).format("DD/MM/YYYY HH:mm");
+                    }
+                },
+                //{
+                //    data: null,
+                //    render: function (data)
+                //    {
+                //        return moment(data.FechaHoraIngresoRedondeada).format("DD/MM/YYYY HH:mm");
+                //    }
+                //},
+                {
+                    data: null,
+                    render: function (data) {
+                        return moment(data.FechaHoraSalida).format("DD/MM/YYYY HH:mm");
+                    }
+                },
+                //{
+                //    data: null,
+                //    render: function (data) {
+                //        return moment(data.FechaHoraSalidaRedondeada).format("DD/MM/YYYY HH:mm");
+                //    }
+                //},
+
+            ],
+            pageLength: 25,
+        });
+    </script>
+}

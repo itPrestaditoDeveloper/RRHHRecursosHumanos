@@ -1,0 +1,74 @@
+﻿@model IEnumerable<IGrouping<int, BaseTemplate.Models.ResumenPagoHorasExtra.ListarPagoHorasExtraViewModel>>
+
+
+
+    @if (Model != null)
+    {
+        foreach (var item in Model)
+        {
+
+            <h3> @item.FirstOrDefault().FechaIngreso.ToLongDateString()</h3>
+            <table class="table table-responsive table-bordered">
+                <thead>
+                    <tr>
+                        <th>Id</th>
+                        <th>Turno </th>
+                        <th>Fecha/Hora Ingreso</th>
+                        <th>Fecha/Hora Salida</th>
+                        <th>Cant Horas</th>
+                        <th>Monto</th>
+                        <th>Porcentaje</th>
+                        <th>Total</th>
+                        <th> Observacion </th>
+                    </tr>
+                </thead>
+
+
+               @foreach (var hora in item)
+               {
+                    <tbody>
+                        <tr>
+                            <td>
+                                @hora.Pk_IdResumenPagoHorasExtra
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => hora.NombreTurno)
+                            </td>
+                            <td>
+                                @hora.FechaIngreso.ToString("dd/MM/yyyy HH:mm")
+                            </td>
+                            <td>
+                                @hora.FechaSalida.ToString("dd/MM/yyyy HH:mm")
+                            </td>
+                            <td>
+                                @hora.CantidadHoras
+                            </td>
+                            <td>
+                                @hora.Monto
+                            </td>
+                            <td>
+                                @hora.Porcentaje %
+                            </td>
+                            <td>
+                                @hora.Total
+                            </td>
+                            <td>
+                                @hora.Observacion
+                            </td>
+                        </tr>
+
+                    </tbody>
+                }
+
+            </table>
+
+        }
+    }
+
+<div class="clearfix"></div>
+<div class="modal-footer" style="margin-top:20px; padding:0px; padding-top:10px;">
+
+    <button type="button" class="btn btn-default" onclick="CerrarModal()">Cerrar</button>
+
+</div>
+

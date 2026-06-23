@@ -1,0 +1,190 @@
+﻿
+<div class="jarviswidget jarviswidget-color-darken">
+    <header role="heading">
+        <h2>
+            <span class="fa fa-edit"></span>
+            Deducciones Por Persona
+        </h2>
+        <div class="jarviswidget-ctrls" role="menu">
+            <a href="javascript:void(0);" class="button-icon jarviswidget-delete-btn" rel="tooltip" title="" data-placement="bottom" data-original-title="Delete" aria-describedby="tooltip705740" data-dismiss="modal"><i class="fa fa-times"></i></a>
+        </div>
+    </header>
+    <div>
+        <div class="widget-body no-padding">
+            <fieldset>
+                <div class="col-lg-3">
+                    @{
+                        Html.RenderAction("Details", "Persona", new { id = ViewBag.IdPersona });
+                    }
+                </div>
+                <div class="col-lg-9 no-padding">
+                    <form class="smart-form">
+                        <fieldset>
+                            <section class="col col-6">
+                                <label>Deducción: </label>
+                                <label class="input">
+                                    @Html.DropDownList("MwDeduccion", new SelectList(ViewBag.SelectDeducciones, "Value", "Text"), "-- Selección de Deducción --", new { @class = "form-control", @style = "width:100%;" })
+                                </label>
+                            </section>
+                            <section class="col col-6">
+                                <label></label>
+                                <label class="input">
+                                    <button class="btn btn-primary btn-sm" type="button" id="btnAddDeduccion">Agregar Deducción</button>
+                                </label>
+                            </section>
+                        </fieldset>
+
+                    </form>
+                    <table class="table table-responsive table-hover table-bordered" style="width:100%;" id="tablaDeducciones">
+                        <thead>
+                            <tr>
+                                <th>Descripción</th>
+                                <th>Leyenda</th>
+                                <th>Es Acumulativo</th>
+                                <th>Estado</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </fieldset>
+            <div class="widget-footer">
+                <button type="button" data-dismiss="modal" class="btn btn-default">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $("#MwDeduccion").select2({ dropdownParent: $("#Modal") });
+
+    $("#tablaDeducciones").dataTable({
+        ajax: {
+            url: "/Persona/GetListaDeduccionesPorPersona",
+            data: { id: "@ViewBag.IdPersona" },
+            dataSrc: function (data) {
+                return data;
+            }
+        },
+        "sDom": "<'dt-toolbar'<'col-xs-12 col-sm-6 hidden-xs'f><'col-sm-6 col-xs-12 hidden-xs'<'toolbar'>>r>" +
+                "t" +
+                "<'dt-toolbar-footer'<'col-sm-6 col-xs-12 hidden-xs'i><'col-xs-12 col-sm-6'p>>",
+        "autoWidth": true,
+        "scrollX": true,
+        "language": {
+            "emptyTable": "No se encontraron resultados.",
+            "search": '<div class="icon-addon addon-md"><label for="search" class="glyphicon glyphicon-search"></label>',
+            "paginate": {
+                first: "Primero",
+                previous: "Anterior",
+                next: "Siguiente",
+                last: "Ultimo"
+            },
+            "lengthMenu": " _MENU_ ",
+            "info": "Mostrando registros del _START_ al _END_ de _TOTAL_ registros totales.",
+            "infoEmpty": "No hay registros para mostrar.",
+        },
+        columns: [
+            {
+                data: "Descripcion"
+            },
+            {
+                data: "Leyenda"
+            },
+            {
+                data: null,
+                render: function (data) {
+                    var registro = !data.EsAcumulativo ? '<span class="fa fa-remove text-danger" align="center"></span>' : '<span class="fa fa-check text-success" align="center"></span>';
+                    return registro;
+                }
+            },
+            {
+                data: null,
+                render: function (data) {
+                    var registro = !data.Estado ? '<span class="fa fa-remove text-danger" align="center"></span>' : '<span class="fa fa-check text-success" align="center"></span>';
+                    return registro;
+                }
+            },
+            {
+                data: null,
+                render: function (data) {
+                    var opciones = !data.Estado ? "" : '<button type="button" class="btn btn-link" name="deshabilitar"><i class="fa fa-trash fa-lg fa-fw"></i> Deshabilitar</button></li>';
+                    return opciones;
+                }
+            }
+        ]
+    });
+
+
+    $("#tablaDeducciones tbody").on("click", "tr button[name=deshabilitar]", function () {
+        var table = new $.fn.dataTable.Api("#tablaDeducciones");
+        var row = $(this).closest("tr");
+        var data = table.row(row).data();
+        $.SmartMessageBox({
+            title: "Deducciones Por Persona",
+            content: "Esta seguro de deshabilitar Deduccion?",
+            buttons: '[No][Yes]'
+        }, function (ButtonPressed) {
+            if (ButtonPressed === "Yes") {
+                $.ajax({
+                    url: "@Url.Action("DeshabilitarDeduccionPorPersona", "Persona")",
+                    type: "GET",
+                    cache: false,
+                    data: { id: data.IdDeduccionesPorPersona },
+                    beforeSend: function () {
+                        LoadWaitNotification();
+                    },
+                    success: function (response) {
+                        if (response.Success) {
+                            ShowboxSuccess(response.Message, response.Title);
+                            new $.fn.dataTable.Api("#tablaDeducciones").ajax.reload();
+                        } else {
+                            ShowboxError(response.Message, response.Title);
+                        }
+                    },
+                    complete: function () {
+                        UnloadWaitNotification();
+                    }
+                });
+            }
+            if (ButtonPressed === "No") {
+            }
+        });
+    });
+
+    $("#btnAddDeduccion").on("click", function () {
+        var obj = {
+            IdDeduccionesPorPersona: 0,
+            IdDeduccion: $("#MwDeduccion").val(),
+            Descripcion: "",
+            Leyenda: "",
+            EsAcumulativo: false
+        };
+        if (obj.IdDeduccion != "") {
+            $.ajax({
+                url: "@Url.Action("AddDeduccionPorPersona", "Persona")",
+                type: "POST",
+                cache: false,
+                data: { idPersona: "@ViewBag.IdPersona", model: obj },
+                beforeSend: function () {
+                    LoadWaitNotification();
+                },
+                success: function (response) {
+                    if (response.Success) {
+                        ShowboxSuccess(response.Message, response.Title);
+                        new $.fn.dataTable.Api("#tablaDeducciones").ajax.reload();
+                    } else {
+                        ShowboxError(response.Message, response.Title);
+                    }
+                },
+                complete: function () {
+                    UnloadWaitNotification();
+                }
+            });
+        } else {
+            ShowboxWarning("Debe seleccionar una deducción", "Agregar Deducción");
+        }
+    });
+
+</script>

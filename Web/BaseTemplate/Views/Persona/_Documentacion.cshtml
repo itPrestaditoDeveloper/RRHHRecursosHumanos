@@ -1,0 +1,249 @@
+﻿@model BaseTemplate.Models.Persona.DocumentacionEmpleadoViewModel
+
+        <div class="panel">
+            <!--widget-body-->
+            <br />
+            <h4 class="text-center">
+                Codigo: @Model.CodigoEmpleado           /             Empleado:  @Model.Nombre
+            </h4>
+            <form class="smart-form">
+                <fieldset>
+                    <div class="row">
+                        <section class="col col-4">
+                            <label class="control-label">Tipo Documento</label>
+                            <label class="input">
+                                @Html.DropDownList("SelectTipoDocumento", new SelectList(ViewBag.ListaTipoDocumento, "Value", "Text"), "--Ningun Documento--", new { @class = "form-control", @style = "width:100%;" })
+                            </label>
+                        </section>
+                        <section class="col col-6">
+                            <label class="control-label">Buscar Documento</label>
+                            <label class="input">
+                                <label for="Fotografia1" class="input input-file">
+                                    <div class="button">
+                                        <input type="file" name="Fotografia1" id="Fotografia1" onchange="this.parentNode.nextSibling.value = this.value">Buscar
+                                    </div><input type="text" placeholder="Buscar Documento" readonly="">
+                                </label>
+                            </label>
+                        </section>
+                        <section class="col col-2">
+                            <label class="control-label"></label>
+                            <label class="input">
+                               <button type="button" class="btn btn-primary btn-sm" id="btnGuardarDocumento" onclick="GuardarDocumento()">Agregar</button>
+                            </label>
+                        </section>
+                    </div>
+                </fieldset>
+            </form>
+            <fieldset>
+
+                <br />
+                <table class="table table-responsive table-bordered  table-hover" id="tablaDocumentacion" width="100%">
+                    <thead>
+                        <tr>
+                            <th>Descargar</th>
+                            <th>Nombre Archivo</th>
+                            <th>Tipo Documento</th>
+
+                            <th>Eliminar</th>
+                        </tr>     
+                    </thead>
+                    <tbody>
+                       
+                    </tbody>
+                </table>
+                <hr />
+            </fieldset>
+
+
+           
+        </div>
+<div class="modal-footer">
+
+    <button type="button" data-dismiss="modal" class="btn btn-default pull-rigt">Cerrar</button>
+</div>
+
+<script>
+    $("#SelectTipoDocumento").select2();
+
+
+    function DownloadAttachment(Id) {
+        $.ajax({
+            url: '@Url.Action("DownloadAttachment", "Persona")',
+            type: "GET",
+            cache: false,
+            data: { id: Id },
+        success: function (data) {
+                if (data) {
+                    window.open("@Url.Action("ExportarArchivo", "Base")");
+                }
+            }
+        });
+    }
+
+    function GuardarDocumento() {
+
+        if (!$("#SelectTipoDocumento").val()) {
+            ShowboxError("Tipo de Documento Requerido", "Seleccionar Tipo de Documento"); return;
+        }
+
+        if (!document.getElementById("Fotografia1").files[0]) {
+            ShowboxError("Documento Requerido", "Buscar Documento"); return;
+        }
+
+     var formData = new FormData();
+        formData.append("DocumentoAdjunto", document.getElementById("Fotografia1").files[0]);
+        formData.append("IdDocumento", $("#SelectTipoDocumento").val());
+        formData.append("IdPersona", '@Model.IdPersona');
+
+        $.ajax({
+            url: "/Persona/GuardarDocumentoPorPersona",
+            type: 'POST',
+            data: formData,
+            cache: false,
+            contentType: false,
+            processData: false,
+            enctype: "multipart/form-data",
+            success: function (data) {
+                if (data.Estado) {
+                    ShowboxSuccess(data.Message, "Documentos");
+                    new $.fn.dataTable.Api("#tablaDocumentacion").ajax.reload();
+                   
+                } else {
+                    ShowboxError(data.Message, "Error");
+                }
+            },
+            error: function (data) {
+                alert("Error de red");
+            }
+        });
+    }
+
+    $("#tablaDocumentacion tbody").on("click", "tr button[name=btnEliminar]", function () {
+        var table = new $.fn.dataTable.Api("#tablaDocumentacion");
+        var row = $(this).closest("tr");
+        var data = table.row(row).data();
+
+
+        $.SmartMessageBox({
+            title: "Eliminar Documento",
+            content: "Esta Seguro de Eliminar este Documento?",
+            buttons: '[No][Si]'
+        }, function (ButtonPressed) {
+            if (ButtonPressed === "Si") {
+                $.ajax({
+                    url: '@Url.Action("DeshabilitarDocumentoPorPersona","Persona")',
+                    type: "GET",
+                    cache: false,
+                    data: { id: data.IdDocumentosPorPersona },
+                    success: function (response) {
+                        if (response.Estado) {
+                            ShowboxSuccess(response.Message, "Eliminar Documento");
+                            new $.fn.dataTable.Api("#tablaDocumentacion").ajax.reload();
+                          
+                        } else {
+                            ShowboxError(response.Message, "Eliminar Documento");
+                        }
+                    }
+                });
+            }
+            if (ButtonPressed === "No") {
+            }
+        });
+
+
+
+      
+    });
+
+
+
+    $("#tablaDocumentacion").dataTable({
+
+        "sDom": "<'dt-toolbar'<'col-xs-12 col-sm-6 hidden-xs'f><'col-sm-6 col-xs-12 hidden-xs'<'toolbar'>>>" +
+        "t" +
+        "<'dt-toolbar-footer'<'col-sm-6 col-xs-12 hidden-xs'i><'col-xs-12 col-sm-6'p>>",
+        "autoWidth": true,
+        "scrollX": true,
+        "language": {
+            "emptyTable": "No se encontraron resultados.",
+            "search": '<div class="icon-addon addon-md"><label for="search" class="glyphicon glyphicon-search"></label>',
+            "paginate": {
+                first: "Primero",
+                previous: "Anterior",
+                next: "Siguiente",
+                last: "Ultimo"
+            },
+            "lengthMenu": " _MENU_ ",
+            "info": "Mostrando registros del _START_ al _END_ de _TOTAL_ registros totales.",
+            "infoEmpty": "No hay registros para mostrar.",
+        },
+          ajax: {
+            url: "@Url.Action("GetDocumentosPorPersona", "Persona")",
+            data: { id: "@Model.IdPersona" },
+            dataSrc: function (data) {
+                return data;
+            }
+        },
+        columns: [
+            {
+                data: null,
+                render: function (data) {
+
+                    // return `<a href="/Persona/DescargarArchivo/?id=${data.IdDocumentosPorPersona}"><i class="fa fa-search fa-fw"></i> Descargar</a>`;
+                    return `<a href="#"  onclick="DownloadAttachment(${data.IdDocumentosPorPersona})" ><i class="fa fa-download fa-fw"></i> Descargar</a>`;
+                }
+            },
+            {
+                data: "NombreArchivo"
+            },
+            {
+                data: "Descripcion"
+            },
+         
+            //{
+            //    data: null,
+            //    render: function (data) {
+
+            //        return '<img href="#" id="preViewImg" src="' + data.Imagen + '" class="img-responsive img-thumbnail" style="width:60px;" onclick="ShowBigImage(this)" />';
+            //    }
+            //},
+            //{
+            //    data: null,
+            //    render: function (data) {
+
+            //        return '<a href="#" src="' + data.Imagen + '" onclick="ShowBigImage(this)"><i class="fa fa-search fa-fw"></i> Ampliar</a>';
+            //    }
+            //},
+           
+            {
+                data: null,
+                render: function (data) {
+                    return "<button class='btn btn-primary btn-link text-danger' name='btnEliminar'><i class='fa fa-trash'></i> </button>"
+                }
+            },
+
+
+        ]
+    });
+
+
+
+    function readURL(input) {
+        if (input.files[0]) {
+            var reader = new FileReader();
+            reader.onload = function (e) {
+                $('#preView').attr('src', e.target.result);
+            }
+
+            reader.readAsDataURL(input.files[0]);
+        }
+    }
+
+    $("#Fotografia1").on("change", function () {
+        readURL(this);
+    });
+
+
+
+
+</script>

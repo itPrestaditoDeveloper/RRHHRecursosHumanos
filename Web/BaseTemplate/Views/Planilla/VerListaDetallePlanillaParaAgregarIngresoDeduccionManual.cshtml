@@ -1,0 +1,248 @@
+﻿@model BaseTemplate.Models.Planilla.CrearIngresoDeduccionManualViewModel
+
+
+<div class="col-lg-12" id="">
+    <div class="jarviswidget ">
+        <header role="heading">
+            @if (Model.EsIngreso)
+            {
+                <h2> Ingreso: @Model.DescripcionIngresoDeduccion</h2>
+            }
+            else
+            {
+                <h2> Deduccion: @Model.DescripcionIngresoDeduccion</h2>
+            }
+
+            @if (Model.PermitidoRecalcular)
+            {
+                <div class="widget-toolbar" role="menu">
+                    <a href="#" class="btn btn-success" onclick="RecalcularIngresoDeduccion()">RECALCULAR</a>
+                </div>
+
+               
+            }
+
+           
+        </header>
+        <div class="container">
+            <div role="content" class="widget-body">
+               
+                <form id="FormDetalle" class="form-horizontal">
+
+                    <div class="row" style="padding:15px; padding-top:0px; padding-bottom:10px;">
+
+                        <section class="" style="margin:0px; ">
+
+                            <table class="table table-responsive table-bordered" style="width:100%;" id="tablaDetallePlanilla">
+                                <thead>
+                                    <tr>
+                                       
+                                        <th>Cod Empleado</th>
+                                        <th>Nombre Empleado</th>
+                                        <th>Total Monto</th>
+                                        <th>Observacion</th>
+                                    </tr>
+
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+
+                        </section>
+                    </div>
+                    <div class="widget-footer" style="border-top:1px solid #ddd; margin:0px; background-color:white; ">
+                        <button type="submit" class="btn btn-success btn-lg"> Guardar</button>
+                    </div>
+                </form>
+
+
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+
+
+
+    @Scripts.Render("~/bundles/jqueryval")
+<script>
+
+
+
+    var table= $("#tablaDetallePlanilla").DataTable({
+            sDom: "<'dt-toolbar'<'col-xs-12 col-sm-6 toolboton'>f<'col-sm-6 col-xs-12 hidden-xs'<'toolbar'>>r>" + "t" +
+                  "<'dt-toolbar-footer'<'col-sm-6 col-xs-12 hidden-xs'i><'col-xs-12 col-sm-6'p>>",
+            autoWidth: true,
+            scrollX: true,
+            paging:false,
+            ajax: {
+                url: "/Planilla/CargarListaDetallePlanillaParaIngresoDeduccionManual",
+                data: function (d) {
+
+                            d.idPlanilla = '@Model.Pk_IdPlanilla',
+                            d.esIngreso = str2bool('@Model.EsIngreso'),
+                            d.idIngresoDeduccion = '@Model.IdIngresoDeduccion'
+                },
+                dataSrc: function (data) { return data; },
+                method: "Get",
+                dataSrc: function (data) {
+                    return data;
+                },
+            },
+            initComplete: function (settings, json) {
+
+            },
+            rowCallback: function (row, data, index) {
+                //var tr = $(row).closest('tr');
+                //tr.addClass('shown');
+                //tr.removeClass("blink");
+                //CargarListaDetalle(table.row(tr));
+
+            },
+        language: {
+            "emptyTable": "No se encontraron resultados.",
+                "search": '<div class="icon-addon addon-md"><label for="search" class="glyphicon glyphicon-search"></label>',
+                    "paginate": {
+                first: "Primero",
+                    previous: "Anterior",
+                        next: "Siguiente",
+                            last: "Ultimo"
+            },
+            "lengthMenu": " _MENU_ ",
+                "info": "Mostrando registros del _START_ al _END_ de _TOTAL_ registros totales.",
+                    "infoEmpty": "No hay registros para mostrar.",
+            },
+        order: [[0, 'asc'], [2, 'asc']],
+        //rowGroup: {
+        //    dataSrc: 'ClaseDetallePlanilla'
+        //},
+
+        columns: [
+
+
+
+            {
+                data: 'CodEmpleado'
+            },
+
+            {
+                data: 'NombrePersona'
+            },
+
+            {
+                data: null,
+                render: function (data) {
+                    return '<input type="number" step="any" style="width:100%; border:none; border-bottom: dotted grey 1px;" class="InputDecimal" name="TotalMontoManual" required min="0" value="' + data.TotalMontoManual + '" />';
+                }
+            },
+            {
+                data: null,
+                render: function (data) {
+                    return '<input type="text" step="any" style="width:100%; border:none; border-bottom: dotted grey 1px;" class="" name="Observacion" value="' + data.Observacion + '" />';
+                }
+            },
+
+
+
+        ]
+
+    });
+
+
+        function RecalcularIngresoDeduccion() {
+            LoadWaitNotification();
+         //   $("#InfoIngresoDeduccion").html('<center class="text-muted"><br/> <br/><div style="color: #a0cadb" class="la-ball-grid-pulse la-3x"> <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div><br /> <br />Cargando <br /><br /></center>');
+            table.rows().remove().draw();
+            $.ajax({
+                url: "/Planilla/CargarListaRecalcularIngresoDeduccion",
+                method: "get",
+                global: false,
+                data: { idPlanilla: '@Model.Pk_IdPlanilla', esIngreso:  str2bool('@Model.EsIngreso'), idIngresoDeduccion: '@Model.IdIngresoDeduccion' },
+                success: function (resp) {
+                  
+                    table.rows.add(resp).draw();    
+                    UnloadWaitNotification();
+                },
+                error: function (er) {
+                    alert(er);
+                    UnloadWaitNotification();
+                }
+            });
+
+        }
+
+
+</script>
+
+    <script>
+
+        function CalculosFila(row) {
+            var tabla = $.fn.dataTable.Api("#tablaDetallePlanilla");
+            DataFilaActual = tabla.row(row).data();
+            DataFilaActual.TotalMontoManual = $(row).find("[name=TotalMontoManual]").val();
+            DataFilaActual.Observacion = $(row).find("[name=Observacion]").val();
+        }
+
+
+
+    $("#FormDetalle").submit(function (event)
+    {
+        event.preventDefault();
+        var validate = true;
+        var table = $.fn.dataTable.Api("#tablaDetallePlanilla");
+        if (!$("#FormCrear").valid()) {
+            ShowboxError("Campos Requeridos", "Revisar campos");
+            return false;
+        }
+        if ( !table.data().count() ) {
+            ShowboxError('La tabla esta vacia', 'Crear Planilla');
+                return false;
+        }
+
+        var ListaDetalle = [];
+        var TotalAPagar = 0;
+        table.rows().every(function (rowIdx, tableLoop, rowLoop) {
+                CalculosFila(this.node());
+                ListaDetalle.push(this.data());
+                TotalAPagar = TotalAPagar + this.data().TotalAPagar;
+        });
+
+
+        var model = {
+           
+            Pk_IdPlanilla: @Model.Pk_IdPlanilla,
+            EsIngreso : '@Model.EsIngreso',
+            ListaDetalleIngresoDeduccionParaCrearPlanillaManual: ListaDetalle
+        };
+
+
+        var url = '/Planilla/CrearDetallePlanilla_IngresoDeduccionManual';
+        var urlRetorno = "/Planilla/IndexPlanilla"
+
+        $.ajax({
+            url: url,
+            type: 'POST',
+            data: {model : model},
+            success: function (data) {
+                AlertaCrear(data, urlRetorno);
+            },
+            error: function (data) {
+                AlertaError();
+            },
+        });
+
+
+
+      });
+
+
+
+
+
+    </script>
+
+
+
+
+

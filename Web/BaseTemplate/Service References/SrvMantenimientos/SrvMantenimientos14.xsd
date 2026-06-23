@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.Mantenimientos.TipoAccionPersonal" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.Mantenimientos.TipoAccionPersonal" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:complexType name="CrearTipoAccionPersonalWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Descripcion" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Usuario" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CrearTipoAccionPersonalWs" nillable="true" type="tns:CrearTipoAccionPersonalWs" />
+  <xs:complexType name="CrearTipoAccionPersonalResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Creado" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Mensaje" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Titulo" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CrearTipoAccionPersonalResponse" nillable="true" type="tns:CrearTipoAccionPersonalResponse" />
+  <xs:complexType name="ArrayOfListarTipoAccionPersonalWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="ListarTipoAccionPersonalWs" nillable="true" type="tns:ListarTipoAccionPersonalWs" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfListarTipoAccionPersonalWs" nillable="true" type="tns:ArrayOfListarTipoAccionPersonalWs" />
+  <xs:complexType name="ListarTipoAccionPersonalWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Descripcion" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="EstadoTipoAccionPersonal" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Pk_IdTipoAccionPersonal" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ListarTipoAccionPersonalWs" nillable="true" type="tns:ListarTipoAccionPersonalWs" />
+  <xs:complexType name="CambioEstadoTipoAccionPersonalWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Cambiado" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Mensaje" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Titulo" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CambioEstadoTipoAccionPersonalWs" nillable="true" type="tns:CambioEstadoTipoAccionPersonalWs" />
+  <xs:complexType name="EditarTipoAccionPersonalWs">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:CrearTipoAccionPersonalWs">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="EstadoTipoAccionPersonal" type="xs:boolean" />
+          <xs:element minOccurs="0" name="FechaModificacion" type="xs:dateTime" />
+          <xs:element minOccurs="0" name="IdAccionPersonal" type="xs:int" />
+          <xs:element minOccurs="0" name="ModificadoPor" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="EditarTipoAccionPersonalWs" nillable="true" type="tns:EditarTipoAccionPersonalWs" />
+  <xs:complexType name="EditarTipoAccionPersonalResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Editado" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Mensaje" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Titulo" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="EditarTipoAccionPersonalResponse" nillable="true" type="tns:EditarTipoAccionPersonalResponse" />
+</xs:schema>

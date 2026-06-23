@@ -1,0 +1,8 @@
+﻿
+@model BaseTemplate.Classes.Reflection.CheckInputSupport
+
+
+<label class="checkbox">
+    @Html.CheckBoxFor(model => model.Checked, htmlAttributes: new { @nameinput = @Html.NameFor(model => model) })
+    <i></i>&emsp; @Html.DisplayNameFor(model => model)
+</label>

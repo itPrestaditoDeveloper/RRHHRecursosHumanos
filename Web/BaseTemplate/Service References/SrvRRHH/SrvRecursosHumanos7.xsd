@@ -1,0 +1,620 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://tempuri.org/" elementFormDefault="qualified" targetNamespace="http://tempuri.org/" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://rrhhwebservice.prestadito.corp/Services/SrvRecursosHumanos.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.DropDownList" />
+  <xs:import schemaLocation="http://rrhhwebservice.prestadito.corp/Services/SrvRecursosHumanos.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.Mantenimientos.Deducciones" />
+  <xs:import schemaLocation="http://rrhhwebservice.prestadito.corp/Services/SrvRecursosHumanos.svc?xsd=xsd4" namespace="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.Mantenimientos.Ingresos" />
+  <xs:import schemaLocation="http://rrhhwebservice.prestadito.corp/Services/SrvRecursosHumanos.svc?xsd=xsd5" namespace="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.RecursosHumanos.Personas" />
+  <xs:import schemaLocation="http://rrhhwebservice.prestadito.corp/Services/SrvRecursosHumanos.svc?xsd=xsd6" namespace="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.Base" />
+  <xs:import schemaLocation="http://rrhhwebservice.prestadito.corp/Services/SrvRecursosHumanos.svc?xsd=xsd7" namespace="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.Mantenimientos.Profesion" />
+  <xs:element name="TestService">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="TestServiceResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="TestServiceResult" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetDropDownListBiometrico">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetDropDownListBiometricoResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.DropDownList" minOccurs="0" name="GetDropDownListBiometricoResult" nillable="true" type="q1:ArrayOfDropDownListTipoPersonaWs" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetDropDownListTipoPersona">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetDropDownListTipoPersonaResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.DropDownList" minOccurs="0" name="GetDropDownListTipoPersonaResult" nillable="true" type="q2:ArrayOfDropDownListTipoPersonaWs" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetDropDownListEstadoCivil">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetDropDownListEstadoCivilResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q3="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.DropDownList" minOccurs="0" name="GetDropDownListEstadoCivilResult" nillable="true" type="q3:ArrayOfDropDownListEstadoCivilWs" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetDropDownListNivelEducativo">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetDropDownListNivelEducativoResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q4="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.DropDownList" minOccurs="0" name="GetDropDownListNivelEducativoResult" nillable="true" type="q4:ArrayOfDropDownListNivelEducativoWs" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetDropDownListParentesco">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetDropDownListParentescoResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q5="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.DropDownList" minOccurs="0" name="GetDropDownListParentescoResult" nillable="true" type="q5:ArrayOfDropDownListParentescoWs" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetDropDownListPersonas">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetDropDownListPersonasResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q6="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.DropDownList" minOccurs="0" name="GetDropDownListPersonasResult" nillable="true" type="q6:ArrayOfDropDownListPersonasWs" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetDropDownListProfesiones">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetDropDownListProfesionesResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q7="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.DropDownList" minOccurs="0" name="GetDropDownListProfesionesResult" nillable="true" type="q7:ArrayOfDropDownListProfesionesWs" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetDropDownListPuestos">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetDropDownListPuestosResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q8="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.DropDownList" minOccurs="0" name="GetDropDownListPuestosResult" nillable="true" type="q8:ArrayOfDropDownListPuestoWs" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetDropDownListTipoEmpresa">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetDropDownListTipoEmpresaResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q9="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.DropDownList" minOccurs="0" name="GetDropDownListTipoEmpresaResult" nillable="true" type="q9:ArrayOfDropDownListTipoEmpresa" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetDropDownListTipoMotivoRetiro">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetDropDownListTipoMotivoRetiroResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q10="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.DropDownList" minOccurs="0" name="GetDropDownListTipoMotivoRetiroResult" nillable="true" type="q10:ArrayOfDropDownListMotivosRetiroWs" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetDropDownListTipoGenero">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetDropDownListTipoGeneroResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q11="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.DropDownList" minOccurs="0" name="GetDropDownListTipoGeneroResult" nillable="true" type="q11:ArrayOfDropDownListTipoGeneroWs" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetDropDownListNacionalidad">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetDropDownListNacionalidadResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q12="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.DropDownList" minOccurs="0" name="GetDropDownListNacionalidadResult" nillable="true" type="q12:ArrayOfDropDownListNacionalidadWs" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetDropDownListTurnos">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetDropDownListTurnosResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q13="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.DropDownList" minOccurs="0" name="GetDropDownListTurnosResult" nillable="true" type="q13:ArrayOfDropDownListTurnosWs" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetDropDownListTipoContrato">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetDropDownListTipoContratoResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q14="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.DropDownList" minOccurs="0" name="GetDropDownListTipoContratoResult" nillable="true" type="q14:ArrayOfDropDownListTipoContratosWs" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetDropDownListTipoPlanilla">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetDropDownListTipoPlanillaResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q15="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.DropDownList" minOccurs="0" name="GetDropDownListTipoPlanillaResult" nillable="true" type="q15:ArrayOfDropDownListTipoPlanillaWs" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetDropDownListCentroEducativo">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetDropDownListCentroEducativoResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q16="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.DropDownList" minOccurs="0" name="GetDropDownListCentroEducativoResult" nillable="true" type="q16:ArrayOfDropDownListTipoPlanillaWs" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetDropDownListAreaPuesto">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetDropDownListAreaPuestoResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q17="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.DropDownList" minOccurs="0" name="GetDropDownListAreaPuestoResult" nillable="true" type="q17:ArrayOfDropDownListAreaPuestoWs" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetDropDownListEmpresas">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetDropDownListEmpresasResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q18="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.DropDownList" minOccurs="0" name="GetDropDownListEmpresasResult" nillable="true" type="q18:ArrayOfDropDownListEmpresasWs" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetDeducciones">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetDeduccionesResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q19="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.Mantenimientos.Deducciones" minOccurs="0" name="GetDeduccionesResult" nillable="true" type="q19:ArrayOfListarDeduccionesWs" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetIngresos">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetIngresosResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q20="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.Mantenimientos.Ingresos" minOccurs="0" name="GetIngresosResult" nillable="true" type="q20:ArrayOfListarIngresosWs" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetReferenciasByIdPersona">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="id" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetReferenciasByIdPersonaResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q21="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.RecursosHumanos.Personas" minOccurs="0" name="GetReferenciasByIdPersonaResult" nillable="true" type="q21:ArrayOfReferenciaPorPersonaWs" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CambiarEstadoReferenciasById">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="id" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CambiarEstadoReferenciasByIdResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q22="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.Base" minOccurs="0" name="CambiarEstadoReferenciasByIdResult" nillable="true" type="q22:ResponseMessageWs" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetParientesByIdPersona">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="id" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetParientesByIdPersonaResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q23="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.RecursosHumanos.Personas" minOccurs="0" name="GetParientesByIdPersonaResult" nillable="true" type="q23:ArrayOfParientesPorPersonaWs" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CambiarEstadoParientesById">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="id" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CambiarEstadoParientesByIdResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q24="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.Base" minOccurs="0" name="CambiarEstadoParientesByIdResult" nillable="true" type="q24:ResponseMessageWs" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetAntecedentesByIdPersona">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="id" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetAntecedentesByIdPersonaResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q25="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.RecursosHumanos.Personas" minOccurs="0" name="GetAntecedentesByIdPersonaResult" nillable="true" type="q25:ArrayOfAntecedentesPorPersonaWs" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CambiarEstadoAntecedentesById">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="id" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CambiarEstadoAntecedentesByIdResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q26="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.Base" minOccurs="0" name="CambiarEstadoAntecedentesByIdResult" nillable="true" type="q26:ResponseMessageWs" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetFamiliaresByIdPersona">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="id" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetFamiliaresByIdPersonaResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q27="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.RecursosHumanos.Personas" minOccurs="0" name="GetFamiliaresByIdPersonaResult" nillable="true" type="q27:ArrayOfFamiliaresPorPersonaWs" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CambiarEstadoFamiliaresById">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="id" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CambiarEstadoFamiliaresByIdResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q28="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.Base" minOccurs="0" name="CambiarEstadoFamiliaresByIdResult" nillable="true" type="q28:ResponseMessageWs" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetNivelesEducativosByIdPersona">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="id" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetNivelesEducativosByIdPersonaResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q29="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.RecursosHumanos.Personas" minOccurs="0" name="GetNivelesEducativosByIdPersonaResult" nillable="true" type="q29:ArrayOfNivelEducativoPorPersonaWs" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CambiarEstadoNivelEducativoById">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="id" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CambiarEstadoNivelEducativoByIdResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q30="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.Base" minOccurs="0" name="CambiarEstadoNivelEducativoByIdResult" nillable="true" type="q30:ResponseMessageWs" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetDocumentos">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetDocumentosResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q31="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.RecursosHumanos.Personas" minOccurs="0" name="GetDocumentosResult" nillable="true" type="q31:ArrayOfDocumentosPorPersonaWs" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetProfesionesByIdNivelEducativo">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="idNivelEducativo" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetProfesionesByIdNivelEducativoResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q32="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.Mantenimientos.Profesion" minOccurs="0" name="GetProfesionesByIdNivelEducativoResult" nillable="true" type="q32:ArrayOfListarProfesionWs" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetListaPersona">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetListaPersonaResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q33="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.RecursosHumanos.Personas" minOccurs="0" name="GetListaPersonaResult" nillable="true" type="q33:ArrayOfListarPersonaWs" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetListaCandidatos">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetListaCandidatosResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q34="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.RecursosHumanos.Personas" minOccurs="0" name="GetListaCandidatosResult" nillable="true" type="q34:ArrayOfListarPersonaWs" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CrearPersona">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q35="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.RecursosHumanos.Personas" minOccurs="0" name="model" nillable="true" type="q35:CrearPersonaWs" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CrearPersonaResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q36="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.Base" minOccurs="0" name="CrearPersonaResult" nillable="true" type="q36:ResponseMessageWs" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetDeduccionByIdPersona">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="id" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetDeduccionByIdPersonaResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q37="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.RecursosHumanos.Personas" minOccurs="0" name="GetDeduccionByIdPersonaResult" nillable="true" type="q37:ArrayOfListaDeduccionesPorPersonaWs" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetDetallePersonaById">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="id" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetDetallePersonaByIdResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q38="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.RecursosHumanos.Personas" minOccurs="0" name="GetDetallePersonaByIdResult" nillable="true" type="q38:DetallePersonaWs" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="DeshabilitarDeduccionAPersonaById">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q39="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.RecursosHumanos.Personas" minOccurs="0" name="model" nillable="true" type="q39:AccionesDeEstadoPersonasWs" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="DeshabilitarDeduccionAPersonaByIdResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q40="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.Base" minOccurs="0" name="DeshabilitarDeduccionAPersonaByIdResult" nillable="true" type="q40:ResponseMessageWs" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="AddDeduccionAPersona">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="idPersona" type="xs:int" />
+        <xs:element xmlns:q41="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.RecursosHumanos.Personas" minOccurs="0" name="model" nillable="true" type="q41:DeduccionesPorPersonaWs" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="AddDeduccionAPersonaResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q42="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.Base" minOccurs="0" name="AddDeduccionAPersonaResult" nillable="true" type="q42:ResponseMessageWs" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetEditPersona">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="idPersona" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetEditPersonaResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q43="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.RecursosHumanos.Personas" minOccurs="0" name="GetEditPersonaResult" nillable="true" type="q43:EditarPersonaWs" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="EditarPersona">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q44="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.RecursosHumanos.Personas" minOccurs="0" name="model" nillable="true" type="q44:EditarPersonaWs" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="EditarPersonaResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q45="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.Base" minOccurs="0" name="EditarPersonaResult" nillable="true" type="q45:ResponseMessageWs" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetDetalleCompuestoPersonaById">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="id" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetDetalleCompuestoPersonaByIdResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q46="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.RecursosHumanos.Personas" minOccurs="0" name="GetDetalleCompuestoPersonaByIdResult" nillable="true" type="q46:DetalleCompuestoWs" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetInfoPersona">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="idPersona" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetInfoPersonaResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q47="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.RecursosHumanos.Personas" minOccurs="0" name="GetInfoPersonaResult" nillable="true" type="q47:GetInfoPersonasWs" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CambiarEstatusCandidato">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q48="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.RecursosHumanos.Personas" minOccurs="0" name="modelo" nillable="true" type="q48:CambiarEstatusRecursoWs" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CambiarEstatusCandidatoResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q49="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.Base" minOccurs="0" name="CambiarEstatusCandidatoResult" nillable="true" type="q49:ResponseMessageWs" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="EditarPersonaContratada">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q50="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.RecursosHumanos.Personas" minOccurs="0" name="model" nillable="true" type="q50:EditarPersonaWs" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="EditarPersonaContratadaResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q51="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.Base" minOccurs="0" name="EditarPersonaContratadaResult" nillable="true" type="q51:ResponseMessageWs" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="EditarNivelEducativoById">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q52="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.RecursosHumanos.Personas" minOccurs="0" name="model" nillable="true" type="q52:NivelEducativoPorPersonaWs" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="EditarNivelEducativoByIdResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q53="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.Base" minOccurs="0" name="EditarNivelEducativoByIdResult" nillable="true" type="q53:ResponseMessageWs" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

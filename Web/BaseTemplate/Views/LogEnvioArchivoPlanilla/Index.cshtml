@@ -1,0 +1,166 @@
+﻿
+@{
+    ViewBag.Title = "Log Archivo Planilla";
+}
+
+
+<div class="col-lg-12 col-md-12">
+
+    <div class="jarviswidget jarviswidget-color-blueDark">
+        <header role="heading">
+            <span class="widget-icon"> <i class="fa fa-money-bill-alt"></i> </span>
+            <h2><strong>Lista de Log Envio Archivo Bac</strong></h2>
+
+        </header>
+        <div style="display: block;">
+            <div class="widget-body no-padding">
+
+                <table class="table table-responsive table-bordered table-hover" style="width:100%;" id="TablaPrincipal">
+                    <thead>
+
+                        <tr>
+                            <th>Numero Planilla</th>
+                            <th>Planilla</th>
+                            <th>Numero Plan</th>
+                            <th>Archivo Enviado</th>
+                            <th>Fecha de Envio</th>
+                            <th>Numero de Envio</th>
+                            <th>Enviado por</th>
+                            <th>Archivo de Respuesta</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+
+
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+@section Scripts {
+
+<script>
+
+   function DescargarArchivoEnviadoBac(Id) {
+        $.ajax({
+            url: '@Url.Action("DescargarArchivoEnviadoBac", "LogEnvioArchivoPlanilla")',
+            type: "GET",
+            cache: false,
+            data: { IdLog: Id },
+        success: function (data) {
+                if (data) {
+                    window.open("@Url.Action("GetArchivoElectronicoPlanilla", "Base")");
+                } 
+            }
+        });
+        }
+
+   function DescargarArchivoRecibidoBac(Id) {
+
+       $.ajax({
+            url: '@Url.Action("DescargarArchivoRespuestaBac", "LogEnvioArchivoPlanilla")',
+            type: "GET",
+            cache: false,
+             data: { IdLog: Id },
+        success: function (data) {
+                if (data) {
+                    window.open("@Url.Action("GetArchivoElectronicoPlanilla", "Base")");
+                    $.fn.dataTable.Api("#TablaPrincipal").ajax.reload().draw(false);
+                } else {
+                    swal("El archivo no existe", "", "error");
+                }
+            }
+        });
+    }
+
+        var table = $('#TablaPrincipal').DataTable({
+            sDom: "<'dt-toolbar'<'col-xs-12 col-sm-6 toolboton'f><'col-sm-6 col-xs-12 hidden-xs'l<'toolbar'>>r>" +
+            "t" +
+            "<'dt-toolbar-footer'<'col-sm-6 col-xs-12 hidden-xs'i><'col-xs-12 col-sm-6'p>>",
+            autoWidth: true,
+            scrollX: true,
+            language: {
+                "emptyTable": "No se encontraron resultados.",
+                "search": '<div class="icon-addon addon-md"><label for="search" class="glyphicon glyphicon-search"></label>',
+                "paginate": {
+                    first: "Primero",
+                    previous: "Anterior",
+                    next: "Siguiente",
+                    last: "Ultimo"
+                },
+                "lengthMenu": " _MENU_ ",
+                "info": "Mostrando registros del _START_ al _END_ de _TOTAL_ registros totales.",
+                "infoEmpty": "No hay registros para mostrar.",
+            },
+
+            order: [[0, "desc"]],
+            ajax: {
+                url: '@Url.Action("ObtenerListaLog", "LogEnvioArchivoPlanilla")',
+                method: "Get",
+                dataSrc: function (data) {
+                    return data;
+                }
+            },
+
+            columns: [
+
+
+                {
+                    data: 'CorrelativoPlanilla'
+                },
+                {
+                    data: 'DescripcionPlanilla'
+                },
+                {
+                    data: 'NumeroPlan'
+                },
+                {
+                    data: null,
+                    render: function (data) {
+
+                        // return `<a href="/Persona/DescargarArchivo/?id=${data.IdDocumentosPorPersona}"><i class="fa fa-search fa-fw"></i> Descargar</a>`;
+                        return data.NombreArchivoEnviado === null ? '' : `<a href="#"  onclick="DescargarArchivoEnviadoBac(${data.Pk_IdLogEnvioArchivo})" >${data.NombreArchivoEnviado} <i class="fa fa-download fa-fw"></i></a>`;
+                    }
+                },
+                {
+                    data: null,
+                    render: function (data) {
+
+                        return '<div style="display:none;">' + moment(data.FechaEnvioArchivo) + '</div>' + moment(data.FechaEnvioArchivo).format("DD/MM/YYYY hh:mm");
+                    }
+                },
+                {
+                    data: 'NumeroEnvio'
+                },
+                {
+                    data: 'EnviadoPor'
+                },
+                {
+                    data: null,
+                    render: function (data) {
+
+                      
+                        return  `<a href="#"  onclick="DescargarArchivoRecibidoBac(${data.Pk_IdLogEnvioArchivo})" >${data.NombreArchivoRespuesta} <i class="fa fa-download fa-fw"></i></a>`;
+                    }
+                }
+
+
+            ]
+
+        });
+
+
+        function ShowDeshabilitar(Id, boton) {
+            DeshabilitarRegistro(Id, boton, '/Prestamos/DeshabilitarDemanda');
+
+
+        }
+
+
+</script>
+}
+
+

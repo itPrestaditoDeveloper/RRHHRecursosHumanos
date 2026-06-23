@@ -1,0 +1,324 @@
+﻿@model BaseTemplate.Models.Planilla.CrearPlanillaViewModel
+
+
+@{
+    ViewBag.Title = "Informacion Planilla";
+}
+
+
+<div class="col-lg-12" id="">
+    <div class="jarviswidget jarviswidget-color-darken">
+        <header role="heading">
+            <h2><span class="fa fa-calendar-alt fa-fw"></span> Informacion de Planilla</h2>
+
+            <div class="widget-toolbar" role="menu">
+                <a class="btn btn-primary" href="/Planilla/IndexPlanilla">Regresar a Lista</a>
+            </div>
+        </header>
+        <div class="container">
+            <div role="content" class="widget-body">
+                <form class="smart-form" id="FormCrear">
+                    @Html.HiddenFor(model => model.Pk_IdPlanilla)
+                    <fieldset style="padding:0px; ">
+                        <section style="margin:0px; ">
+                            <section class="col col-4">
+                                <section style="margin:0px;">
+                                    <div class="well alert-success text-center" style="margin-bottom:4px; padding:10px;">
+                                        <strong class="text-primary">No. Planilla</strong>
+                                        <h1><strong class="text-primary" id="LabelNumConfirmacion">@Model.Codigo</strong></h1>
+                                    </div>
+                                </section>
+
+                                <table class="table">
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Cantidad Empleados:</strong></td>
+                                            <td id="TotalPrecio">@Model.CantidadEmpleados</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Total a Pagar Lps. :</strong></td>
+                                            <td id="TotalLempirasAPagar">@Model.TotalAPagar.ToString("n")</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </section>
+                            <section class="col col-8">
+
+                                <table class="table">
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Descripcion:</strong></td>
+                                            <td>@Model.Descripcion</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Fecha Inicial:</strong></td>
+                                            <td>@Model.FechaInicial.ToString("dddd dd/MMMM/yyyy")</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Fecha Final :</strong></td>
+                                            <td>@Model.FechaFinal.ToString("dddd dd/MMMM/yyyy")</td>
+                                        </tr>
+
+
+
+                                    </tbody>
+                                </table>
+                            </section>
+
+
+                        </section>
+                    </fieldset>
+                </form>
+
+                <form id="FormDetalle" class="form-horizontal">
+
+                    <div class="row" style="padding:15px; padding-top:0px; padding-bottom:10px;">
+
+                        <section class="" style="margin:0px; ">
+
+
+                            <table class="table table-responsive table-bordered" style="width:100%;" id="tablaDetallePlanilla">
+                                <thead>
+                                    <tr>
+                                        <th rowspan="2"></th>
+                                        @*<th rowspan="2">#</th>*@
+                                        <th rowspan="2">Cod Empleado</th>
+                                        <th rowspan="2">Nombre Empleado</th>
+                                        <th rowspan="2">Total Horas</th>
+                                        <th rowspan="2">Sueldo Quincenal</th>
+                                        <th colspan="2">Horas Extra 25%</th>
+                                        <th colspan="2">Horas Extra 50%</th>
+                                        <th colspan="2">Horas Extra 75%</th>
+                                        <th colspan="2">Horas Extra 100%</th>
+                                        <th rowspan="2">Total Horas Extra Lps.</th>
+                                        <th rowspan="2">Ajuste Horas Extra Lps.</th>
+                                        <th rowspan="2">Otros Ingresos</th>
+                                        <th rowspan="2">Total Devengado</th>
+                                        <th rowspan="2">Total Deducciones</th>
+                                        <th rowspan="2">Total a Pagar</th>
+                                    </tr>
+                                    <tr>
+                                        <th>Cant</th>
+                                        <th>Lps.</th>
+                                        <th>Cant</th>
+                                        <th>Lps.</th>
+                                        <th>Cant</th>
+                                        <th>Lps.</th>
+                                        <th>Cant</th>
+                                        <th>Lps.</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+
+
+                        </section>
+                    </div>
+
+                </form>
+
+
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+
+
+@section Scripts {
+
+    <script>
+
+   var table= $("#tablaDetallePlanilla").DataTable({
+            sDom: "<'dt-toolbar'<'col-xs-12 col-sm-6 toolboton'f><'col-sm-6 col-xs-12 hidden-xs'l<'toolbar'>>r>" +
+            "t" +
+            "<'dt-toolbar-footer'<'col-sm-6 col-xs-12 hidden-xs'i><'col-xs-12 col-sm-6'p>>",
+            autoWidth: true,
+            scrollX: true,
+            paging:false,
+            ajax: {
+                 url: "/Planilla/CargarListaDetallePlanillaSemanal",
+            data: function (d) { d.IdPlanilla = '@Model.Pk_IdPlanilla' },
+                dataSrc: function (data) { return data; },
+                method: "Get"
+            },
+            initComplete: function (settings, json) {
+                var tablaPlanilla = new $.fn.dataTable.Api(this);
+                var TotalAPagar = 0;
+                tablaPlanilla.rows().every(function (rowIdx, tableLoop, rowLoop) {
+                    TotalAPagar = TotalAPagar + this.data().TotalAPagar;
+                });
+
+                $("#TotalLempirasAPagar").html(ConvertirDecimal(TotalAPagar));
+            },
+        language: {
+            "emptyTable": "No se encontraron resultados.",
+                "search": '<div class="icon-addon addon-md"><label for="search" class="glyphicon glyphicon-search"></label>',
+                    "paginate": {
+                first: "Primero",
+                    previous: "Anterior",
+                        next: "Siguiente",
+                            last: "Ultimo"
+            },
+            "lengthMenu": " _MENU_ ",
+                "info": "Mostrando registros del _START_ al _END_ de _TOTAL_ registros totales.",
+                    "infoEmpty": "No hay registros para mostrar.",
+            },
+        order: [[1, 'asc']],
+        //rowGroup: {
+        //    dataSrc: 'NombreTipoContrato'
+        //},
+        columns: [
+            {
+                "className": 'details-control',
+                "orderable": false,
+                "data": null,
+                "defaultContent": ''
+            },
+            //{
+            //    data: null,
+            //    render: function (data, type, row, meta) {
+            //        return meta.row;
+            //    }
+            //},
+            {
+                data: 'CodEmpleado'
+            },
+
+            {
+                data: 'NombrePersona'
+            },
+
+            {
+                data: 'TotalHorasTrabajadas'
+            },
+
+            {
+                data: null,
+                render: function (data) {
+                    return ConvertirDecimal(data.Sueldo);
+                }
+            },
+
+            {
+                data: 'Horas25'
+            },
+            {
+                data: null,
+                render: function (data) {
+                    return ConvertirDecimal(data.MontoHoras25);
+                }
+            },
+
+
+            {
+                data: 'Horas50'
+            },
+            {
+                data: null,
+                render: function (data) {
+                    return ConvertirDecimal(data.MontoHoras50);
+                }
+            },
+            {
+                data: 'Horas75'
+            },
+            {
+                data: null,
+                render: function (data) {
+                    return ConvertirDecimal(data.MontoHoras75);
+                }
+            },
+            {
+                data: 'Horas100'
+            },
+            {
+                data: null,
+                render: function (data) {
+                    return ConvertirDecimal(data.MontoHoras100);
+                }
+            },
+            {
+                data: null,
+                render: function (data) {
+                    return ConvertirDecimal(data.TotalHorasExtra);
+                }
+            },
+            {
+                data: null,
+                render: function (data) {
+                    return ConvertirDecimal(data.TotalAjusteHorasExtra);
+                }
+            },
+
+            {
+                data: null,
+                render: function (data) {
+                    return ConvertirDecimal(data.OtrosIngresos);
+                }
+            },
+            {
+                data: null,
+                render: function (data) {
+                    return ConvertirDecimal(data.TotalDevengado);
+                }
+            },
+            {
+                data: null,
+                render: function (data) {
+                    return ConvertirDecimal(data.TotalDeducciones);
+                }
+            },
+            {
+                data: null,
+                render: function (data) {
+                    return ConvertirDecimal(data.TotalAPagar);
+                }
+            },
+
+        ]
+
+        });
+
+        $('#tablaDetallePlanilla tbody').on('click', 'td.details-control', function () {
+            var tr = $(this).closest('tr');
+            var row = table.row(tr);
+            if (row.child.isShown()) {
+                row.child.hide();
+                tr.removeClass('shown');
+            } else {
+                tr.addClass('shown');
+                tr.removeClass("blink");
+                CargarListaDetalle(row);
+            }
+        });
+
+
+        function CargarListaDetalle(row) {
+            var load = ' <center style="margin:50px;"><i class="fa fa-spinner fa-spin fa-2x fa-fw text-muted"></i></center>';
+            row.child(load).show();
+            $.ajax({
+                url: "/Planilla/VerDetallePlanilaIngresosDeducciones",
+                method: "GET",
+                global: false,
+                data: { idDetallePlanilla: row.data().Pk_IdDetallePlanilla },
+                success: function (data) {
+                    row.child(data).show();
+                },
+                error: function (data) {
+                    row.child("Error al cargar").show();
+                }
+            });
+
+        }
+
+
+
+    </script>
+
+
+}
+
+

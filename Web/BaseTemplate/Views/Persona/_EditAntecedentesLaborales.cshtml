@@ -1,0 +1,175 @@
+﻿@model BaseTemplate.Models.Persona.AntecedentesPorPersonaViewModel
+
+<div class="jarviswidget jarviswidget-color-darken">
+    <header role="heading">
+        <h2>
+            <span class="fa fa-edit"></span>
+            Editar Familiar
+        </h2>
+        <div class="jarviswidget-ctrls" role="menu">
+            <a href="javascript:void(0);" class="button-icon jarviswidget-delete-btn" rel="tooltip" title="" data-placement="bottom" data-original-title="Delete" aria-describedby="tooltip705740" data-dismiss="modal"><i class="fa fa-times"></i></a>
+        </div>
+    </header>
+    <div>
+        <div class="widget-body">
+            <fieldset>
+                <form id="frmEditEmpleosEmpleados" class="smart-form">
+                    <fieldset>
+                        <div class="row">
+                            <section class="col col-4">
+                                <div class="form-group">
+                                    @Html.Label("Empresa", htmlAttributes: new { @class = "control-label" })
+                                    <label class="input">
+                                        @Html.EditorFor(model => model.Empresa, new { htmlAttributes = new { @class = "form-control" } })
+                                    </label>
+                                </div>
+                            </section>
+                            <section class="col col-4">
+                                <div class="form-group">
+                                    @Html.Label("Telefono", htmlAttributes: new { @class = "control-label" })
+                                    <label class="input">
+                                        @Html.EditorFor(model => model.Telefono, new { htmlAttributes = new { @class = "form-control" } })
+                                    </label>
+                                </div>
+                            </section>
+
+                            <section class="col col-4">
+                                <div class="form-group">
+                                    @Html.Label("Tipo Empresa", htmlAttributes: new { @class = "control-label" })
+                                    <label class="input">
+                                        @Html.DropDownListFor(model => model.IdTipoEmpresa, new SelectList(ViewBag.SelectTipoEmpresa, "Value", "Text"), "", new { @class = "form-control", @style = "width:100%;" })
+                                    </label>
+                                </div>
+                            </section>
+                        </div>
+                        <div class="row">
+                            <section class="col col-4">
+                                <div class="form-group">
+                                    @Html.Label("Direccion", htmlAttributes: new { @class = "control-label" })
+                                    <label class="input">
+                                        @Html.EditorFor(model => model.Direccion, new { htmlAttributes = new { @class = "form-control" } })
+                                    </label>
+                                </div>
+                            </section>
+                            <section class="col col-4">
+                                <div class="form-group">
+                                    @Html.Label("Motivo", htmlAttributes: new { @class = "control-label" })
+                                    <label class="input">
+                                        @Html.DropDownListFor(model => model.IdMotivo, new SelectList(ViewBag.SelectMotivo, "Value", "Text"), "", new { @class = "form-control", @style = "width:100%;" })
+                                    </label>
+                                </div>
+                            </section>
+                            @*<section class="col col-4" style="display:none;">
+                                <div class="form-group">
+                                    @Html.Label("Puesto", htmlAttributes: new { @class = "control-label" })
+                                    <label class="input">
+                                        @Html.DropDownListFor(model => model.IdPuesto, new SelectList(ViewBag.SelectPuesto, "Value", "Text"), "", new { @class = "form-control", @style = "width:100%;" })
+                                    </label>
+                                </div>
+                            </section>*@
+                            <section class="col col-4">
+                                <div class="form-group">
+                                    @Html.Label("Nombre Jefe", htmlAttributes: new { @class = "control-label" })
+                                    <label class="input">
+                                        @Html.EditorFor(model => model.NombreJefe, new { htmlAttributes = new { @class = "form-control" } })
+                                    </label>
+                                </div>
+                            </section>
+                        </div>
+                        <div class="row">
+                            
+
+                            <section class="col col-4">
+                                <div class="form-group">
+                                    @Html.Label("FechaIngreso", htmlAttributes: new { @class = "control-label" })
+                                    <label class="input">
+                                        @Html.EditorFor(model => model.FechaIngreso, new { htmlAttributes = new { @class = "form-control", @Value = Model.FechaIngreso.ToString("dd/MM/yyyy") } })
+                                    </label>
+                                </div>
+                            </section>
+
+                            <section class="col col-4">
+                                <div class="form-group">
+                                    @Html.Label("FechaEgreso", htmlAttributes: new { @class = "control-label" })
+                                    <label class="input">
+                                        @Html.EditorFor(model => model.FechaEgreso, new { htmlAttributes = new { @class = "form-control", @Value = Model.FechaEgreso.ToString("dd/MM/yyyy") } })
+                                    </label>
+                                </div>
+                            </section>
+                        </div>
+                        <div class="row">
+                            <section class="col col-lg-12">
+                                <div class="form-group">
+                                    @Html.Label("Puesto", htmlAttributes: new { @class = "control-label" })
+                                    <label class="textarea">
+                                        @Html.EditorFor(model => model.DescripcionDeActividades, new { htmlAttributes = new { @class = "form-control" } })
+                                    </label>
+                                </div>
+                            </section>
+                        </div>
+                        
+                    </fieldset>
+                </form>
+            </fieldset>
+            <div class="widget-footer">
+                <button class="btn btn-primary" type="button" id="GuardarAntecedentesLaborales"> <span class="fa fa-edit"></span> Guardar</button>
+                <button class="btn btn-default" type="button" data-dismiss="modal"> <span class="fa fa-trash"></span> Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script>
+    $("#Telefono").mask("9999-9999");
+    $("#IdTipoEmpresa").select2({ dropdownParent: $("#Modal") });
+    $("#IdMotivo").select2({ dropdownParent: $("#Modal") });
+    $("#IdPuesto").select2({ dropdownParent: $("#Modal") });
+
+    $("#FechaIngreso").datepicker({
+        startDate: new Date,
+        dateFormat: 'dd/MM/yy',
+        changeMonth: true,
+        changeYear: true,
+        prevText: '<i class="fa fa-chevron-left"></i>',
+        nextText: '<i class="fa fa-chevron-right"></i>',
+        onSelect: function (selectedDate) {
+            $('#FechaEgreso').datepicker('option', 'minDate', selectedDate);
+        }
+    });
+
+    $("#FechaEgreso").datepicker({
+        startDate: new Date,
+        dateFormat: 'dd/MM/yy',
+        changeMonth: true,
+        changeYear: true,
+        prevText: '<i class="fa fa-chevron-left"></i>',
+        nextText: '<i class="fa fa-chevron-right"></i>',
+        onSelect: function (selectedDate) {
+            $('#FechaIngreso').datepicker('option', 'maxDate', selectedDate);
+        }
+    });
+
+
+    $("#GuardarAntecedentesLaborales").click(
+        function () {
+            modelSeleccion.data.Empresa = $("#frmEditEmpleosEmpleados #Empresa").val();
+            modelSeleccion.data.Telefono = $("#frmEditEmpleosEmpleados #Telefono").val();
+            modelSeleccion.data.IdTipoEmpresa = $("#frmEditEmpleosEmpleados #IdTipoEmpresa").val();
+            modelSeleccion.data.TipoEmpresa = $("#frmEditEmpleosEmpleados #IdTipoEmpresa :selected").text();
+            modelSeleccion.data.Direccion = $("#frmEditEmpleosEmpleados #Direccion").val();
+            modelSeleccion.data.IdMotivo = $("#frmEditEmpleosEmpleados #IdMotivo").val();
+            modelSeleccion.data.Motivo = $("#frmEditEmpleosEmpleados #IdMotivo :selected").text();
+            modelSeleccion.data.IdPuesto = $("#frmEditEmpleosEmpleados #IdPuesto").val();
+            modelSeleccion.data.Puesto = $("#frmEditEmpleosEmpleados #IdPuesto :selected").text();
+            modelSeleccion.data.NombreJefe = $("#frmEditEmpleosEmpleados #NombreJefe").val();
+            modelSeleccion.data.FechaIngreso = moment($("#frmEditEmpleosEmpleados #FechaIngreso").val(), "DD/MM/YYYY").format("YYYY-MM-DD");
+            modelSeleccion.data.FechaEgreso = moment($("#frmEditEmpleosEmpleados #FechaEgreso").val(), "DD/MM/YYYY").format("YYYY-MM-DD");
+            modelSeleccion.data.DescripcionDeActividades = $("#frmEditEmpleosEmpleados #DescripcionDeActividades").val();
+            console.log(modelSeleccion);
+            modelSeleccion.draw();
+
+            $("#Modal").modal("toggle");
+        }
+    );
+</script>

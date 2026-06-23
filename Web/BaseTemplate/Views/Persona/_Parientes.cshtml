@@ -1,0 +1,39 @@
+﻿<form class="smart-form" id="frmParientes">
+    <fieldset>
+        <section class="col col-4">
+            <div class="form-group">
+                @Html.Label("Pariente", htmlAttributes: new { @class = "control-label" })
+                <label class="input">
+                    @Html.DropDownList("ParientePersona", new SelectList(ViewBag.SelectPersonas, "Value", "Text"), "", new { @class = "form-control", @style = "width:100%;" })
+                </label>
+            </div>
+        </section>
+        <section class="col col-4">
+            <div class="form-group">
+                @Html.Label("Parentesco", htmlAttributes: new { @class = "control-label" }) <button class="pull-right btn btn-link" type="button" onclick="VerModalCrearParaSelect('CrearParentesoFamiliar','ParentescoPersona')"><i class="fa fa-plus"></i></button>
+                <label class="input">
+                    @Html.DropDownList("ParentescoPersona", new SelectList(ViewBag.SelectParentesco, "Value", "Text"), "", new { @class = "form-control", @style = "width:100%;" })
+                </label>
+            </div>
+        </section>
+        <section class="col col-lg-12">
+            <a href="javascript:void(0);" id="addPariente" class="btn pull-right btn-info btn-sm"><i class="glyphicon glyphicon-plus"></i> Agregar </a>
+        </section>
+    </fieldset>
+</form>
+
+<table class="table table-responsive table-hover table-bordered" style="width:100%;" id="tablaConocidosPorPersona">
+    <thead>
+        <tr>
+            <th>Pariente</th>
+            <th>Parentesco</th>
+            <th></th>
+            <th></th>
+            <th></th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody></tbody>
+</table>
+
+<div class="clearfix"></div>

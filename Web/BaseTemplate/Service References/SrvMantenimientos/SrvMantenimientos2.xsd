@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.Mantenimientos.Deducciones" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.Mantenimientos.Deducciones" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:complexType name="CrearDeduccionesWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CreadoPor" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Descripcion" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DetalleDeducciones" nillable="true" type="tns:ArrayOfCrearDetalleDeduccionWs" />
+      <xs:element minOccurs="0" name="EsAcumulativo" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Leyenda" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CrearDeduccionesWs" nillable="true" type="tns:CrearDeduccionesWs" />
+  <xs:complexType name="ArrayOfCrearDetalleDeduccionWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="CrearDetalleDeduccionWs" nillable="true" type="tns:CrearDetalleDeduccionWs" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfCrearDetalleDeduccionWs" nillable="true" type="tns:ArrayOfCrearDetalleDeduccionWs" />
+  <xs:complexType name="CrearDetalleDeduccionWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CreadoPor" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Descripcion" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Monto" type="xs:decimal" />
+      <xs:element minOccurs="0" name="Porcentaje" type="xs:decimal" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CrearDetalleDeduccionWs" nillable="true" type="tns:CrearDetalleDeduccionWs" />
+  <xs:complexType name="CrearDeduccionesResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Creado" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Mensaje" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Titulo" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CrearDeduccionesResponse" nillable="true" type="tns:CrearDeduccionesResponse" />
+  <xs:complexType name="ArrayOfListarDeduccionesWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="ListarDeduccionesWs" nillable="true" type="tns:ListarDeduccionesWs" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfListarDeduccionesWs" nillable="true" type="tns:ArrayOfListarDeduccionesWs" />
+  <xs:complexType name="ListarDeduccionesWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Acumulativo" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Descripcion" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="EstadoDeduccion" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Leyenda" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Pk_IdDeducciones" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ListarDeduccionesWs" nillable="true" type="tns:ListarDeduccionesWs" />
+  <xs:complexType name="CambiarEstadoDeduccionesWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Cambiado" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Mensaje" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Titulo" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CambiarEstadoDeduccionesWs" nillable="true" type="tns:CambiarEstadoDeduccionesWs" />
+  <xs:complexType name="EditarDeduccionesWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CreadoPor" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Descripcion" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DetalleDeduccion" nillable="true" type="tns:ArrayOfEditarDetalleDeduccionWs" />
+      <xs:element minOccurs="0" name="EsAcumulativo" type="xs:boolean" />
+      <xs:element minOccurs="0" name="IdDeduccion" type="xs:int" />
+      <xs:element minOccurs="0" name="Leyenda" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="EditarDeduccionesWs" nillable="true" type="tns:EditarDeduccionesWs" />
+  <xs:complexType name="ArrayOfEditarDetalleDeduccionWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="EditarDetalleDeduccionWs" nillable="true" type="tns:EditarDetalleDeduccionWs" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfEditarDetalleDeduccionWs" nillable="true" type="tns:ArrayOfEditarDetalleDeduccionWs" />
+  <xs:complexType name="EditarDetalleDeduccionWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Descripcion" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="IdDetalleDeduccion" type="xs:int" />
+      <xs:element minOccurs="0" name="ModificadoPor" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Monto" type="xs:decimal" />
+      <xs:element minOccurs="0" name="Porcentaje" type="xs:decimal" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="EditarDetalleDeduccionWs" nillable="true" type="tns:EditarDetalleDeduccionWs" />
+  <xs:complexType name="EditarDeduccionesResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Editado" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Mensaje" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Titulo" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="EditarDeduccionesResponse" nillable="true" type="tns:EditarDeduccionesResponse" />
+  <xs:complexType name="ArrayOfListarDetalleDeduccionesWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="ListarDetalleDeduccionesWs" nillable="true" type="tns:ListarDetalleDeduccionesWs" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfListarDetalleDeduccionesWs" nillable="true" type="tns:ArrayOfListarDetalleDeduccionesWs" />
+  <xs:complexType name="ListarDetalleDeduccionesWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Descripcion" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Estado" type="xs:boolean" />
+      <xs:element minOccurs="0" name="IdDetalleDeducciones" type="xs:int" />
+      <xs:element minOccurs="0" name="Monto" type="xs:decimal" />
+      <xs:element minOccurs="0" name="Porcentaje" type="xs:decimal" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ListarDetalleDeduccionesWs" nillable="true" type="tns:ListarDetalleDeduccionesWs" />
+</xs:schema>

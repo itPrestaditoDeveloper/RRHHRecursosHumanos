@@ -1,0 +1,262 @@
+﻿@model BaseTemplate.Models.Demanda.CrearDemandaViewModel
+@{
+    ViewBag.Title = "Crear Demanda";
+}
+
+
+<div class="col-lg-12" id="">
+    <div class="jarviswidget jarviswidget-color-darken">
+        <header role="heading">
+
+            @if (Model.EsEditar)
+            {
+                <h2><span class="fa fa-clock-o"></span> Editar Demanda</h2>
+            }
+            else
+            { <h2><span class="fa fa-clock-o"></span> Crear Demanda</h2> }
+
+
+            <div class="widget-toolbar" role="menu">
+                <a class="btn btn-primary" href="/Demanda/Index">Regresar a Lista</a>
+            </div>
+        </header>
+        <div role="content" class="widget-body">
+
+            <form class="smart-form" id="FormCrear">
+                <div class="row" style="padding:10px;">
+                    <div class="col-lg-4 col-md-4">
+
+                        <fieldset style="border-right:1px dashed rgba(0,0,0,.2);">
+                            <legend><i class="fa fa-user fa-fw text-muted"></i> Informacion General </legend>
+
+                            <section>
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.FechaReportada, htmlAttributes: new { @class = "control-label" })
+                                    <label class="input">
+                                        <i class="icon-append fa fa-calendar-alt"></i>
+                                        @Html.EditorFor(model => model.FechaReportada, new { htmlAttributes = new { @class = "form-control DateTimeClass", @Value = Model.FechaReportada.ToString("dd/MMMM/yyyy"), @readonly = "readonly" } })
+                                        @Html.ValidationMessageFor(model => model.FechaReportada, "", new { @class = "text-danger" })
+                                    </label>
+                                </div>
+                            </section>
+                            <section>
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.FechaInicioDemanda, htmlAttributes: new { @class = "control-label" })
+                                    <label class="input">
+                                        <i class="icon-append fa fa-calendar-alt"></i>
+                                        @Html.EditorFor(model => model.FechaInicioDemanda, new { htmlAttributes = new { @class = "form-control DateTimeClass", @Value = Model.FechaInicioDemanda.ToString("dd/MMMM/yyyy"), @readonly = "readonly" } })
+                                        @Html.ValidationMessageFor(model => model.FechaInicioDemanda, "", new { @class = "text-danger" })
+                                    </label>
+                                </div>
+                            </section>
+                            @*<section class="col col-lg-12">
+                                    <h4 class=""><i class="fa fa-calendar-alt fa-fw text-muted"></i> Fecha Solicitud : <b>@Model.FechaSolicitud.ToString("dd/MMMM/yyyy")</b></h4>
+                                </section>*@
+
+                            <section>
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Fk_IdPersona, htmlAttributes: new { @class = "control-label" })
+                                    <label class="input">
+                                        @Html.DropDownListFor(model => model.Fk_IdPersona, new SelectList(ViewBag.ListaEmpleados, "Value", "Text"), "", new { @class = "form-control", @style = "width:100%;" })
+                                        @Html.ValidationMessageFor(model => model.Fk_IdPersona, "", new { @class = "text-danger" })
+                                    </label>
+                                </div>
+                            </section>
+
+
+                            <section>
+                                <section id="InfoEmpleado"></section>
+
+                            </section>
+
+
+
+                        </fieldset>
+
+                    </div>
+                    <div class="col-lg-8 col-md-8">
+                        <fieldset>
+                            <legend><i class="fa fa-calculator fa-fw text-muted"></i> Info Demanda</legend>
+                            <div class="row">
+                                <section class="col col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.Fk_IdTipoDemanda, htmlAttributes: new { @class = "control-label" })
+                                        <label class="input">
+                                            @Html.DropDownListFor(model => model.Fk_IdTipoDemanda, new SelectList(ViewBag.ListaTipoDemanda, "Value", "Text"), null, new { @class = "form-control", @style = "width:100%;" })
+                                            @Html.ValidationMessageFor(model => model.Fk_IdTipoDemanda, "", new { @class = "text-danger" })
+                                        </label>
+                                    </div>
+                                </section>
+                            </div>
+                            <div class="row">
+                                <section class="col col-8">
+                                    <label class="control-label">Buscar Documento</label>
+                                    <label class="input">
+                                        <label for="DocumentoAdjunto" class="input input-file">
+                                            <span class="button">
+                                                <input type="file" name="DocumentoAdjunto" id="DocumentoAdjunto" onchange="this.parentNode.nextSibling.value = this.value">Buscar
+                                            </span><input type="text" placeholder="Buscar Documento" readonly="">
+                                        </label>
+                                    </label>
+                                </section>
+                                <section class="col col-4">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.Monto, htmlAttributes: new { @class = "control-label" })
+                                        <label class="input">
+                                            <i class="icon-append">Lps.</i>
+                                            @Html.EditorFor(model => model.Monto, new { htmlAttributes = new { @class = "form-control" } })
+                                            @Html.ValidationMessageFor(model => model.Monto, "", new { @class = "text-danger" })
+                                        </label>
+                                    </div>
+                                </section>
+
+                            </div>
+
+                            <div class="row">
+                                <section class="col col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.Observacion, htmlAttributes: new { @class = "control-label" })
+                                        <label class="textarea">
+                                            @Html.TextAreaFor(model => model.Observacion, new { @class = "form-control", @rows = "5" })
+                                            @Html.ValidationMessageFor(model => model.Observacion, "", new { @class = "text-danger" })
+                                        </label>
+                                    </div>
+
+                                </section>
+                                @*<section class="col col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                    <br />
+                                    <label class="checkbox pull-right">
+                                        @Html.CheckBoxFor(model => model.ConfirmaMontoMayorAPrestaciones)
+                                        <i></i>@Html.DisplayNameFor(model => model.ConfirmaMontoMayorAPrestaciones)
+                                    </label>
+                                </section>*@
+
+                            </div>
+
+                        </fieldset>
+                    </div>
+
+                </div>
+
+
+                <div class="widget-footer" style="border-top:1px solid #ddd; margin:0px; background-color:white; ">
+
+                    <a type="button" href="@Url.Action("Index","Demanda")" class="btn btn-default btn-lg">
+                        <i class="fa fa-arrow-circle-o-left"></i>
+                        Cancelar
+                    </a>
+                    <button type="submit" class="btn btn-success btn-lg"> Guardar</button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>
+
+
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+
+    <script>
+        $("#Monto").attr("min", "1");
+
+    function DownloadAttachment(Id) {
+        $.ajax({
+            url: '@Url.Action("DownloadAttachment", "Demanda")',
+            type: "GET",
+            cache: false,
+            data: { id: Id },
+        success: function (data) {
+                if (data) {
+                    window.open("@Url.Action("ExportarArchivo", "Base")");
+                }
+            }
+        });
+    }
+
+        $("#MontoSolicitado").attr("min", "1");
+        $("select").select2();
+
+        $('#Fk_IdPersona').on('select2:select', function (e) {
+            var data = e.params.data;
+           
+            if (data.id == '') {
+                $("#InfoEmpleado").html('');
+            }
+            VerInfoEmpleado(data.id);
+
+        });
+
+
+        function VerInfoEmpleado(Id) {
+            $.ajax({
+                url: "/Demanda/VerInfoEmpleadoParaDemanda",
+                method: "get",
+                data: { id: Id },
+                success: function (resp) {
+                    $("#InfoEmpleado").html(resp);
+                }
+            });
+        }
+
+
+        $(document).ready(function () {
+            if (str2bool('@Model.EsEditar')) {
+                VerInfoEmpleado(@Model.Fk_IdPersona);
+            }
+        });
+
+   $("#FormCrear").submit(function (event)
+    {
+       event.preventDefault();
+        if (!$("#FormCrear").valid() || !$("#Fk_IdPersona").val() || !$("#Fk_IdTipoDemanda").val()) {
+            ShowboxError("Campos Requeridos", "Revisar campos");
+            return false;
+        }
+
+
+        //if (!document.getElementById("DocumentoAdjunto").files[0]) {
+        //    ShowboxError("Documento Requerido", "Buscar Documento"); return;
+        //}
+
+        var formData = new FormData();
+        formData.append("DocumentoAdjunto", document.getElementById("DocumentoAdjunto").files[0]);
+        formData.append("Pk_IdDemanda", '@Model.Pk_IdDemanda');
+        formData.append("Fk_IdTipoDemanda", $("#Fk_IdTipoDemanda").val());
+        formData.append("Observacion", $("#Observacion").val());
+        formData.append("Fk_IdPersona", $("#Fk_IdPersona").val());
+        formData.append("Monto", $("#Monto").val());
+        formData.append("FechaReportada", $("#FechaReportada").val());
+        formData.append("FechaInicioDemanda", $("#FechaInicioDemanda").val());
+
+        var url = '/Demanda/CrearDemanda';
+        var urlRetorno = "/Demanda/Index";
+
+        if (str2bool('@Model.EsEditar')) {
+            url = '/Demanda/EditarDemanda';
+        }
+
+
+        $.ajax({
+            url: url,
+            type: 'POST',
+            data: formData,
+            cache: false,
+            contentType: false,
+            processData: false,
+            enctype: "multipart/form-data",
+            success: function (data) {
+                AlertaCrear(data, urlRetorno);
+            },
+            error: function (data) {
+                AlertaError();
+            }
+        });
+
+
+
+      });
+
+    </script>
+}

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:ser="http://schemas.microsoft.com/2003/10/Serialization/" xmlns:tns="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.Mantenimientos.Turno" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.Mantenimientos.Turno" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://localhost:60117/Services/SrvMantenimientos.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+  <xs:complexType name="CrearTurnoWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Descripcion" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="HoraEntrada" type="ser:duration" />
+      <xs:element minOccurs="0" name="HoraSalida" type="ser:duration" />
+      <xs:element minOccurs="0" name="Usuario" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CrearTurnoWs" nillable="true" type="tns:CrearTurnoWs" />
+  <xs:complexType name="CrearTurnoResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Creado" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Mensaje" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Titulo" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CrearTurnoResponse" nillable="true" type="tns:CrearTurnoResponse" />
+  <xs:complexType name="ArrayOfListarTurnoWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="ListarTurnoWs" nillable="true" type="tns:ListarTurnoWs" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfListarTurnoWs" nillable="true" type="tns:ArrayOfListarTurnoWs" />
+  <xs:complexType name="ListarTurnoWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Descripcion" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="EstadoTurno" type="xs:boolean" />
+      <xs:element minOccurs="0" name="HoraEntrada" type="ser:duration" />
+      <xs:element minOccurs="0" name="HoraSalida" type="ser:duration" />
+      <xs:element minOccurs="0" name="Pk_IdTurno" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ListarTurnoWs" nillable="true" type="tns:ListarTurnoWs" />
+  <xs:complexType name="CambiarEstadoTurnoWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Cambiado" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Mensaje" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Titulo" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CambiarEstadoTurnoWs" nillable="true" type="tns:CambiarEstadoTurnoWs" />
+  <xs:complexType name="EditarTurnoWs">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:CrearTurnoWs">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="EstadoTurno" type="xs:boolean" />
+          <xs:element minOccurs="0" name="FechaModificacion" type="xs:dateTime" />
+          <xs:element minOccurs="0" name="ModificadoPor" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="Pk_IdTurno" type="xs:int" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="EditarTurnoWs" nillable="true" type="tns:EditarTurnoWs" />
+  <xs:complexType name="EditarTurnoResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Creado" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Mensaje" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Titulo" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="EditarTurnoResponse" nillable="true" type="tns:EditarTurnoResponse" />
+</xs:schema>

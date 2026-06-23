@@ -1,0 +1,67 @@
+﻿
+<form id="frmFamiliares" class="smart-form">
+    <fieldset>
+        <section class="col col-4">
+            <div class="form-group">
+                @Html.Label("Nombre Familiar", htmlAttributes: new { @class = "control-label" })
+                <label class="input">
+                    @Html.Editor("NombreFamiliar", new { htmlAttributes = new { @class = "form-control" } })
+                </label>
+            </div>
+        </section>
+        <section class="col col-4">
+            <div class="form-group">
+                @Html.Label("Apellido Familiar", htmlAttributes: new { @class = "control-label" })
+                <label class="input">
+                    @Html.Editor("ApellidoFamiliar", new { htmlAttributes = new { @class = "form-control" } })
+                </label>
+            </div>
+        </section>
+        <section class="col col-4">
+            <div class="form-group">
+                @Html.Label("Telefono Familiar", htmlAttributes: new { @class = "control-label" })
+                <label class="input">
+                    @Html.Editor("TelefonoFamiliar", new { htmlAttributes = new { @class = "form-control" } })
+                </label>
+            </div>
+        </section>
+        <section class="col col-4">
+            <div class="form-group">
+                @Html.Label("Parentesco Familiar", htmlAttributes: new { @class = "control-label" })  <button class="pull-right btn btn-link" type="button" onclick="VerModalCrearParaSelect('CrearParentesoFamiliar','ParentesoFamiliar')"><i class="fa fa-plus"></i></button>
+                <label class="input">
+                    @Html.DropDownList("ParentesoFamiliar", new SelectList(ViewBag.SelectParentesco, "Value", "Text"), "", new { @class = "form-control", @style = "width:100%;" })
+                    @*@Html.Editor("ParentesoFamiliar", new { htmlAttributes = new { @class = "form-control" } })*@
+                </label>
+            </div>
+        </section>
+        <section class="col col-lg-8">
+            <div class="form-group">
+                @Html.Label("Dirección Familiar", htmlAttributes: new { @class = "control-label" })
+                <label class="input">
+                    @Html.Editor("DireccionFamiliar", new { htmlAttributes = new { @class = "form-control" } })
+                </label>
+            </div>
+        </section>
+      
+        <section class="col col-lg-12">
+            <a href="javascript:void(0);" id="addFamiliar" class="btn pull-right btn-info btn-sm"><i class="glyphicon glyphicon-plus"></i> Agregar </a>
+        </section>
+    </fieldset>
+</form>
+
+
+<table class="table table-responsive table-hover table-bordered" style="width:100%;" id="tablaParientesPorPersona">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Apellido</th>
+            <th>Direccion</th>
+            <th>Telefono</th>
+            <th>Parentesco</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody></tbody>
+</table>
+
+<div class="clearfix"></div>

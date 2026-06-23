@@ -1,0 +1,184 @@
+﻿@*<style>
+    .itemBlock {
+        height: 10rem;
+        padding: 1rem;
+        color: #fff !important;
+        cursor: pointer !important;
+        transition: color .1s linear 0s,background-color .1s linear 0s !important;
+        text-align: center;
+        margin: 20px;
+    }
+
+        .itemBlock:hover {
+            z-index: 10;
+            -webkit-transform: scale(1.05);
+            -moz-transform: scale(1.05);
+            color: #ffffff;
+         
+        }
+    .itemBlock > a{
+        color:white;
+    }
+    
+    .itemBlock-color-red {
+        background: #F8333C;
+    }
+
+    .itemBlock-color-orange {
+        background: #FCAB10;
+    }
+
+    .itemBlock-color-green {
+        background: #53A546;
+    }
+
+    .itemBlock-color-blue {
+        background: #2B9EB3;
+    }
+
+    .itemBlock-color-grey {
+        background: #7A7765;
+    }
+
+    .itemBlock-color-purple {
+        background: #802392;
+    }
+
+     .modal-content-itemBlock {
+        background-color: #22262e;
+        opacity: 0.95;
+        filter: alpha(opacity=95); /* For IE8 and earlier */
+        color: white;
+    }
+    
+
+</style>
+
+
+<div class="row">
+    <div class="col-lg-3 col-md-6 col-sm-12 col-xs-12">
+        <div class="itemBlock itemBlock-color-red" id="" data-toggle="modal" data-target="#ModalReclutamiento">
+            <i class="fa fa-users fa-4x"></i> <center><h4>Reclutamiento y Seleccion</h4> </center>
+        </div>
+    </div>
+    <div class="col-lg-3 col-md-6 col-sm-12 col-xs-12 ">
+        <div class="itemBlock itemBlock-color-red" id="" data-toggle="modal" data-target="#ModalCapitalHumano">
+            <i class="fa fa-address-book fa-4x"></i> <center><h4>Capital Humano</h4> </center>
+        </div>
+    </div>
+
+    <div class="col-lg-3 col-md-6 col-sm-12 col-xs-12 ">
+        <div class="itemBlock itemBlock-color-red" id="" data-toggle="modal" data-target="#ModalMantenimiento">
+            <i class="fa fa-cogs fa-4x"></i> <center><h4>Mantenimientos</h4> </center>
+        </div>
+    </div>
+
+
+    <div class="col-lg-3 col-md-6 col-sm-12 col-xs-12 ">
+        <div class="itemBlock itemBlock-color-red">
+            <i class="fa fa-chart-bar fa-4x"></i> <center><h4>Reporteria</h4> </center>
+        </div>
+    </div>
+ 
+</div>
+
+
+
+<div class="modal fade" id="ModalReclutamiento" tabindex="-1" role="dialog">
+    <div class="bounceInDown animated" role="document">
+        <div class="modal-content modal-content-itemBlock">
+            <div class="modal-body">         
+                <div class="container" >
+                
+                        <a href="#" class="pull-right" data-dismiss="modal"><i class="fa fa-times-circle fa-lg"></i></a>
+                        <h2>Reclutamiento y Seleccion</h2>
+                        <hr />
+                      
+                            <a type="button" href="@Url.Action("CreateCandidato","Persona")" class="col-lg-2 itemBlock itemBlock-color-blue">
+                                <i class="fa fa-user-plus fa-4x"></i> <center><h4>Crear Candidato</h4> </center>
+                            </a>
+                    
+                     
+                      
+                            <a type="button" href="@Url.Action("IndexCandidatos","Persona")" class="col-lg-2 itemBlock itemBlock-color-blue">
+                                <i class="fa fa-address-card fa-4x"></i> <center><h4>Candidatos</h4> </center>
+                            </a>
+               
+     
+
+                   
+                 
+                </div>
+            </div>      
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="ModalCapitalHumano" tabindex="-1" role="dialog">
+    <div class="bounceInDown animated" role="document">
+        <div class="modal-content modal-content-itemBlock">
+            <div class="modal-body">
+                <div class="container">
+                    <a href="#" class="pull-right" data-dismiss="modal"><i class="fa fa-times-circle fa-lg"></i></a>
+                    <h2>Administracion de Capital Humano</h2>
+                    <hr />
+                
+                    <a type="button" href="@Url.Action("Index","Persona")" class="col-lg-2 itemBlock itemBlock-color-blue">
+                        <i class="fa fa-list fa-4x"></i> <center><h4>Listado de Personal</h4> </center>
+                    </a>
+
+                    <a type="button" href="@Url.Action("Create","Persona")" class="col-lg-2 itemBlock itemBlock-color-blue">
+                        <i class="fa fa-user fa-4x"></i> <center><h4>Crear Empleado</h4> </center>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal fade" id="ModalMantenimiento" tabindex="-1" role="dialog">
+    <div class="bounceInDown animated" role="document">
+        <div class="modal-content modal-content-itemBlock">
+            <div class="modal-body">
+                <div class="container">
+                    <a href="#" class="pull-right" data-dismiss="modal"><i class="fa fa-times-circle fa-lg"></i></a>
+                    <h2>Mantenimientos</h2>
+                    <hr />
+
+                    <a type="button" href="@Url.Action("Index","Area")" class="col-lg-2 itemBlock itemBlock-color-blue">
+                        <i class="fa fa-map-marker fa-4x"></i> <center><h4>Areas</h4> </center>
+                    </a>
+                    <a type="button" href="@Url.Action("Index","BancoRRHH")" class="col-lg-2 itemBlock itemBlock-color-blue">
+                        <i class="fa fa-building fa-4x"></i> <center><h4>Bancos</h4> </center>
+                    </a>
+                    <a type="button" href="@Url.Action("Index","Biometrico")" class="col-lg-2 itemBlock itemBlock-color-blue">
+                        <i class="fa fa-fax fa-4x"></i> <center><h4>Biometrico</h4> </center>
+                    </a>
+                    <a type="button" href="@Url.Action("Index","CargoLaboral")" class="col-lg-2 itemBlock itemBlock-color-blue">
+                        <i class="fa fa-user-tie fa-4x"></i> <center><h4>Carga Laboral</h4> </center>
+                    </a>
+                    <a type="button" href="@Url.Action("Index","CentroEducativo")" class="col-lg-2 itemBlock itemBlock-color-blue">
+                        <i class="fa fa-graduation-cap fa-4x"></i> <center><h4>Centro Educativo</h4> </center>
+                    </a>
+                    <a type="button" href="@Url.Action("Index","Compania")" class="col-lg-2 itemBlock itemBlock-color-blue">
+                        <i class="fa fa-building fa-4x"></i> <center><h4>Compañia</h4> </center>
+                    </a>
+                    <a type="button" href="@Url.Action("Index","ConfiguracionHorasExtras")" class="col-lg-2 itemBlock itemBlock-color-blue">
+                        <i class="fa fa-clock fa-4x"></i> <center><h4>Config. Horas Extra</h4> </center>
+                    </a>
+                    <a type="button" href="@Url.Action("Index","Departamento")" class="col-lg-2 itemBlock itemBlock-color-blue">
+                        <i class="fa fa-building fa-4x"></i> <center><h4>Departamentos</h4> </center>
+                    </a>
+                    <a type="button" href="@Url.Action("Index","Dias")" class="col-lg-2 itemBlock itemBlock-color-blue">
+                        <i class="fa fa-calendar-alt fa-4x"></i> <center><h4>Dias</h4> </center>
+                    </a>
+                    <a type="button" href="@Url.Action("Index","Documentos")" class="col-lg-2 itemBlock itemBlock-color-blue">
+                        <i class="fa fa-file fa-4x"></i> <center><h4>Crear Empleado</h4> </center>
+                    </a>
+                   
+                </div>
+            </div>
+        </div>
+    </div>
+</div>*@

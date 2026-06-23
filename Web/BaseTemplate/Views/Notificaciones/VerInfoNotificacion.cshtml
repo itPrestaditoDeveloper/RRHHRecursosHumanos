@@ -1,0 +1,14 @@
+﻿@model BaseTemplate.Models.Notificaciones.NotificacionViewModel
+
+
+
+<center>
+    <h2><i class="fa @Html.Raw(Model.NombreIcono) fa-2x"></i></h2>
+    <h3>@Model.Titulo</h3>
+    <h4>@Model.CuerpoDelMensaje</h4>
+    <hr />
+
+    <a href="javascript:void(0)" onclick="VerPerfilPersona(@Model.Fk_IdEmpleado)">
+       Ver Informacion del Empleado
+    </a>
+</center>

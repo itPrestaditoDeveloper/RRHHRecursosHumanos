@@ -1,0 +1,918 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:wsx="http://schemas.xmlsoap.org/ws/2004/09/mex" xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:tns="http://tempuri.org/" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" name="SrvRecursosHumanos" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://tempuri.org/Imports">
+      <xsd:import schemaLocation="http://rrhhwebservice.prestadito.corp/Services/SrvRecursosHumanos.svc?xsd=xsd0" namespace="http://tempuri.org/" />
+      <xsd:import schemaLocation="http://rrhhwebservice.prestadito.corp/Services/SrvRecursosHumanos.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import schemaLocation="http://rrhhwebservice.prestadito.corp/Services/SrvRecursosHumanos.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.DropDownList" />
+      <xsd:import schemaLocation="http://rrhhwebservice.prestadito.corp/Services/SrvRecursosHumanos.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.Mantenimientos.Deducciones" />
+      <xsd:import schemaLocation="http://rrhhwebservice.prestadito.corp/Services/SrvRecursosHumanos.svc?xsd=xsd4" namespace="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.Mantenimientos.Ingresos" />
+      <xsd:import schemaLocation="http://rrhhwebservice.prestadito.corp/Services/SrvRecursosHumanos.svc?xsd=xsd5" namespace="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.RecursosHumanos.Personas" />
+      <xsd:import schemaLocation="http://rrhhwebservice.prestadito.corp/Services/SrvRecursosHumanos.svc?xsd=xsd6" namespace="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.Base" />
+      <xsd:import schemaLocation="http://rrhhwebservice.prestadito.corp/Services/SrvRecursosHumanos.svc?xsd=xsd7" namespace="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.Mantenimientos.Profesion" />
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="ISrvRecursosHumanos_TestService_InputMessage">
+    <wsdl:part name="parameters" element="tns:TestService" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_TestService_OutputMessage">
+    <wsdl:part name="parameters" element="tns:TestServiceResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_GetDropDownListBiometrico_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetDropDownListBiometrico" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_GetDropDownListBiometrico_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetDropDownListBiometricoResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_GetDropDownListTipoPersona_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetDropDownListTipoPersona" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_GetDropDownListTipoPersona_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetDropDownListTipoPersonaResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_GetDropDownListEstadoCivil_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetDropDownListEstadoCivil" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_GetDropDownListEstadoCivil_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetDropDownListEstadoCivilResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_GetDropDownListNivelEducativo_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetDropDownListNivelEducativo" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_GetDropDownListNivelEducativo_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetDropDownListNivelEducativoResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_GetDropDownListParentesco_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetDropDownListParentesco" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_GetDropDownListParentesco_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetDropDownListParentescoResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_GetDropDownListPersonas_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetDropDownListPersonas" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_GetDropDownListPersonas_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetDropDownListPersonasResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_GetDropDownListProfesiones_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetDropDownListProfesiones" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_GetDropDownListProfesiones_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetDropDownListProfesionesResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_GetDropDownListPuestos_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetDropDownListPuestos" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_GetDropDownListPuestos_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetDropDownListPuestosResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_GetDropDownListTipoEmpresa_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetDropDownListTipoEmpresa" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_GetDropDownListTipoEmpresa_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetDropDownListTipoEmpresaResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_GetDropDownListTipoMotivoRetiro_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetDropDownListTipoMotivoRetiro" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_GetDropDownListTipoMotivoRetiro_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetDropDownListTipoMotivoRetiroResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_GetDropDownListTipoGenero_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetDropDownListTipoGenero" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_GetDropDownListTipoGenero_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetDropDownListTipoGeneroResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_GetDropDownListNacionalidad_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetDropDownListNacionalidad" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_GetDropDownListNacionalidad_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetDropDownListNacionalidadResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_GetDropDownListTurnos_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetDropDownListTurnos" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_GetDropDownListTurnos_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetDropDownListTurnosResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_GetDropDownListTipoContrato_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetDropDownListTipoContrato" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_GetDropDownListTipoContrato_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetDropDownListTipoContratoResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_GetDropDownListTipoPlanilla_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetDropDownListTipoPlanilla" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_GetDropDownListTipoPlanilla_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetDropDownListTipoPlanillaResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_GetDropDownListCentroEducativo_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetDropDownListCentroEducativo" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_GetDropDownListCentroEducativo_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetDropDownListCentroEducativoResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_GetDropDownListAreaPuesto_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetDropDownListAreaPuesto" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_GetDropDownListAreaPuesto_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetDropDownListAreaPuestoResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_GetDropDownListEmpresas_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetDropDownListEmpresas" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_GetDropDownListEmpresas_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetDropDownListEmpresasResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_GetDeducciones_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetDeducciones" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_GetDeducciones_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetDeduccionesResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_GetIngresos_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetIngresos" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_GetIngresos_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetIngresosResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_GetReferenciasByIdPersona_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetReferenciasByIdPersona" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_GetReferenciasByIdPersona_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetReferenciasByIdPersonaResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_CambiarEstadoReferenciasById_InputMessage">
+    <wsdl:part name="parameters" element="tns:CambiarEstadoReferenciasById" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_CambiarEstadoReferenciasById_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CambiarEstadoReferenciasByIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_GetParientesByIdPersona_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetParientesByIdPersona" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_GetParientesByIdPersona_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetParientesByIdPersonaResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_CambiarEstadoParientesById_InputMessage">
+    <wsdl:part name="parameters" element="tns:CambiarEstadoParientesById" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_CambiarEstadoParientesById_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CambiarEstadoParientesByIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_GetAntecedentesByIdPersona_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetAntecedentesByIdPersona" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_GetAntecedentesByIdPersona_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetAntecedentesByIdPersonaResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_CambiarEstadoAntecedentesById_InputMessage">
+    <wsdl:part name="parameters" element="tns:CambiarEstadoAntecedentesById" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_CambiarEstadoAntecedentesById_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CambiarEstadoAntecedentesByIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_GetFamiliaresByIdPersona_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetFamiliaresByIdPersona" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_GetFamiliaresByIdPersona_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetFamiliaresByIdPersonaResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_CambiarEstadoFamiliaresById_InputMessage">
+    <wsdl:part name="parameters" element="tns:CambiarEstadoFamiliaresById" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_CambiarEstadoFamiliaresById_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CambiarEstadoFamiliaresByIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_GetNivelesEducativosByIdPersona_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetNivelesEducativosByIdPersona" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_GetNivelesEducativosByIdPersona_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetNivelesEducativosByIdPersonaResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_CambiarEstadoNivelEducativoById_InputMessage">
+    <wsdl:part name="parameters" element="tns:CambiarEstadoNivelEducativoById" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_CambiarEstadoNivelEducativoById_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CambiarEstadoNivelEducativoByIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_GetDocumentos_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetDocumentos" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_GetDocumentos_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetDocumentosResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_GetProfesionesByIdNivelEducativo_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetProfesionesByIdNivelEducativo" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_GetProfesionesByIdNivelEducativo_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetProfesionesByIdNivelEducativoResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_GetListaPersona_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetListaPersona" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_GetListaPersona_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetListaPersonaResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_GetListaCandidatos_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetListaCandidatos" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_GetListaCandidatos_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetListaCandidatosResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_CrearPersona_InputMessage">
+    <wsdl:part name="parameters" element="tns:CrearPersona" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_CrearPersona_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CrearPersonaResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_GetDeduccionByIdPersona_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetDeduccionByIdPersona" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_GetDeduccionByIdPersona_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetDeduccionByIdPersonaResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_GetDetallePersonaById_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetDetallePersonaById" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_GetDetallePersonaById_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetDetallePersonaByIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_DeshabilitarDeduccionAPersonaById_InputMessage">
+    <wsdl:part name="parameters" element="tns:DeshabilitarDeduccionAPersonaById" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_DeshabilitarDeduccionAPersonaById_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DeshabilitarDeduccionAPersonaByIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_AddDeduccionAPersona_InputMessage">
+    <wsdl:part name="parameters" element="tns:AddDeduccionAPersona" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_AddDeduccionAPersona_OutputMessage">
+    <wsdl:part name="parameters" element="tns:AddDeduccionAPersonaResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_GetEditPersona_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetEditPersona" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_GetEditPersona_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetEditPersonaResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_EditarPersona_InputMessage">
+    <wsdl:part name="parameters" element="tns:EditarPersona" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_EditarPersona_OutputMessage">
+    <wsdl:part name="parameters" element="tns:EditarPersonaResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_GetDetalleCompuestoPersonaById_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetDetalleCompuestoPersonaById" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_GetDetalleCompuestoPersonaById_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetDetalleCompuestoPersonaByIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_GetInfoPersona_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetInfoPersona" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_GetInfoPersona_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetInfoPersonaResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_CambiarEstatusCandidato_InputMessage">
+    <wsdl:part name="parameters" element="tns:CambiarEstatusCandidato" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_CambiarEstatusCandidato_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CambiarEstatusCandidatoResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_EditarPersonaContratada_InputMessage">
+    <wsdl:part name="parameters" element="tns:EditarPersonaContratada" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_EditarPersonaContratada_OutputMessage">
+    <wsdl:part name="parameters" element="tns:EditarPersonaContratadaResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_EditarNivelEducativoById_InputMessage">
+    <wsdl:part name="parameters" element="tns:EditarNivelEducativoById" />
+  </wsdl:message>
+  <wsdl:message name="ISrvRecursosHumanos_EditarNivelEducativoById_OutputMessage">
+    <wsdl:part name="parameters" element="tns:EditarNivelEducativoByIdResponse" />
+  </wsdl:message>
+  <wsdl:portType name="ISrvRecursosHumanos">
+    <wsdl:operation name="TestService">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/TestService" message="tns:ISrvRecursosHumanos_TestService_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/TestServiceResponse" message="tns:ISrvRecursosHumanos_TestService_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDropDownListBiometrico">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/GetDropDownListBiometrico" message="tns:ISrvRecursosHumanos_GetDropDownListBiometrico_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/GetDropDownListBiometricoResponse" message="tns:ISrvRecursosHumanos_GetDropDownListBiometrico_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDropDownListTipoPersona">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/GetDropDownListTipoPersona" message="tns:ISrvRecursosHumanos_GetDropDownListTipoPersona_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/GetDropDownListTipoPersonaResponse" message="tns:ISrvRecursosHumanos_GetDropDownListTipoPersona_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDropDownListEstadoCivil">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/GetDropDownListEstadoCivil" message="tns:ISrvRecursosHumanos_GetDropDownListEstadoCivil_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/GetDropDownListEstadoCivilResponse" message="tns:ISrvRecursosHumanos_GetDropDownListEstadoCivil_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDropDownListNivelEducativo">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/GetDropDownListNivelEducativo" message="tns:ISrvRecursosHumanos_GetDropDownListNivelEducativo_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/GetDropDownListNivelEducativoResponse" message="tns:ISrvRecursosHumanos_GetDropDownListNivelEducativo_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDropDownListParentesco">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/GetDropDownListParentesco" message="tns:ISrvRecursosHumanos_GetDropDownListParentesco_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/GetDropDownListParentescoResponse" message="tns:ISrvRecursosHumanos_GetDropDownListParentesco_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDropDownListPersonas">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/GetDropDownListPersonas" message="tns:ISrvRecursosHumanos_GetDropDownListPersonas_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/GetDropDownListPersonasResponse" message="tns:ISrvRecursosHumanos_GetDropDownListPersonas_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDropDownListProfesiones">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/GetDropDownListProfesiones" message="tns:ISrvRecursosHumanos_GetDropDownListProfesiones_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/GetDropDownListProfesionesResponse" message="tns:ISrvRecursosHumanos_GetDropDownListProfesiones_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDropDownListPuestos">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/GetDropDownListPuestos" message="tns:ISrvRecursosHumanos_GetDropDownListPuestos_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/GetDropDownListPuestosResponse" message="tns:ISrvRecursosHumanos_GetDropDownListPuestos_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDropDownListTipoEmpresa">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/GetDropDownListTipoEmpresa" message="tns:ISrvRecursosHumanos_GetDropDownListTipoEmpresa_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/GetDropDownListTipoEmpresaResponse" message="tns:ISrvRecursosHumanos_GetDropDownListTipoEmpresa_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDropDownListTipoMotivoRetiro">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/GetDropDownListTipoMotivoRetiro" message="tns:ISrvRecursosHumanos_GetDropDownListTipoMotivoRetiro_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/GetDropDownListTipoMotivoRetiroResponse" message="tns:ISrvRecursosHumanos_GetDropDownListTipoMotivoRetiro_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDropDownListTipoGenero">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/GetDropDownListTipoGenero" message="tns:ISrvRecursosHumanos_GetDropDownListTipoGenero_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/GetDropDownListTipoGeneroResponse" message="tns:ISrvRecursosHumanos_GetDropDownListTipoGenero_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDropDownListNacionalidad">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/GetDropDownListNacionalidad" message="tns:ISrvRecursosHumanos_GetDropDownListNacionalidad_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/GetDropDownListNacionalidadResponse" message="tns:ISrvRecursosHumanos_GetDropDownListNacionalidad_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDropDownListTurnos">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/GetDropDownListTurnos" message="tns:ISrvRecursosHumanos_GetDropDownListTurnos_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/GetDropDownListTurnosResponse" message="tns:ISrvRecursosHumanos_GetDropDownListTurnos_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDropDownListTipoContrato">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/GetDropDownListTipoContrato" message="tns:ISrvRecursosHumanos_GetDropDownListTipoContrato_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/GetDropDownListTipoContratoResponse" message="tns:ISrvRecursosHumanos_GetDropDownListTipoContrato_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDropDownListTipoPlanilla">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/GetDropDownListTipoPlanilla" message="tns:ISrvRecursosHumanos_GetDropDownListTipoPlanilla_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/GetDropDownListTipoPlanillaResponse" message="tns:ISrvRecursosHumanos_GetDropDownListTipoPlanilla_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDropDownListCentroEducativo">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/GetDropDownListCentroEducativo" message="tns:ISrvRecursosHumanos_GetDropDownListCentroEducativo_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/GetDropDownListCentroEducativoResponse" message="tns:ISrvRecursosHumanos_GetDropDownListCentroEducativo_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDropDownListAreaPuesto">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/GetDropDownListAreaPuesto" message="tns:ISrvRecursosHumanos_GetDropDownListAreaPuesto_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/GetDropDownListAreaPuestoResponse" message="tns:ISrvRecursosHumanos_GetDropDownListAreaPuesto_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDropDownListEmpresas">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/GetDropDownListEmpresas" message="tns:ISrvRecursosHumanos_GetDropDownListEmpresas_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/GetDropDownListEmpresasResponse" message="tns:ISrvRecursosHumanos_GetDropDownListEmpresas_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDeducciones">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/GetDeducciones" message="tns:ISrvRecursosHumanos_GetDeducciones_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/GetDeduccionesResponse" message="tns:ISrvRecursosHumanos_GetDeducciones_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetIngresos">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/GetIngresos" message="tns:ISrvRecursosHumanos_GetIngresos_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/GetIngresosResponse" message="tns:ISrvRecursosHumanos_GetIngresos_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetReferenciasByIdPersona">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/GetReferenciasByIdPersona" message="tns:ISrvRecursosHumanos_GetReferenciasByIdPersona_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/GetReferenciasByIdPersonaResponse" message="tns:ISrvRecursosHumanos_GetReferenciasByIdPersona_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CambiarEstadoReferenciasById">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/CambiarEstadoReferenciasById" message="tns:ISrvRecursosHumanos_CambiarEstadoReferenciasById_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/CambiarEstadoReferenciasByIdResponse" message="tns:ISrvRecursosHumanos_CambiarEstadoReferenciasById_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetParientesByIdPersona">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/GetParientesByIdPersona" message="tns:ISrvRecursosHumanos_GetParientesByIdPersona_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/GetParientesByIdPersonaResponse" message="tns:ISrvRecursosHumanos_GetParientesByIdPersona_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CambiarEstadoParientesById">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/CambiarEstadoParientesById" message="tns:ISrvRecursosHumanos_CambiarEstadoParientesById_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/CambiarEstadoParientesByIdResponse" message="tns:ISrvRecursosHumanos_CambiarEstadoParientesById_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAntecedentesByIdPersona">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/GetAntecedentesByIdPersona" message="tns:ISrvRecursosHumanos_GetAntecedentesByIdPersona_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/GetAntecedentesByIdPersonaResponse" message="tns:ISrvRecursosHumanos_GetAntecedentesByIdPersona_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CambiarEstadoAntecedentesById">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/CambiarEstadoAntecedentesById" message="tns:ISrvRecursosHumanos_CambiarEstadoAntecedentesById_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/CambiarEstadoAntecedentesByIdResponse" message="tns:ISrvRecursosHumanos_CambiarEstadoAntecedentesById_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetFamiliaresByIdPersona">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/GetFamiliaresByIdPersona" message="tns:ISrvRecursosHumanos_GetFamiliaresByIdPersona_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/GetFamiliaresByIdPersonaResponse" message="tns:ISrvRecursosHumanos_GetFamiliaresByIdPersona_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CambiarEstadoFamiliaresById">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/CambiarEstadoFamiliaresById" message="tns:ISrvRecursosHumanos_CambiarEstadoFamiliaresById_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/CambiarEstadoFamiliaresByIdResponse" message="tns:ISrvRecursosHumanos_CambiarEstadoFamiliaresById_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetNivelesEducativosByIdPersona">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/GetNivelesEducativosByIdPersona" message="tns:ISrvRecursosHumanos_GetNivelesEducativosByIdPersona_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/GetNivelesEducativosByIdPersonaResponse" message="tns:ISrvRecursosHumanos_GetNivelesEducativosByIdPersona_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CambiarEstadoNivelEducativoById">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/CambiarEstadoNivelEducativoById" message="tns:ISrvRecursosHumanos_CambiarEstadoNivelEducativoById_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/CambiarEstadoNivelEducativoByIdResponse" message="tns:ISrvRecursosHumanos_CambiarEstadoNivelEducativoById_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDocumentos">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/GetDocumentos" message="tns:ISrvRecursosHumanos_GetDocumentos_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/GetDocumentosResponse" message="tns:ISrvRecursosHumanos_GetDocumentos_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetProfesionesByIdNivelEducativo">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/GetProfesionesByIdNivelEducativo" message="tns:ISrvRecursosHumanos_GetProfesionesByIdNivelEducativo_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/GetProfesionesByIdNivelEducativoResponse" message="tns:ISrvRecursosHumanos_GetProfesionesByIdNivelEducativo_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetListaPersona">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/GetListaPersona" message="tns:ISrvRecursosHumanos_GetListaPersona_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/GetListaPersonaResponse" message="tns:ISrvRecursosHumanos_GetListaPersona_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetListaCandidatos">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/GetListaCandidatos" message="tns:ISrvRecursosHumanos_GetListaCandidatos_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/GetListaCandidatosResponse" message="tns:ISrvRecursosHumanos_GetListaCandidatos_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CrearPersona">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/CrearPersona" message="tns:ISrvRecursosHumanos_CrearPersona_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/CrearPersonaResponse" message="tns:ISrvRecursosHumanos_CrearPersona_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDeduccionByIdPersona">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/GetDeduccionByIdPersona" message="tns:ISrvRecursosHumanos_GetDeduccionByIdPersona_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/GetDeduccionByIdPersonaResponse" message="tns:ISrvRecursosHumanos_GetDeduccionByIdPersona_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDetallePersonaById">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/GetDetallePersonaById" message="tns:ISrvRecursosHumanos_GetDetallePersonaById_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/GetDetallePersonaByIdResponse" message="tns:ISrvRecursosHumanos_GetDetallePersonaById_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DeshabilitarDeduccionAPersonaById">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/DeshabilitarDeduccionAPersonaById" message="tns:ISrvRecursosHumanos_DeshabilitarDeduccionAPersonaById_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/DeshabilitarDeduccionAPersonaByIdResponse" message="tns:ISrvRecursosHumanos_DeshabilitarDeduccionAPersonaById_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="AddDeduccionAPersona">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/AddDeduccionAPersona" message="tns:ISrvRecursosHumanos_AddDeduccionAPersona_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/AddDeduccionAPersonaResponse" message="tns:ISrvRecursosHumanos_AddDeduccionAPersona_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetEditPersona">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/GetEditPersona" message="tns:ISrvRecursosHumanos_GetEditPersona_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/GetEditPersonaResponse" message="tns:ISrvRecursosHumanos_GetEditPersona_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="EditarPersona">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/EditarPersona" message="tns:ISrvRecursosHumanos_EditarPersona_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/EditarPersonaResponse" message="tns:ISrvRecursosHumanos_EditarPersona_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDetalleCompuestoPersonaById">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/GetDetalleCompuestoPersonaById" message="tns:ISrvRecursosHumanos_GetDetalleCompuestoPersonaById_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/GetDetalleCompuestoPersonaByIdResponse" message="tns:ISrvRecursosHumanos_GetDetalleCompuestoPersonaById_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetInfoPersona">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/GetInfoPersona" message="tns:ISrvRecursosHumanos_GetInfoPersona_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/GetInfoPersonaResponse" message="tns:ISrvRecursosHumanos_GetInfoPersona_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CambiarEstatusCandidato">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/CambiarEstatusCandidato" message="tns:ISrvRecursosHumanos_CambiarEstatusCandidato_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/CambiarEstatusCandidatoResponse" message="tns:ISrvRecursosHumanos_CambiarEstatusCandidato_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="EditarPersonaContratada">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/EditarPersonaContratada" message="tns:ISrvRecursosHumanos_EditarPersonaContratada_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/EditarPersonaContratadaResponse" message="tns:ISrvRecursosHumanos_EditarPersonaContratada_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="EditarNivelEducativoById">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/EditarNivelEducativoById" message="tns:ISrvRecursosHumanos_EditarNivelEducativoById_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISrvRecursosHumanos/EditarNivelEducativoByIdResponse" message="tns:ISrvRecursosHumanos_EditarNivelEducativoById_OutputMessage" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="BasicHttpBinding_ISrvRecursosHumanos" type="tns:ISrvRecursosHumanos">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="TestService">
+      <soap:operation soapAction="http://tempuri.org/ISrvRecursosHumanos/TestService" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDropDownListBiometrico">
+      <soap:operation soapAction="http://tempuri.org/ISrvRecursosHumanos/GetDropDownListBiometrico" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDropDownListTipoPersona">
+      <soap:operation soapAction="http://tempuri.org/ISrvRecursosHumanos/GetDropDownListTipoPersona" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDropDownListEstadoCivil">
+      <soap:operation soapAction="http://tempuri.org/ISrvRecursosHumanos/GetDropDownListEstadoCivil" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDropDownListNivelEducativo">
+      <soap:operation soapAction="http://tempuri.org/ISrvRecursosHumanos/GetDropDownListNivelEducativo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDropDownListParentesco">
+      <soap:operation soapAction="http://tempuri.org/ISrvRecursosHumanos/GetDropDownListParentesco" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDropDownListPersonas">
+      <soap:operation soapAction="http://tempuri.org/ISrvRecursosHumanos/GetDropDownListPersonas" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDropDownListProfesiones">
+      <soap:operation soapAction="http://tempuri.org/ISrvRecursosHumanos/GetDropDownListProfesiones" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDropDownListPuestos">
+      <soap:operation soapAction="http://tempuri.org/ISrvRecursosHumanos/GetDropDownListPuestos" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDropDownListTipoEmpresa">
+      <soap:operation soapAction="http://tempuri.org/ISrvRecursosHumanos/GetDropDownListTipoEmpresa" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDropDownListTipoMotivoRetiro">
+      <soap:operation soapAction="http://tempuri.org/ISrvRecursosHumanos/GetDropDownListTipoMotivoRetiro" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDropDownListTipoGenero">
+      <soap:operation soapAction="http://tempuri.org/ISrvRecursosHumanos/GetDropDownListTipoGenero" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDropDownListNacionalidad">
+      <soap:operation soapAction="http://tempuri.org/ISrvRecursosHumanos/GetDropDownListNacionalidad" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDropDownListTurnos">
+      <soap:operation soapAction="http://tempuri.org/ISrvRecursosHumanos/GetDropDownListTurnos" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDropDownListTipoContrato">
+      <soap:operation soapAction="http://tempuri.org/ISrvRecursosHumanos/GetDropDownListTipoContrato" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDropDownListTipoPlanilla">
+      <soap:operation soapAction="http://tempuri.org/ISrvRecursosHumanos/GetDropDownListTipoPlanilla" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDropDownListCentroEducativo">
+      <soap:operation soapAction="http://tempuri.org/ISrvRecursosHumanos/GetDropDownListCentroEducativo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDropDownListAreaPuesto">
+      <soap:operation soapAction="http://tempuri.org/ISrvRecursosHumanos/GetDropDownListAreaPuesto" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDropDownListEmpresas">
+      <soap:operation soapAction="http://tempuri.org/ISrvRecursosHumanos/GetDropDownListEmpresas" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDeducciones">
+      <soap:operation soapAction="http://tempuri.org/ISrvRecursosHumanos/GetDeducciones" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetIngresos">
+      <soap:operation soapAction="http://tempuri.org/ISrvRecursosHumanos/GetIngresos" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetReferenciasByIdPersona">
+      <soap:operation soapAction="http://tempuri.org/ISrvRecursosHumanos/GetReferenciasByIdPersona" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CambiarEstadoReferenciasById">
+      <soap:operation soapAction="http://tempuri.org/ISrvRecursosHumanos/CambiarEstadoReferenciasById" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetParientesByIdPersona">
+      <soap:operation soapAction="http://tempuri.org/ISrvRecursosHumanos/GetParientesByIdPersona" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CambiarEstadoParientesById">
+      <soap:operation soapAction="http://tempuri.org/ISrvRecursosHumanos/CambiarEstadoParientesById" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAntecedentesByIdPersona">
+      <soap:operation soapAction="http://tempuri.org/ISrvRecursosHumanos/GetAntecedentesByIdPersona" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CambiarEstadoAntecedentesById">
+      <soap:operation soapAction="http://tempuri.org/ISrvRecursosHumanos/CambiarEstadoAntecedentesById" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetFamiliaresByIdPersona">
+      <soap:operation soapAction="http://tempuri.org/ISrvRecursosHumanos/GetFamiliaresByIdPersona" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CambiarEstadoFamiliaresById">
+      <soap:operation soapAction="http://tempuri.org/ISrvRecursosHumanos/CambiarEstadoFamiliaresById" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetNivelesEducativosByIdPersona">
+      <soap:operation soapAction="http://tempuri.org/ISrvRecursosHumanos/GetNivelesEducativosByIdPersona" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CambiarEstadoNivelEducativoById">
+      <soap:operation soapAction="http://tempuri.org/ISrvRecursosHumanos/CambiarEstadoNivelEducativoById" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDocumentos">
+      <soap:operation soapAction="http://tempuri.org/ISrvRecursosHumanos/GetDocumentos" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetProfesionesByIdNivelEducativo">
+      <soap:operation soapAction="http://tempuri.org/ISrvRecursosHumanos/GetProfesionesByIdNivelEducativo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetListaPersona">
+      <soap:operation soapAction="http://tempuri.org/ISrvRecursosHumanos/GetListaPersona" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetListaCandidatos">
+      <soap:operation soapAction="http://tempuri.org/ISrvRecursosHumanos/GetListaCandidatos" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CrearPersona">
+      <soap:operation soapAction="http://tempuri.org/ISrvRecursosHumanos/CrearPersona" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDeduccionByIdPersona">
+      <soap:operation soapAction="http://tempuri.org/ISrvRecursosHumanos/GetDeduccionByIdPersona" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDetallePersonaById">
+      <soap:operation soapAction="http://tempuri.org/ISrvRecursosHumanos/GetDetallePersonaById" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeshabilitarDeduccionAPersonaById">
+      <soap:operation soapAction="http://tempuri.org/ISrvRecursosHumanos/DeshabilitarDeduccionAPersonaById" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddDeduccionAPersona">
+      <soap:operation soapAction="http://tempuri.org/ISrvRecursosHumanos/AddDeduccionAPersona" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetEditPersona">
+      <soap:operation soapAction="http://tempuri.org/ISrvRecursosHumanos/GetEditPersona" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EditarPersona">
+      <soap:operation soapAction="http://tempuri.org/ISrvRecursosHumanos/EditarPersona" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDetalleCompuestoPersonaById">
+      <soap:operation soapAction="http://tempuri.org/ISrvRecursosHumanos/GetDetalleCompuestoPersonaById" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetInfoPersona">
+      <soap:operation soapAction="http://tempuri.org/ISrvRecursosHumanos/GetInfoPersona" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CambiarEstatusCandidato">
+      <soap:operation soapAction="http://tempuri.org/ISrvRecursosHumanos/CambiarEstatusCandidato" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EditarPersonaContratada">
+      <soap:operation soapAction="http://tempuri.org/ISrvRecursosHumanos/EditarPersonaContratada" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EditarNivelEducativoById">
+      <soap:operation soapAction="http://tempuri.org/ISrvRecursosHumanos/EditarNivelEducativoById" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="SrvRecursosHumanos">
+    <wsdl:port name="BasicHttpBinding_ISrvRecursosHumanos" binding="tns:BasicHttpBinding_ISrvRecursosHumanos">
+      <soap:address location="http://rrhhwebservice.prestadito.corp/Services/SrvRecursosHumanos.svc" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

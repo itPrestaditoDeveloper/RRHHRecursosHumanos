@@ -1,0 +1,445 @@
+﻿@model BaseTemplate.SrvRRHH.DetalleCompuestoWs
+
+
+    @if (Model.Contratado)
+    {
+       
+        <div class="panel panel-default">
+            <div class="panel-body">
+                <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                    <div class="box box-info">
+                        <div class="box-body">
+
+                            <fieldset>
+                                <legend><i class="fa fa-address-card fa-fw"></i> Perfil Laboral</legend>
+
+                                <b class="col-sm-5 col-xs-6 ">  Puesto : </b><div class="col-sm-7 col-xs-6">@Model.Puesto</div>
+                                <div class="clearfix"></div>
+                                <div class="bot-border"></div>
+
+                                <b class="col-sm-5 col-xs-6 "> Tipo Contrato : </b><div class="col-sm-7 col-xs-6">@Model.TipoContrato</div>
+                                <div class="clearfix"></div>
+                                <div class="bot-border"></div>
+
+                                <b class="col-sm-5 col-xs-6 ">  Tipo Planilla : </b><div class="col-sm-7 col-xs-6">@Model.TipoPlanilla</div>
+                                <div class="clearfix"></div>
+                                <div class="bot-border"></div>
+
+                                <b class="col-sm-5 col-xs-6 ">  Sueldo Base : </b><div class="col-sm-7 col-xs-6">@Model.SueldoBase.ToString("n")</div>
+                                <div class="clearfix"></div>
+                                <div class="bot-border"></div>
+
+
+                                <b class="col-sm-5 col-xs-6 "> Fecha Contrato : </b><div class="col-sm-7 col-xs-6">@Model.FechaContratacion.ToString("dd/MM/yyyy")</div>
+                                <div class="clearfix"></div>
+                                <div class="bot-border"></div>
+
+                                @if (Model.FechaFinalContratacion.Year != 0001)
+                                {
+                                    <b class="col-sm-5 col-xs-6 "> Fecha Final Contrato  : </b><div class="col-sm-7 col-xs-6">@Model.FechaFinalContratacion.ToString("dd/MM/yyyy")</div>
+                                    <div class="clearfix"></div>
+                                    <div class="bot-border"></div>
+
+                                } 
+
+                            </fieldset>
+
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                    <div class="box box-info">
+                        <div class="box-body">
+
+                            <fieldset>
+                                <legend><i class="fa fa-exclamation-circle fa-fw"></i> Observaciones</legend>
+                               
+                                    @*<b class="col-sm-5 col-xs-6 "> Con Prestamo : </b>@if (Model.ConPrestamo) {<div class="col-sm-7 col-xs-6">Si</div> }
+                                    else
+                                    {<div class="col-sm-7 col-xs-6">No</div> }
+                                    <div class="clearfix"></div>
+                                    <div class="bot-border"></div>
+
+                                    <b class="col-sm-5 col-xs-6 "> Con Demanda : </b>@if (Model.ConDemanda) {<div class="col-sm-7 col-xs-6">Si</div> }
+                                    else
+                                    { <div class="col-sm-7 col-xs-6">No</div>}
+                                    <div class="clearfix"></div>
+                                    <div class="bot-border"></div>*@
+
+                              
+                            </fieldset>
+
+
+                        </div>
+                    </div>
+                </div>
+               
+            </div>
+        </div>
+    }
+
+    <div class="panel panel-default">
+        <div class="panel-body">
+            <div class="box box-info">
+                <div class="box-body">
+             
+                        <fieldset>
+                            <legend><i class="fa fa-folder-open fa-fw"></i> Información Adicional</legend>
+                            <ul id="myTab1" class="nav nav-tabs">
+                                @if (Model.Contratado)
+                                {
+                                    <li class="active">
+                                        <a href="#deducciones" data-toggle="tab" aria-expanded="true">Deducciones </a>
+                                    </li>
+                                        <li class="">
+                                            <a href="#ingresos" data-toggle="tab" aria-expanded="true">Ingresos </a>
+                                        </li>
+                                        <li class="">
+                                            <a href="#documentos" data-toggle="tab" aria-expanded="true">Documentos </a>
+                                        </li>
+                                }
+                                <li class="@Html.Raw( Model.Contratado ? "" : "active")">
+                                    <a href="#nivelEducativo" data-toggle="tab" aria-expanded="true">Nivel Educativo </a>
+                                </li>
+                                <li class="">
+                                    <a href="#idiomas" data-toggle="tab" aria-expanded="true"> Idiomas</a>
+                                </li>
+                                <li class="">
+                                    <a href="#familiares" data-toggle="tab" aria-expanded="true"> Familiares</a>
+                                </li>
+                                <li class="">
+                                    <a href="#antecedentesLaborales" data-toggle="tab" aria-expanded="true"> Antecedentes Lab.</a>
+                                </li>
+                                <li class="">
+                                    <a href="#parientes" data-toggle="tab" aria-expanded="true"> Parientes Lab.</a>
+                                </li>
+                                <li class="">
+                                    <a href="#referencias" data-toggle="tab" aria-expanded="true"> Referencias Lab.</a>
+                                </li>
+                            </ul>
+                            <div id="myTabContent1" class="tab-content">
+                                <div class="tab-pane fade @Html.Raw( Model.Contratado ? "" : "active in")" id="nivelEducativo">
+                                    @if (Model.NivelesEducativos.Any())
+                                    {
+                                        <br />
+                                            <table class="table table-responsive table-bordered  table-hover">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Centro Educativo</th>
+                                                        <th>Nivel Educativo</th>
+                                                        <th>Profesión</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    @foreach (var item in Model.NivelesEducativos)
+                                                    {
+                                                        <tr>
+                                                            <th>@item.CentroEducativo</th>
+                                                            <th>@item.NivelEducativo</th>
+                                                            <th>@item.Profesion</th>
+                                                        </tr>
+                                                    }
+                                                </tbody>
+                                            </table>
+                                    }
+                                    else
+                                    {
+                                        <br />
+                                            <div class="alert alert-info fade in">
+
+                                                <i class="fa-fw fa fa-info"></i>
+                                                <strong>Notificación!</strong> No se ha encontrado ningun registro de esta categoria para este empleado.
+                                            </div>
+                                    }
+                                </div>
+                                <div class="tab-pane fade" id="familiares">
+                                    @if (Model.Familiares.Any())
+                                    {
+                                        <br />
+                                            <table class="table table-responsive table-bordered  table-hover">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Nombre</th>
+                                                        <th>Apellido</th>
+                                                        <th>Dirección</th>
+                                                        <th>Telefono</th>
+                                                        <th>Parentesco</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    @foreach (var item in Model.Familiares)
+                                                    {
+                                                        <tr>
+                                                            <th>@item.Nombre</th>
+                                                            <th>@item.Apellido</th>
+                                                            <th>@item.Direccion</th>
+                                                            <th>@item.Telefono</th>
+                                                            <th>@item.Parentesco</th>
+                                                        </tr>
+                                                    }
+                                                </tbody>
+                                            </table>
+                                    }
+                                    else
+                                    {
+                                        <br />
+                                            <div class="alert alert-info fade in">
+
+                                                <i class="fa-fw fa fa-info"></i>
+                                                <strong>Notificación!</strong> No se ha encontrado ningun registro de esta categoria para este empleado.
+                                            </div>
+                                    }
+                                </div>
+
+                                <div class="tab-pane fade" id="antecedentesLaborales">
+                                    @if (Model.Antecedentes.Any())
+                                    {
+                                        <br />
+                                            <table class="table table-responsive table-bordered  table-hover">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Puesto</th>
+                                                        <th>F. Ingreso</th>
+                                                        <th>F. Egreso</th>
+                                                        <th>Empresa</th>
+                                                        <th>Tipo Empresa</th>
+                                                        <th>Direccion</th>
+                                                        <th>Telefono</th>
+                                                        <th>Actividades</th>
+                                                        <th>Nombre Jefe</th>
+                                                        <th>Motivo</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    @foreach (var item in Model.Antecedentes)
+                                                    {
+                                                        <tr>
+                                                            <th>@item.Puesto</th>
+                                                            <th>@item.FechaIngreso.ToString("dd/MM/yyyy")</th>
+                                                            <th>@item.FechaEgreso.ToString("dd/MM/yyyy")</th>
+                                                            <th>@item.Empresa</th>
+                                                            <th>@item.TipoEmpresa </th>
+                                                            <th>@item.Direccion</th>
+                                                            <th>@item.Telefono</th>
+                                                            <th>@item.DescripcionDeActividades</th>
+                                                            <th>@item.NombreJefe</th>
+                                                            <th>@item.Motivo</th>
+                                                        </tr>
+                                                    }
+                                                </tbody>
+                                            </table>
+                                    }
+                                    else
+                                    {
+                                        <br />
+                                            <div class="alert alert-info fade in">
+
+                                                <i class="fa-fw fa fa-info"></i>
+                                                <strong>Notificación!</strong> No se ha encontrado ningun registro de esta categoria para este empleado.
+                                            </div>
+                                    }
+                                </div>
+                                <div class="tab-pane fade" id="parientes">
+
+                                    @if (Model.Parientes.Any())
+                                    {
+                                        <br />
+                                            <table class="table table-responsive table-bordered  table-hover">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Nombre Pariente</th>
+                                                        <th>Parentesco</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    @foreach (var item in Model.Parientes)
+                                                    {
+                                                        <tr>
+                                                            <th>@item.Nombre</th>
+                                                            <th>@item.Parentesco</th>
+                                                        </tr>
+                                                    }
+                                                </tbody>
+                                            </table>
+                                    }
+                                    else
+                                    {
+                                        <br />
+                                            <div class="alert alert-info fade in">
+
+                                                <i class="fa-fw fa fa-info"></i>
+                                                <strong>Notificación!</strong> No se ha encontrado ningun registro de esta categoria para este empleado.
+                                            </div>
+                                    }
+                                </div>
+                                <div class="tab-pane fade" id="referencias">
+                                    @if (Model.Referencias.Any())
+                                    {
+                                        <br />
+                                            <table class="table table-responsive table-bordered  table-hover">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Nombres</th>
+                                                        <th>Apellidos</th>
+                                                        <th>Telefono</th>
+                                                        <th>Dirección</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    @foreach (var item in Model.Referencias)
+                                                    {
+                                                        <tr>
+                                                            <th>@item.Nombre</th>
+                                                            <th>@item.Apellido</th>
+                                                            <th>@item.Telefono</th>
+                                                            <th>@item.Direccion</th>
+                                                        </tr>
+                                                    }
+                                                </tbody>
+                                            </table>
+                                    }
+                                    else
+                                    {
+                                        <br />
+                                            <div class="alert alert-info fade in">
+
+                                                <i class="fa-fw fa fa-info"></i>
+                                                <strong>Notificación!</strong> No se ha encontrado ningun registro de esta categoria para este empleado.
+                                            </div>
+                                    }
+                                </div>
+                                <div class="tab-pane fade @Html.Raw( Model.Contratado ? "active in" : "")" id="deducciones">
+                                    @if (Model.Deducciones.Any())
+                                    {
+                                        <br />
+                                            <table class="table table-responsive table-bordered table-hover">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Deducción</th>
+
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    @foreach (var item in Model.Deducciones)
+                                                    {
+                                                        <tr>
+                                                            <th>@item.Descripcion</th>
+                                                        </tr>
+                                                    }
+                                                </tbody>
+                                            </table>
+                                    }
+                                    else
+                                    {
+                                        <br />
+                                            <div class="alert alert-info fade in">
+
+                                                <i class="fa-fw fa fa-info"></i>
+                                                <strong>Notificación!</strong> No se ha encontrado ningun registro de esta categoria para este empleado.
+                                            </div>
+                                    }
+                                </div>
+                                <div class="tab-pane fade" id="ingresos">
+                                    @if (Model.Ingresos.Any())
+                                    {
+                                        <br />
+                                            <table class="table table-responsive table-bordered  table-hover">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Ingresos</th>
+
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    @foreach (var item in Model.Ingresos)
+                                                    {
+                                                        <tr>
+                                                            <th>@item.Descripcion</th>
+
+                                                        </tr>
+                                                    }
+                                                </tbody>
+                                            </table>
+                                    }
+                                    else
+                                    {
+                                        <br />
+                                            <div class="alert alert-info fade in">
+
+                                                <i class="fa-fw fa fa-info"></i>
+                                                <strong>Notificación!</strong> No se ha encontrado ningun registro de esta categoria para este empleado.
+                                            </div>
+                                    }
+                                </div>
+                                <div class="tab-pane fade" id="documentos">
+                                    @if (Model.Documentos.Any())
+                                    {
+                                        <br />
+                                            <table class="table table-responsive table-bordered  table-hover">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Nombre Documento</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    @foreach (var item in Model.Documentos)
+                                                    {
+                                                        <tr>
+                                                            <th>@item.Descripcion</th>
+                                                        </tr>
+                                                    }
+                                                </tbody>
+                                            </table>
+                                    }
+                                    else
+                                    {
+                                        <br />
+                                            <div class="alert alert-info fade in">
+
+                                                <i class="fa-fw fa fa-info"></i>
+                                                <strong>Notificación!</strong> No se ha encontrado ningun registro de esta categoria para este empleado.
+                                            </div>
+                                    }
+                                </div>
+
+                                <div class="tab-pane fade" id="idiomas">
+
+                                    @if (Model.Idiomas.Any())
+                                    {
+                                        <br />
+                                            <table class="table table-responsive table-bordered  table-hover">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Idioma </th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    @foreach (var item in Model.Idiomas)
+                                                    {
+                                                        <tr>
+                                                            <th>@item.Nombre</th>
+                                                        </tr>
+                                                    }
+                                                </tbody>
+                                            </table>
+                                    }
+                                    else
+                                    {
+                                        <br />
+                                            <div class="alert alert-info fade in">
+
+                                                <i class="fa-fw fa fa-info"></i>
+                                                <strong>Notificación!</strong> No se ha encontrado ningun registro de esta categoria para este empleado.
+                                            </div>
+                                    }
+                                </div>
+                            </div>
+                        </fieldset>
+            
+
+                </div>
+            </div>
+
+        </div>
+    </div>

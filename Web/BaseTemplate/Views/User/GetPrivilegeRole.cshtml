@@ -1,0 +1,42 @@
+﻿@model IEnumerable<BaseTemplate.Models.RolesPrivilegeViewModel >
+
+
+<table class="table table-bordered table-responsive" cellspacing="0" width="100%" id="tablePrivilegeRole">
+    <thead>
+        <tr>
+            <th class="text-center"><div class="smart-form pull-left"> <label class="checkbox"><input id="SelectAllPrivilegeRole" type="checkbox" name="checkboxItem"><i></i></label></div> Privilege</th>
+            <th>Application</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null)
+        {
+            foreach (var item in Model)
+            {
+                @*<tr id="@item.IdPrivilege" @{if (item.HasPrivilege == true) { <text> class="success" </text>      } }>*@
+                <tr id="@item.IdPrivilege">
+                    <td>
+                        <div class="smart-form">
+                            <label class="checkbox" style="padding-left:20px">
+                                @Html.EditorFor(modelItem => item.HasPrivilege)<i></i>
+                                @Html.DisplayFor(modelItem => item.NamePrivilege)
+                            </label>
+                        </div>
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.NameApplication)
+                    </td>
+                </tr>
+        }
+    }
+
+    </tbody>
+</table>
+<hr />
+<div class="form-group pull-right" style="padding-bottom:50px;">
+    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+    @if (@Model != null)
+    {<button type="button" onclick="SaveListPrivilegeToRole('@ViewBag.IdRole')" class="btn btn-success">Save</button>}
+</div>
+<br />
+<br />

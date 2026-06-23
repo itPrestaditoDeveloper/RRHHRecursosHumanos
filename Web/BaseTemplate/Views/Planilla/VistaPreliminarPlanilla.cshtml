@@ -1,0 +1,622 @@
+﻿@model BaseTemplate.Models.Planilla.ImprimirPlanilla.ImprimirPlanillaViewModel
+
+@{
+    ViewBag.Title = "Vista Preliminar Planilla";
+}
+
+<div class="col-lg-12" id="">
+    <div class="jarviswidget jarviswidget-color-darken">
+        <header role="heading">
+            <h2><span class="fa fa-calendar-alt"></span> Imprimir Planilla</h2>
+            <div class="widget-toolbar" role="menu">
+                <a class="btn btn-primary" href="/Planilla/IndexPlanilla">Regresar a Lista</a>
+            </div>
+        </header>
+        <div class="container">
+            <div role="content" class="widget-body">
+                <form class="smart-form" id="FormCrear">
+                    @Html.HiddenFor(model => model.Pk_IdPlanilla)
+                    <fieldset style="padding:0px; ">
+                        <section style="margin:0px; ">
+                            <section class="col col-4">
+                                <section style="margin:0px;">
+                                    <div class="well alert-success text-center" style="margin-bottom:4px; padding:10px;">
+                                        <strong class="text-primary">No. Planilla @Model.ClasePlanilla</strong>
+                                        <h1><strong class="text-primary" id="LabelNumConfirmacion">@Model.Codigo</strong></h1>
+
+                                    </div>
+                                </section>
+
+                                <table class="table">
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Cantidad Empleados:</strong></td>
+                                            <td id="TotalPrecio">@Model.CantidadEmpleados</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Total a Pagar Lps. :</strong></td>
+                                            <td id="TotalLempirasAPagar">Lps. @Model.TotalAPagar.ToString("n")</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </section>
+                            <section class="col col-8">
+
+                                <table class="table">
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Descripcion:</strong></td>
+                                            <td>@Model.Descripcion</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Fecha Inicial:</strong></td>
+                                            <td>@Model.FechaInicial.ToString("dddd dd/MMMM/yyyy")</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Fecha Final :</strong></td>
+                                            <td>@Model.FechaFinal.ToString("dddd dd/MMMM/yyyy")</td>
+                                        </tr>
+
+
+
+                                    </tbody>
+                                </table>
+                            </section>
+
+
+                        </section>
+                    </fieldset>
+                </form>
+                @*<button class="btn btn-primary pull-right" type="button" onclick="TestPdf()" style="margin-right:10px;"><i class="fa fa-print fa-fw"></i> Pdf Test</button>*@
+                <form id="FormDetalle" class="form-horizontal">
+
+                    <div class="row" style="padding:15px; padding-top:0px; padding-bottom:10px;">
+
+                        <section class="" style="margin:0px; ">
+
+
+                            <table class="table table-responsive table-bordered dt-body-right nowrap" style="width:100%;" id="tablaDetallePlanilla">
+                                <thead>
+                                    <tr>
+
+                                        <th>Depto</th>
+                                        <th>Cod Empleado</th>
+                                        <th>Identidad</th>
+                                        <th>Nombre Empleado</th>
+                                        <th>Fecha Ingreso</th>
+                                        <th>Puesto</th>
+                                        <th>Sueldo Mensual</th>
+                                        @if (Model.ClasePlanilla == "Quincenal")
+                                        {
+
+                                            <th>Sueldo Quincenal</th>
+                                        }
+                                        else
+                                        {
+                                            <th>Sueldo Acumulado</th>
+                                            <th>Sueldo Promedio</th>
+                                        }
+
+                                        @*<th>Total HE</th>
+                                            <th>Ajuste HE</th>*@
+                                        @foreach (var ingreso in Model.ListaDetalleIngresosEncabezado)
+                                        {
+                                            <th>@ingreso.Descripcion</th>
+                                        }
+                                        <th>Total Devengado</th>
+                                        @foreach (var ingreso in Model.ListaDetalleDeduccionesEncabezado)
+                                        {
+                                            <th>@ingreso.Descripcion</th>
+                                        }
+                                        <th>Total Deducciones</th>
+                                        <th>Total a Pagar</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var persona in Model.ListaDetallePlanilla)
+                                    {
+                                        <tr align="right">
+
+                                            <td align="left">@persona.NombreArea</td>
+
+                                            <td align="left">@persona.CodEmpleado</td>
+                                            <td align="left">@persona.Identidad</td>
+                                            <td align="left">@persona.NombrePersona</td>
+                                            <td align="left">@persona.FechaIngreso.ToString("dd/MM/yyyy")</td>
+                                            <td align="left">@persona.NombrePuesto</td>
+                                            <td>@persona.SueldoMensual.ToString("n")</td>
+                                            @if (Model.ClasePlanilla != "Quincenal")
+                                            {
+                                                <td>@persona.SueldoAcumuladoAnual.ToString("n")</td>
+                                            }
+                                            <td>@persona.Sueldo.ToString("n")</td>
+
+
+                                            @*<td>@persona.TotalHorasExtra.GetValueOrDefault().ToString("n")</td>
+                                                <td>@persona.TotalAjusteHorasExtra.GetValueOrDefault().ToString("n")</td>*@
+                                            @foreach (var ingreso in persona.ListaDetalleIngresos)
+                                            {
+                                                <td>@ingreso.Monto.ToString("n")</td>
+                                            }
+                                            <td>@persona.TotalDevengado.ToString("n")</td>
+                                            @foreach (var deduccion in persona.ListaDetalleDeducciones)
+                                            {
+                                                <td>@deduccion.Monto.ToString("n")</td>
+                                            }
+                                            <td>@persona.TotalDeducciones.ToString("n")</td>
+
+                                            <td>@persona.TotalAPagar.ToString("n")</td>
+                                            <td>
+                                                <div class="btn-group">
+                                                    <button class="btn btn-info btn-xs dropdown-toggle" data-toggle="dropdown" aria-expanded="false"> <i class="fa fa-cog"></i> </button>
+                                                    <ul class="dropdown-menu dropdown-menu-right">
+                                                        @* <li><a href="javascript:void(0)" onclick="ShowRecalcularDetallePlanilla('@persona.Pk_IdDetallePlanilla')"> Recalcular Registro </a></li> *@
+                                                        <li><a href="javascript:void(0)" onclick="ShowEditarPlanilla('@persona.Pk_IdDetallePlanilla')"> Editar Registro </a></li>
+                                                        <li><a href="javascript:void(0)" onclick="ShowDeshabilitarDetallePlanilla('@persona.Pk_IdDetallePlanilla')"> Deshabilitar Registro </a></li>
+                                                        <li><a href="javascript:void(0)" onclick="ImprimirComprobantePlanillaSemanalDetalle('@Model.Pk_IdPlanilla' ,'@persona.Pk_IdDetallePlanilla')"> Imprimir Registro </a></li>
+                                                        <li><a href="javascript:void(0)" onclick="EnviarCorreoComprobante('@Model.Pk_IdPlanilla' ,'@persona.Pk_IdDetallePlanilla', '@persona.Fk_IdPersonas')"> Enviar Comprobante </a></li>
+                                                        <li><a href="javascript:void(0)" onclick="EnviarPorWhatsApp('@Model.Pk_IdPlanilla' ,'@persona.Pk_IdDetallePlanilla', '@persona.Fk_IdPersonas')"> Enviar Comprobante WhatsApp </a></li>
+                                                    </ul>
+                                                </div>
+                                            </td>
+                                        </tr>
+
+
+                                    }
+                                    <tr align="right">
+
+                                        @if (Model.ClasePlanilla == "Quincenal")
+                                        {
+                                            <td> <span style="display:none;">z</span>TOTALES</td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td>@Model.ListaDetallePlanilla.Sum(z => z.SueldoMensual).ToString("n")</td>
+                                            <td>@Model.ListaDetallePlanilla.Sum(z => z.Sueldo).ToString("n")</td>
+                                        }
+                                        else
+                                        {
+                                            <td> <span style="display:none;">z</span>TOTALES</td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td>@Model.ListaDetallePlanilla.Sum(z => z.SueldoMensual).ToString("n")</td>
+                                            <td>@Model.ListaDetallePlanilla.Sum(z => z.SueldoAcumuladoAnual).ToString("n")</td>
+                                            <td>@Model.ListaDetallePlanilla.Sum(z => z.Sueldo).ToString("n")</td>
+                                        }
+
+
+                                        @*<td>@Model.ListaDetallePlanilla.Sum(z => z.TotalHorasExtra).Value.ToString("n")</td>
+                                            <td>@Model.ListaDetallePlanilla.Sum(z => z.TotalAjusteHorasExtra).Value.ToString("n")</td>*@
+                                        @for (var i = 0; i < Model.ListaDetalleIngresosEncabezado.Count(); i++)
+                                        {
+
+                                            <td>@Model.ListaDetallePlanilla.Sum(z => z.ListaDetalleIngresos[i].Monto).ToString("n")</td>
+                                        }
+
+                                        <td>@Model.ListaDetallePlanilla.Sum(z => z.TotalDevengado).ToString("n")</td>
+                                        @for (var i = 0; i < Model.ListaDetalleDeduccionesEncabezado.Count(); i++)
+                                        {
+
+                                            <td>@Model.ListaDetallePlanilla.Sum(z => z.ListaDetalleDeducciones[i].Monto).ToString("n")</td>
+                                        }
+
+
+                                        <td> @Model.ListaDetallePlanilla.Sum(z => z.TotalDeducciones).ToString("n") </td>
+
+                                        <td> @Model.ListaDetallePlanilla.Sum(z => z.TotalAPagar).ToString("n") </td>
+                                        <td></td>
+                                    </tr>
+
+                                </tbody>
+                                @*<tfoot>
+                                        <tr align="right">
+                                            <th colspan="5">TOTALES</th>
+
+                                            <th>@Model.ListaDetallePlanilla.Sum(z => z.Sueldo).ToString("n")</th>
+
+                                            <th>@Model.ListaDetallePlanilla.Sum(z => z.TotalHorasExtra).Value.ToString("n")</th>
+                                            <th>@Model.ListaDetallePlanilla.Sum(z => z.TotalAjusteHorasExtra).Value.ToString("n")</th>
+                                            @for (var i = 0; i < Model.ListaDetalleIngresosEncabezado.Count(); i++)
+                                            {
+
+                                                <th>@Model.ListaDetallePlanilla.Sum(z => z.ListaDetalleIngresos[i].Monto).ToString("n")</th>
+                                            }
+
+                                            <th>@Model.ListaDetallePlanilla.Sum(z => z.TotalDevengado).ToString("n")</th>
+                                            @for (var i = 0; i < Model.ListaDetalleDeduccionesEncabezado.Count(); i++)
+                                            {
+
+                                                <th>@Model.ListaDetallePlanilla.Sum(z => z.ListaDetalleDeducciones[i].Monto).ToString("n")</th>
+                                            }
+
+
+                                            <th> @Model.ListaDetallePlanilla.Sum(z => z.TotalDeducciones).ToString("n") </th>
+
+                                            <th> @Model.ListaDetallePlanilla.Sum(z => z.TotalAPagar).ToString("n") </th>
+                                        </tr>
+                                    </tfoot>*@
+
+
+                            </table>
+
+
+                        </section>
+                    </div>
+
+                </form>
+
+
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+@section Scripts{
+
+    <script>
+     function ShowDeshabilitarDetallePlanilla(id) {
+         $.SmartMessageBox({
+                title: "Deshabilitar registro de empleado",
+                content: "¿Esta seguro de deshabilitar la planilla del empleado ?",
+                buttons: '[No][Si]'
+            }, function (ButtonPressed) {
+                if (ButtonPressed === "Si") {
+                    $.ajax({
+                        url: "@Url.Action("DeshabilitarDetallePlanilla", "Planilla")",
+                        type: "Post",
+                        cache: false,
+                        data: { IdDetallePlanilla: id },
+                        success: function (resp) {
+                            if (resp.Success) {
+                                ShowboxSuccess(resp.Message, "Deshabilitar");
+                                location.reload();
+
+                            } else {
+                                ShowboxError(resp.Message, "Error");
+                            }
+                        },
+                        error: function (e) {
+                            AlertaError();
+                        }
+                    });
+                }
+                if (ButtonPressed === "No") {  }
+            });
+        }
+
+            function ShowEditarPlanilla(id) {
+                window.location.href = '@Url.Action("EditarPlanilla", "Planilla")?Id=' + id;
+            }
+
+
+
+
+        //function TestPdf() {
+        //    var docDefinition = { content: 'This is an sample PDF printed with pdfMake' };
+        //    var doc = {
+        //        pageSize: 'LEGAL',
+        //        pageOrientation: 'landscape',
+        //        content: [
+        //            {
+        //                text: 'CO.HONDUCAFE S. DE R.L.',
+        //                style: 'header',
+        //                alignment: 'center'
+        //            },
+        //            {
+        //                text: 'Planilla Quincenal Mayo 16-31',
+        //                style: 'subheader',
+        //                alignment: 'center',
+
+        //            },
+        //            'Informacion como subheader',
+        //            {
+        //                style: 'tableExample',
+        //                table: {
+        //                    body: [
+        //                        ['Column 1', 'Column 2', 'Column 3'],
+        //                        ['One value goes here', 'Another one here', 'OK?']
+        //                    ]
+        //                }
+        //            },
+        //        ],
+        //        styles: {
+        //            header: {
+        //                fontSize: 12,
+        //                bold: true,
+        //                alignment: 'justify'
+        //            }
+        //        }
+
+        //    }
+        //    pdfMake.createPdf(doc).open();
+
+        //}
+
+
+
+        var table = $("#tablaDetallePlanilla").DataTable({
+
+            sDom: "<'dt-toolbar'<'col-xs-12 col-sm-6 toolboton'B><'col-sm-6 col-xs-12 hidden-xs'f<'toolbar'>>r>" + "t" +
+                "<'dt-toolbar-footer'<'col-sm-6 col-xs-12 hidden-xs'i><'col-xs-12 col-sm-6'p>>",
+            scrollY: '600px',
+            scrollCollapse: true,
+            paging: false,
+            scrollX: true,
+            //order: [[0, 'asc'], [2, 'asc']],
+            rowGroup: true,
+            //rowGroup: {
+            //    dataSrc: 'NombreArea'
+            //},
+          //  order: [[1, 'asc']],
+            autoWidth: true,
+
+
+            initComplete: function (settings, json) {
+            },
+            language: {
+                "emptyTable": "No se encontraron resultados.",
+                "search": '<div class="icon-addon addon-md"><label for="search" class="glyphicon glyphicon-search"></label>',
+                "paginate": {
+                    first: "Primero",
+                    previous: "Anterior",
+                    next: "Siguiente",
+                    last: "Ultimo"
+                },
+                "lengthMenu": " _MENU_ ",
+                "info": "Mostrando registros del _START_ al _END_ de _TOTAL_ registros totales.",
+                "infoEmpty": "No hay registros para mostrar.",
+            },
+            buttons: [
+                {
+                    extend: 'pdfHtml5',
+                    text: 'Exportar PDF',
+                    orientation: 'landscape',
+                    pageSize: { width: 2000, height: 1000 },
+                    download: 'open',
+                    filename: "Planilla",
+                    title: "@Model.Encabezado \n @Model.Descripcion ",
+                    styles: { tableBodyOdd: { alignment: "right", fillColor: "#ffffff" } },
+
+                    /*messageBottom: function () {
+                        return "RECURSOS HUMANOS \t \t CONTADOR GENERAL \t \t GERENTE";
+                    },*/
+
+
+                    customize: function (doc) {
+                        debugger;
+
+                        doc.content[1].layout = "Borders";
+                        //doc.content[3].layout = "Borders";
+                    doc.content.splice(1, 0,
+                        {
+                            text: '@Model.DetalleInfoEncabezado',
+                            pageSize: { width: 1000, height: 1000 },
+                            fontSize: 12,
+                            margin: 5,
+                            alignment: "center"
+                            @*columns: [
+                                {
+
+                                    text: 'Observacion: Cargada Fiscalmente en @Model.FechaInicial.ToString("MMMM") de @Model.FechaInicial.Year',
+                                    fontSize: 12,
+                                    margin: 5
+                                },
+                                {
+                                    text: 'Fechas: @Model.FechaInicial.ToShortDateString() - @Model.FechaFinal.ToShortDateString()',
+                                    fontSize: 12,
+                                    margin: 5
+                                },
+                                {
+                                    text: 'Numero de Empleados: @Model.CantidadEmpleados',
+                                    fontSize: 12,
+                                    margin: 5
+                                },
+                                {
+                                    text: 'Total a Pagar Lps. :',
+                                    fontSize: 12,
+                                    margin:5
+                                },
+
+                            ],*@
+                        });
+
+                        doc.content.splice(3, 0,
+                        {
+                            text: `\n\n\n\n\n\n\n\n\n\n\n\n____________________________________ \t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t ____________________________________ \t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t ____________________________________
+                                   RECURSOS HUMANOS         \t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t          CONTADOR GENERAL           \t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\tGERENTE`,
+                            pageSize: { width: 1000, height: 1000 },
+                            fontSize: 12,
+                            margin: 5,
+                            alignment: "center"
+                            @*columns: [
+                                {
+
+                                    text: 'Observacion: Cargada Fiscalmente en @Model.FechaInicial.ToString("MMMM") de @Model.FechaInicial.Year',
+                                    fontSize: 12,
+                                    margin: 5
+                                },
+                                {
+                                    text: 'Fechas: @Model.FechaInicial.ToShortDateString() - @Model.FechaFinal.ToShortDateString()',
+                                    fontSize: 12,
+                                    margin: 5
+                                },
+                                {
+                                    text: 'Numero de Empleados: @Model.CantidadEmpleados',
+                                    fontSize: 12,
+                                    margin: 5
+                                },
+                                {
+                                    text: 'Total a Pagar Lps. :',
+                                    fontSize: 12,
+                                    margin:5
+                                },
+
+                            ],*@
+                        });
+                        console.log(doc);
+                }
+
+            },
+                {
+                    extend: 'excelHtml5',
+                    text: 'Exportar Excel',
+                    messageTop: '@Model.Descripcion',
+                    customize: function (xlsx) {
+
+                        var cantidadDatos = table.rows().count();
+                        var ultimaLinea = cantidadDatos + 3;
+                        var empezarDibujar = ultimaLinea + 7;
+                        var sheet = xlsx.xl.worksheets['sheet1.xml'];
+
+
+                        copia = lineaEnBlanco(sheet);
+                        $(`row c`, copia).closest("row").attr('r', empezarDibujar);
+                        configurarCeldas($("row c", copia), empezarDibujar);
+                        $("sheetData", sheet).append($(copia));
+
+                        var mergeCellsCopyHI = $($("mergeCell", sheet)[0]).clone();
+                        $(mergeCellsCopyHI).attr("ref", `H${empezarDibujar}:I${empezarDibujar}`);
+                        $("mergeCells", sheet).append($(mergeCellsCopyHI));
+
+
+                        var mergeCellsCopyKL = $($("mergeCell", sheet)[0]).clone();
+                        $(mergeCellsCopyKL).attr("ref", `K${empezarDibujar}:L${empezarDibujar}`);
+                        $("mergeCells", sheet).append($(mergeCellsCopyKL));
+
+                        var mergeCellsCopyNO = $($("mergeCell", sheet)[0]).clone();
+                        $(mergeCellsCopyNO).attr("ref", `N${empezarDibujar}:O${empezarDibujar}`);
+                        $("mergeCells", sheet).append($(mergeCellsCopyNO));
+
+                        //$("sheetData", sheet).append($("<row r=\"35\"><c t=\"inlineStr\" r=\"A35\" s=\"51\"><is><t>puta</t></is></c></row>"));
+
+                        $('c[r=A1] t', sheet).text('@Model.Descripcion');
+                        $('c[r=A2] t', sheet).text('@Model.DetalleInfoEncabezado');
+                        $('row[r=1] c', sheet).attr('s', '2');
+                        $('row[r=2] c', sheet).attr('s', '2');
+                        $('row[r=3] c', sheet).attr('s', '17');
+
+
+                        $(`c[r=H${empezarDibujar}] t`, sheet).text("RECURSOS HUMANOS");
+                        $(`c[r=H${empezarDibujar}]`, sheet).attr('s', '51');
+                        $(`c[r=K${empezarDibujar}] t`, sheet).text("CONTADOR GENERAL");
+                        $(`c[r=K${empezarDibujar}]`, sheet).attr('s', '51');
+                        $(`c[r=N${empezarDibujar}] t`, sheet).text("GERENTE");
+                        $(`c[r=N${empezarDibujar}]`, sheet).attr('s', '51');
+                        console.log(sheet);
+                        //
+                        //$(`row c[r="A${empezarDibujar}"]`, sheet).attr('s', 25);
+
+                   // console.log(sheet);
+                }
+            }
+            ]
+
+        });
+
+        function configurarCeldas(celdas, row) {
+            for (var item of celdas.toArray()) {
+                letra = $(item).attr("r").match(/[a-z]+|[^a-z]+/gi)[0];
+                $(item).attr('r', letra + row);
+            }
+
+        }
+
+        function lineaEnBlanco(sheet) {
+
+            var copia = $($("row", sheet)[2]).clone();
+            var is = $($("is", sheet)[0]).clone();
+            $("t", is).text("");
+            for (var item of $(`row c`, copia).toArray()) {
+                if ($("t", item).length > 0) {
+                    $("t", item).text("");
+                }
+
+            }
+
+            return copia;
+        }
+
+        function ImprimirComprobantePlanillaSemanalDetalle(idPlanilla, idDetallePlanilla) {
+
+                $.ajax({
+                    url: "@Url.Action("ImprimirComprobantePagoPlanillaDetalle", "Planilla")",
+                    type: "Get",
+                    data: {
+                        IdPlanilla: idPlanilla,
+                        IdDetallePlanilla: idDetallePlanilla
+                    },
+                    success: function(data) {
+                        if (data) {
+                            window.open("@Url.Action("GetReportePdf", "Base")", "_blank");
+                        }
+                    }
+                });
+
+        }
+
+
+        function EnviarCorreoComprobante(idPlanilla, idDetallePlanilla, idEmpleado) {
+            $.ajax({
+                    url: "@Url.Action("EnviarCorreoComprobante", "Planilla")",
+                    type: "Get",
+                    data: {
+                        IdPlanilla: idPlanilla,
+                        IdDetallePlanilla: idDetallePlanilla,
+                        IdEmpleado: idEmpleado
+                    },
+                    success: function(data) {
+                        if (data.Estado) {
+                            ShowboxSuccess("Correo Enviado", "Planilla");
+                            debugger;
+
+                        } else {
+
+                            $.SmartMessageBox({
+                                title: "Enviar Correo",
+                                content: data.Mensaje,
+                                buttons: '[Aceptar]'
+                            }, function (ButtonPressed) {
+                                if (ButtonPressed === "Aceptar") {
+
+                                }
+
+                            });
+                        }
+                    }
+                });
+        }
+
+
+        function EnviarPorWhatsApp(idPlanilla, idDetallePlanilla, idEmpleado) {
+            $.ajax({
+                    url: "@Url.Action("EnviarComprobanteWhatsapp", "Planilla")",
+                    type: "Get",
+                    data: {
+                        IdPlanilla: idPlanilla,
+                        IdDetallePlanilla: idDetallePlanilla,
+                        IdEmpleado: idEmpleado
+                    },
+                    success: function(data) {
+                        if (data) {
+                            ShowboxSuccess("Whatsapp Enviado", "Planilla");
+
+                        } else {
+                            ShowboxError("Actualice el numero de celular del empleado", "Planilla")
+                        }
+
+                    }
+                });
+        }
+
+    </script>
+
+}
+

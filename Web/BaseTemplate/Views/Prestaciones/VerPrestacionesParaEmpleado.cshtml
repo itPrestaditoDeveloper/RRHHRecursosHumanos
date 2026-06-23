@@ -1,0 +1,205 @@
+﻿@model BaseTemplate.Models.Prestaciones.EncabezadoPrestacionesViewModel
+
+@{
+    ViewBag.Title = "Calcular Prestaciones";
+}
+
+
+
+
+<div class="col-lg-12" id="">
+    <div class="jarviswidget jarviswidget-color-darken">
+        <header role="heading">
+
+            <h2><span class="fa fa-clock-o"></span> Calcular Prestaciones</h2>
+
+            <div class="widget-toolbar" role="menu">
+                <a class="btn btn-primary" href="/Prestaciones/Index">Regresar a Lista</a>
+            </div>
+        </header>
+        <div role="content" class="widget-body">
+
+            <form class="smart-form" id="FormCrear">
+                <fieldset>
+                 
+                        <div class="row">
+                            <section class="col col-4">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.IdEmpleado, htmlAttributes: new { @class = "control-label" })
+                                    <label class="input">
+                                        @Html.DropDownListFor(model => model.IdEmpleado, new SelectList(ViewBag.ListaEmpleados, "Value", "Text"), null, new { @class = "form-control", @style = "width:100%;" })
+                                        @Html.ValidationMessageFor(model => model.IdEmpleado, "", new { @class = "text-danger" })
+                                    </label>
+                                </div>
+                            </section>
+
+                            <section class="col col-4">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.FechaRetiro, htmlAttributes: new { @class = "control-label" })
+                                    <label class="input">
+                                        <i class="icon-append fa fa-calendar-alt"></i>
+                                        @Html.EditorFor(model => model.FechaRetiro, new { htmlAttributes = new { @class = "form-control", @Value = Model.FechaRetiro.ToString("yyyy/MM/dd")} })
+                                        @Html.ValidationMessageFor(model => model.FechaRetiro, "", new { @class = "text-danger" })
+                                    </label>
+                                </div>
+                            </section>
+                            <section class="col col-4">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.FechaAnuncio, htmlAttributes: new { @class = "control-label" })
+                                    <label class="input">
+                                        <i class="icon-append fa fa-calendar-alt"></i>
+                                        @Html.EditorFor(model => model.FechaAnuncio, new { htmlAttributes = new { @class = "form-control", @Value = Model.FechaAnuncio.ToString("yyyy/MM/dd") } })
+                                        @Html.ValidationMessageFor(model => model.FechaAnuncio, "", new { @class = "text-danger" })
+                                    </label>
+                                </div>
+                            </section>
+                        </div>
+
+                        <div class="row">
+                            <section class="col col-4">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.IdTipoRenuncia, htmlAttributes: new { @class = "control-label" })
+                                    <label class="input">
+                                        @Html.DropDownListFor(model => model.IdTipoRenuncia, new SelectList(ViewBag.ListaTipoRenuncia, "Value", "Text"), null, new { @class = "form-control", @style = "width:100%;" })
+                                        @Html.ValidationMessageFor(model => model.IdTipoRenuncia, "", new { @class = "text-danger" })
+                                    </label>
+                                </div>
+                            </section>
+
+                            <section class="col col-4">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.PorcentajeAPagar, htmlAttributes: new { @class = "control-label" })
+                                    <label class="input">
+                                        <i class="icon-append fa fa-percent"></i>
+                                        @Html.EditorFor(model => model.PorcentajeAPagar, new { htmlAttributes = new { @class = "form-control" } })
+                                        @Html.ValidationMessageFor(model => model.PorcentajeAPagar, "", new { @class = "text-danger" })
+                                    </label>
+                                </div>
+                            </section>
+                            <section class="col col-4">
+                                <div class="form-group">
+                                    <label class="control-label" for=""></label>
+                                    <button onclick="CalcularPrestaciones()" type="button" class="btn btn-primary btn-sm btn-block">Calcular</button>
+                                </div>
+                            </section>
+
+                        </div>
+              
+                  
+                </fieldset>
+                   
+            </form>
+          
+            <div id="InfoEmpleado">
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@section Scripts {
+
+    <script>
+        $("select").select2();
+        $("#PorcentajeAPagar").attr("min", 1);
+        $(document).ready(function () {
+            ObtenerPorcentajeTipoRetiro($('#IdTipoRenuncia').val());
+        });
+
+     // $('#FechaRetiro').datepicker({
+     //       dateFormat: 'yy/mm/dd',
+     //       changeMonth: true,
+     //       prevText: '<i class="fa fa-chevron-left"></i>',
+     //       nextText: '<i class="fa fa-chevron-right"></i>',
+     // });
+
+     //$('#FechaAnuncio').datepicker({
+     //       dateFormat: 'yy/mm/dd',
+     //       changeMonth: true,
+     //       prevText: '<i class="fa fa-chevron-left"></i>',
+     //       nextText: '<i class="fa fa-chevron-right"></i>',
+     //});
+
+         $('#FechaAnuncio').datepicker({
+            dateFormat: 'yy/mm/dd',
+            changeMonth: true,
+            prevText: '<i class="fa fa-chevron-left"></i>',
+            nextText: '<i class="fa fa-chevron-right"></i>',
+            onSelect: function (selectedDate) {
+                $('#FechaRetiro').datepicker('option', 'minDate', selectedDate);
+            }
+         });
+
+        $('#FechaRetiro').datepicker({
+            dateFormat: 'yy/mm/dd',
+            changeMonth: true,
+            prevText: '<i class="fa fa-chevron-left"></i>',
+            nextText: '<i class="fa fa-chevron-right"></i>',
+            onSelect: function (selectedDate) {
+                $('#FechaAnuncio').datepicker('option', 'maxDate', selectedDate);
+            }
+        });
+
+
+
+        $('#IdTipoRenuncia').on('select2:select', function (e) {
+            var data = e.params.data;
+            ObtenerPorcentajeTipoRetiro(data.id)
+
+        });
+
+        function ObtenerPorcentajeTipoRetiro(Id) {
+            $.ajax({
+                url: "/Prestaciones/ObtenerPorcentajeAPagarTipoRetiro",
+                method: "get",
+                data: { id: Id },
+                success: function (resp) {
+                    $("#PorcentajeAPagar").val(resp);
+                }
+            });
+        }
+
+        function CalcularPrestaciones() {
+            let idEmpleado = $('#IdEmpleado').val();
+            let idTipoRenuncia = $('#IdTipoRenuncia').val();
+            let porcentajePagar = $('#PorcentajeAPagar').val();
+            let FechaRetiro = moment($('#FechaRetiro').val()).format("YYYY/MM/DD");
+            let FechaAnuncio = moment($('#FechaAnuncio').val()).format("YYYY/MM/DD");
+            console.log(FechaRetiro);
+            console.log(FechaAnuncio);
+
+            $("#InfoEmpleado").html('<center class="text-muted"><br/> <br/><div style="color: #a0cadb" class="la-ball-grid-pulse la-3x"> <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div><br /> <br />Calculando Prestaciones <br /><br /></center>');
+            $.ajax({
+                url: "/Prestaciones/VerInfoEmpleadoParaPrestaciones",
+                method: "get",
+                global:false,
+                data: { id: idEmpleado, idTipoRenuncia: idTipoRenuncia, fechaRetiro: FechaRetiro, fechaAnuncio: FechaAnuncio, porcentajePagar: porcentajePagar },
+                success: function (resp) {
+                    $("#InfoEmpleado").html(resp);
+                },
+                error: function (er) {
+                    alert(er);
+                }
+            });
+           
+        }
+
+
+    </script>
+
+
+}

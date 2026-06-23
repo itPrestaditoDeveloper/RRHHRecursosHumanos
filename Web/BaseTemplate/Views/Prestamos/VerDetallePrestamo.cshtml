@@ -1,0 +1,87 @@
+﻿
+<div class="row" style="padding:15px; padding-top:0px; padding-bottom:0px;">
+    <table class="table table-responsive table-bordered table-hover" style="width:100%;" id="tablaDetalle-@ViewBag.Id">
+        <thead>
+            <tr>
+                <th>No. Cuota</th>
+                <th>Tipo de Cuota</th>
+                <th>Monto Lps.</th>
+                <th>Observacion</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+</div>
+
+
+
+<script>
+    $('#tablaDetalle-@ViewBag.Id').DataTable({
+        sDom: "<'dt-toolbar'<'col-xs-12 col-sm-6 toolboton'><'col-sm-6 col-xs-12 hidden-xs'f<'toolbar'>>r>" +
+            "t" +
+            "<'dt-toolbar-footer'<'col-sm-6 col-xs-12 hidden-xs'i><'col-xs-12 col-sm-6'p>>",
+        autoWidth: true,
+            "language": {
+                "emptyTable": "No se encontraron resultados.",
+                "search": '<div class="icon-addon addon-md"><label for="search" class="glyphicon glyphicon-search"></label>',
+                "paginate": {
+                    first: "Primero",
+                    previous: "Anterior",
+                    next: "Siguiente",
+                    last: "Ultimo"
+                },
+                "lengthMenu": " _MENU_ ",
+                "info": "Mostrando registros del _START_ al _END_ de _TOTAL_ registros totales.",
+                "infoEmpty": "No hay registros para mostrar.",
+            },
+        scrollX: true,
+
+        ajax: {
+            url: '@Url.Action("CargarListaDetallePrestamos", "Prestamos")',
+            global: false,
+            data: { Id: '@ViewBag.Id' },
+            method: "Get",
+            dataSrc: function (data) {
+                return data;
+            }
+        },
+        "createdRow": function (row, data, index) {
+
+        },
+
+   columns: [
+
+                {
+                    data: null,
+                    render: function (data) {
+                        return data.NumeroDeCuota;
+                    }
+               },
+                {
+                    data: null,
+                    render: function (data) {
+                        return data.DescripcionTipoCuota;
+                    }
+                },      
+                {
+                    data: null,
+                    render: function (data) {
+                        return  ConvertirDecimal(data.Monto);
+                    }
+                },
+                {
+                    data: null,
+                    render: function (data) {
+                        return data.Observaciones;
+                    }
+                },
+                 
+            ],
+
+
+
+    });
+
+
+
+</script>

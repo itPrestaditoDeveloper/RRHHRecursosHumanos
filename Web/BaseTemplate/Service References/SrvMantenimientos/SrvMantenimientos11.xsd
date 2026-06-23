@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.Mantenimientos.TipoPlanilla" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.Mantenimientos.TipoPlanilla" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:complexType name="CrearTipoPlanillaWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Descripcion" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Usuario" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CrearTipoPlanillaWs" nillable="true" type="tns:CrearTipoPlanillaWs" />
+  <xs:complexType name="CrearTipoPlanillaResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Creado" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Mensaje" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Titulo" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CrearTipoPlanillaResponse" nillable="true" type="tns:CrearTipoPlanillaResponse" />
+  <xs:complexType name="ArrayOfListarTipoPlanillaWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="ListarTipoPlanillaWs" nillable="true" type="tns:ListarTipoPlanillaWs" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfListarTipoPlanillaWs" nillable="true" type="tns:ArrayOfListarTipoPlanillaWs" />
+  <xs:complexType name="ListarTipoPlanillaWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Descripcion" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="EstadoTipoPlanilla" type="xs:boolean" />
+      <xs:element minOccurs="0" name="IdTipoPlanilla" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ListarTipoPlanillaWs" nillable="true" type="tns:ListarTipoPlanillaWs" />
+  <xs:complexType name="CambiarEstadoTipoPlanillaWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Cambiado" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Mensaje" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Titulo" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CambiarEstadoTipoPlanillaWs" nillable="true" type="tns:CambiarEstadoTipoPlanillaWs" />
+  <xs:complexType name="EditarTipoPlanillaWs">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:CrearTipoPlanillaWs">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="EstadoTipoPlanilla" type="xs:boolean" />
+          <xs:element minOccurs="0" name="FechaModificacion" type="xs:dateTime" />
+          <xs:element minOccurs="0" name="ModificadoPor" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="idTipoPlanilla" type="xs:int" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="EditarTipoPlanillaWs" nillable="true" type="tns:EditarTipoPlanillaWs" />
+  <xs:complexType name="EditarTipoPlanillaResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Editado" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Mensaje" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Titulo" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="EditarTipoPlanillaResponse" nillable="true" type="tns:EditarTipoPlanillaResponse" />
+</xs:schema>

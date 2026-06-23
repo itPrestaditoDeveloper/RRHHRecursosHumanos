@@ -1,0 +1,64 @@
+﻿@model BaseTemplate.Models.RegistroEntradaSalidaEmpleado.CrearResumenHorasTrabajadasViewModel
+
+<div class="row">
+    <form class="smart-form" id="FormEditar">
+        <fieldset style="padding:0px;">
+            <section class="col col-lg-12">
+                @Html.LabelFor(model => model.Fk_IdTipoRegistroDiario, htmlAttributes: new { @class = "control-label" })
+                <div class="input">
+
+                    @Html.DropDownListFor(model => model.Fk_IdTipoRegistroDiario, new SelectList(ViewBag.ListaTipoRegistro, "Value", "Text"), "", new { @class = "form-control select2", @style = "width:100%;" })
+
+                </div>
+            </section>
+        </fieldset>
+    </form>
+
+</div>
+
+<div class="row" style="margin-top:20px;">
+
+    <div class="widget-footer" style="margin:10px; border-top:1px solid #ddd; background-color:white; ">
+        <button type="button" class="btn btn-default" onclick="CerrarModal()">Cancelar</button>
+        <button type="button" onclick="GuardarEdicion()" class="btn btn-success"> Guardar</button>
+    </div>
+</div>
+
+
+<script>
+      $("#Fk_IdTipoRegistroDiario").select2();
+
+
+    $("#FormEditar").submit(function (event) {
+        event.preventDefault();
+        GuardarEdicion();
+    });
+
+
+    function GuardarEdicion() {
+
+        var model = {
+            Pk_IdResumenHorasTrabajadas : '@Model.Pk_IdResumenHorasTrabajadas',
+            Fk_IdTipoRegistroDiario: $("#Fk_IdTipoRegistroDiario").val()
+        };
+
+        $.ajax({
+            url: '/RegistroEntradaSalidaEmpleado/EditarTipoRegistroDiario',
+            type: 'POST',
+            data: JSON.stringify({ model: model }),
+            contentType: "application/json; charset=utf-8",
+            success: function (data) {
+                if (data.Success) {
+                   // $.fn.dataTable.Api('#TablaPrincipal').ajax.reload().draw("false");
+                    BuscarRegistrosFiltrados();
+                    ShowboxSuccess(data.Title, "Guardo Exitosamente");
+                    CerrarModal();
+                } else { ShowboxError(data.Title, "Error al guardar"); }
+            },
+            error: function (data) {
+                AlertaError();
+            }
+        });
+    }
+
+</script>

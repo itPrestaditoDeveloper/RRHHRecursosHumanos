@@ -1,0 +1,202 @@
+﻿@model BaseTemplate.Models.Historial.HistorialDeduccionesPorPersonaViewModel
+
+<h5 class="todo-group-title">  <i class="glyphicon glyphicon-folder-open" style="margin: 10px;">  </i>Historico Deducciones</h5>
+
+<form class="smart-form" id="FormCrear">
+   
+    <fieldset style="padding:0px; ">
+        <section style="margin:0px; ">
+          
+            <section class="col col-12">
+
+                <table class="table">
+                    <tbody>
+                        <tr>
+                            <td><strong>Empleado:</strong></td>
+                            <td> @Model.CodEmpleado -  @Model.NombrePersona</td>
+                        </tr>
+                        @*<tr>
+                            <td><strong>Fecha Inicial:</strong></td>
+                            <td>@Model.FechaInicial.ToString("dddd dd/MMMM/yyyy")</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Fecha Final :</strong></td>
+                            <td>@Model.FechaFinal.ToString("dddd dd/MMMM/yyyy")</td>
+                        </tr>*@
+
+
+
+                    </tbody>
+                </table>
+            </section>
+
+
+        </section>
+    </fieldset>
+</form>
+
+<form id="FormDetalle" class="form-horizontal">
+
+    <div class="row" style="padding:15px; padding-top:0px; padding-bottom:10px;">
+
+        <section class="" style="margin:0px; ">
+
+
+            <table class="table table-responsive table-bordered dt-body-right nowrap" style="width:100%;" id="tablaDetallePlanilla">
+                <thead>
+                    <tr>
+
+                        <th>Descripcion</th>
+                        <th>Fecha Inicial - Final</th>
+                        @foreach (var ingreso in Model.ListaDetalleDeduccionesEncabezado)
+                        {
+                            <th>@ingreso.Descripcion</th>
+                        }
+                        <th>Total Deducciones</th>
+
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var persona in Model.ListaDetalleHistorico)
+                    {
+                    <tr align="right">
+                        <td align="left">@persona.DescripcionPlanilla</td>
+                        <td align="left">@persona.FechaInicial.ToString("yyyy-MM-dd") - @persona.FechaFinal.ToString("yyyy-MM-dd")</td>
+
+
+                        @foreach (var deduccion in persona.ListaDetalleDeducciones)
+                        {
+                            <td>@deduccion.Monto.ToString("n")</td>
+                        }
+                        <td>@persona.ListaDetalleDeducciones.Sum(z => z.Monto).ToString("n")</td>
+
+
+                    </tr>
+
+
+                    }
+                <tr align="right">
+                    <th><span style="display:none;">zzz</span></th>
+                    <td>TOTAL</td>
+
+                    @for (var i = 0; i < Model.ListaDetalleDeduccionesEncabezado.Count(); i++)
+                    {
+
+                        <td>@Model.ListaDetalleHistorico.Sum(z => z.ListaDetalleDeducciones[i].Monto).ToString("n")</td>
+                    }
+
+
+                    <td> @Model.ListaDetalleHistorico.Sum(z => z.ListaDetalleDeducciones.Sum(x => x.Monto)).ToString("n") </td>
+
+
+                </tr>
+
+                </tbody>
+              
+
+            </table>
+
+
+        </section>
+    </div>
+
+</form>
+
+
+
+<script>
+    var table = $("#tablaDetallePlanilla").DataTable({
+            sDom: "<'dt-toolbar'<'col-xs-12 col-sm-6 toolboton'B><'col-sm-6 col-xs-12 hidden-xs'f<'toolbar'>>r>" + "t" +
+                "<'dt-toolbar-footer'<'col-sm-6 col-xs-12 hidden-xs'i><'col-xs-12 col-sm-6'p>>",
+
+            //order: [[0, 'asc'], [2, 'asc']],
+          //  rowGroup: true,
+            //rowGroup: {
+            //    dataSrc: 'NombreArea'
+            //},
+          //  order: [[1, 'asc']],
+          //  autoWidth: true,
+            
+            paging: false,
+            //initComplete: function (settings, json) {
+            //},
+            language: {
+                "emptyTable": "No se encontraron resultados.",
+                "search": '<div class="icon-addon addon-md"><label for="search" class="glyphicon glyphicon-search"></label>',
+                "paginate": {
+                    first: "Primero",
+                    previous: "Anterior",
+                    next: "Siguiente",
+                    last: "Ultimo"
+                },
+                "lengthMenu": " _MENU_ ",
+                "info": "Mostrando registros del _START_ al _END_ de _TOTAL_ registros totales.",
+                "infoEmpty": "No hay registros para mostrar.",
+            },
+            buttons: [
+                {
+                    extend: 'pdfHtml5',
+                    text: 'Exportar PDF',
+                   // orientation: 'landscape',
+                    pageSize: { width: 2000, height: 1000 },
+                    download: 'open',
+                    filename: "Planilla",
+                    title: "Historico Deducciones \n @Model.NombrePersona ",
+                    styles: { tableBodyOdd: { alignment: "right", fillColor: "#ffffff" } },
+                    customize: function (doc) {
+                    console.log(doc);
+                    doc.content[1].layout = "Borders";
+                    doc.content.splice(1, 0,
+                        {
+                            text: 'Empleado: @Model.NombrePersona',
+                            pageSize: { width: 1000, height: 1000 },
+                            fontSize: 12,
+                            margin: 5,
+                            alignment: "center"
+                            @*columns: [
+                                {
+
+                                    text: 'Observacion: Cargada Fiscalmente en @Model.FechaInicial.ToString("MMMM") de @Model.FechaInicial.Year',
+                                    fontSize: 12,
+                                    margin: 5
+                                },
+                                {
+                                    text: 'Fechas: @Model.FechaInicial.ToShortDateString() - @Model.FechaFinal.ToShortDateString()',
+                                    fontSize: 12,
+                                    margin: 5
+                                },
+                                {
+                                    text: 'Numero de Empleados: @Model.CantidadEmpleados',
+                                    fontSize: 12,
+                                    margin: 5
+                                },
+                                {
+                                    text: 'Total a Pagar Lps. :',
+                                    fontSize: 12,
+                                    margin:5
+                                },
+
+                            ],*@
+                        });
+
+                }
+
+            },
+            {
+                extend: 'excelHtml5',
+                text: 'Exportar Excel',
+                messageTop: 'Empleado: @Model.NombrePersona',
+                customize: function (xlsx) {
+                    var sheet = xlsx.xl.worksheets['sheet1.xml'];
+                    $('c[r=A1] t', sheet).text('@Model.NombrePersona');
+                    $('c[r=A2] t', sheet).text('Historico de deducciones por planilla');
+                    $('row[r=1] c', sheet).attr('s', '2');
+                    $('row[r=2] c', sheet).attr('s', '2');
+                    $('row[r=3] c', sheet).attr('s', '17');
+                    console.log(sheet);
+                }
+            }
+            ]
+
+        });
+</script>

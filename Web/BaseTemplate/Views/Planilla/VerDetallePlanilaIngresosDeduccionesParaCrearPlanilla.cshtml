@@ -1,0 +1,73 @@
+﻿@model BaseTemplate.Models.Planilla.CrearDetallePlanillaViewModel
+
+
+
+<div class="row" style="padding:10px;">
+    <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
+        <legend style="margin-bottom:0px;">Otros Ingresos</legend>
+        <h5 id="labelIngreso-@Model.Fk_IdPersonas"></h5>
+    @if (Model.ListaDetalleIngresos != null && Model.ListaDetalleIngresos.Any())
+    {
+        <table class="table table-responsive table-bordered table-hover" style="width:100%;" id="TablaDetalleIngreso-@Model.Fk_IdPersonas">
+            <thead>
+                <tr>
+
+                    <th>Descripcion</th>
+                    <th>Cuenta Contable</th>
+                    <th>Monto Lps.</th>
+
+                </tr>
+            </thead>
+            <tbody id="bodyIngreso-@Model.Fk_IdPersonas">
+
+                @foreach (var ingreso in Model.ListaDetalleIngresos)
+                {
+                    <tr>
+                        <td>@ingreso.Descripcion</td>
+                        <td>@ingreso.CuentaContable</td>
+                        <td>@ingreso.Monto.ToString("n")</td>
+                    </tr>
+                }
+
+            </tbody>
+        </table>
+        }
+        else
+        {
+            <label>No tiene ingresos asignados</label>
+        }
+  
+    </div>
+    <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
+        <legend style="margin-bottom:0px;">Deducciones</legend>
+        <h5 id="labelDeduccion-@Model.Fk_IdPersonas"></h5>
+        @if (Model.ListaDetalleDeducciones != null && Model.ListaDetalleDeducciones.Any())
+        {
+            <table class="table table-responsive table-bordered table-hover" style="width:100%;" id="TablaDetalleDeduccion-@Model.Fk_IdPersonas">
+                <thead>
+                    <tr>
+                        <th>Descripcion</th>
+                        <th>Cuenta Contable</th>
+                        <th>Monto Lps.</th>
+
+                    </tr>
+                </thead>
+                <tbody id="bodyDeduccion-@Model.Fk_IdPersonas">
+                    @foreach (var ingreso in Model.ListaDetalleDeducciones)
+                    {
+                        <tr>
+                            <td>@ingreso.Descripcion</td>
+                            <td>@ingreso.CuentaContable</td>
+                            <td>@ingreso.Monto.ToString("n")</td>
+                        </tr>
+                    }
+
+                </tbody>
+            </table>
+        }
+        else {
+            <label>No tiene deducciones asignadas</label>
+        }
+    </div>
+</div>
+

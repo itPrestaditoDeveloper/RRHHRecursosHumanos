@@ -1,0 +1,118 @@
+﻿using BaseTemplate.Models.Base;
+using BaseTemplate.Models.TipoContrato;
+using BaseTemplate.SrvMantenimientos;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Web.Mvc;
+
+namespace BaseTemplate.Controllers
+{
+    [Authorize(Roles = "rrhh_AccesoMantenimiento")]
+    public class TipoContratoController : Controller
+    {
+
+        // GET: Tipo Contrato
+        public ActionResult Index()
+        {
+            using (var servicematenimientos = new SrvMantenimientosClient())
+            {
+                return View("../Generic/_ViewGenList", servicematenimientos.GetListaTipoContrato().Select(AutoMapper.Mapper.Map<ListarTipoContratoViewModel>).ToList());
+            }
+        }
+        [HttpGet]
+        public ActionResult Create()
+        {
+            return View("../Generic/_ViewGenCreate", new CrearTipoContratoViewModel { });
+        }
+        [HttpPost]
+        public ActionResult Create(CrearTipoContratoViewModel model)
+        {
+            using (var servicematenimientos = new SrvMantenimientosClient())
+            {
+                if (!ModelState.IsValid)
+                {
+                    return View("../Generic/_ViewGenCreate", model);
+                }
+                else
+                {
+                    var response = servicematenimientos.CrearTipoContrato(AutoMapper.Mapper.Map<CrearTipoContratoWs>(model));
+                    if (response.Creado)
+                    {
+                        TempData["ResponseMessage"] = new ResponseMessageViewModel
+                        {
+                            Title = response.Titulo,
+                            Message = response.Mensaje,
+                            Success = response.Creado
+                        };
+                        return RedirectToAction("Index");
+                    }
+                    else
+                    {
+                        TempData["ResponseMessage"] = new ResponseMessageViewModel
+                        {
+                            Title = response.Titulo,
+                            Message = response.Mensaje,
+                            Success = response.Creado
+                        };
+                        return View("../Generic/_ViewGenCreate", model);
+                    }
+                }
+            }
+        }
+        [HttpPost]
+        public JsonResult Delete(int id)
+        {
+            using (var servicematenimientos = new SrvMantenimientosClient())
+            {
+                var response = servicematenimientos.CambiarEstadoTipoContratoById(id);
+                return Json(response.Cambiado, JsonRequestBehavior.AllowGet);
+            }
+        }
+        [HttpGet]
+        public ActionResult Edit(int id)
+        {
+            using (var servicematenimientos = new SrvMantenimientosClient())
+            {
+                return View("../Generic/_ViewGenEdit", AutoMapper.Mapper.Map<EditarTipoContratoViewModel>(servicematenimientos.GetTipoContratoById(id)));
+            }
+        }
+        [HttpPost]
+        public ActionResult Edit(EditarTipoContratoViewModel model)
+        {
+            using (var servicematenimientos = new SrvMantenimientosClient())
+            {
+                var response = servicematenimientos.EditarTipoContrato(AutoMapper.Mapper.Map<EditarTipoContratoWs>(model));
+                if (response.Editado)
+                {
+                    TempData["ResponseMessage"] = new ResponseMessageViewModel
+                    {
+                        Title = response.Titulo,
+                        Message = response.Mensaje,
+                        Success = response.Editado
+                    };
+                    return RedirectToAction("Index");
+                }
+                else
+                {
+                    TempData["ResponseMessage"] = new ResponseMessageViewModel
+                    {
+                        Title = response.Titulo,
+                        Message = response.Mensaje,
+                        Success = response.Editado
+                    };
+                    return View("../Generic/_ViewGenEdit", model);
+                }
+
+            }
+
+
+        }
+
+
+
+
+    }
+}
+

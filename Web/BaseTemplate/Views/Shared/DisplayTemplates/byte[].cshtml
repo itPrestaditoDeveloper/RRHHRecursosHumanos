@@ -1,0 +1,9 @@
+﻿@model byte[]
+    
+@{
+    byte[] p = {byte.MinValue};
+    var base64 = Convert.ToBase64String(Model == null ? p : Model);
+    var imgSrc = String.Format("data:image/gif;base64,{0}", base64);
+}
+
+<img id="preView" src="@imgSrc" class="img-rounded" style="width: 56px; height: 56px;" accept="image/gif, image/jpg, image/jpeg, image/png" />

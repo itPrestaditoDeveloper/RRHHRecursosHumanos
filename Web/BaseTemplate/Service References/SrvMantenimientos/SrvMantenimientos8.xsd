@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.Mantenimientos.Ingresos" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.Mantenimientos.Ingresos" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:complexType name="CrearIngresosWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CreadoPor" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Descripcion" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DetalleIngresos" nillable="true" type="tns:ArrayOfCrearDetalleIngresosWs" />
+      <xs:element minOccurs="0" name="Leyenda" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CrearIngresosWs" nillable="true" type="tns:CrearIngresosWs" />
+  <xs:complexType name="ArrayOfCrearDetalleIngresosWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="CrearDetalleIngresosWs" nillable="true" type="tns:CrearDetalleIngresosWs" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfCrearDetalleIngresosWs" nillable="true" type="tns:ArrayOfCrearDetalleIngresosWs" />
+  <xs:complexType name="CrearDetalleIngresosWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CreadoPor" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Descripcion" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Monto" type="xs:decimal" />
+      <xs:element minOccurs="0" name="Porcentaje" type="xs:decimal" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CrearDetalleIngresosWs" nillable="true" type="tns:CrearDetalleIngresosWs" />
+  <xs:complexType name="CrearIngresosResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Creado" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Mensaje" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Titulo" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CrearIngresosResponse" nillable="true" type="tns:CrearIngresosResponse" />
+  <xs:complexType name="ArrayOfListarIngresosWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="ListarIngresosWs" nillable="true" type="tns:ListarIngresosWs" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfListarIngresosWs" nillable="true" type="tns:ArrayOfListarIngresosWs" />
+  <xs:complexType name="ListarIngresosWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Descripcion" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="EstadoIngreso" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Leyenda" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Pk_IdIngresos" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ListarIngresosWs" nillable="true" type="tns:ListarIngresosWs" />
+  <xs:complexType name="ArrayOfListarDetalleIngresosWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="ListarDetalleIngresosWs" nillable="true" type="tns:ListarDetalleIngresosWs" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfListarDetalleIngresosWs" nillable="true" type="tns:ArrayOfListarDetalleIngresosWs" />
+  <xs:complexType name="ListarDetalleIngresosWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Descripcion" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Estado" type="xs:boolean" />
+      <xs:element minOccurs="0" name="IdDetalleIngresos" type="xs:int" />
+      <xs:element minOccurs="0" name="Monto" type="xs:decimal" />
+      <xs:element minOccurs="0" name="Porcentaje" type="xs:decimal" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ListarDetalleIngresosWs" nillable="true" type="tns:ListarDetalleIngresosWs" />
+  <xs:complexType name="CambiarEstadoIngresosWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Cambiado" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Mensaje" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Titulo" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CambiarEstadoIngresosWs" nillable="true" type="tns:CambiarEstadoIngresosWs" />
+  <xs:complexType name="EditarIngresosWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Descripcion" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DetalleIngresos" nillable="true" type="tns:ArrayOfEditarDetalleIngresosWs" />
+      <xs:element minOccurs="0" name="IdIngreso" type="xs:int" />
+      <xs:element minOccurs="0" name="Leyenda" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ModificadoPor" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="EditarIngresosWs" nillable="true" type="tns:EditarIngresosWs" />
+  <xs:complexType name="ArrayOfEditarDetalleIngresosWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="EditarDetalleIngresosWs" nillable="true" type="tns:EditarDetalleIngresosWs" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfEditarDetalleIngresosWs" nillable="true" type="tns:ArrayOfEditarDetalleIngresosWs" />
+  <xs:complexType name="EditarDetalleIngresosWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Descripcion" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="IdDetalleIngresos" type="xs:int" />
+      <xs:element minOccurs="0" name="ModificadoPor" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Monto" type="xs:decimal" />
+      <xs:element minOccurs="0" name="Porcentaje" type="xs:decimal" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="EditarDetalleIngresosWs" nillable="true" type="tns:EditarDetalleIngresosWs" />
+  <xs:complexType name="EditarIngresosResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Editado" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Mensaje" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Titulo" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="EditarIngresosResponse" nillable="true" type="tns:EditarIngresosResponse" />
+</xs:schema>

@@ -1,0 +1,33 @@
+﻿@model IEnumerable<BaseTemplate.Models.Notificaciones.NotificacionViewModel>
+
+
+
+
+    @foreach (var notificationViewModel in Model)
+        {
+        <li onclick="VerNotificacion(@notificationViewModel.Pk_IdNotificacion)">
+                      
+            <span class="@Html.Raw(notificationViewModel.FueLeido ? "" : "unread")" id="Noti-@notificationViewModel.Pk_IdNotificacion">
+                <em class="text-muted padding-5 pull-left margin-right-5">
+                    <i class="fa @Html.Raw(notificationViewModel.NombreIcono) fa-fw fa-3x"></i>
+                </em>
+                <a href="javascript:void(0);" class="">
+                    @*<img src="img/avatars/4.png" alt="" class="air air-top-left margin-top-5" width="40" height="40">*@
+                    <span class="">@notificationViewModel.CuerpoDelMensaje</span>
+                    @*<time>@notificationViewModel.FechaHoraCreada</time>*@
+                    @*<span class="subject">@notificationViewModel.CuerpoDelMensaje</span>*@
+                    @*<span class="msg-body font-xs">@notificationViewModel.CuerpoDelMensaje </span>*@
+                    <span class="msg-body font-xs text-right">@notificationViewModel.FechaHoraCreada.ToString("dd/MM/yyyy hh:mm tt") </span>
+                </a>
+            </span>
+        </li>
+        }
+
+
+
+
+<script type="text/javascript">
+
+    $('#activity >.badge').text(@Model.Where(x => !x.FueLeido).Count());
+
+</script>

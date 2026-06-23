@@ -1,0 +1,97 @@
+﻿@model BaseTemplate.Models.Persona.ListarPersonaViewModel
+
+
+<h3>Registro de Biometrico   <a href="#" class="pull-right text-muted" onclick="CerrarModalBiometrico()"><i class="fa fa-times"></i></a></h3>
+<hr />
+<div class="note">
+    <div class="pull-left">
+        <i class="fa fa-fax fa-fw"></i>   Biometrico:  @Model.InfoBiometrico
+        
+    </div>
+    <div class="pull-right">
+        <i class="fa fa-user fa-fw"></i>  Empleado:  @Model.Nombre
+    </div>
+   
+</div><br />
+<hr />
+<center>
+    <button class="btn btn-link" onclick="EscanearHuella()"> Volver a Escanear <i class="fa fa-search fa-fw"></i>   </button>
+</center>
+
+<center> 
+    <canvas id="canvas" style="" width="300" height="320"></canvas>
+
+    <div class="col-lg-12">
+        <label class="control-label">Seleccione el dedo a escanear:</label>
+        <div class="form-group">
+                @Html.DropDownList("ListaIndice", new SelectList(ViewBag.ListaIndice, "Value", "Text"), null, new { @class = "form-control", @style = "width:100%;", @width="100%" })         
+        </div>
+    </div> 
+</center>
+
+
+
+<center>
+    <br /><br />
+    <button class="btn btn-default" onclick="CerrarModalBiometrico()"><i class="fa fa-times fa-fw"></i> Cancelar</button>
+   
+    <button class="btn btn-success" onclick="GuardarEnBiometrico()"><i class="fa fa-save fa-fw"></i> Guardar en Biometrico</button>
+
+</center>
+
+<script src="~/js/RegistroBiometrico/FPDriver.js"></script>
+<script src="~/js/RegistroBiometrico/BaseBiometrico.js"></script>
+<script src="~/js/RegistroBiometrico/RegistroBiometrico.js"></script>
+
+<script>
+
+    $(document).ready(function () {
+        RegistrarBiometricoInit();
+
+        $("#ListaIndice").select2().val(8).trigger('change');
+    });
+
+    function CerrarModalBiometrico() {
+        CancelarCaptura();
+        $("#MyModalBiometrico").modal("hide");
+        $("#bodyMyModalBiometrico").empty();
+    }
+
+    function GuardarEnBiometrico() {
+        var fpTemplate = "";
+        var setting = {};
+        setting.url = "/getTemplate?random=" + getRandomNum();
+        setting.async = false;
+        var fpTemplate = "";
+        setting.callback = function (result) {
+            var ret = result.ret;
+            if (ret == 0) {
+                fpTemplate = result.data.template;
+            }
+        }
+        excute(setting);
+
+        if (fpTemplate) {
+            $.ajax({
+                url: "/UsuarioBiometrico/RegistrarPersonaEnBiometrico",
+                type: 'POST',
+                data: { IdPersona: '@Model.IdPersona', HuellaDigital: fpTemplate, Indice: $("#ListaIndice").val() },
+                success: function (data) {
+                    RespuestaEscaner(data.msg1 + " | " + data.msg2);
+                    new $.fn.dataTable.Api("#tablePersonas").ajax.reload(null,false);
+                   // IniciarCaptura();
+
+
+                }
+            });
+        }
+        else {
+            RespuestaEscaner("Error al obtener la huella, intente de nuevo")
+            IniciarCaptura();
+        }
+    }
+
+
+
+
+</script>

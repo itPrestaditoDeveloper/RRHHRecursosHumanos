@@ -1,0 +1,622 @@
+﻿@model BaseTemplate.Models.Planilla.CrearPlanillaViewModel
+
+
+@{
+    ViewBag.Title = "Crear Planilla";
+}
+
+
+<div class="col-lg-12" id="">
+    <div class="jarviswidget jarviswidget-color-darken">
+        <header role="heading">
+
+            @if (Model.EsPlanillaQuincenal)
+            {
+                <h2><span class="fa fa-clock-o"></span> Crear Planilla Quincenal</h2>
+            }
+            else
+            { <h2><span class="fa fa-clock-o"></span> Crear Planilla Semanal</h2> }
+
+
+            <div class="widget-toolbar" role="menu">
+                <a class="btn btn-primary" href="/Planilla/IndexPlanilla">Regresar a Lista</a>
+            </div>
+        </header>
+        <div class="container">
+            <div role="content" class="widget-body">
+                    <form class="smart-form" id="FormCrear">
+                        @Html.HiddenFor(model => model.Pk_IdPlanilla)
+                        <fieldset style="padding:0px; ">
+                            <section style="margin:0px; ">
+                                <section class="col col-4">
+                                    <section style="margin:0px;">
+                                        <div class="well alert-success text-center" style="margin-bottom:4px; padding:10px;">
+                                            <strong class="text-primary">No. Planilla</strong>
+                                            <h1><strong class="text-primary" id="LabelNumConfirmacion">@Model.CorrelativoPlanilla</strong></h1>
+                                        </div>
+                                    </section>
+                                    <table class="table">
+                                        <tbody>
+                                            <tr>
+                                                <td><strong>Cantidad Empleados:</strong></td>
+                                                <td id="TotalPrecio">@Model.CantidadEmpleados</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Total a Pagar Lps. :</strong></td>
+                                                <td id="TotalLempirasAPagar">L. 0.00</td>
+                                            </tr>
+
+
+                                        </tbody>
+                                    </table>
+                                </section>
+
+                                <section class="col col-8">
+                                    <div class="row">
+                                        <section class="col col-8">
+                                            @Html.LabelFor(model => model.Descripcion, htmlAttributes: new { @class = "control-label" })
+                                            <label class="input">
+                                                @Html.EditorFor(model => model.Descripcion, new { htmlAttributes = new { @class = "form-control", @maxlength = "30" } })
+                                            </label>
+                                            @Html.ValidationMessageFor(model => model.Descripcion, "", new { @class = "text-danger" })
+                                        </section>
+                                        <section class="col col-4">
+                                           
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.NumeroPlanillaAlMes, htmlAttributes: new { @class = "control-label" })
+                                                <label class="input">
+                                                    @Html.DropDownListFor(model => model.NumeroPlanillaAlMes, new SelectList(ViewBag.ListaNumeroPlanilla, "Value", "Text"), null, new { @class = "form-control", @style = "width:100%;" })
+                                                    @Html.ValidationMessageFor(model => model.NumeroPlanillaAlMes, "", new { @class = "text-danger" })
+                                                </label>
+                                            </div>
+ 
+                                        </section>
+
+                                    </div>
+                                    <div class="row">
+                                        <section class="col col-6">
+                                            @Html.LabelFor(model => model.FechaInicial, htmlAttributes: new { @class = "control-label" })
+                                            <label class="input">
+                                                <i class="icon-append fa fa-calendar-alt"></i>
+                                                @Html.EditorFor(model => model.FechaInicial, new { htmlAttributes = new { @class = "form-control", @readonly="readonly" } })
+                                            </label>
+                                            @Html.ValidationMessageFor(model => model.FechaInicial, "", new { @class = "text-danger" })
+                                        </section>
+                                        <section class="col col-6">
+                                            @Html.LabelFor(model => model.FechaFinal, htmlAttributes: new { @class = "control-label" , @readonly = "readonly" })
+                                            <label class="input">
+                                                <i class="icon-append fa fa-calendar-alt"></i>
+                                                @Html.EditorFor(model => model.FechaFinal, new { htmlAttributes = new { @class = "form-control" } })
+                                            </label>
+                                            @Html.ValidationMessageFor(model => model.FechaFinal, "", new { @class = "text-danger" })
+                                        </section>
+                                    </div>
+
+                                </section>
+
+                                
+                            </section>
+                        </fieldset>
+                    </form>
+                    <button class="btn btn-primary pull-right" type="button" onclick="CalcularPlanilla()" style="margin-right:10px;"><i class="fa fa-plus fa-fw"></i> Calcular Planilla</button>
+             
+                    <form id="FormDetalle" class="form-horizontal">
+
+                        <div class="row" style="padding:15px; padding-top:0px; padding-bottom:10px;">
+
+                            <section class="" style="margin:0px; ">
+
+                                <table class="table table-responsive table-bordered" style="width:100%;" id="tablaDetallePlanilla">
+                                    <thead>
+                                        <tr>
+                                            <th rowspan="2"></th>
+                                            <th rowspan="2"></th>
+                                            @*<th rowspan="2">#</th>*@
+                                            <th rowspan="2">Cod Empleado</th>
+                                            <th rowspan="2">Nombre Empleado</th>
+                                            <th rowspan="2">Total Dias</th>
+                                            <th rowspan="2">Sueldo Devengado Lps.</th>
+                                            <th colspan="2">Horas Extra 25%</th>
+                                            <th colspan="2">Horas Extra 50%</th>
+                                            <th colspan="2">Horas Extra 75%</th>
+                                            <th colspan="2">Horas Extra 100%</th>
+                                            <th rowspan="2">Total Horas Extra Lps.</th>
+                                            <th rowspan="2">Ajuste Horas Extra Lps.</th>
+                                            <th rowspan="2">Otros Ingresos Lps.</th>
+                                            <th rowspan="2">Total Devengado Lps.</th>
+                                            <th rowspan="2">Total Deducciones Lps.</th>
+                                            <th rowspan="2">Total a Pagar Lps.</th>
+                                        </tr>
+                                        <tr>
+                                            <th>Cant</th>
+                                            <th>Lps.</th>
+                                            <th>Cant</th>
+                                            <th>Lps.</th>
+                                            <th>Cant</th>
+                                            <th>Lps.</th>
+                                            <th>Cant</th>
+                                            <th>Lps.</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                </table>
+
+                            </section>
+                        </div>
+                        <div class="widget-footer" style="border-top:1px solid #ddd; margin:0px; background-color:white; ">
+                            @if (Model.EsEditar)
+                            {
+                                <button type="submit" class="btn btn-success btn-lg"> Editar Planilla</button>
+                            }
+                            else
+                            { <button type="submit" class="btn btn-success btn-lg"> Crear Planilla</button> }
+                        </div>
+                    </form>
+
+
+                </div>
+            </div>
+        </div>
+    
+    </div>
+
+
+
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script>
+        $("select").select2();
+
+        $('#FechaInicial').datepicker({
+            dateFormat: 'dd/MM/yy',
+            changeMonth: true,
+            prevText: '<i class="fa fa-chevron-left"></i>',
+            nextText: '<i class="fa fa-chevron-right"></i>',
+            onSelect: function (selectedDate) {
+                $('#FechaFinal').datepicker('option', 'minDate', selectedDate);
+            }
+        });
+        $('#FechaFinal').datepicker({
+            dateFormat: 'dd/MM/yy',
+            changeMonth: true,
+            prevText: '<i class="fa fa-chevron-left"></i>',
+            nextText: '<i class="fa fa-chevron-right"></i>',
+            onSelect: function (selectedDate) {
+                $('#FechaInicial').datepicker('option', 'maxDate', selectedDate);
+            }
+        });
+    
+
+        function CalcularPlanilla() {
+
+            var tablaPlanilla = new $.fn.dataTable.Api("#tablaDetallePlanilla");      
+            tablaPlanilla.ajax.reload(function (json) {   
+                var TotalAPagar = 0;
+                tablaPlanilla.rows().every(function (rowIdx, tableLoop, rowLoop) {
+                    TotalAPagar = TotalAPagar + this.data().TotalAPagar;
+                    console.log(this.data());
+                });
+
+                $("#TotalLempirasAPagar").html(ConvertirDecimal(TotalAPagar));
+            });
+       
+        }
+
+    var table= $("#tablaDetallePlanilla").DataTable({
+            sDom: "<'dt-toolbar'<'col-xs-12 col-sm-6 toolboton'><'col-sm-6 col-xs-12 hidden-xs'f<'toolbar'>>r>" + "t" +
+                  "<'dt-toolbar-footer'<'col-sm-6 col-xs-12 hidden-xs'i><'col-xs-12 col-sm-6'p>>",
+        //dom: 'Bfrtip',
+            autoWidth: true,
+            scrollX: true,
+            paging:false,
+            ajax: {
+                url: "/Planilla/CalcularDetallePlanilla",
+                data: function (d) { d.FechaInicial = moment($("#FechaInicial").datepicker("getDate")).format(), d.FechaFinal = moment($("#FechaFinal").datepicker("getDate")).format(), d.idTipoPlanilla = '@Model.Fk_IdTipoPlanilla', d.NumeroPlanillaAlMes = $("#NumeroPlanillaAlMes").val()},
+                dataSrc: function (data) { return data; },
+                method: "Get",
+                dataSrc: function (data) {
+                    return data;
+                },
+            },
+            initComplete: function (settings, json) {
+                var tablaPlanilla = new $.fn.dataTable.Api(this);
+                var TotalAPagar = 0;
+                tablaPlanilla.rows().every(function (rowIdx, tableLoop, rowLoop) {
+                    TotalAPagar = TotalAPagar + this.data().TotalAPagar;
+                });
+
+                $("#TotalLempirasAPagar").html(ConvertirDecimal(TotalAPagar));
+            },
+            rowCallback: function (row, data, index) {
+                //var tr = $(row).closest('tr');
+                //tr.addClass('shown');
+                //tr.removeClass("blink");
+                //CargarListaDetalle(table.row(tr));
+                
+            },
+        language: {
+            "emptyTable": "No se encontraron resultados.",
+                "search": '<div class="icon-addon addon-md"><label for="search" class="glyphicon glyphicon-search"></label>',
+                    "paginate": {
+                first: "Primero",
+                    previous: "Anterior",
+                        next: "Siguiente",
+                            last: "Ultimo"
+            },
+            "lengthMenu": " _MENU_ ",
+                "info": "Mostrando registros del _START_ al _END_ de _TOTAL_ registros totales.",
+                    "infoEmpty": "No hay registros para mostrar.",
+            },
+        order: [[0, 'asc'], [2, 'asc']],
+        rowGroup: {
+            dataSrc: 'NombreArea'
+        },
+        columns: [
+            {
+                data: null,
+                visible: false,
+                render: function (data) {
+                    return data.NombreArea;
+                }
+            },
+           {
+                "className": 'details-control',
+                "orderable": false,
+                "data": null,
+                "defaultContent": ''
+            },
+            //{
+            //    data: null,
+            //    render: function (data, type, row, meta) {
+            //        return meta.row;
+            //    }
+            //},
+            {
+                data: 'CodEmpleado'
+            },
+
+            {
+                data: 'NombrePersona'
+            },
+            {
+                data: null,
+                render: function (data) {
+                    return data.TotalDiasTrabajados + '<a href="javascript:void(0)" class="pull-right" name="DiasTrabajados"><i class="fa fa-search fa-fw"></i> </a>';
+                }
+            },
+
+            //{
+            //    data: 'TotalDiasTrabajados'
+            //},
+
+            {
+                data: null,
+                className: "text-right",
+                render: function (data) {
+                    return ConvertirDecimal(data.Sueldo)
+                }
+            },
+
+            {
+                data: 'Horas25',
+                visible: false,
+            },
+            {
+                data: null,
+                visible:false,
+                render: function (data) {
+                    return ConvertirDecimal(data.MontoHoras25);
+                }
+            },
+
+
+            {
+                data: 'Horas50',
+                visible: false,
+            },
+            {
+                data: null,
+                visible: false,
+                render: function (data) {
+                    return ConvertirDecimal(data.MontoHoras50);
+                }
+            },
+            {
+                data: 'Horas75',
+                visible: false,
+            },
+            {
+                data: null,
+                visible: false,
+                render: function (data) {
+                    return ConvertirDecimal(data.MontoHoras75);
+                }
+            },
+            {
+                data: 'Horas100',
+                visible: false,
+            },
+            {
+                data: null,
+                visible: false,
+                render: function (data) {
+                    return ConvertirDecimal(data.MontoHoras100);
+                }
+            },
+            {
+                data: null,
+                className:"text-right",
+                render: function (data) {
+                   // return ConvertirDecimal(data.TotalHorasExtra) + '<a href="javascript:void(0)" class="pull-right" name="HorasExtraDevengadas"><i class="fa fa-search fa-fw"></i> </a>' + "<br/>" + data.CuentaContableHorasExtra;
+                    return ConvertirDecimal(data.TotalHorasExtra);// + '<a href="javascript:void(0)" class="pull-right" name="HorasExtraDevengadas"><i class="fa fa-search fa-fw"></i> </a>'
+
+
+                }
+            },
+            {
+                data: null,
+                visible: false,
+                render: function (data) {
+                    return ConvertirDecimal(data.TotalAjusteHorasExtra) + '<a href="javascript:void(0)" class="pull-right" name="AjusteHorasExtraDevengadas"><i class="fa fa-search fa-fw"></i> </a>';;
+                }
+            },
+            
+            {
+                data: null,
+                className: "text-right",
+                render: function (data) {
+                    return ConvertirDecimal(data.OtrosIngresos);
+                }
+            },
+            {
+                data: null,
+                className: "text-right",
+                render: function (data) {
+                    return ConvertirDecimal(data.TotalDevengado);
+                }
+            },
+            {
+                data: null,
+                className: "text-right",
+                render: function (data) {
+                    return ConvertirDecimal(data.TotalDeducciones);
+                }
+            },
+            {
+                data: null,
+                className: "text-right",
+                render: function (data) {
+                    return ConvertirDecimal(data.TotalAPagar);
+                }
+            },
+
+        ]
+
+        });
+
+        
+
+        $("#tablaDetallePlanilla tbody").on("click", "tr a[name=HorasExtraDevengadas]", function () {
+
+            var row = $(this).closest("tr");
+            var datarow = table.row(row).data();
+           
+            $.each(datarow.ListaHorasExtraPlanillaActual, function (index, value) {
+                value.FechaIngreso = moment(value.FechaIngreso).format("YYYY/MM/DD HH:mm");
+                value.FechaSalida = moment(value.FechaSalida).format("YYYY/MM/DD HH:mm");
+               
+            });
+
+            $.ajax({
+                url: "/Planilla/VerListaHorasExtraPorEmpleadoParaCrearPlanilla",
+                type: 'POST',
+                data: JSON.stringify({ lista: datarow.ListaHorasExtraPlanillaActual }),
+                contentType: "application/json; charset=utf-8",
+                success: function (data) {
+                    ShowModalLG("Horas Extra - " + datarow.NombrePersona, data);
+
+                },
+                error: function () {
+                    alert("Error de red");
+                }
+            });
+        });
+
+        $("#tablaDetallePlanilla tbody").on("click", "tr a[name=AjusteHorasExtraDevengadas]", function () {
+
+            var row = $(this).closest("tr");
+            var datarow = table.row(row).data();
+
+            $.each(datarow.ListaHorasExtraPlanillaAnterior, function (index, value) {
+                value.FechaIngreso = moment(value.FechaIngreso).format("YYYY/MM/DD HH:mm");
+                value.FechaSalida = moment(value.FechaSalida).format("YYYY/MM/DD HH:mm");
+            });
+
+            $.ajax({
+                url: "/Planilla/VerListaHorasExtraPorEmpleadoParaCrearPlanilla",
+                type: 'POST',
+                data: JSON.stringify({ lista: datarow.ListaHorasExtraPlanillaAnterior }),
+                contentType: "application/json; charset=utf-8",
+                success: function (data) {
+                    ShowModalLG("Ajuste de Horas Extra - " + datarow.NombrePersona, data);
+
+                },
+                error: function () {
+                    alert("Error de red");
+                }
+            });
+        });
+
+
+        $("#tablaDetallePlanilla tbody").on("click", "tr a[name=DiasTrabajados]", function () {
+          
+            var row = $(this).closest("tr");
+            var datarow = table.row(row).data();
+            $.each(datarow.ListaResumenHorasTrabajadas, function (index, value) {
+                value.FechaHoraIngresoRedondeada = moment(value.FechaHoraIngresoRedondeada).format("YYYY/MM/DD HH:mm");
+                value.FechaHoraSalidaRedondeada = moment(value.FechaHoraSalidaRedondeada).format("YYYY/MM/DD HH:mm");
+                value.FechaRegistro = moment(value.FechaRegistro).format("YYYY/MM/DD HH:mm");
+            });
+          
+            $.ajax({
+                url: "/Planilla/VerListaResumenHorasTrabajadasPorEmpleadoParaCrearPlanilla",
+                type: 'POST',
+              //  data: { lista: datarow.ListaResumenHorasTrabajadas },
+                data: JSON.stringify({ lista: datarow.ListaResumenHorasTrabajadas }),
+                contentType: "application/json; charset=utf-8",
+                success: function (data) {
+                    ShowModalLG("Dias Trabajados - " + datarow.NombrePersona, data);
+
+                },
+                error: function () {
+                    alert("Error de red");
+                }
+            });
+        });
+
+
+
+        $('#tablaDetallePlanilla tbody').on('click', 'td.details-control', function () {
+            var tr = $(this).closest('tr');
+            var row = table.row(tr);
+            if (row.child.isShown()) {
+                row.child.hide();
+                tr.removeClass('shown');
+            } else {
+                tr.addClass('shown');
+                tr.removeClass("blink");
+                CargarListaDetalle(row);
+            }
+        });
+
+
+
+
+        function CargarListaDetalle(row) {
+            var load = ' <center style="margin:50px;"><i class="fa fa-spinner fa-spin fa-2x fa-fw text-muted"></i></center>';
+            row.child(load).show();
+            $.ajax({
+                url: "/Planilla/VerDetallePlanilaIngresosDeduccionesParaCrearPlanilla",
+                method: "POST",
+                global: false,
+                data: { Fk_IdPersonas: row.data().Fk_IdPersonas, ListaDetalleIngresos: row.data().ListaDetalleIngresos, ListaDetalleDeducciones: row.data().ListaDetalleDeducciones},
+                success: function (data) {
+                    row.child(data).show();
+                },
+                error: function (data) {
+                    row.child("Error al cargar").show();
+                }
+            });
+
+        }
+
+    </script>
+
+    <script>
+
+
+
+    $("#FormDetalle").submit(function (event)
+    {
+         event.preventDefault();
+        var validate = true;
+        var table = $.fn.dataTable.Api("#tablaDetallePlanilla");
+        if (!$("#FormCrear").valid()) {
+            ShowboxError("Campos Requeridos", "Revisar campos");
+            return false;
+        }
+        if ( !table.data().count() ) {
+            ShowboxError('La tabla esta vacia', 'Crear Planilla');
+                return false;
+        }
+
+        var ListaDetalle = [];
+        var TotalAPagar = 0;
+        table.rows().every(function (rowIdx, tableLoop, rowLoop) {
+            
+                ListaDetalle.push(this.data());
+                TotalAPagar = TotalAPagar + this.data().TotalAPagar;
+            });
+
+        var model = {
+            Pk_IdPlanilla: @Model.Pk_IdPlanilla,
+            Fk_IdTipoPlanilla: @Model.Fk_IdTipoPlanilla,
+            CantidadEmpleados: @Model.CantidadEmpleados,
+            TotalAPagar : TotalAPagar,
+            Descripcion: $("#Descripcion").val(),
+            Codigo: @Model.Codigo,
+            CorrelativoPlanilla: @Model.CorrelativoPlanilla,
+            FechaInicial: moment($("#FechaInicial").datepicker("getDate")).format(),
+            FechaFinal: moment($("#FechaFinal").datepicker("getDate")).format(),
+            EsPlanillaQuincenal : str2bool("@Model.EsPlanillaQuincenal"),
+            ListaDetallePlanilla: ListaDetalle
+        };
+
+           
+
+
+        console.log(model);
+        var url = '/Planilla/CrearPlanilla';
+        var urlRetorno = "/Planilla/IndexPlanilla"
+
+        $.ajax({
+            url: url,
+            type: 'POST',
+            data: {model : model},
+           // data: JSON.stringify({ model: model }),
+           // contentType: "application/json; charset=utf-8",
+            success: function (data) {
+                AlertaCrear(data, urlRetorno);
+            },
+            error: function (data) {
+                AlertaError();
+            },
+        });
+
+
+
+      });
+
+
+
+
+
+    </script>
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

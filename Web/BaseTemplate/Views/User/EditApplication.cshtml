@@ -1,0 +1,46 @@
+﻿@model BaseTemplate.Models.ApplicationViewModel
+
+<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+    <div class="jarviswidget jarviswidget-color-darken jarviswidget-sortable" id="wid">
+        <header role="heading">
+            <span class="widget-icon"> <i class="fa fa-user"></i> </span>
+            <h2>
+                <strong>Editar </strong> <i> Applicacion</i>
+            </h2>
+        </header>
+        <!-- widget div-->
+        <div role="">
+            <!-- widget content -->
+            <div class="widget-body">
+                <div class="row">
+
+                    <div class="panel-body">
+                        <form id="validation-form" data-idApp="@Model.Id">
+
+                            <div class="row">
+                                <div class="col-sm-12 form-group">
+                                    @Html.LabelFor(model => model.Name, htmlAttributes: new {@class = "control-label col-md-2"})
+                                    <div class="col-md-10">
+                                        <div class="input-group">
+                                            @Html.EditorFor(model => model.Name, new {htmlAttributes = new {@class = "form-control", @maxlength = "50", @Id = "nameApp"}})
+                                          
+                                        </div>
+                                        @Html.ValidationMessageFor(model => model.Name, "", new {@class = "text-danger"})
+                                    </div>
+                                </div>
+
+                            </div>
+
+
+                        </form>
+                    </div>
+
+                </div>
+                <div class="widget-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                    <button  onclick="SaveEdit()" class="btn btn-success">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

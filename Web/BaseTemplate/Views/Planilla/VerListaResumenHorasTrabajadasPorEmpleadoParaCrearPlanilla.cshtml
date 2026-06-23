@@ -1,0 +1,96 @@
+﻿@model IEnumerable<BaseTemplate.Models.RegistroEntradaSalidaEmpleado.ListaResumenHorasTrabajadasViewModel>
+
+
+<table class="table table-responsive table-bordered">
+    <thead><tr>
+        <th>
+            Id
+        </th>
+        <th>
+            Tipo Dia
+        </th>
+        <th>
+            Fecha Registro
+        </th>
+        <th>
+            Turno
+        </th>
+       
+   
+    <th>
+      Fecha/Hora Ingreso
+    </th>
+    <th>
+        Fecha/Hora Salida
+    </th>
+    <th>
+      Confirmado
+    </th>
+    <th>
+     Observacion
+    </th>
+   <th>Pago Ordinario</th>
+
+</tr></thead>
+   <tbody>
+
+ 
+@if (Model != null)
+{
+foreach (var item in Model)
+{
+    <tr>
+        <td>
+            @item.Id
+        </td>
+        <td>
+            @item.NombreTipoRegistroDiario
+        </td>
+        <td>
+            @item.FechaRegistro.ToString("dddd dd/MM/yyyy")
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.NombreTurno)
+        </td>
+
+        <td>
+            @if (item.FechaHoraIngresoRedondeada != null)
+            {
+                @item.FechaHoraIngresoRedondeada.ToString();
+            }
+
+        </td>
+        <td>
+            @if (item.FechaHoraSalidaRedondeada != null)
+            {
+                @item.FechaHoraSalidaRedondeada.ToString();
+            }
+
+        </td>
+
+        <td>
+            @Html.DisplayFor(modelItem => item.Confirmado)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Observacion)
+        </td>
+        <td>
+            @item.SueldoOrdinarioPorDia.ToString("n")
+        </td>
+
+      
+
+    </tr>
+}
+}
+
+
+</table>
+
+
+<div class="clearfix"></div>
+<div class="modal-footer" style="margin-top:20px; padding:0px; padding-top:10px;">
+
+    <button type="button" class="btn btn-default" onclick="CerrarModal()">Cerrar</button>
+    
+</div>

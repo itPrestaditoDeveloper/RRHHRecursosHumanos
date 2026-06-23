@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.Mantenimientos.TipoContrato" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.Mantenimientos.TipoContrato" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:complexType name="CrearTipoContratoWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Descripcion" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Usuario" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CrearTipoContratoWs" nillable="true" type="tns:CrearTipoContratoWs" />
+  <xs:complexType name="CrearTipoContratoResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Creado" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Mensaje" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Titulo" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CrearTipoContratoResponse" nillable="true" type="tns:CrearTipoContratoResponse" />
+  <xs:complexType name="ArrayOfListarTipoContratoWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="ListarTipoContratoWs" nillable="true" type="tns:ListarTipoContratoWs" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfListarTipoContratoWs" nillable="true" type="tns:ArrayOfListarTipoContratoWs" />
+  <xs:complexType name="ListarTipoContratoWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Descripcion" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="EstadoTipoContrato" type="xs:boolean" />
+      <xs:element minOccurs="0" name="idTipoContrato" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ListarTipoContratoWs" nillable="true" type="tns:ListarTipoContratoWs" />
+  <xs:complexType name="CambioEstadoTipoContratoWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Cambiado" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Mensaje" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Titulo" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CambioEstadoTipoContratoWs" nillable="true" type="tns:CambioEstadoTipoContratoWs" />
+  <xs:complexType name="EditarTipoContratoWs">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:CrearTipoContratoWs">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="EstadoTipoContrato" type="xs:boolean" />
+          <xs:element minOccurs="0" name="FechaModificacion" type="xs:dateTime" />
+          <xs:element minOccurs="0" name="Id" type="xs:int" />
+          <xs:element minOccurs="0" name="ModificadoPor" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="EditarTipoContratoWs" nillable="true" type="tns:EditarTipoContratoWs" />
+  <xs:complexType name="EditarTipoContratoResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Editado" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Mensaje" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Titulo" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="EditarTipoContratoResponse" nillable="true" type="tns:EditarTipoContratoResponse" />
+</xs:schema>

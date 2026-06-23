@@ -1,0 +1,35 @@
+﻿@model IEnumerable<BaseTemplate.Models.Historial.ListaHistorialViewModel>
+
+@{
+    ViewBag.Title = "Index";
+}
+
+<h2>Historial Sueldo</h2>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.FechaInicio)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.MontoPorHora)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Monto)
+        </th>
+
+        <th></th>
+    </tr>
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.FechaInicio)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.MontoPorHora)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Monto)
+        </td>
+    </tr>
+}
+</table>

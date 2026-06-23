@@ -1,0 +1,351 @@
+﻿@model BaseTemplate.Models.Prestamo.CrearPrestamoViewModel
+
+@{
+    ViewBag.Title = "Crear Prestamo";
+}
+
+
+<div class="col-lg-12" id="">
+    <div class="jarviswidget jarviswidget-color-darken">
+        <header role="heading">
+
+            @if (Model.EsEditar)
+            {
+                <h2><span class="fa fa-clock-o"></span> Editar Prestamo</h2>
+            }
+            else
+            { <h2><span class="fa fa-clock-o"></span> Crear Prestamo</h2> }
+
+
+            <div class="widget-toolbar" role="menu">
+                <a class="btn btn-primary" href="/Prestamos/Index">Regresar a Lista</a>
+            </div>
+        </header>
+        <div role="content" class="widget-body">
+
+                    <form class="smart-form" id="FormCrear">
+                        <div class="row" style="padding:10px;">
+                            <div class="col-lg-4 col-md-4">
+
+                                <fieldset  style="border-right:1px dashed rgba(0,0,0,.2);">
+                                    <legend><i class="fa fa-user fa-fw text-muted"></i> Informacion General </legend>
+                        
+                                        <section>
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.FechaSolicitud, htmlAttributes: new { @class = "control-label" })
+                                                <label class="input">
+                                                    <i class="icon-append fa fa-calendar-alt"></i>
+                                                    @Html.EditorFor(model => model.FechaSolicitud, new { htmlAttributes = new { @class = "form-control", @Value = Model.FechaSolicitud.ToString("dd/MMMM/yyyy"), @readonly = "readonly" } })
+                                                    @Html.ValidationMessageFor(model => model.FechaSolicitud, "", new { @class = "text-danger" })
+                                                </label>
+                                            </div>
+                                        </section>
+                                         @*<section class="col col-lg-12">
+                                            <h4 class=""><i class="fa fa-calendar-alt fa-fw text-muted"></i> Fecha Solicitud : <b>@Model.FechaSolicitud.ToString("dd/MMMM/yyyy")</b></h4>
+                                        </section>*@
+                                   
+                                        <section>
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.Fk_IdPersona, htmlAttributes: new { @class = "control-label" })
+                                                <label class="input">
+                                                    @Html.DropDownListFor(model => model.Fk_IdPersona, new SelectList(ViewBag.ListaEmpleados, "Value", "Text"), "", new { @class = "form-control", @style = "width:100%;" })
+                                                    @Html.ValidationMessageFor(model => model.Fk_IdPersona, "", new { @class = "text-danger" })
+                                                </label>
+                                            </div>
+                                        </section>
+
+                          
+                                    <section>
+                                        <section id="InfoEmpleado"></section>
+
+                                    </section>
+
+                                 
+                                   
+                                </fieldset>
+                              
+                            </div>
+                            <div class="col-lg-8 col-md-8" >
+                                <fieldset>
+                                    <legend><i class="fa fa-calculator fa-fw text-muted"></i> Calculo Prestamo</legend>
+                                    <div class="row">
+                                        <section class="col col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.Fk_IdTipoPrestamo, htmlAttributes: new { @class = "control-label" })
+                                                <label class="input">
+                                                    @Html.DropDownListFor(model => model.Fk_IdTipoPrestamo, new SelectList(ViewBag.ListaTipoPrestamo, "Value", "Text"), null, new { @class = "form-control", @style = "width:100%;" })
+                                                    @Html.ValidationMessageFor(model => model.Fk_IdTipoPrestamo, "", new { @class = "text-danger" })
+                                                </label>
+                                            </div>
+                                        </section>
+                                    </div>
+                                    <div class="row">
+                                        <section class="col col-4">
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.MontoSolicitado, htmlAttributes: new { @class = "control-label" })
+                                                <label class="input">
+                                                    @Html.EditorFor(model => model.MontoSolicitado, new { htmlAttributes = new { @class = "form-control" } })
+                                                    @Html.ValidationMessageFor(model => model.MontoSolicitado, "", new { @class = "text-danger" })
+                                                </label>
+                                            </div>
+                                        </section>
+                                        <section class="col col-4">
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.Interes, htmlAttributes: new { @class = "control-label" })
+                                                <label class="input">
+                                                    <i class="icon-append fa fa-percent"></i>
+                                                    @Html.EditorFor(model => model.Interes, new { htmlAttributes = new { @class = "form-control" } })
+                                                    @Html.ValidationMessageFor(model => model.Interes, "", new { @class = "text-danger" })
+                                                </label>
+                                            </div>
+                                        </section>
+                                        <section class="col col-4">
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.MontoTotalAPagar, htmlAttributes: new { @class = "control-label" })
+                                                <label class="input">
+                                                    @Html.EditorFor(model => model.MontoTotalAPagar, new { htmlAttributes = new { @class = "form-control" } })
+                                                    @Html.ValidationMessageFor(model => model.MontoTotalAPagar, "", new { @class = "text-danger" })
+                                                </label>
+                                            </div>
+                                        </section>
+                                       
+                                    </div>
+                                    <div class="row">
+                                        <section class="col col-4">
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.NumeroDeCuotas, htmlAttributes: new { @class = "control-label" })
+                                                <label class="input">
+                                                    @Html.EditorFor(model => model.NumeroDeCuotas, new { htmlAttributes = new { @class = "form-control" } })
+                                                    @Html.ValidationMessageFor(model => model.NumeroDeCuotas, "", new { @class = "text-danger" })
+                                                </label>
+                                            </div>
+                                        </section>
+                                        <section class="col col-4">
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.MontoDeCuota, htmlAttributes: new { @class = "control-label" })
+                                                <label class="input">
+                                                    @Html.EditorFor(model => model.MontoDeCuota, new { htmlAttributes = new { @class = "form-control" } })
+                                                    @Html.ValidationMessageFor(model => model.MontoDeCuota, "", new { @class = "text-danger" })
+                                                </label>
+                                            </div>
+                                        </section>
+                                    </div>
+                                    <div class="row">
+                                        <section class="col col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.Razon, htmlAttributes: new { @class = "control-label" })
+                                                <label class="textarea">
+                                                    @Html.TextAreaFor(model => model.Razon, new { @class = "form-control", @rows = "5" })
+                                                    @Html.ValidationMessageFor(model => model.Razon, "", new { @class = "text-danger" })
+                                                </label>
+                                            </div>
+
+                                        </section>
+                                        <section class="col col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                            <br />
+                                            <label class="checkbox pull-right">
+                                                @Html.CheckBoxFor(model => model.ConfirmaMontoMayorAPrestaciones)
+                                                <i></i>@Html.DisplayNameFor(model => model.ConfirmaMontoMayorAPrestaciones)
+                                            </label>
+                                        </section>
+
+                                    </div>
+
+                                </fieldset>
+                            </div>
+
+                        </div>
+                     
+                      
+                        <div class="widget-footer" style="border-top:1px solid #ddd; margin:0px; background-color:white; ">
+
+                            <a type="button" href="@Url.Action("Index","Prestamos")" class="btn btn-default btn-lg">
+                                <i class="fa fa-arrow-circle-o-left"></i>
+                                Cancelar
+                            </a>
+                            <button type="submit" class="btn btn-success btn-lg"> Guardar</button>
+                        </div>
+                    </form>
+       
+            </div>
+    </div>
+</div>
+
+
+
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+
+    <script>
+        var TotalPrestacion = 0;
+        var TotalSueldoBase = 0;
+        $("#MontoSolicitado").attr("min", "1");
+        $("#Interes").attr("min", "0");
+        $("#MontoTotalAPagar").attr("readonly", true);
+        $("#NumeroDeCuotas").attr("min", "1");
+        $("#MontoDeCuota").attr("min", "1");
+
+
+        $("select").select2();
+        $("#MontoSolicitado").keyup(function () {
+            var MontoSolicitado = $("#MontoSolicitado").val() * 1;
+            var Interes = $("#Interes").val() * 1;
+            var TotalPrestamo = MontoSolicitado + (MontoSolicitado * (Interes / 100));
+            $("#MontoTotalAPagar").val(TotalPrestamo);
+
+            var NumeroDeCuotas = $("#NumeroDeCuotas").val() * 1;
+            var Cuota = $("#MontoDeCuota").val() * 1;
+            $("#MontoDeCuota").val(TotalPrestamo / NumeroDeCuotas);
+
+        });
+
+        $("#Interes").keyup(function () {
+            var MontoSolicitado = $("#MontoSolicitado").val() * 1;
+            var Interes = $("#Interes").val() * 1;
+            var TotalPrestamo = MontoSolicitado + (MontoSolicitado * (Interes / 100));
+            $("#MontoTotalAPagar").val(TotalPrestamo);
+
+            var NumeroDeCuotas = $("#NumeroDeCuotas").val() * 1;
+            var Cuota = $("#MontoDeCuota").val() * 1;
+            $("#MontoDeCuota").val(TotalPrestamo / NumeroDeCuotas);
+        });
+
+        $("#NumeroDeCuotas").keyup(function () {
+            var Monto = $("#MontoTotalAPagar").val() * 1;
+            var NumeroDeCuotas = $("#NumeroDeCuotas").val() * 1;
+            //var Cuota = $("#MontoDeCuota").val() * 1;
+            $("#MontoDeCuota").val(Monto / NumeroDeCuotas);
+        });
+
+        $("#MontoDeCuota").keyup(function () {
+            var Monto = $("#MontoTotalAPagar").val() * 1;
+           // var NumeroDeCuotas = $("#NumeroDeCuotas").val() * 1;
+            var Cuota = $("#MontoDeCuota").val() * 1;
+            $("#NumeroDeCuotas").val(Monto / Cuota);
+        });
+
+
+
+
+        $('#Fk_IdPersona').on('select2:select', function (e) {
+            var data = e.params.data;
+            console.log(data);
+            if (data.id == '') {
+                $("#InfoEmpleado").html('');
+            }
+            VerInfoEmpleado(data.id);
+
+        });
+
+       
+        function VerInfoEmpleado(Id) {
+            $.ajax({
+                url: "/Prestamos/VerInfoEmpleadoParaPrestamo",
+                method: "get",
+                data: { id: Id },
+                success: function (resp) {
+                    $("#InfoEmpleado").html(resp);
+                }
+            });
+        }
+
+        $('#Fk_IdTipoPrestamo').on('select2:select', function (e) {
+            var data = e.params.data;           
+            VerificarTipoPrestamoAdelantoSalarial(data.id);
+
+        });
+
+        function VerificarTipoPrestamoAdelantoSalarial(Id) {
+            $.ajax({
+                url: "/Prestamos/VerificarTipoPrestamoAdelantoSalarial",
+                method: "get",
+                data: { idTipoPrestamo: Id },
+                success: function (resp) {
+                    console.log(resp);
+                    if (resp) {
+                        $("#Interes").val(0).trigger("keyup");
+                        $("#Interes").attr("readonly", true);
+                        $("#Interes").attr("disabled", true);
+                    } else {
+                        $("#Interes").attr("readonly", false);
+                        $("#Interes").attr("disabled", false);
+                     
+                    }
+                },
+                error: function (e) {
+                    alert("Error de red");
+                }
+            });
+        }
+
+
+        $(document).ready(function () {
+            if (str2bool('@Model.EsEditar')) {
+                VerInfoEmpleado(@Model.Fk_IdPersona);
+                VerificarTipoPrestamoAdelantoSalarial(@Model.Fk_IdTipoPrestamo);
+            }
+
+
+        })
+
+   $("#FormCrear").submit(function (event)
+    {
+       event.preventDefault();
+        if (!$("#FormCrear").valid() || !$("#Fk_IdPersona").val()) {
+            ShowboxError("Campos Requeridos", "Revisar campos");
+            return false;
+        }
+
+        var model = {
+            Pk_IdPrestamo: @Model.Pk_IdPrestamo,
+            Fk_IdTipoPrestamo: $("#Fk_IdTipoPrestamo").val(),
+            FechaSolicitud: $("#FechaSolicitud").val(),
+            Fk_IdPersona: $("#Fk_IdPersona").val(),
+            MontoSolicitado: $("#MontoSolicitado").val(),
+            Interes: $("#Interes").val(),
+            MontoTotalAPagar: $("#MontoTotalAPagar").val(),
+
+            NumeroDeCuotas: $("#NumeroDeCuotas").val(),
+            MontoDeCuota: $("#MontoDeCuota").val(),
+            Razon: $("#Razon").val(),
+            ConfirmaMontoMayorAPrestacion: $("#ConfirmaMontoMayorAPrestaciones").is(':checked')
+        };
+
+        if (!model.ConfirmaMontoMayorAPrestacion && model.MontoTotalAPagar>TotalPrestacion) {
+            ShowboxError("El Monto total es mayor a las Prestaciones del Empleado", "No es posible Crear Prestamo");
+            return false;
+        }
+
+        if (model.MontoDeCuota > TotalSueldoBase) {
+            ShowboxError("La cuota es mayor al sueldo base del Empleado", "No es posible Crear Prestamo");
+            return false;
+        }
+
+        var url = '/Prestamos/CrearPrestamo';
+        var urlRetorno = "/Prestamos/Index"
+
+        if (str2bool('@Model.EsEditar')) {
+            url = '/Prestamos/EditarPrestamo';
+        }
+
+
+        $.ajax({
+            url: url,
+            type: 'POST',
+            data: JSON.stringify({ model: model }),
+            contentType: "application/json; charset=utf-8",
+            success: function (data) {
+                AlertaCrear(data, urlRetorno);
+            },
+            error: function (data) {
+                AlertaError();
+            },
+        });
+
+
+
+      });
+
+    </script>
+}

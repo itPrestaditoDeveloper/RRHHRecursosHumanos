@@ -1,0 +1,1439 @@
+﻿@using BaseTemplate.Helpers;
+@model BaseTemplate.Models.Persona.ListarPersonaViewModel
+
+<div class="">
+  
+    <div class="jarviswidget jarviswidget-color-blueDark">
+        <header role="heading">
+            <h2> <span class="fa fa-list"></span>  Lista de Empleados </h2>
+            <div class="widget-toolbar" role="menu">
+                <a href="/Persona/Create" class="btn btn-primary"><i class="fa fa-user-plus fa-fw"></i><span class="hidden-mobile"> Crear Nuevo Empleado</span> </a>
+            </div>
+            <ul id="widget-tab-1" class="nav nav-tabs pull-right">
+
+                <li class="active">
+                    <a data-toggle="tab" href="#hr1"> <i class="fa fa-lg fa-user-check fa-fw"></i> <span class="hidden-mobile hidden-tablet"> Empleados Activos</span> </a>
+                </li>
+                <li>
+                    <a data-toggle="tab" href="#hr2"> <i class="fa fa-lg fa-user-times fa-fw"></i> <span class="hidden-mobile hidden-tablet"> Empleados Inactivos</span></a>
+                </li>
+
+            </ul>
+        </header>
+        <div>
+            <div class="widget-body no-padding">
+                @*<div class="widget-body-toolbar">
+                    <div class="row">
+                        <form class="smart-form">
+
+                            <div class="col-lg-6 col-md-6">
+                                <section class="col col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                    Rango de Fecha de Contratacion
+                                </section>
+                                <section class="col col-4">
+                                    <div class="form-group">
+                                        <label class="control-label">Fecha Inicio</label>
+                                        <label class="input">
+                                            <i class="icon-append fa fa-calendar-alt"></i>
+                                            <input readonly id="FechaContratacionInicial" class="form-control fecha" style="background:white" />
+                                        </label>
+                                    </div>
+                                </section>
+                                <section class="col col-4">
+                                    <div class="form-group">
+                                        <label class="control-label">Fecha Final</label>
+                                        <label class="input">
+                                            <i class="icon-append fa fa-calendar-alt"></i>
+                                            <input readonly id="FechaContratacionFinal" class="form-control fecha" style="background:white" />
+                                        </label>
+                                    </div>
+                                </section>
+                                <section class="col col-4">
+                                    <label class="control-label" for=""></label>
+                                    <div class="form-group">
+                                        <button onclick="FiltroFechasContrato()" type="button" class="btn btn-primary btn-sm">Filtrar</button>
+                                        <button onclick="FiltroQuitarFechasContrato()" type="button" class="btn btn-default btn-sm">Quitar Filtro</button>
+
+                                    </div>
+                                </section>
+                            </div>
+
+                            <div class="col-lg-6 col-md-6">
+                                <section class="col col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                   Rango de Fecha de Finalizacion de Contrato
+                                </section>
+                                <section class="col col-4">
+                                    <div class="form-group">
+                                        <label class="control-label">Fecha Inicio</label>
+                                        <label class="input">
+                                            <i class="icon-append fa fa-calendar-alt"></i>
+                                            <input readonly id="FechaContratacionTerminadoInicial" class="form-control fecha" style="background:white" />
+                                        </label>
+                                    </div>
+                                </section>
+                                <section class="col col-4">
+                                    <div class="form-group">
+                                        <label class="control-label">Fecha Final</label>
+                                        <label class="input">
+                                            <i class="icon-append fa fa-calendar-alt"></i>
+                                            <input readonly id="FechaContratacionTerminadoFinal" class="form-control fecha" style="background:white" />
+                                        </label>
+                                    </div>
+                                </section>
+                                <section class="col col-4">
+                                    <label class="control-label" for=""></label>
+                                    <div class="form-group">
+                                        <button onclick="FiltroFechasContratoTerminado()" type="button" class="btn btn-primary btn-sm">Filtrar</button>
+                                        <button onclick="FiltroQuitarFechasContratoTerminado()" type="button" class="btn btn-default btn-sm">Quitar Filtro</button>
+
+                                    </div>
+                                </section>
+                            </div>
+                        </form>
+
+                    </div>
+
+                </div>*@
+                <div class="tab-content">
+                    <div class="tab-pane fade active in" id="hr1">
+
+                        <div class="widget-body-toolbar">
+
+                            <div class="row">
+                                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                                    <button class="btn btn-default" type="button" id="btnImprimir" onclick="ImprimirPersonasFiltradas('Pdf','tablePersonas')"><i class="fa fa-file-pdf"></i> Exportar PDF</button>
+                                    <button class="btn btn-default" type="button" id="btnImprimir" onclick="ImprimirPersonasFiltradas('Excel','tablePersonas')"><i class="fa fa-file-excel"></i> Exportar Excel</button>
+
+                                    <button class="btn btn-default" type="button" id="btnFiltros"><i class="fa fa-search-plus" id="iconFiltro"></i> Filtros</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-12">
+                            <fieldset id="ContainerFiltros" style="display:none;">
+                                <form class="smart-form">
+                                    <div>                      
+                                        <section class="col col-3">
+                                            <label class="control-label">Puesto</label>
+                                            <label class="input">
+                                                @Html.DropDownList("SelectPuesto", new SelectList(ViewBag.SelectPuestos, "Value", "Text"), "--Todos--", new { @class = "form-control", @style = "width:100%;" })
+                                            </label>
+                                        </section>
+                                        <section class="col col-3">
+                                            <label class="control-label">Departamento</label>
+                                            <label class="input">
+                                                @Html.DropDownList("SelectDepartamento", new SelectList(ViewBag.SelectDepartamentos, "Value", "Text"), "--Todos--", new { @class = "form-control", @style = "width:100%;" })
+                                            </label>
+                                        </section>
+                                        <section class="col col-3">
+                                            <label class="control-label">Area</label>
+                                            <label class="input">
+                                                @Html.DropDownList("SelectArea", new SelectList(ViewBag.SelectAreas, "Value", "Text"), "--Todos--", new { @class = "form-control", @style = "width:100%;" })
+                                            </label>
+                                        </section>
+                                        <section class="col col-3">
+                                            <label class="control-label">Tipo Contrato</label>
+                                            <label class="input">
+                                                @Html.DropDownList("SelectTipoContrato", new SelectList(ViewBag.SelectTipoContrato, "Value", "Text"), "--Todos--", new { @class = "form-control", @style = "width:100%;" })
+                                            </label>
+                                        </section>
+                                        <section class="col col-3">
+                                            <label class="control-label">Genero</label>
+                                            <label class="input">
+                                                @Html.DropDownList("SelectGenero", new SelectList(ViewBag.SelectGeneros, "Value", "Text"), "--Todos--", new { @class = "form-control", @style = "width:100%;" })
+                                            </label>
+                                        </section>
+                                    </div>
+                                    <section></section>
+                                </form>
+                                <div class="col-lg-12 col-md-12 col-sm-12" style="margin-bottom:20px;">
+                                    <div class="">
+
+                                        <button class="btn btn-primary" type="button" id="btnAplicarFiltros"><i class="fa fa-magic"></i> Aplicar Filtro</button>
+                                        <button class="btn btn-default" type="button" id="btnLimpiarFiltros"><i class="fa fa-eraser"></i> Limpiar Filtro</button>
+                                    </div>
+                                </div>
+
+
+                            </fieldset>
+                        </div>
+
+                        <table class="table table-responsive table-bordered table-hover" id="tablePersonas" style="width:100%;">
+                            <thead>
+                                <tr>
+                                    <th></th>
+                                    <th><button id="btnLimpiarFiltrosRow" class="btn btn-default" title="Limpiar Filtros"><i class="fa fa-eraser fa-fw"></i> Filtros</button></th>
+                                    <th></th>
+                                    <th><input type="text" class="form-control" placeholder="Cod"></th>
+                                    <th><input type="text" class="form-control" placeholder="Empleado"></th>
+                                    <th><input type="text" class="form-control" placeholder="Tipo Contrato"></th>
+                                    <th><input type="text" class="form-control" placeholder="Planilla"></th>
+                                    <th><input type="text" class="form-control" placeholder="Identidad"></th>
+                                    <th><input type="text" class="form-control" placeholder="Puesto"></th>
+                                    <th><input type="text" class="form-control" placeholder="Departamento"></th>
+                                    <th><input type="text" class="form-control" placeholder="Area"></th>
+                                    <th><input type="text" class="form-control" placeholder="Tel"></th>
+                                    <th><input type="text" class="form-control" placeholder="Tel"></th>
+                                    <th><input type="text" class="form-control" placeholder="Genero"></th>
+                                    <th><input type="text" class="form-control" placeholder="Estado Civil"></th>
+                                    <th><input type="text" class="form-control" placeholder="Direccion"></th>
+                                    <th><input type="text" class="form-control" placeholder="Sueldo"></th>
+                                    <th></th>
+                                    <th><input type="text" class="form-control" placeholder="Fecha Contratacion"></th>
+                                    <th><input type="text" class="form-control" placeholder="Fecha Final"></th>
+                                    <th><input type="text" class="form-control" placeholder="Fecha Nac."></th>
+                                </tr>
+                                <tr>
+                                    @*<th></th>*@
+                                    <th><form class="smart-form"><label class="checkbox"><input id="selectall" type="checkbox" name="checkbox"><i></i> </label></form></th>
+                                    <th>Acciones</th>
+                                    <th>Fotografia </th>
+                                    <th>Cod Empleado</th>
+                                    <th> @Html.DisplayNameFor(model => model.Nombre) </th>
+                                    <th data-hide="phone,tablet"> Tipo Contrato</th>
+                                    <th data-hide="phone,tablet">Tipo Planilla </th>
+                                    <th data-hide="phone,tablet"># Identidad</th>
+                                    <th data-hide="phone">@Html.DisplayNameFor(model => model.Puesto)</th>
+                                    <th data-hide="phone">@Html.DisplayNameFor(model => model.Departamento)</th>
+                                    <th data-hide="phone">@Html.DisplayNameFor(model => model.Area)</th>
+                                    <th data-hide="phone,tablet"> @Html.DisplayNameFor(model => model.TelefonoMovil)</th>
+                                    <th data-hide="phone,tablet">@Html.DisplayNameFor(model => model.TelefonoFijo)</th>
+                                    <th data-hide="phone,tablet">@Html.DisplayNameFor(model => model.Genero)</th>
+                                    <th data-hide="phone,tablet">Estado Civil </th>
+                                    <th data-hide="phone,tablet">@Html.DisplayNameFor(model => model.Direccion)</th>
+                                    <th data-hide="phone,tablet"> Sueldo Base </th>
+                                    <th>Registro Biometrico</th>
+                                    <th>Fecha Contratacion</th>
+                                    <th>Fecha Final</th>
+                                    <th>Fecha Nac.</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                    <div class="tab-pane " id="hr2">
+                        <div class="widget-body-toolbar">
+
+                            <div class="row">
+                                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                                    <button class="btn btn-default" type="button" id="btnImprimir" onclick="ImprimirPersonasFiltradas('Pdf','tablePersonasInactivas')"><i class="fa fa-file-pdf"></i> Exportar PDF</button>
+                                    <button class="btn btn-default" type="button" id="btnImprimir" onclick="ImprimirPersonasFiltradas('Excel','tablePersonasInactivas')"><i class="fa fa-file-excel"></i> Exportar Excel</button>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <table class="table table-responsive table-bordered table-hover" id="tablePersonasInactivas" style="width:100%;">
+                            <thead>
+                                <tr>
+                                    <th></th>
+                                    <th><button id="btnLimpiarFiltrosRow" class="btn btn-default" title="Limpiar Filtros"><i class="fa fa-eraser fa-fw"></i> Filtros</button></th>
+                                    <th></th>
+                                    <th><input type="text" class="form-control" placeholder="Cod"></th>
+                                    <th><input type="text" class="form-control" placeholder="Empleado"></th>
+                                    <th><input type="text" class="form-control" placeholder="Tipo Contrato"></th>
+                                    <th><input type="text" class="form-control" placeholder="Planilla"></th>
+                                    <th><input type="text" class="form-control" placeholder="Identidad"></th>
+                                    <th><input type="text" class="form-control" placeholder="Puesto"></th>
+                                    <th><input type="text" class="form-control" placeholder="Departamento"></th>
+                                    <th><input type="text" class="form-control" placeholder="Area"></th>
+                                    <th><input type="text" class="form-control" placeholder="Tel"></th>
+                                    <th><input type="text" class="form-control" placeholder="Tel"></th>
+                                    <th><input type="text" class="form-control" placeholder="Genero"></th>
+                                    <th><input type="text" class="form-control" placeholder="Estado Civil"></th>
+                                    <th><input type="text" class="form-control" placeholder="Direccion"></th>
+                                    <th><input type="text" class="form-control" placeholder="Sueldo"></th>
+                                    <th></th>
+                                    <th><input type="text" class="form-control" placeholder="Fecha Contratacion"></th>
+                                    <th><input type="text" class="form-control" placeholder="Fecha Final"></th>
+                                    <th><input type="text" class="form-control" placeholder="TieneHijos"></th>
+                                </tr>
+                                <tr>
+                                    <th><form class="smart-form"><label class="checkbox"><input id="selectallInactivos" type="checkbox" name="checkbox"><i></i> </label></form></th>
+                                    <th>Acciones</th>
+                                    <th> Fotografia </th>
+                                    <th>Cod Empleado</th>
+                                    <th> @Html.DisplayNameFor(model => model.Nombre)</th>
+                                    <th data-hide="phone,tablet">  Tipo Contrato</th>
+                                    <th data-hide="phone,tablet"> Tipo Planilla</th>
+                                    <th> # Identidad </th>
+                                    <th data-hide="phone"> @Html.DisplayNameFor(model => model.Puesto)  </th>
+                                    <th data-hide="phone"> @Html.DisplayNameFor(model => model.Departamento) </th>
+                                    <th data-hide="phone"> @Html.DisplayNameFor(model => model.Area) </th>
+                                    <th data-hide="phone,tablet"> @Html.DisplayNameFor(model => model.TelefonoMovil) </th>
+                                    <th data-hide="phone,tablet"> @Html.DisplayNameFor(model => model.TelefonoFijo)  </th>
+                                    <th data-hide="phone,tablet"> @Html.DisplayNameFor(model => model.Genero)  </th>
+                                    <th data-hide="phone,tablet"> Estado Civil  </th>
+                                    <th data-hide="phone,tablet"> @Html.DisplayNameFor(model => model.Direccion) </th>
+                                    <th data-hide="phone,tablet"> Sueldo Base  </th>
+                                    <th>Registro Biometrico</th>
+                                    <th>Fecha Contratado</th>
+                                    <th>Fecha Final</th>
+                                    <th>Tiene Hijos</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+
+
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="Modal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" data-keyboard="false">
+    <div class="modal-dialog modal-lg" role="document" id="BodyModal">
+        @*<div class="modal-content" id="bodyModalCuentasBancarias">
+
+            </div>*@
+    </div>
+</div>
+
+<div class="modal fade" id="modalHistorico" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-lg" style="width:100%" role="document">
+        <div class="modal-content" id="bodyModalHistorico">
+        </div>
+    </div>
+</div>
+
+
+<div class="modal fade" id="MyModalImage" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" id="">
+        <div class="modal-content" id="bodyModalCuentasBancarias">
+            <div class="modal-body">
+                <center>
+                    <img id="ImageBig" src="" class="img-responsive img-thumbnail" style="width:auto; height:auto;" />
+                </center>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="MyModalBiometrico" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" id="">
+        <div class="modal-content">
+            <div class="modal-body" id="bodyMyModalBiometrico">
+
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts{
+    <script>
+        //$.fn.dataTableExt.afnFiltering.push(
+        //    function (oSettings, aData, iDataIndex) {
+        //        var min = $('#FechaContratacionTerminadoInicial').datepicker("getDate");
+        //        var max = $('#FechaContratacionTerminadoFinal').datepicker("getDate");
+        //        var startDate = new Date(aData[19]);
+
+        //        if (min == null && max == null) { return true; }
+        //        if (min == null && startDate <= max) { return true; }
+        //        if (max == null && startDate >= min) { return true; }
+        //        if (startDate <= max && startDate >= min) { return true; }
+        //        return false;
+        //    }
+        //);
+
+        //function FiltroQuitarFechasContratoTerminado() {
+        //    $('#FechaContratacionTerminadoInicial').val('');
+        //    $('#FechaContratacionTerminadoFinal').val('');
+        //    $.fn.dataTable.Api("#tablePersonas").draw(false);
+        //    $.fn.dataTable.Api("#tablePersonasInactivas").draw(false);
+        //}
+
+
+        //function FiltroFechasContratoTerminado() {
+        //    $.fn.dataTable.Api("#tablePersonas").draw(false);
+        //    $.fn.dataTable.Api("#tablePersonasInactivas").draw(false);
+        //}
+
+
+        //$.fn.dataTableExt.afnFiltering.push(
+        //    function (oSettings, aData, iDataIndex) {
+        //        var min = $('#FechaContratacionInicial').datepicker("getDate");
+        //        var max = $('#FechaContratacionFinal').datepicker("getDate");
+        //        var startDate = new Date(aData[18]);
+
+        //        if (min == null && max == null) { return true; }
+        //        if (min == null && startDate <= max) { return true; }
+        //        if (max == null && startDate >= min) { return true; }
+        //        if (startDate <= max && startDate >= min) { return true; }
+        //        return false;
+        //    }
+        //);
+
+        //function FiltroQuitarFechasContrato() {
+        //    $('#FechaContratacionInicial').val('');
+        //    $('#FechaContratacionFinal').val('');
+        //    $.fn.dataTable.Api("#tablePersonas").draw(false);
+        //    $.fn.dataTable.Api("#tablePersonasInactivas").draw(false);
+        //}
+
+
+        //function FiltroFechasContrato() {
+        //    $.fn.dataTable.Api("#tablePersonas").draw(false);
+        //    $.fn.dataTable.Api("#tablePersonasInactivas").draw(false);
+        //}
+
+
+
+
+
+    $("#btnFiltros").click(function () {
+        $("#ContainerFiltros").slideToggle("fast");
+        $("#iconFiltro").toggleClass("fa-search-plus fa-search-minus");
+    });
+
+    $("#btnFiltrosInactivos").click(function () {
+            $("#ContainerFiltrosInactivos").slideToggle("fast");
+            $("#iconFiltroInactivos").toggleClass("fa-search-plus fa-search-minus");
+    });
+
+    $("#btnLimpiarFiltrosRow").click(function () {
+    var $row = $(this).closest("tr");
+    $row.find('input').val('').trigger('change');
+    });
+
+    $("#btnLimpiarFiltrosRowInactivos").click(function () {
+        var $row = $(this).closest("tr");
+        $row.find('input').val('').trigger('change');
+    });
+
+
+    $("#tablePersonas thead th input[type=text]").on('keyup change', function () {
+        var tabla = new $.fn.dataTable.Api("#tablePersonas");
+        tabla.column($(this).parent().index() + ':visible').search(this.value).draw();
+    });
+
+    $("#tablePersonasInactivas thead th input[type=text]").on('keyup change', function () {
+        var tabla = new $.fn.dataTable.Api("#tablePersonasInactivas");
+        tabla.column($(this).parent().index() + ':visible').search(this.value).draw();
+    });
+
+
+
+    $('#selectall').change(function () {
+        var table = new $.fn.dataTable.Api('#tablePersonas');
+        var rows = table.rows({search: 'applied' }).nodes();
+        $('input[name="checkboxItem"]', rows).prop('checked', this.checked);
+    });
+
+    $('#selectallInactivos').change(function () {
+        var table = new $.fn.dataTable.Api('#tablePersonasInactivas');
+        var rows = table.rows({ search: 'applied' }).nodes();
+        $('input[name="checkboxItem"]', rows).prop('checked', this.checked);
+    });
+
+
+    function ImprimirPersonasFiltradas(tipoDoc,IdTabla) {
+        var table = new $.fn.dataTable.Api("#" + IdTabla);
+        var ListaPersonas = [];
+        table.rows({ search: 'applied' }).every(function (rowIdx, tableLoop, rowLoop) {
+            var nodo = this.node();
+            var data = this.data();
+            if ($(nodo).find('input').is(':checked')) {
+                ListaPersonas.push(data.IdPersona);
+            } else {
+                $(nodo).find('input').prop("checked", false);
+            }
+        });
+        if (ListaPersonas.length > 0) {
+            var Accion = "GetReportePdfPersonas";
+            if (tipoDoc === "Excel") { Accion = "GetReporteExcelPersonas"}
+
+                $.ajax({
+                    url: "/Persona/"+Accion,
+                    type: "POST",
+                    data: {List : ListaPersonas
+                    },
+                    success: function(data) {
+                        if (data) {
+                            if (tipoDoc === "Excel") {
+                                 window.open("@Url.Action("GetReporteExcel","Persona")", "_blank");
+                            } else {
+                                  window.open("@Url.Action("GetReportePdf","Persona")", "_blank");
+                            }
+
+                        }
+                    }
+                });
+
+        } else {
+            ShowboxError('Seleccionar Personas para Imprimir', 'Seleccion Vacia');
+        }
+    }
+
+
+    $("select").select2();
+
+    function ShowBigImage(boton) {
+        var sourc = $(boton).attr('src');
+
+        $('#ImageBig').attr('src', sourc);
+        $('#MyModalImage').modal("show");
+    }
+
+
+    $("#btnAplicarFiltros").on("click", function () {
+            var tabla = new $.fn.dataTable.Api("#tablePersonas");
+            if (!$("#SelectTipoContrato").val()) {
+                tabla.column(5).search("", true, false).draw();
+            } else {
+                tabla.column(5).search($("#SelectTipoContrato option:selected").text(), true, false).draw();
+            }
+
+            if (!$("#SelectPuesto").val()) {
+                tabla.column(8).search("", true, false).draw();
+            } else {
+                tabla.column(8).search($("#SelectPuesto option:selected").text(), true, false).draw();
+            }
+
+            if (!$("#SelectDepartamento").val()) {
+                tabla.column(9).search("", true, false).draw();
+            } else {
+                tabla.column(9).search($("#SelectDepartamento option:selected").text(), true, false).draw();
+            }
+
+            if (!$("#SelectArea").val()) {
+                tabla.column(10).search("", true, false).draw();
+            } else {
+                tabla.column(10).search($("#SelectArea option:selected").text(), true, false).draw();
+            }
+
+            if (!$("#SelectGenero").val()) {
+                tabla.column(13).search("", true, false).draw();
+            } else {
+                tabla.column(13).search($("#SelectGenero option:selected").text(), true, false).draw();
+            }
+
+            
+        
+
+        });
+
+
+
+    $("#btnLimpiarFiltros").on("click", function () {
+        var tabla = new $.fn.dataTable.Api("#tablePersonas");
+        tabla.column(5).search("", true, false).draw();
+        tabla.column(8).search("", true, false).draw();
+        tabla.column(9).search("", true, false).draw();
+        tabla.column(10).search("", true, false).draw();
+        tabla.column(13).search("", true, false).draw();
+    });
+    $("#btnLimpiarFiltrosInactivos").on("click", function () {
+        var tabla = new $.fn.dataTable.Api("#tablePersonasInactivas");
+        tabla.column(5).search("", true, false).draw();
+
+    });
+
+
+        $('#FechaContratacionInicial').datepicker({
+            dateFormat: 'dd/MM/yy',
+            changeMonth: true,
+            changeYear: true,
+            prevText: '<i class="fa fa-chevron-left"></i>',
+            nextText: '<i class="fa fa-chevron-right"></i>',
+            onSelect: function (selectedDate) {
+                $('#FechaContratacionFinal').datepicker('option', 'minDate', selectedDate);
+            }
+        });
+
+        $('#FechaContratacionFinal').datepicker({
+            dateFormat: 'dd/MM/yy',
+            changeMonth: true,
+            prevText: '<i class="fa fa-chevron-left"></i>',
+            nextText: '<i class="fa fa-chevron-right"></i>',
+            onSelect: function (selectedDate) {
+                $('#FechaContratacionInicial').datepicker('option', 'maxDate', selectedDate);
+            }
+        });
+
+        $('#FechaContratacionTerminadoInicial').datepicker({
+            dateFormat: 'dd/MM/yy',
+            changeMonth: true,
+            changeYear: true,
+            prevText: '<i class="fa fa-chevron-left"></i>',
+            nextText: '<i class="fa fa-chevron-right"></i>',
+            onSelect: function (selectedDate) {
+                $('#FechaContratacionTerminadoFinal').datepicker('option', 'minDate', selectedDate);
+            }
+        });
+
+        $('#FechaContratacionTerminadoFinal').datepicker({
+            dateFormat: 'dd/MM/yy',
+            changeMonth: true,
+            prevText: '<i class="fa fa-chevron-left"></i>',
+            nextText: '<i class="fa fa-chevron-right"></i>',
+            onSelect: function (selectedDate) {
+                $('#FechaContratacionTerminadoInicial').datepicker('option', 'maxDate', selectedDate);
+            }
+        });
+
+
+
+        var responsiveHelper_dt_basic = undefined;
+        var responsiveHelper_datatable_fixed_column = undefined;
+        var responsiveHelper_datatable_col_reorder = undefined;
+        var responsiveHelper_datatable_tabletools = undefined;
+
+        var breakpointDefinition = {
+            monitor: 1700,
+            tablet: 1400,
+            phone: 600
+        };
+
+
+        var tablePersona =    $("#tablePersonas").dataTable({
+            "sDom": "<'dt-toolbar'<'col-xs-12 col-sm-6 hidden-xs'f><'col-sm-6 col-xs-12 hidden-xs'<'toolbar'>l>>" +"t" + "<'dt-toolbar-footer'<'col-sm-6 col-xs-12 hidden-xs'i><'col-xs-12 col-sm-6'p>>",
+            "autoWidth": true,
+            ajax: {
+                url: "/Persona/GetListaPersonas",
+                type: "GET",
+                dataSrc: function (data) {
+                    return data;
+                }
+            },
+            "preDrawCallback": function () {
+                if (!responsiveHelper_dt_basic) {
+                    responsiveHelper_dt_basic = new ResponsiveDatatablesHelper($('#tablePersonas'), breakpointDefinition);
+                }
+            },
+            "rowCallback": function (nRow) {
+                responsiveHelper_dt_basic.createExpandIcon(nRow);
+            },
+            "drawCallback": function (oSettings) {
+                responsiveHelper_dt_basic.respond();
+            },
+            "language": {
+                "emptyTable": "No se encontraron resultados.",
+                "search": '<div class="icon-addon addon-md"><label for="search" class="glyphicon glyphicon-search"></label>',
+                "paginate": {
+                    first: "Primero",
+                    previous: "Anterior",
+                    next: "Siguiente",
+                    last: "Ultimo"
+                },
+                "lengthMenu": " _MENU_ ",
+                "info": "Mostrando registros del _START_ al _END_ de _TOTAL_ registros totales.",
+                "infoEmpty": "No hay registros para mostrar.",
+            },
+            "scrollX": true,
+            columns: [
+
+                {
+                    data: null,
+                    render: function (data) {
+                        return '<div class="smart-form"> <label class="checkbox"><input type="checkbox" name="checkboxItem"><i></i></label></div>';
+                    }
+                },
+                {
+                    data: null,
+                    render: function (data) {
+                        if (!data.Estado) return "";
+                        var opciones ='<div class="btn-group display-inline pull-left text-align-left"><button class="btn btn-info dropdown-toggle btn-xs ';
+                        opciones += !data.Estado ? "disabled" : "";
+                        opciones += '" data-toggle="dropdown" aria-expanded="false"> Acciones <i class="fa fa-caret-down fa-lg"></i> </button>';
+                        opciones += '<ul class="dropdown-menu dropdown-menu-xs" > ';
+                        opciones += '<li><a href="javascript:void(0);" onclick="VerPerfilPersona(' + data.IdPersona+')" name="info"><i class="fa fa-user fa-fw"></i> Ver Perfil</a></li>';
+                        opciones += '<li class="dropdown-submenu"><a tabindex="-1" href="#" > <i class="fa fa-edit fa-fw"></i> Editar</a ><ul class="dropdown-menu">';
+                        opciones += '<li><a href="/Persona/Edit?id=' + data.IdPersona + '" name="edit"><i class="fa fa-edit fa-fw"></i> Editar Perfil Laboral</a></li>';
+                        opciones += '<li><a href="/Persona/EditCandidatos?id=' + data.IdPersona + '" name="editCandidato"><i class="fa fa-edit fa-fw"></i> Editar Perfil Personal</a></li>';
+                        opciones += '</ul></li>';
+                        opciones += '<li class="dropdown-submenu"><a tabindex="-1" href="#" > <i class="fa fa-cog fa-fw"></i> Configuraciones</a ><ul class="dropdown-menu">';
+                        opciones += '<li><a name="ConfiguracionHorasExtra" href="javascript:void(0);"><i class="fa fa-cog fa-fw"></i> Config. Horas Extra</a></li>';
+                        opciones += '<li><a name="ConfiguracionIngresos" href="javascript:void(0);"><i class="fa fa-cog fa-fw"></i> Config. Ingresos</a></li>';
+                        opciones += '<li><a name="ConfiguracionDeducciones" href="javascript:void(0);"><i class="fa fa-cog fa-fw"></i> Config. Deducciones</a></li>';
+                        opciones += '</ul></li>';
+                        opciones += '<li class="dropdown-submenu"><a tabindex="-1" href="#" > <i class="fa fa-history fa-fw"></i> Historial</a ><ul class="dropdown-menu">';
+                        opciones += '<li><a href="#" name="HistorialDeduccion"><i class="fa fa-history fa-fw"></i> Historial Deducciones</a></li>';
+                        opciones += '<li><a href="#" name="HistorialContrato"><i class="fa fa-history fa-fw"></i> Historial Contratos</a></li>';
+                        opciones += '<li><a href="#" name="HistorialEmpleo"><i class="fa fa-history fa-fw"></i> Historial Empleo</a></li>';
+                        opciones += '<li><a href="#" name="HistorialPuesto"><i class="fa fa-history fa-fw"></i> Historial Puestos</a></li>';
+                        opciones += '<li><a href="#" name="HistorialSueldo"><i class="fa fa-history fa-fw"></i> Historial Sueldo</a></li>';
+                        opciones += '<li><a href="#" name="HistorialTurno"><i class="fa fa-history fa-fw"></i> Historial Turno</a></li>';
+                        opciones += '</ul></li>';
+                        opciones += '<li class="dropdown-submenu"><a tabindex="-1" href="#" > <i class="fa fa-print fa-fw"></i> Imprimir</a ><ul class="dropdown-menu">';
+                        opciones += '<li><a href="#" name="ExpedientePersonal"><i class="fa fa-print fa-fw"></i> Expediente Personal</a></li>';
+                        opciones += '<li><a href="#" name="ConstanciaEmpleo"><i class="fa fa-print fa-fw"></i> Constancia de Empleo</a></li>';
+                        opciones += '</ul></li>';
+             
+                        //opciones += '<li><a href="#" name="RegistrarBiometrico"><i class="fa fa-fax fa-fw"></i> Registrar Biometrico</a></li>';
+                       // opciones += '<li><a href="#" name="VerHuellasBiometrico"><i class="fa fa-fax fa-fw"></i> Ver Huellas Registradas</a></li>';
+                        opciones += '<li><a href="javascript:void(0);" name="cuentas"><i class="fa fa-credit-card fa-fw"></i> Cuentas Bancarias</a></li>';
+                        opciones += '<li><a name="documentacion" href="javascript:void(0);"><i class="fa fa-file-alt fa-fw"></i> Documentación</a></li>';
+
+                        //opciones += '<li><a href="#" name="Recontratar"><i class="fa fa-exclamation-triangle fa-fw"></i> ReContratatar</a></li>';
+                        opciones += '<li><a href="#" name="FinalizarContrato"><i class="fa fa-exclamation-triangle fa-fw"></i> Finalizar Contrato</a></li>';
+                        opciones += '<li><a href="#" name="DesactivarEmpleado"><i class="fa fa-user-times fa-fw"></i> Desactivar Empleado </a></li>';
+                        opciones += '</ul></div>';
+                        return opciones;
+                    }
+                },
+
+
+                {
+                    data: null,
+                    render: function (data) {
+
+                        return '<img id="preViewImg" src="' + data.UrlImagen + '" class="img-responsive img-thumbnail" style="width:60px; cursor:pointer;" onclick="ShowBigImage(this)" />';
+                    }
+                },
+                {
+                    data: null,
+                    render: function (data) {
+
+                        return data.CodigoEmpleado==0?"--":data.CodigoEmpleado ;
+                    }
+                },
+
+
+                {
+                    data: "Nombre"
+                },
+
+                {
+                    data: "TipoContrato"
+                },
+
+                {
+                    data: "NombreTipoPlanilla"
+                },
+                {
+                    data: "NroIdentidad"
+                },
+                {
+                    data: "Puesto"
+                },
+                {
+                    data: "Departamento"
+                },
+                {
+                    data: "Area"
+                },
+                {
+                    data: "TelefonoMovil",
+                    visible: false
+                },
+                {
+                    data: "TelefonoFijo",
+                    visible: false
+                },
+                {
+                    data: "Genero"
+                },
+                {
+                    data: "EstadoCivil"
+                },
+                {
+                    data: "Direccion"
+                },
+                {
+                    data: null,
+                    render: function (data) {
+
+                        return ConvertirDecimal(data.SueldoBase);
+                    }
+                },
+
+                {
+                    data: null,
+                    visible: false,
+                    render: function (data) {
+                        var registro = !data.ConRegistroHuella ? '<i class="fa fa-times text-danger"></i>' : '<i class="fa fa-check text-success"></i>';
+
+                        var opciones =
+                            '<div class="btn-group display-inline pull-right text-align-left">' +
+                            '<button class="btn btn-link dropdown-toggle ';
+                        opciones += !data.Estado ? "disabled" : "";
+
+                        opciones += '" data-toggle="dropdown" aria-expanded="false"> ' + registro +'   <i class="fa fa-fax fa-fw"></i> <i class="fa fa-caret-down fa-lg"></i> </button><ul class="dropdown-menu dropdown-menu-xs">';
+
+                        opciones += '<li><a href="#" name="RegistrarBiometrico"> Registrar Biometrico</a></li>';
+                        opciones += '<li><a href="#" name="VerHuellasBiometrico"> Ver Huellas Registradas</a></li>';
+
+                        opciones += '</ul></div>';
+
+
+                        return opciones;
+                    }
+                },
+                {
+                    data: null,
+                    render: function (data) {
+
+                        return moment(data.FechaContratacionInicial).format("DD/MMMM/YYYY");
+                    }
+                },
+                {
+                    data: null,
+                    render: function (data) {
+
+                        return '@ViewBag.IdTipoContratoPermanente' == data.IdTipoContrato?'':  moment(data.FechaContratacionFinal).format("DD/MMMM/YYYY");
+                    }
+                },
+                //{
+                //    data: null,
+                //    visible: false,
+                //    render: function (data) {
+                //        var registro = !data.ConHijos ? '<span class="center-block padding-5 label label-danger">No</span>' : '<span class="center-block padding-5 label label-success">Si</span>';
+                //        return registro;
+                //    }
+                //},
+                {
+                    data: null,
+                    render: function (data) {
+
+                        return moment(data.FechaNacimiento).format("DD/MMMM/YYYY");
+                    }
+                },
+
+            ]
+        });
+
+
+
+        $("#tablePersonas tbody").on("click", "tr a[name=FinalizarContrato]", function () {
+            var tabla = new $.fn.dataTable.Api("#tablePersonas");
+            var row = $(this).closest("tr");
+            var datarow = tabla.row(row).data();
+
+            $.ajax({
+                url: "/ContratoPersona/ValidarFinalizacionContrato",
+                type: 'GET',
+                data: { IdPersona: datarow.IdPersona },
+                success: function (data) {
+                    if (!data.Success) {
+                        AlertaAjax(data);
+                    } else {
+                        $.ajax({
+                            url: "/ContratoPersona/FinalizarContrato",
+                            type: 'GET',
+                            data: { IdPersona: datarow.IdPersona },
+                            success: function (data) {
+                                ShowModal("Finalizar Contrato", data);
+                            },
+                            error: function () {
+                                alert("error");
+                            }
+                        });
+                    }
+
+                },
+                error: function () {
+                    alert("error");
+                }
+            });
+        });
+
+
+
+        $("#tablePersonas tbody").on("click", "tr a[name=ConfiguracionHorasExtra]", function () {
+            var tabla = new $.fn.dataTable.Api("#tablePersonas");
+            var row = $(this).closest("tr");
+            var datarow = tabla.row(row).data();
+            $.ajax({
+                url: "/ConfiguracionHorasExtras/AsignarConfiguracionHorasExtraAEmpleado",
+                type: 'GET',
+                data: { IdPersona: datarow.IdPersona },
+                success: function (data) {
+                    ShowModal("Configuracion de Horas Extras", data)
+                },
+                error: function () {
+                    alert("error");
+                }
+            });
+        });
+
+        $("#tablePersonas tbody").on("click", "tr a[name=ConfiguracionIngresos]", function () {
+            var tabla = $.fn.DataTable.Api("#tablePersonas");
+            var row = $(this).closest("tr");
+            var dataRow = tabla.row(row).data();
+            $.ajax({
+                url: "/Ingresos/AsignarIngresos",
+                method: "Get",
+                data: { idEmpleado: dataRow.IdPersona },
+                success: function (resp) {
+                    ShowModal("Configuracion de Ingresos", resp);
+                }
+            });
+        });
+
+        //ConfiguracionDeducciones
+
+        $("#tablePersonas tbody").on("click", "tr a[name=ConfiguracionDeducciones]", function () {
+            var tabla = $.fn.DataTable.Api("#tablePersonas");
+            var row = $(this).closest("tr");
+            var dataRow = tabla.row(row).data();
+            $.ajax({
+                url: "/Deducciones/AsignarDeducciones",
+                method: "Get",
+                data: { idEmpleado: dataRow.IdPersona },
+                success: function (resp) {
+                    ShowModal("Configuracion de Deducciones", resp);
+                }
+            });
+        });
+
+        $("#tablePersonas tbody").on("click", "tr a[name=RegistrarBiometrico]", function () {
+            var tabla = new $.fn.dataTable.Api("#tablePersonas");
+            var row = $(this).closest("tr");
+            var datarow = tabla.row(row).data();
+            $.ajax({
+                url: "/UsuarioBiometrico/RegistrarPersonaEnBiometrico",
+                type: 'GET',
+                //cache: false,
+                data: { IdPersona: datarow.IdPersona },
+                success: function (data) {
+                    $("#MyModalBiometrico").modal().show();
+                    $("#bodyMyModalBiometrico").html(data);
+                },
+                error: function () {
+                    alert("error");
+                }
+            });
+        });
+
+        $("#tablePersonas tbody").on("click", "tr a[name=VerHuellasBiometrico]", function () {
+            var tabla = new $.fn.dataTable.Api("#tablePersonas");
+            var row = $(this).closest("tr");
+            var datarow = tabla.row(row).data();
+            $.ajax({
+                url: "/UsuarioBiometrico/VerHuellasPorPersona",
+                type: 'GET',
+                //cache: false,
+                data: { idPersona: datarow.IdPersona },
+                success: function (data) {
+                    ShowModal("Huellas Registradas Por Empleado", data);
+
+                },
+                error: function () {
+                    alert("error");
+                }
+            });
+        });
+
+
+
+        $("#tablePersonas tbody").on("click", "tr a[name=HistorialTurno]", function () {
+            var tabla = new $.fn.dataTable.Api("#tablePersonas");
+            var row = $(this).closest("tr");
+            var datarow = tabla.row(row).data();
+            $.ajax({
+                url: "/ListarHistorial/ModalHistoricoTurno",
+                type: 'GET',
+                //cache: false,
+                data: { IdPersona: datarow.IdPersona },
+                beforeSend: function () {
+                    LoadWaitNotification();
+                },
+                success: function (data) {
+                    ShowModalBig("Historial", data);
+
+                    //$("#modalHistorico").modal().show();
+                    //$("#bodyModalHistorico").html(data);
+                },
+                complete: function () {
+                    UnloadWaitNotification();
+                }
+            });
+        });
+        $("#tablePersonas tbody").on("click", "tr a[name=HistorialSueldo]", function () {
+            var tabla = new $.fn.dataTable.Api("#tablePersonas");
+            var row = $(this).closest("tr");
+            var datarow = tabla.row(row).data();
+            $.ajax({
+                url: "/ListarHistorial/ModalHistoricoSueldo",
+                type: 'GET',
+                //cache: false,
+                data: { IdPersona: datarow.IdPersona },
+                beforeSend: function () {
+                    LoadWaitNotification();
+                },
+                success: function (data) {
+                    ShowModalBig("Historial", data);
+                    //$("#modalHistorico").modal().show();
+                    //$("#bodyModalHistorico").html(data);
+                },
+                complete: function () {
+                    UnloadWaitNotification();
+                }
+            });
+        });
+
+
+
+
+        $("#tablePersonas tbody").on("click", "tr a[name=HistorialPuesto]", function () {
+            var tabla = new $.fn.dataTable.Api("#tablePersonas");
+            var row = $(this).closest("tr");
+            var datarow = tabla.row(row).data();
+            $.ajax({
+                url: "/ListarHistorial/ModalHistoricoPuesto",
+                type: 'GET',
+                //cache: false,
+                data: { IdPersona: datarow.IdPersona },
+                beforeSend: function () {
+                    LoadWaitNotification();
+                },
+                success: function (data) {
+                    ShowModalBig("Historial", data);
+                    //$("#modalHistorico").modal().show();
+                    //$("#bodyModalHistorico").html(data);
+                },
+                complete: function () {
+                    UnloadWaitNotification();
+                }
+            });
+        });
+
+        $("#tablePersonas tbody").on("click", "tr a[name=HistorialEmpleo]", function () {
+            var tabla = new $.fn.dataTable.Api("#tablePersonas");
+            var row = $(this).closest("tr");
+            var datarow = tabla.row(row).data();
+            $.ajax({
+                url: "/ListarHistorial/ModalHistoricoEmpleo",
+                type: 'GET',
+                //cache: false,
+                data: { IdPersona: datarow.IdPersona },
+                beforeSend: function () {
+                    LoadWaitNotification();
+                },
+                success: function (data) {
+                    ShowModalBig("Historial", data);
+                    //$("#modalHistorico").modal().show();
+                    //$("#bodyModalHistorico").html(data);
+                },
+                complete: function () {
+                    UnloadWaitNotification();
+                }
+            });
+        });
+
+        $("#tablePersonas tbody").on("click", "tr a[name=HistorialContrato]", function () {
+            var tabla = new $.fn.dataTable.Api("#tablePersonas");
+            var row = $(this).closest("tr");
+            var datarow = tabla.row(row).data();
+            $.ajax({
+               url: "/ListarHistorial/ModalHistoricoContrato",
+                type: 'GET',
+                //cache: false,
+                data: { IdPersona: datarow.IdPersona },
+                beforeSend: function () {
+                    LoadWaitNotification();
+                },
+                success: function (data) {
+                    ShowModalBig("Historial", data);
+                },
+                complete: function () {
+                UnloadWaitNotification();
+                }
+            });
+        });
+
+
+
+
+        $("#tablePersonas tbody").on("click", "tr a[name=deducciones]", function () {
+            var tabla = new $.fn.dataTable.Api("#tablePersonas");
+            var row = $(this).closest("tr");
+            var data = tabla.row(row).data();
+            $.ajax({
+                url: "/Persona/EditDeduccionesPorPersona",
+                type: 'GET',
+                cache: false,
+                data: { id: data.IdPersona },
+                beforeSend: function () {
+                    LoadWaitNotification();
+                },
+                success: function (data) {
+                    $("#Modal").modal().show();
+                    $("#BodyModal").html(data);
+                }, complete: function () {
+                    UnloadWaitNotification();
+                }
+            });
+        });
+
+        $("#tablePersonas tbody").on("click", "tr a[name=HistorialDeduccion]", function () {
+            var tabla = new $.fn.dataTable.Api("#tablePersonas");
+            var row = $(this).closest("tr");
+            var datarow = tabla.row(row).data();
+            $.ajax({
+                url: "/ListarHistorial/ModalHistoricoDeducciones",
+                type: 'GET',
+                //cache: false,
+                data: { IdPersona: datarow.IdPersona },
+                beforeSend: function () {
+                    LoadWaitNotification();
+                },
+                success: function (data) {
+                    ShowModalBig("Historial Deduccion", data);
+                },
+                complete: function () {
+                    UnloadWaitNotification();
+                }
+            });
+        });
+
+        //$("#tablePersonas tbody").on("dblclick", "tr", function () {
+        //    var tabla = new $.fn.dataTable.Api("#tablePersonas");
+        //    var row = $(this).closest("tr");
+        //    var data = tabla.row(row).data();
+        //    VerPerfilPersona(data.IdPersona)
+        //});
+
+
+        @*$('#tablePersonas tbody').on('click',
+        'td.details-control',
+        function () {
+            var table = new $.fn.dataTable.Api("#tablePersonas");
+            var tr = $(this).closest('tr');
+            var row = table.row(tr);
+            console.log(row.data());
+            if (row.child.isShown()) {
+                row.child.hide();
+                tr.removeClass('shown');
+            } else {
+                tr.addClass('shown');
+                $.ajax({
+                    url: '@Url.Action("DetalleListaHistorial", "ListarHistorial")',
+                    method: 'POST',
+                    data: { id: row.data().IdPersona },
+                    success: function (resp) {
+                        row.child(resp).show();
+                    }
+                });
+            }
+        });*@
+
+
+        $("#tablePersonas tbody").on("click", "tr a[name=cuentas]", function () {
+            var tabla = new $.fn.dataTable.Api("#tablePersonas");
+            var row = $(this).closest("tr");
+            var datarow = tabla.row(row).data();
+            $.ajax({
+                url: "/Persona/_CuentasBancarias",
+                type: 'GET',
+                //cache: false,
+                data: { IdPersona: datarow.IdPersona },
+                beforeSend: function () {
+                    LoadWaitNotification();
+                },
+                success: function (data) {
+                    ShowModalLG("Cuentas Bancarias", data);
+
+                },
+                complete: function () {
+                    UnloadWaitNotification();
+                }
+            });
+        });
+
+
+
+        $("#tablePersonas tbody").on("click", "tr a[name=documentacion]", function () {
+            var tabla = new $.fn.dataTable.Api("#tablePersonas");
+            var row = $(this).closest("tr");
+            var data = tabla.row(row).data();
+            $.ajax({
+                url: '/Persona/_Documentacion',
+                method: 'Get',
+                data: {
+                    IdPersona: data.IdPersona,
+                    CodigoEmpleado: 0,
+                    Nombre: data.Nombre
+                },
+                success: function (resp) {
+                    ShowModalBig("Documentacion", resp);
+
+                }
+            });
+        });
+
+
+
+
+        $("#tablePersonasInactivas").dataTable({
+            ajax: {
+                url: "/Persona/GetListaPersonasInactivas",
+                type: "GET",
+                dataSrc: function (data) {
+                    return data;
+                }
+            },
+            "scrollX": true,
+            //  order: [[5, "asc"]],
+
+            "sDom": "<'dt-toolbar'<'col-xs-12 col-sm-6 hidden-xs'f><'col-sm-6 col-xs-12 hidden-xs'<'toolbar'>l>>" +
+            "t" +
+            "<'dt-toolbar-footer'<'col-sm-6 col-xs-12 hidden-xs'i><'col-xs-12 col-sm-6'p>>",
+            "autoWidth": true,
+            "language": {
+                "emptyTable": "No se encontraron resultados.",
+                "search": '<div class="icon-addon addon-md"><label for="search" class="glyphicon glyphicon-search"></label>',
+                "paginate": {
+                    first: "Primero",
+                    previous: "Anterior",
+                    next: "Siguiente",
+                    last: "Ultimo"
+                },
+                "lengthMenu": " _MENU_ ",
+                "info": "Mostrando registros del _START_ al _END_ de _TOTAL_ registros totales.",
+                "infoEmpty": "No hay registros para mostrar.",
+            },
+            columns: [
+                {
+                    data: null,
+                    render: function (data) {
+                        return '<div class="smart-form"> <label class="checkbox"><input type="checkbox" name="checkboxItem"><i></i></label></div>';
+                    }
+                },
+                {
+                    data: null,
+                    render: function (data) {
+                        var opciones = '<div class="btn-group"> <button class="btn btn-info btn-xs dropdown-toggle" data-toggle="dropdown" aria-expanded="false" > Acciones <i class="fa fa-caret-down fa-lg"></i> </button>';
+                        opciones += '<ul class="dropdown-menu">';
+                        opciones += '<li><a href="#" name="ActivarEmpleado"><i class="fa fa-user-check fa-fw"></i> Activar Empleado </a></li>';
+                       
+                       // opciones += `<li><a href="javascript:void(0)" onclick="ShowRecontratar(${data.IdPersona})"> Re-Contratar </a></li>`;  
+           
+                        opciones += '</ul></div>';
+                        return opciones;
+                    }
+
+                },
+                {
+                    data: null,
+                    render: function (data) {
+
+                        return '<img id="preViewImg" src="' + data.UrlImagen + '" class="img-responsive img-thumbnail" style="width:60px;" onclick="ShowBigImage(this)" />';
+                    }
+                },
+                {
+                    data: null,
+                    render: function (data) {
+
+                        return data.CodigoEmpleado == 0 ? "--" : data.CodigoEmpleado;
+                    }
+                },
+
+
+                {
+                    data: "Nombre"
+                },
+                {
+                    data: "TipoContrato"
+                },
+
+                {
+                    data: "NombreTipoPlanilla"
+                },
+                {
+                    data: "NroIdentidad"
+                },
+                {
+                    data: "Puesto"
+                },
+                {
+                    data: "Departamento"
+                },
+                {
+                    data: "Area"
+                },
+                {
+                    data: "TelefonoMovil",
+                    visible: false
+                },
+                {
+                    data: "TelefonoFijo",
+                    visible: false
+                },
+                {
+                    data: "Genero"
+                },
+                {
+                    data: "EstadoCivil"
+                },
+                {
+                    data: "Direccion"
+                },
+                {
+                    data: null,
+                    render: function (data) {
+                        return ConvertirDecimal(data.SueldoBase);
+                    }
+                },
+                //{
+                //    data: null,
+                //    render: function (data) {
+                //        var registro = !data.Estado ? '<span class="center-block padding-5 label label-danger">Inactivo</span>' : '<span class="center-block padding-5 label label-success">_Activo_</span>';
+                //        return registro;
+                //    }
+                //},
+                {
+                    data: null,
+                    visible: false,
+                    render: function (data) {
+                        var registro = !data.ConRegistroHuella ? '<i class="fa fa-times text-danger"></i>' : '<i class="fa fa-check text-success"></i>';
+                        return registro;
+                    }
+                },
+                {
+                    data: null,
+                    render: function (data) {
+
+                        return moment(data.FechaContratacionInicial).format("DD/MMMM/YYYY");
+                    }
+                },
+                {
+                    data: null,
+                    render: function (data) {
+
+                        return moment(data.FechaContratacionFinal).format("DD/MMMM/YYYY");
+                    }
+                },
+                {
+                    data: null,
+                    visible: false,
+                    render: function (data) {
+                        var registro = !data.ConHijos ? '<span class="center-block padding-5 label label-danger">No</span>' : '<span class="center-block padding-5 label label-success">Si</span>';
+                        return registro;
+                    }
+                },
+
+
+            ]
+        });
+
+
+        function ShowRecontratar(id) {
+            $.ajax({
+                url: "/ContratoPersona/RecontratarEmpleado",
+                type: 'GET',
+                data: { idEmpleado: id },
+                success: function (data) {
+                    ShowModal("Recontratar Empleado", data)
+                },
+                error: function () {
+                    alert("error");
+                }
+            });
+        }
+
+       $("#tablePersonas tbody").on("click", "tr a[name=ExpedientePersonal]", function () {
+            var tabla = $.fn.dataTable.Api("#tablePersonas");
+            var row = $(this).closest("tr");
+            var data = tabla.row(row).data();
+            $.ajax({
+                url: '/Persona/GetRptExpedientePersonal',
+                method: 'Post',
+                data: { IdPersona: data.IdPersona },
+                success: function (resp) {
+                    if (resp) {
+                        window.open("@Url.Action("GetReportePdf","Base")", "_blank");
+                    }
+                }
+            });
+        });
+
+
+        $("#tablePersonas tbody").on("click", "tr a[name=ConstanciaEmpleo]", function () {
+            var tabla = $.fn.dataTable.Api("#tablePersonas");
+            var row = $(this).closest("tr");
+            var data = tabla.row(row).data();
+            $.ajax({
+                url: '/Persona/GetRptConstanciaEmpleo',
+                method: 'Post',
+                data: { IdPersona: data.IdPersona },
+                success: function (resp) {
+                    if (resp) {
+                        window.open("@Url.Action("GetReportePdf","Base")", "_blank");
+                    }
+                }
+            });
+        });
+
+
+        $("#tablePersonas tbody").on("click", "tr a[name=DesactivarEmpleado]", function () {
+            var tablaPersonaActiva = $.fn.dataTable.Api("#tablePersonas");
+            var row = $(this).closest("tr");
+            var dataActivo = tablaPersonaActiva.row(row).data();
+
+            var tablaPersonasInactivas = $.fn.dataTable.Api("#tablePersonasInactivas");
+
+            $.SmartMessageBox({
+                title: "Desactivar Empleado",
+                content: "¿Esta seguro de desactivar el empleado "+ dataActivo.Nombre +" ?",
+                buttons: '[No][Si]'
+            }, function (ButtonPressed) {
+                if (ButtonPressed === "Si") {
+                    $.ajax({
+                        url: "@Url.Action("DesactivarEmpleado", "Persona")",
+                        type: "Post",
+                        cache: false,
+                        data: { IdPersona: dataActivo.IdPersona },
+                        success: function (resp) {
+                            if (resp.Success) {
+                                dataActivo.Estado = false;
+                                tablaPersonasInactivas.rows.add([dataActivo]).draw(false);
+                                tablaPersonaActiva.row(row).remove().draw(false);
+                                ShowboxSuccess(resp.Message, "Desactivar");
+                            } else {
+                                ShowboxError(resp.Message, "Error");
+                            }
+                        },
+                        error: function (e) {
+                            AlertaError();
+                        }
+                    });
+                }
+                if (ButtonPressed === "No") {  }
+            });
+        });
+
+
+        $("#tablePersonasInactivas tbody").on("click", "tr a[name=ActivarEmpleado]", function () {
+            var tablaPersonaInactiva = $.fn.dataTable.Api("#tablePersonasInactivas"); 
+            var row = $(this).closest("tr");
+            var dataInactivo = tablaPersonaInactiva.row(row).data();
+
+            var tablaPersonasActivas = $.fn.dataTable.Api("#tablePersonas");
+
+            $.SmartMessageBox({
+                title: "Activar Empleado",
+                content: "¿Esta seguro de activar el empleado " + dataInactivo.Nombre +" ?",
+                buttons: '[No][Si]'
+            }, function (ButtonPressed) {
+                if (ButtonPressed === "Si") {
+                    $.ajax({
+                        url: "@Url.Action("ActivarPersona", "Persona")",
+                        type: "Post",
+                        cache: false,
+                        data: { IdPersona: dataInactivo.IdPersona },
+                        success: function (resp) {
+                            if (resp.Success) {
+                                dataInactivo.Estado = true;
+                                tablaPersonasActivas.rows.add([dataInactivo]).draw(false);
+                                tablaPersonaInactiva.row(row).remove().draw(false);
+                                ShowboxSuccess(resp.Message, "Habilitar");
+                            } else {
+                                ShowboxError(resp.Message, "Error");
+                            }
+                        },
+                        error: function (e) {
+                            AlertaError();
+                        }
+                    });
+                }
+                if (ButtonPressed === "No") { }
+            });
+        });
+    </script>
+
+}

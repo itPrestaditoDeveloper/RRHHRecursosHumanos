@@ -1,0 +1,49 @@
+﻿@model BaseTemplate.Models.Vacaciones.ListarVacacionesPorPersonaViewModel
+
+
+    <div>
+        <div class="widget-body no-padding">
+            <div class="smart-form">
+                <fieldset>
+                    <section>
+                        <div class="form-group">
+                            Autorizado por:
+                            <input type="text" class="form-control" id="Autorizado" />
+                        </div>
+                    </section>
+                </fieldset>
+            </div>
+            <div class="widget-footer">
+                <button type="button" data-dismiss="modal" id="CerrarModal" class="btn btn-default">Cancelar</button>
+                <button type="button" class="btn btn-primary" id="BtnAprobar"><i class="fa fa-check"></i> Aprobar</button>
+            </div>
+        </div>
+    </div>
+
+
+<script>
+    var model = @Html.Raw(Json.Encode(Model));
+    $("#BtnAprobar").click(function () {
+        model.DetalleVacaciones[0].AprobadoPor = $("#Autorizado").val();
+        $.ajax({
+            url: "/Vacaciones/AprobarVacaciones",
+            method: "Post",
+            data: { model: model },
+            success: function (resp) {
+                 if (resp.Success) {
+                     var tabla = $.fn.dataTable.Api(tableDetalleVacaciones);
+                    var data = tabla.row(rowDetalleVacaciones).data();
+                    data.EstadoGeneral = "Aprobado";
+                    data.AprobadoPor = $("#Autorizado").val();
+                    data.FechaAprobacion = new Date();
+                    data.EsEstadoAprobado = true;
+                    tabla.row(rowDetalleVacaciones).data(data).draw(false);
+                    $("#CerrarModal").click();
+                }
+                AlertaAjax(resp);
+
+               
+            }
+        });
+    });
+</script>

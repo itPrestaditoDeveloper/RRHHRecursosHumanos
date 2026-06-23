@@ -1,0 +1,124 @@
+﻿@model BaseTemplate.Models.Prestamo.CrearAbonoPrestamoViewModel
+<style>
+    .bot-border {
+        border-bottom: 1px #f8f8f8 solid;
+        margin: 5px 0 5px 0
+    }
+</style>
+
+<div class="panel panel-default" style="margin:15px;">
+    <div class="panel-body">
+        <div class="box box-info">
+            <div class="box-body">
+                <fieldset >
+                    <div class="col-lg-12 col-md-12">
+                        <b class="col-sm-5 col-xs-6 "> Empleado : </b><div class="col-sm-7 col-xs-6">@Model.Empleado</div>
+                        <div class="clearfix"></div>
+                        <div class="bot-border"></div>
+                    </div>
+                    <div class="col-lg-12 col-md-12">
+                        <b class="col-sm-5 col-xs-6 "> Fecha : </b><div class="col-sm-7 col-xs-6">@Model.FechaSolicitud.ToString("dd/MMMM/yyyy")</div>
+                        <div class="clearfix"></div>
+                        <div class="bot-border"></div>
+                    </div>
+                    <div class="col-lg-12 col-md-12">
+                        <b class="col-sm-5 col-xs-6 "> Monto Solicitado Lps.: </b><div class="col-sm-7 col-xs-6">@Model.MontoSolicitado.ToString("n")</div>
+                        <div class="clearfix"></div>
+                        <div class="bot-border"></div>
+                    </div>
+                    <div class="col-lg-12 col-md-12">
+
+                        <b class="col-sm-5 col-xs-6 ">  Saldo Actual Lps.: </b><div class="col-sm-7 col-xs-6">@Model.SaldoActual.ToString("n")</div>
+                        <div class="clearfix"></div>
+                        <div class="bot-border"></div>
+                    </div>
+              
+                </fieldset>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<form class="smart-form" id="FormAbonar">
+    @Html.HiddenFor(model => model.Pk_IdPrestamo)
+   
+    <fieldset>
+
+        <div class="row">
+            <section class="col col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                <div class="form-group">
+                    @Html.LabelFor(model => model.MontoAbono, htmlAttributes: new { @class = "control-label" })
+                    <label class="input">
+                        @Html.EditorFor(model => model.MontoAbono, new { htmlAttributes = new { @class = "form-control" } })
+                        @Html.ValidationMessageFor(model => model.MontoAbono, "", new { @class = "text-danger" })
+                    </label>
+                </div>
+            </section>
+            <section class="col col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                <div class="form-group">
+                    @Html.LabelFor(model => model.Observacion, htmlAttributes: new { @class = "control-label" })
+                    <label class="textarea">
+                        @Html.TextAreaFor(model => model.Observacion, new { @class = "form-control", @rows = "3" })
+                        @Html.ValidationMessageFor(model => model.Observacion, "", new { @class = "text-danger" })
+                    </label>
+                </div>
+
+            </section>
+          
+
+        </div>
+    </fieldset>
+    <div class="widget-footer" style="border-top:1px solid #ddd; margin:0px; background-color:white; ">
+        <button type="button" data-dismiss="modal" class="btn btn-default btn-lg">Cerrar</button>
+        <button type="submit" class="btn btn-success btn-lg"> Abonar Prestamo</button>
+    </div>
+</form>
+
+
+
+@Scripts.Render("~/bundles/jqueryval")
+
+<script>
+    $("#MontoAbono").attr("max", "@Model.SaldoActual");
+
+    $("#FormAbonar").submit(function (event)
+    {
+        event.preventDefault();
+        if (!$("#FormAbonar").valid()) {
+            return false;
+        }
+
+            swal({
+                html: "<hr>",
+                title: '<span class="text-danger">Esta seguro de Abonar al Prestamo?</span>',
+                type: "warning",
+                showCancelButton: true,
+                confirmButtonText: 'Si',
+                confirmButtonColor: '#d33',
+                cancelButtonText: 'No',
+                allowOutsideClick: false
+            }).then(function () {
+
+                var model = { Pk_IdPrestamo: @Model.Pk_IdPrestamo, MontoAbono: $("#MontoAbono").val(), Observacion: $("#Observacion").val() };
+
+                  $.ajax({
+                      url: '/Prestamos/AbonarPrestamo',
+                      type: 'POST',
+                      data: JSON.stringify({ model: model }),
+                      contentType: "application/json; charset=utf-8",
+                      success: function (data) {
+                          if (data.Success) {
+                              $.fn.dataTable.Api("#TablaPrincipal").ajax.reload().draw(false);
+                              CerrarModal();
+                          }
+                          AlertaAjax(data);
+                      },
+                      error: function (data) {
+                          AlertaError();
+                      },
+                  });
+            });
+      });
+
+</script>

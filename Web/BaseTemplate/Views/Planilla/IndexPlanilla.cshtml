@@ -1,0 +1,624 @@
+﻿
+@{
+    ViewBag.Title = "Planilla";
+}
+
+<div class="col-lg-12 col-md-12">
+
+    <div class="jarviswidget jarviswidget-color-blueDark">
+        <header role="heading">
+            <span class="widget-icon"> <i class="fa fa-calendar-alt"></i> </span>
+            <h2><strong>Lista de Planillas</strong></h2>
+            @*<div class="widget-toolbar" role="menu">
+                    <a  href="/Planilla/CrearPlanillaSemanal" class="btn btn-primary"><i class="fa fa-user-plus fa-fw"></i><span class="hidden-mobile"> Crear Nueva Planila</span> </a>
+                </div>*@
+            <ul id="widget-tab-1" class="nav nav-tabs pull-right">
+
+                <li class="active">
+                    <a data-toggle="tab" href="#hr2"> <i class="fa fa-lg fa-calendar-alt fa-fw"></i> <span class="hidden-mobile hidden-tablet"> Planilla  </span> Q<span class="hidden-mobile hidden-tablet">uincenal</span></a>
+                </li>
+                @*<li>
+
+                    <a data-toggle="tab" href="#hr1"> <i class="fa fa-lg fa-calendar-alt fa-fw"></i> <span class="hidden-mobile hidden-tablet"> Planilla </span>  S<span class="hidden-mobile hidden-tablet">emanal</span></a>
+                </li>*@
+
+
+            </ul>
+
+        </header>
+        <div style="display: block;">
+            <div class="widget-body no-padding">
+
+                <div class="tab-content">
+                    <div class="tab-pane fade " id="hr1">
+                     
+                        @*<div class="widget-body-toolbar">
+
+                            <div class="row">
+                                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                                    <a href="/Planilla/CrearPlanillaSemanal" class="btn btn-primary" type="button"><i class="fa fa-calendar-plus fa-fw"></i> Generar Planilla Semanal</a>
+                                  
+                                </div>
+                            </div>
+                        </div>*@
+
+                        <table class="table table-responsive table-bordered table-hover" style="width:100%;" id="TablaPrincipal">
+                            <thead>
+                                <tr>
+
+                              
+                                    <th><button id="btnLimpiarFiltrosRowSemanal" class="btn btn-default" title="Limpiar Filtros"><i class="fa fa-eraser fa-fw"></i> Filtros</button></th>
+
+                                    <th><input type="text" class="form-control" placeholder="No. Planilla"></th>
+                                    <th><input type="text" class="form-control" placeholder="Descripcion"></th>
+                                    <th><input type="text" class="form-control" placeholder="Fecha Inicial"></th>
+                                    <th><input type="text" class="form-control" placeholder="Fecha Final"></th>
+                                    <th><input type="text" class="form-control" placeholder="Cant Empleados"></th>
+                                    <th><input type="text" class="form-control" placeholder="Total a Pagar"></th>
+                                    <th><input type="text" class="form-control" placeholder="Autorizado"></th>
+                                    <th><input type="text" class="form-control" placeholder="Autorizado Por"></th>
+                                    <th><input type="text" class="form-control" placeholder="Estado"></th>
+
+                                </tr>
+                                <tr>
+                                    <th></th>
+                                    <th>No. Planilla</th>
+                                    <th>Descripcion</th>
+                                    <th>Fecha Inicial</th>
+                                    <th>Fecha Final</th>
+                                    <th>Cant Empleados</th>
+                                    <th>Total a Pagar</th>
+                                    <th>Autorizado</th>
+                                    <th>Autorizado Por</th>
+                                    <th>Estado</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+
+                    </div>
+                    <div class="tab-pane active in" id="hr2">
+                        @*<div class="widget-body-toolbar">
+
+                            <div class="row">
+                                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                                    <a href="/Planilla/CrearPlanillaQuincenal" class="btn btn-primary" type="button"><i class="fa fa-calendar-plus fa-fw"></i> Generar Planilla Quincenal</a>
+
+                                </div>
+                            </div>
+                        </div>*@
+
+                        <table class="table table-responsive table-bordered table-hover" style="width:100%;" id="TablaPrincipalQuincenal">
+                            <thead>
+                                <tr>
+                                    <th><button id="btnLimpiarFiltrosRowQuincenal" class="btn btn-default" title="Limpiar Filtros"><i class="fa fa-eraser fa-fw"></i> Filtros</button></th>
+
+                                    <th><input type="text" class="form-control" placeholder="No. Planilla"></th>
+                                    <th><input type="text" class="form-control" placeholder="Descripcion"></th>
+                                    <th><input type="text" class="form-control" placeholder="Fecha Inicial"></th>
+                                    <th><input type="text" class="form-control" placeholder="Fecha Final"></th>
+                                    <th><input type="text" class="form-control" placeholder="Cant Empleados"></th>
+                                    <th><input type="text" class="form-control" placeholder="Total a Pagar"></th>
+                                    <th><input type="text" class="form-control" placeholder="Autorizado"></th>
+                                    <th><input type="text" class="form-control" placeholder="Autorizado Por"></th>
+                                    <th><input type="text" class="form-control" placeholder="Partida Cont"></th>
+                                    <th><input type="text" class="form-control" placeholder="Estado"></th>
+
+                                </tr>
+                                <tr>
+                                    <th></th>
+                                    <th>No. Planilla</th>
+                                    <th>Descripcion</th>
+                                    <th>Fecha Inicial</th>
+                                    <th>Fecha Final</th>
+                                    <th>Cant Empleados</th>
+                                    <th>Total a Pagar</th>
+                                    <th>Autorizado</th>
+                                    <th>Autorizado Por</th>
+                                    <th>Partida Cont.</th>
+                                    <th>Estado</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+
+
+
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+@section Scripts {
+
+    <script>
+   function ImprimirComprobantePlanillaSemanal(idPlanilla) {
+
+                $.ajax({
+                    url: "@Url.Action("ImprimirComprobantePagoPlanilla", "Planilla")",
+                    type: "POST",
+                    data: {
+                        IdPlanilla: idPlanilla
+                    },
+                    success: function(data) {
+                        if (data) {
+                            window.open("@Url.Action("GetReportePdf", "Base")", "_blank");
+                        }
+                    }
+                });
+
+        }
+
+    function ImprimirArchivoElectronico(idPlanilla, EsPermanente) {
+              $.ajax({
+                    url: "@Url.Action("DescargarArchivoBac", "Planilla")",
+                    type: "Get",
+                    data: {
+                        IdPlanilla: idPlanilla,
+                        EsPermanente: EsPermanente
+                    },
+                    success: function(data) {
+                        if (data) {
+                            window.open("@Url.Action("GetArchivoElectronicoPlanilla", "Base")");
+                        }
+                    }
+                });
+        }
+
+    function EnviarArchivoElectronico(idPlanilla, EsPermanente) {
+           swal({
+               html: "<hr>",
+               title: '<span class="text-danger">Esta seguro de Enviar Planilla al Banco?</span>',
+               type: "warning",
+               showCancelButton: true,
+               confirmButtonText: 'Si',
+               confirmButtonColor: '#d33',
+               cancelButtonText: 'No',
+               allowOutsideClick: false
+           }).then(function () {
+               $.ajax({
+                    url: "@Url.Action("EnviarArchivoBac", "Planilla")",
+                    type: "Get",
+                    data: { IdPlanilla: idPlanilla,  EsPermanente: EsPermanente   },
+                    success: function(data) {  AlertaAjax(data);  },
+                    error: function (data) {   AlertaError();  },
+                });
+               },
+               function (dismiss) {
+                   if (dismiss === 'cancel') {
+
+
+                   }
+               });
+        }
+
+        function GenerarPartidaContable(idPlanilla) {
+            $.ajax({
+                url: "/Contabilidad/ViewGenerarPartidaPorPlanilla",
+                type: 'GET',
+                //cache: false,
+                data: { Id: idPlanilla },
+                beforeSend: function () {
+                    LoadWaitNotification();
+                },
+                success: function (data) {
+                    ShowModalBig("Generar Partida Contable", data);
+                },
+                complete: function () {
+                    UnloadWaitNotification();
+                }
+            });
+        }
+
+        function EnviarPlanillaPorCorreo(idPlanilla)
+        {
+            $.ajax({
+                    url: "@Url.Action("EnviarCorreosComprobantesPlanilla", "Planilla")",
+                    type: "Get",
+                    data: {
+                        IdPlanilla: idPlanilla
+                        
+                    },
+                    success: function(data) {
+                        if (data.Estado) {
+                            ShowboxSuccess("Correos Enviados", "Planilla");
+                            debugger;
+                            if (data.error.length > 0) {
+                                $.SmartMessageBox({
+                                    title: "Enviar Correo",
+                                    content: data.error.reduce((a, b) => a + b),
+                                    buttons: '[Aceptar]'
+                                }, function (ButtonPressed) {
+                                    if (ButtonPressed === "Aceptar") {
+
+                                    }
+
+                                });
+                            }
+                        } else {
+                            $.SmartMessageBox({
+                                title: "Enviar Correo",
+                                content: data.Mensaje,
+                                buttons: '[Aceptar]'
+                            }, function (ButtonPressed) {
+                                if (ButtonPressed === "Aceptar") {
+
+                                }
+
+                            });
+                        }
+                    }
+                });
+        }
+
+
+
+        $("#btnLimpiarFiltrosRowSemanal").click(function () {
+            var $row = $(this).closest("tr");
+            $row.find('input').val('').trigger('change');
+        });
+
+        $("#btnLimpiarFiltrosRowQuincenal").click(function () {
+            var $row = $(this).closest("tr");
+            $row.find('input').val('').trigger('change');
+        });
+
+
+
+        $("#TablaPrincipal thead th input[type=text]").on('keyup change', function () {
+            var tabla = new $.fn.dataTable.Api("#TablaPrincipal");
+            tabla.column($(this).parent().index() + ':visible').search(this.value).draw();
+
+        });
+
+
+        $("#TablaPrincipalQuincenal thead th input[type=text]").on('keyup change', function () {
+            var tabla = new $.fn.dataTable.Api("#TablaPrincipalQuincenal");
+            tabla.column($(this).parent().index() + ':visible').search(this.value).draw();
+
+        });
+
+
+        function AutorizarPlanilla(Id, boton) {
+            swal({
+                type: "warning",
+                title: '<span class="text-danger">Esta seguro de autorizar la Planilla?</span>',
+                text: 'Autorizado por:',
+                input: 'text',
+                inputAttributes: {
+                    autocapitalize: 'off'
+                },
+                showCancelButton: true,
+                confirmButtonText: 'Autorizar',
+                confirmButtonColor: '#d33',
+                cancelButtonText: 'No',
+                allowOutsideClick: () => !swal.isLoading()
+            }).then((result) => {
+
+                $.ajax({
+                    url: "/Planilla/AutorizarPlanilla",
+                    type: "post",
+                    data: { id: Id, autorizadoPor: result },
+                    success: function (data) {
+                        if (data.Success) {
+                            $.fn.dataTable.Api($(boton).closest("table")).ajax.reload().draw(false);
+                        }
+                        AlertaAjax(data);
+
+                    },
+                    error: function (data) {
+
+                        swal('Error de red', '', 'error');
+
+                    },
+                });
+            })
+        }
+
+
+
+        //LISTA PLANILLA SEMANAL
+      var table=  $('#TablaPrincipal').DataTable({
+          sDom: "<'dt-toolbar'<'col-xs-12 col-sm-6 hidden-xs'f><'col-sm-6 col-xs-12 hidden-xs'<'toolbar'>l>>" +
+          "t" +
+          "<'dt-toolbar-footer'<'col-sm-6 col-xs-12 hidden-xs'i><'col-xs-12 col-sm-6'p>>",
+            scrollX: true,
+            autoWidth: true,
+
+            language: {
+                "emptyTable": "No se encontraron resultados.",
+                "search": '<div class="icon-addon addon-md"><label for="search" class="glyphicon glyphicon-search"></label>',
+                "paginate": {
+                    first: "Primero",
+                    previous: "Anterior",
+                    next: "Siguiente",
+                    last: "Ultimo"
+                },
+                "lengthMenu": " _MENU_ ",
+                "info": "Mostrando registros del _START_ al _END_ de _TOTAL_ registros totales.",
+                "infoEmpty": "No hay registros para mostrar.",
+            },
+
+            order: [[1, "desc"]],
+            ajax: {
+                url: '@Url.Action("CargarListaPlanillaSemanal", "Planilla")',
+                method: "Get",
+                dataSrc: function (data) {
+                    return data;
+                }
+            },
+
+            columns: [
+                //{
+                //    "className": 'details-control',
+                //    "orderable": false,
+                //    "data": null,
+                //    "defaultContent": ''
+                //},
+                {
+                    data: null,
+                    render: function (data) {
+                        var opciones = '<div class="btn-group"> <button class="btn btn-info btn-xs dropdown-toggle" data-toggle="dropdown" aria-expanded="false" ' + (!data.EstadoPlanilla ? 'disabled' : "") + '> Acciones <i class="fa fa-caret-down fa-lg"></i> </button>';
+                        opciones += '<ul class="dropdown-menu">';
+                       // opciones += data.FueAutorizado ? '' : '<li><a href="javascript:void(0)" onclick="AutorizarPlanilla(' + data.Pk_IdPlanilla + ',this)"> Autorizar Planilla </a></li>';
+                        opciones += '<li><a href="/Planilla/VistaResumenPlanilla/' + data.Pk_IdPlanilla + '" > Ver Resumen de Planilla</a></li>';
+                        opciones += data.FueAutorizado ? '' : '<li><a href="/Planilla/AgregarIngresoDeduccionManualPlanilla/idPlanilla=' + data.Pk_IdPlanilla + '&esIngreso=0" > Agregar Deducciones</a></li>';
+                        //opciones += '<li><a href="/Planilla/VerInformacionDePlanilla/' + data.Pk_IdPlanilla + '" > Informacion Planilla</a></li>';
+                        @*opciones += '<li><a href="/Planilla/VistaPreliminarPlanilla/' + data.Pk_IdPlanilla + '" > Ver Planilla General</a></li>';
+                        opciones += '<li><a href="/Planilla/VistaPreliminarPlanilla?Id=' + data.Pk_IdPlanilla + '&IdTipoContrato=@ViewBag.IdTipoContrato_Permanente" > Ver Planilla Permanente</a></li>';
+                        opciones += '<li><a href="/Planilla/VistaPreliminarPlanilla?Id=' + data.Pk_IdPlanilla + '&IdTipoContrato=@ViewBag.IdTipoContrato_Temporal" > Ver Planilla Temporal</a></li>';*@
+                        opciones += '<li><a href="javascript:void(0)" onclick="ImprimirComprobantePlanillaSemanal(' + data.Pk_IdPlanilla+')"> Imprimir Comprobante Planilla </a></li>';
+                        @*if (str2bool('@ViewBag.EsContratoEspecial')) {
+                            opciones += '<li><a href="javascript:void(0)" onclick="ImprimirArchivoElectronico(' + data.Pk_IdPlanilla + ', true)"> Generar Archivo Electronico </a></li>';
+                            opciones += '<li><a href="javascript:void(0)" onclick="EnviarArchivoElectronico(' + data.Pk_IdPlanilla + ', true)"> Enviar Archivo Electronico </a></li>';
+                        } else {
+                            opciones += '<li><a href="javascript:void(0)" onclick="ImprimirArchivoElectronico(' + data.Pk_IdPlanilla + ', true)"> Generar Archivo Electronico Permanente </a></li>';
+                            opciones += '<li><a href="javascript:void(0)" onclick="ImprimirArchivoElectronico(' + data.Pk_IdPlanilla + ', false)"> Generar Archivo Electronico Temporal</a></li>';
+                            opciones += '<li><a href="javascript:void(0)" onclick="EnviarArchivoElectronico(' + data.Pk_IdPlanilla + ', true)"> Enviar Archivo Electronico Permanente </a></li>';
+                            opciones += '<li><a href="javascript:void(0)" onclick="EnviarArchivoElectronico(' + data.Pk_IdPlanilla + ', false)"> Enviar Archivo Electronico Temporal</a></li>';
+                        }*@
+                        opciones += data.FueAutorizado ? '' : '<li><a href="javascript:void(0)" onclick="GenerarPartidaContable(' + data.Pk_IdPlanilla + ',this)"> Generar Partida Contable </a></li>';
+                        opciones += data.FueAutorizado ? '' : '<li><a href="javascript:void(0)" onclick="ShowDeshabilitar(' + data.Pk_IdPlanilla + ',this)"> Deshabilitar </a></li>';
+
+                        opciones += '</ul></div>';
+                        return opciones;
+                    }
+                },
+                {
+                    data: 'Codigo'
+                },
+                {
+                    data: 'Descripcion'
+                },
+                {
+                    data: null,
+                    render: function (data) {
+                        return moment(data.FechaInicial).format("DD/MM/YYYY");
+                    }
+                },
+                {
+                    data: null,
+                    render: function (data) {
+                        return moment(data.FechaFinal).format("DD/MM/YYYY");
+                    }
+                },
+                {
+                    data: null,
+                    render: function (data) {
+                        return data.CantidadEmpleados;
+                    }
+                },
+                {
+                    data: null,
+                    render: function (data) {
+                        return "L. " + ConvertirDecimal(data.TotalAPagar);
+                    }
+                },
+                {
+                    data: null,
+                    render: function (data) {
+                        if (data.FueAutorizado) {
+                            return '<span class="padding-5 label label-success"><i class="fa fa-calendar-check"></i></span>'
+                        } else {
+                            return '<span class="padding-5 label label-danger"><i class="fa fa-calendar-times"></i></span>'
+                        }
+
+                    }
+                },
+                {
+                    data: 'AutorizadoPor'
+                },
+                {
+                    data: null,
+                    render: function (data) {
+                        if (data.EstadoPlanilla) {
+                            return '<span class="padding-5 label label-success">Activo</span>'
+                        } else {
+                            return '<span class="padding-5 label label-danger">Deshabilitado</span>'
+                        }
+
+                    }
+                }
+
+            ]
+
+        });
+
+
+
+        $('#TablaPrincipal tbody').on('click', 'td.details-control', function () {
+            var tr = $(this).closest('tr');
+            var row = table.row(tr);
+            if (row.child.isShown()) {
+                row.child.hide();
+                tr.removeClass('shown');
+            } else {
+                tr.addClass('shown');
+                tr.removeClass("blink");
+                CargarListaDetalleSemanal(row);
+            }
+        });
+
+
+
+
+        function CargarListaDetalleSemanal(row) {
+
+            var load = ' <center style="margin:50px;"><i class="fa fa-spinner fa-spin fa-2x fa-fw text-muted"></i></center>';
+            row.child(load).show();
+            $.ajax({
+                url: "/Planilla/VerDetallePlanillaSemanal",
+                method: "GET",
+                global: false,
+                data: { IdPlanilla: row.data().Pk_IdPlanilla },
+                success: function (data) {
+                    row.child(data).show();
+                },
+                error: function (data) {
+                    row.child("Error al cargar").show();
+                }
+            });
+
+        }
+
+
+
+        function ShowDeshabilitar(Id, boton) {
+            DeshabilitarRegistro(Id, boton, '/Planilla/DeshabilitarPlanilla');
+
+        }
+
+    </script>
+
+<script>
+        var tableQuincenal = $('#TablaPrincipalQuincenal').DataTable({
+            ajax: {
+                url: '@Url.Action("CargarListaPlanillaQuincenal", "Planilla")',
+                method: "Get",
+                dataSrc: function (data) {
+                    return data;
+                }
+            },
+            sDom: "<'dt-toolbar'<'col-xs-12 col-sm-6 hidden-xs'f><'col-sm-6 col-xs-12 hidden-xs'<'toolbar'>l>>" +
+            "t" +
+            "<'dt-toolbar-footer'<'col-sm-6 col-xs-12 hidden-xs'i><'col-xs-12 col-sm-6'p>>",
+            scrollX: true,
+            autoWidth: true,
+            language: {
+                "emptyTable": "No se encontraron resultados.",
+                "search": '<div class="icon-addon addon-md"><label for="search" class="glyphicon glyphicon-search"></label>',
+                "paginate": {
+                    first: "Primero",
+                    previous: "Anterior",
+                    next: "Siguiente",
+                    last: "Ultimo"
+                },
+                "lengthMenu": " _MENU_ ",
+                "info": "Mostrando registros del _START_ al _END_ de _TOTAL_ registros totales.",
+                "infoEmpty": "No hay registros para mostrar.",
+            },
+
+            order: [[1, "desc"]],
+
+
+            columns: [
+            //{
+            //    "className": 'details-control',
+            //    "orderable": false,
+            //    "data": null,
+            //    "defaultContent": ''
+            //},
+            {
+                data: null,
+                render: function (data) {
+                    var opciones = '<div class="btn-group"> <button class="btn btn-info btn-xs dropdown-toggle" data-toggle="dropdown" aria-expanded="false" ' + (!data.EstadoPlanilla ? 'disabled' : "") + '> Acciones <i class="fa fa-caret-down fa-lg"></i> </button>';
+                    opciones += '<ul class="dropdown-menu">';
+                    opciones += '<li><a href="/Planilla/VistaPreliminarPlanilla/' + data.Pk_IdPlanilla + '" > Ver Planilla General</a></li>';
+                   // opciones += data.FueAutorizado ? '' : '<li><a href="javascript:void(0)" onclick="AutorizarPlanilla(' + data.Pk_IdPlanilla + ',this)"> Autorizar Planilla </a></li>';
+                    opciones += data.FueAutorizado ? '' : '<li><a href="/Planilla/AgregarIngresoDeduccionManualPlanilla?idPlanilla=' + data.Pk_IdPlanilla + '&esIngreso=false" > Agregar Deducciones manual</a></li>';
+                    opciones += data.FueAutorizado ? '' : '<li><a href="/Planilla/AgregarIngresoDeduccionManualPlanilla?idPlanilla=' + data.Pk_IdPlanilla + '&esIngreso=true" > Agregar Ingresos manual</a></li>';
+                    opciones += '<li><a href="javascript:void(0)" onclick="EnviarPlanillaPorCorreo(' + data.Pk_IdPlanilla + ')"> Enviar Por Correo</a></li>';
+                    //opciones += '<li><a href="/Planilla/VistaResumenPlanilla/' + data.Pk_IdPlanilla + '" > Ver Resumen Planilla</a></li>';
+                   // opciones += '<li><a href="/Planilla/VerInformacionDePlanilla/' + data.Pk_IdPlanilla + '" > Ver Planilla</a></li>';
+                  
+                    opciones += '<li><a href="javascript:void(0)" onclick="ImprimirComprobantePlanillaSemanal(' + data.Pk_IdPlanilla + ')"> Imprimir Comprobante Planilla </a></li>';
+                  // opciones += '<li><a href="/Planilla/EditarPlanillaQuincenal/' + data.Pk_IdPlanilla + '" > Editar Planilla</a></li>';
+                    opciones += data.FueAutorizado ? '' : '<li><a href="javascript:void(0)" onclick="GenerarPartidaContable(' + data.Pk_IdPlanilla + ',this)"> Confirmar Planilla Contable </a></li>';
+                    opciones += data.FueAutorizado ? '' : '<li><a href="javascript:void(0)" onclick="ShowDeshabilitar(' + data.Pk_IdPlanilla + ',this)"> Deshabilitar </a></li>';
+                    opciones += '</ul></div>';
+                    return opciones;
+                }
+            },
+            {
+                data: 'Codigo'
+            },
+            {
+                data: 'Descripcion'
+            },
+            {
+                data: null,
+                render: function (data) {
+                    return moment(data.FechaInicial).format("DD/MM/YYYY");
+                }
+            },
+            {
+                data: null,
+                render: function (data) {
+                    return moment(data.FechaFinal).format("DD/MM/YYYY");
+                }
+            },
+            {
+                data: null,
+                render: function (data) {
+                    return data.CantidadEmpleados;
+                }
+            },
+            {
+                data: null,
+                render: function (data) {
+                    return "Lps. " + ConvertirDecimal(data.TotalAPagar);
+                }
+            },
+            {
+                data: null,
+                render: function (data) {
+                    if (data.FueAutorizado) {
+                        return '<span class="padding-5 label label-success"><i class="fa fa-calendar-check"></i></span>'
+                    } else {
+                        return '<span class="padding-5 label label-danger"><i class="fa fa-calendar-times"></i></span>'
+                    }
+
+                }
+            },
+            {
+                data: 'AutorizadoPor'
+            },
+            {
+                data: 'PartidaContable'
+            },
+
+                
+            {
+                data: null,
+                render: function (data) {
+                    if (data.EstadoPlanilla) {
+                        return '<span class="padding-5 label label-success">_Activo_</span>'
+                    } else {
+                        return '<span class="padding-5 label label-danger">Inactivo</span>'
+                    }
+
+                }
+            }
+
+            ]
+
+        });
+
+
+
+</script>
+}

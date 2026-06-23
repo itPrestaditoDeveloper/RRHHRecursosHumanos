@@ -1,0 +1,207 @@
+﻿@using System.Reflection
+@using BaseTemplate.Classes.Reflection
+@using BaseTemplate.Helpers
+@using BaseTemplate.Helpers.Reflection
+
+@model System.Collections.IEnumerable
+
+<div class="col-lg-12" id="">
+    <div class="jarviswidget jarviswidget-color-blueDark jarviswidget-sortable">
+        <header role="heading">
+            <h2>
+                <span class="fa fa-list-ul"></span> @Model.GetLabel()
+            </h2>
+            <div class="widget-toolbar" role="menu">
+                @*<button type="button" class="btn btn-success" id="btnConfirmarCargaMasivo">
+            @Model.GetLabel()
+        </button>*@
+                @Html.ActionLink("Nuevo", "Create", null, new { @class = "btn btn-success" })
+
+                @*@if (string.IsNullOrEmpty(TempData["CreateUrl"]?.ToString() ?? ""))
+                {
+                    @Html.ActionLink("Nuevo", "Create", null, new { @class = "btn btn-success" })
+                }
+                else
+                {
+                    <a class="btn btn-success" href="@TempData["CreateUrl"].ToString()">Nuevo</a>
+                }*@
+
+            </div>
+        </header>
+        
+        <div role="content">
+            <div class="widget-body no-padding">
+                <div>
+                    <div class="">
+                        <section>
+                            <table class="table table-responsive table-bordered " id="tablaGenerica" width="100%">
+                                <thead>
+                                <tr data-title>
+                                    <th>Acciones</th>
+                                    @foreach (var property in Model.VisibleProperties())
+                                    {
+                                        <th>
+                                            @property.GetLabel().ToSeparatedWords()
+                                        </th>
+                                    }
+                                    
+                                </tr>
+                                </thead>
+                                <tbody>
+                                @{
+                                    int index = 0;
+                                   
+                                }
+                                    @foreach (var model in Model)
+                                    {
+                                        ViewData[index.ToString()] = model;
+                                        <tr>
+                                            <td>
+                                                @{
+
+                                                    ViewBag.routevalues = model.GetIdValue();
+                                                }
+                                                <div class="btn-group">
+                                                    <a class="btn btn-info btn-xs dropdown-toggle" data-toggle="dropdown" href="#">
+                                                        Acciones
+                                                        <span class="caret"></span>
+                                                    </a>
+
+                                                    <ul class="dropdown-menu">
+                                                        @{
+                                                            @Html.ListMenuStatus(model, model.GetIdValue(), Url, TempData["MenuExtra"] as List<StatusMenu>);
+                                                        }
+                                                    </ul>
+                                        
+                                                    @{
+                                                        @Html.TryPartial("_actions", model)
+                                                    }
+                                          
+                                                </div>
+                                            </td>
+
+                                            @foreach (var property in model.VisibleProperties())
+                                            {
+                                                <td>
+                                                    @Html.Display(index + "." + property.Name)
+                                                </td>
+                                               
+                                            }
+
+                                        </tr>
+                                                                index++;
+                               }
+                                </tbody>
+                            </table>
+                        </section>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+@section Scripts{
+    <script>
+        $('#tablaGenerica').DataTable({
+            "sDom": "<'dt-toolbar'<'col-xs-12 col-sm-6 hidden-xs'f><'col-sm-6 col-xs-12 hidden-xs'l<'toolbar'>>r>" +
+                "t" +
+                "<'dt-toolbar-footer'<'col-sm-6 col-xs-12 hidden-xs'i><'col-xs-12 col-sm-6'p>>",
+            "autoWidth": true,
+            "scrollX":true,
+            "pageLength": 20,
+            "language": {
+                "emptyTable": "No se encontraron resultados.",
+                "search":
+                    '<div class="icon-addon addon-md"><label for="search" class="glyphicon glyphicon-search"></label>',
+                "paginate": {
+                    first: "Primero",
+                    previous: "Anterior",
+                    next: "Siguiente",
+                    last: "Ultimo"
+                },
+                "info": "Mostrando registros del _START_ al _END_ de _TOTAL_ registros totales.",
+                "infoEmpty": "No hay registros para mostrar.",
+            }
+        });
+
+        $("#tablaGenerica tbody").on("click",
+            "tr a[data-delete]",
+            function() {
+                var datatable = new $.fn.dataTable.Api("#tablaGenerica");
+                
+                //var row = datatable.row($(this).closest("tr")).data();
+                var titles = Titles();
+                var estado = $($($(this).closest("tr")).children()[titles.Estado]);
+                var menu = $(this).closest("ul");
+                var cantidad = menu.find("li[style='display: block;']").length;
+                
+                var Message = {
+                    message: cantidad > 1 ? "deshabilitar" : "habilitar",
+                    icon: cantidad > 1 ? "fa fa-times" : "fa fa-check",
+                    color: cantidad > 1 ? "red" : "green",
+                    success: cantidad > 1 ? "Deshabilitado" : "Habilitado"
+                };
+
+                var url = $(this).attr("data-url");
+                $.SmartMessageBox({
+                        title: '<i class="' +
+                            Message.icon +
+                            '" style="color:' +
+                            Message.color +
+                            '"></i> Esta seguro de ' +
+                            Message.message +
+                            ' el registro?',
+                        content: "",
+                        iconSmall: "fa fa-check fa-2x fadeInRight animated",
+                        buttons: '[No][Si]'
+                    },
+                    function(ButtonPressed) {
+                        if (ButtonPressed === "Si") {
+                            $.ajax({
+                                url: url,
+                                type: "POST",
+                                success: function (data) {
+                                    if (data) {
+                                        ShowboxSuccess("Registro " + Message.success, "Confirmado");
+                                        if (cantidad > 1) {
+                                            $($(menu).find("li")[0]).css("display", "none");
+                                            $($(menu).find("li")[1]).find("a").text("Habilitar");
+                                            estado.text("Inactivo");
+
+                                        } else {
+                                            $($(menu).find("li")[0]).css("display", "block");
+                                            $($(menu).find("li")[1]).find("a").text("Deshabilitar");
+                                            estado.text("Activo");
+
+                                        }
+                                        console.log(data);
+                                    } else {
+                                        ShowboxError("Error al Actualizar","Error")
+                                    }
+                                    
+                                    
+                                }
+                            });
+
+                        }
+                        if (ButtonPressed === "No") {
+                            ShowboxError("Se ha cancelado la transacción", "Error");
+                        }
+                    });
+            });
+
+        function Titles() {
+            var encabezado = $("#tablaGenerica thead").find("tr[data-title]").children("th");
+            var data = {};
+            var x = 0;
+            $.each(encabezado,
+                function(index, value) {
+                    data[$(value).text().trim()] = x;
+                    x++;
+                });
+            return data;
+        }
+
+    </script>
+}

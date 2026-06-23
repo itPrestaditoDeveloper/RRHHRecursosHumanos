@@ -1,0 +1,275 @@
+﻿@using BaseTemplate.Models.Base
+@model BaseTemplate.Models.ConfigurationViewModel
+
+@*@{
+        ViewBag.Title = "CreateUser";
+        Layout = "~/Views/Shared/_Layout.cshtml";
+    }*@
+<br />
+
+
+
+<div class="col-xs-12 col-sm-12 col-md-6 col-lg-6">
+    <div class="jarviswidget jarviswidget-color-darken jarviswidget-sortable" id="wid">
+        <header role="heading">
+            <span class="widget-icon"> <i class="fa fa-user"></i> </span>
+            <h2><strong>Create New</strong> <i>  Configuration</i></h2>
+        </header>
+        <!-- widget div-->
+        <div role="">
+            <!-- widget content -->
+            <div class="widget-body">
+                @using (Html.BeginForm())
+                {
+                    @Html.AntiForgeryToken()
+
+                    <div class="form-horizontal">
+
+                        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+
+
+                        @Html.HiddenFor(model => model.IdApplication, new { htmlAttributes = new { @class = "form-control", @maxlength = "50" } })
+
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.AppName, htmlAttributes: new { @class = "control-label col-md-2" })
+                            <div class="col-md-10">
+                                <div class="input-group">
+                                    @Html.EditorFor(model => model.AppName, new { htmlAttributes = new { @class = "form-control", @maxlength = "50", @disabled = "disabled" } })
+                                    <span class="input-group-addon"><i class="fa fa-desktop"></i></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.NameConfiguration, htmlAttributes: new { @class = "control-label col-md-2" })
+                            <div class="col-md-10">
+                                <div class="input-group">
+                                    @Html.EditorFor(model => model.NameConfiguration, new { htmlAttributes = new { @class = "form-control", @maxlength = "50" } })
+                                    <span class="input-group-addon"><i class="fa fa-user"></i></span>
+                                </div>
+                                @Html.ValidationMessageFor(model => model.NameConfiguration, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <hr />
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.ValueConfiguration, htmlAttributes: new { @class = "control-label col-md-2" })
+                            <div class="col-md-10">
+                                <div class="input-group">
+                                    @Html.EditorFor(model => model.ValueConfiguration, new { htmlAttributes = new { @class = "form-control", @maxlength = "50" } })
+                                    <span class="input-group-addon"><i class="fa fa-user"></i></span>
+                                </div>
+                                @Html.ValidationMessageFor(model => model.ValueConfiguration, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <hr />
+                    </div>
+
+                    <div class="widget-footer">
+                        <a href="~/User/ListApplication" class="btn btn-danger" type="button">Return</a>
+                        <button type="submit" value="Create" class="btn btn-success">Save</button>
+                    </div>
+
+                }
+            </div>
+            <!-- end widget content -->
+        </div>
+        <!-- end widget div -->
+    </div>
+
+</div>
+
+<div class="col-xs-12 col-sm-12 col-md-6 col-lg-6">
+    <div class="jarviswidget jarviswidget-color-darken jarviswidget-sortable" data-widget-editbutton="true" id="wid">
+        <header role="heading">
+            <span class="widget-icon"> <i class="fa fa-desktop"></i> </span>
+            <h2><strong>Configuration </strong></h2>
+            <div class="widget-toolbar" role="menu">
+                @*<a class="btn btn-primary" onclick="ShowCreateRole()">New Role</a>*@
+            </div>
+        </header>
+        <!-- widget div-->
+        <div role="content">
+            <!-- widget content -->
+            <div class="jarviswidget-editbox no-padding" style="display: none;" id="containerrole">
+                <!-- This area used as dropdown edit box -->
+
+            </div>
+            <div class="widget-body">
+                <table class="table table-bordered table-responsive table-hover" id="tableConfig">
+                    <thead>
+                        <tr>
+
+                            <th>
+                                @Html.DisplayNameFor(model => model.Id)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.IdApplication)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.NameConfiguration)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.ValueConfiguration)
+                            </th>
+
+
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model != null)
+                        {
+                            foreach (var item in Model.ListOfConfiguration)
+                            {
+                                <tr>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.Id)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.IdApplication)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.NameConfiguration)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.ValueConfiguration)
+                                    </td>
+
+                                    <td>
+                                        <div class="btn-group btn-sm no-padding">
+                                            <button type="button" class="btn btn-link dropdown-toggle no-padding" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Action  <span class="caret"></span></button>
+                                            <ul class="dropdown-menu">
+
+                                                <li><a href="#" onclick="ModalEditMessage(@item.Id, '@item.AppName')">Editar</a></li>
+                                                <li><a href="#" onclick="Delete(@item.Id, this)">Borrar</a></li>
+
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+
+                    </tbody>
+
+                </table>
+            </div>
+            <!-- end widget content -->
+        </div>
+        <!-- end widget div -->
+    </div>
+
+</div>
+
+
+@section Scripts {
+
+    @Scripts.Render("~/bundles/jqueryval")
+
+    <script>
+
+    $(document).ready(function () {
+
+
+
+
+        $("#tableConfig").dataTable();
+
+
+
+
+
+
+    });
+        function Delete(id) {
+            $.SmartMessageBox({
+                tittle: "Smart Alert!",
+                content: "<h1>Seguro que desea eliminar la configuracion<h1>",
+                buttons: '[No][Yes]'
+            }, function (ButtonPressed) {
+                if (ButtonPressed == "Yes") {
+                    $.ajax({
+                        url: '/User/DeleteConfigurationApp',
+                        type: 'GET',
+                        cache: false,
+                        data: { Id: id },
+                        success: function (data) {
+
+                            location.reload();
+                        },
+                        error: function (data) {
+
+                        },
+                        complete: function (data) {
+
+                        }
+                    });
+                }
+                if (ButtonPressed == "No") {
+
+                }
+
+            });
+           
+        }
+
+
+        function SaveEdit() {
+
+            var config = {
+                Id: $("#validation-form").attr("data-idConfiguration"),
+                IdApplication: $("#validation-form").attr("data-IdApplication"),
+                AppName: $("#validation-form").attr("data-appname"),
+                ValueConfiguration: $("#valueConfig").val(),
+                NameConfiguration: $("#nameConfig").val()
+            }
+
+            $.ajax({
+                url: '/User/EditConfigurationApp',
+                type: "POST",
+                data: { Model: config },
+                cache: false,
+                success: function (data) {
+
+
+                        location.reload();
+
+                },
+                error: function (data) {
+                    alert("error");
+                },
+                complete: function () {
+                }
+            });
+        }
+
+        function ModalEditMessage(id, name) {
+            $.ajax({
+                url: '/User/EditConfigurationApp',
+                type: 'GET',
+                cache: false,
+                data: { Id: id },
+                success: function (data) {
+                    $("#MyModalBodyClean").html(data);
+                    $("#MyModalClean").modal("show");
+
+                 
+                 
+
+                },
+                error: function (data) {
+                    alert("Error en el llamado de la vista editar")
+                },
+                complete: function (data) {
+
+                }
+            });
+        }
+    </script>
+
+
+}
+<a href="~/Views/MultiLanguage/CreateDictionary.cshtml">~/Views/MultiLanguage/CreateDictionary.cshtml</a>

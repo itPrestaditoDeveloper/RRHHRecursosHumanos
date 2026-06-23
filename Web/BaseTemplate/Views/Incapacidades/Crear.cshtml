@@ -1,0 +1,798 @@
+﻿@model BaseTemplate.Models.Incapacidad.ListarIncapacidadesViewModel
+@using BaseTemplate.Models.Incapacidad;
+<div class="jarviswidget jarviswidget-color-darken">
+    <header role="heading">
+        <h2>
+            <span class="fa fa-edit"></span>
+            Incapacidades
+        </h2>
+        <div class="widget-toolbar" role="menu">
+            <a class="btn btn-primary" href="/Incapacidades/Index">Regresar a Lista</a>
+        </div>
+    </header>
+    <div>
+        <div class="widget-body">
+            <div class="smart-form">
+                <fieldset>
+
+                    <div class="row">
+                        <div class="col col-6">
+                            <fieldset>
+                                <legend><i class="fa fa-user fa-fw text-muted"></i> Informacion</legend>
+                                <div class="row">
+                                    <section class="col col-lg-12 col-md-12">
+                                        <div class="form-group">
+                                            Empleado
+                                            <label class="input">
+                                                <select class="select2" id="Personas"></select>
+                                            </label>
+                                        </div>
+                                    </section>
+                                    <section>
+                                        <section class="col col-4">
+                                            <div class="form-group">
+                                                Fecha de Ingreso:
+                                                <label class="control-label" id="fechaIngreso">
+
+                                                </label>
+                                            </div>
+                                        </section>
+                                        <section class="col col-4">
+                                            <div class="form-group">
+                                                Puesto:
+                                                <label class="control-label" id="puesto">
+
+                                                </label>
+                                            </div>
+                                        </section>
+                                        <section class="col col-4">
+                                            <div class="form-group">
+                                                Salario Base:
+                                                <label class="control-label" id="salarioBase">
+
+                                                </label>
+                                            </div>
+                                        </section>
+
+
+                                    </section>
+                                </div>
+                            </fieldset>
+                            <fieldset>
+                                <div class="row">
+                                    <section class="col col-6">
+                                        <div class="form-group">
+                                            Fecha Inicio
+                                            <label class="input">
+                                                <input readonly class="form-control" id="fechaInicio" value="@Model.FechaInicio.ToString("dd/MM/yyyy")" />
+                                            </label>
+
+                                        </div>
+                                    </section>
+                                    <section class="col col-6">
+                                        <div class="form-group">
+                                            Cantidad de dias
+                                            <label class="input">
+                                                <input type="number" class="form-control" id="cantidadDias" value="@Model.CantidadDias" />
+                                            </label>
+
+                                        </div>
+                                    </section>
+
+                                </div>
+                                <div class="row">
+                                    <section class="col col-6">
+                                        <div class="form-group">
+                                            Fecha Final
+                                            <label class="input">
+                                                <input readonly class="form-control" id="fechaFinal" value="@Model.FechaFinal.ToString("dd/MM/yyyy")" />
+                                            </label>
+
+                                        </div>
+                                    </section>
+                                    <section class="col col-6">
+                                        <div class="form-group">
+                                            Fecha Regreso
+                                            <label class="input">
+                                                <input readonly class="form-control" id="fechaRegreso" />
+                                            </label>
+
+                                        </div>
+                                    </section>
+                                </div>
+                                <div class="row">
+                                    <section class="col col-6">
+                                        <div class="form-group">
+                                            Institucion
+                                            @Html.DropDownListFor(model => model.IdTipoInstitucionMedica, new SelectList(ViewBag.ListarTipoInstitucionMedica, "Value", "Text"), "", new { @class = "form-control", @style = "width:100%", @Id = "TipoInstitucionMedica" })
+                                        </div>
+                                    </section>
+                                    <section class="col col-6">
+                                        <div class="form-group">
+                                            Presuncion de Riesgo
+                                            @Html.DropDownListFor(model => model.IdTipoInstitucionMedica, new SelectList(ViewBag.ListarTipoPresucionDeRiesgos, "Value", "Text"), "", new { @class = "form-control", @style = "width:100%", @Id = "TipoPresucionDeRiesgo" })
+                                        </div>
+                                    </section>
+                                </div>
+                                <div class="row">
+                                    <section class="col col-6">
+                                        <br />
+                                        <label class="checkbox"><input type="checkbox" id="chkEsDictamen" @(Model.EsDictamen ? "checked" : "") /><i></i> Es Dictamen</label>
+                                    </section>
+                                    <section class="col col-6">
+                                        <br />
+                                        <label class="checkbox"><input type="checkbox" id="chkRefrendadaPorIHSS" @(Model.RefrendadaPorIHSS ? "checked" : "") @(Model.IdTipoInstitucionMedica == @ViewBag.IdInstitucionPrivada ? "" : "disabled") /><i></i> Refrendado por IHSS</label>
+                                    </section>
+                                </div>
+                            </fieldset>
+                            <fieldset>
+                                <div class="row">
+                                    <section class="col col-lg-12">
+                                        <div class="form-group">
+                                            Motivo
+                                            <textarea class="form-control" id="motivo" rows="4">@Model.Motivo </textarea>
+                                        </div>
+                                    </section>
+                                </div>
+                            </fieldset>
+
+                        </div>
+                        <div class="col col-6">
+                            <fieldset>
+                                <legend><i class="fa fa-building fa-fw text-muted"></i> Empresa</legend>
+                                <section>
+                                    <div>
+                                        <table class="table table-responsive table-bordered  table-hover" id="tablaPagoEmpresa" style="width:100%;">
+                                            <thead>
+                                                <tr>
+                                                    <th>Descripcion</th>
+                                                    <th>Sueldo Mensual</th>
+                                                    <th>Sueldo Diario</th>
+                                                    <th>Dias de Incapacidad</th>
+                                                    <th>Total Pago</th>
+                                                    <th>34% Porcion de la empresa</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody></tbody>
+                                        </table>
+                                    </div>
+
+                                </section>
+                                <section class="col-lg-12">
+                                    <div class="pull-right">
+                                        <h5><label class="text-muted">Total a Pagar Empresa 34% Lps: </label> <label class="" id="Total34">0</label></h5>
+                                    </div>
+                                </section>
+                            </fieldset>
+                            <fieldset style="padding-top:10px;">
+                                <legend><i class="fa fa-building fa-fw text-muted"></i> IHSS</legend>
+                                <section>
+                                    <div>
+                                        <table class="table table-responsive table-bordered  table-hover" id="tablaPagoIHSS" style="width:100%;">
+                                            <thead>
+                                                <tr>
+                                                    <th>Descripcion</th>
+                                                    <th>Sueldo Mensual</th>
+                                                    <th>Sueldo Diario</th>
+                                                    <th>Dias de Incapacidad</th>
+                                                    <th>Total Pago</th>
+                                                    <th>66% Porcion del IHSS</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody></tbody>
+                                        </table>
+                                    </div>
+                                </section>
+                                <section class="col-lg-12">
+                                    <div class="pull-right">
+                                        <h5><label class="text-muted">Total a Pagar IHSS 66% Lps: </label> <label class="" id="Total66">0</label></h5>
+                                    </div>
+                                </section>
+                            </fieldset>
+                            <fieldset style="display:none;">
+                                <label class="checkbox"><input type="checkbox" id="chkPagadoPorCheque" @(Model.PagoPorCheque ? "checked" : "") /><i></i> ¿Se pagará por medio de cheque?</label>
+                                <div id="chequeArea" style="display:none;">
+                                    <br />
+                                    <section class="col col-6">
+                                        <div class="form-group">
+                                            Total a pagar por cheque:
+                                            <label class="input">
+                                                @Html.EditorFor(model => model.TotalAPagarPorCheque, new { htmlAttributes = new { @class = "form-control InputDecimal" } })
+                                            </label>
+
+                                        </div>
+                                    </section>
+
+                                    <section class="col col-6">
+                                        <div class="form-group">
+                                            Cantidad de Cuotas:
+                                            <label class="input">
+                                                @Html.EditorFor(model => model.CantidadDeCuotas, new { htmlAttributes = new { @class = "form-control" } })
+                                            </label>
+
+                                        </div>
+                                    </section>
+
+                                    <section class="col col-6">
+                                        <div class="form-group">
+                                            Cuota por Planilla:
+                                            <label class="input">
+                                                @Html.EditorFor(model => model.CuotaPorPlanilla, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly" } })
+                                            </label>
+
+                                        </div>
+                                    </section>
+
+                                    <section class="col col-6">
+                                        <div class="form-group">
+                                            Fecha de Inicio de pago de cuota:
+                                            <label class="input">
+                                                <input value="@Model.FechaInicioPorCheque.ToString("dd/MM/yyyy")" class="form-control" id="FechaInicioPagoCuota" readonly />
+                                            </label>
+
+                                        </div>
+                                    </section>
+
+                                </div>
+                            </fieldset>
+
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend><i class="fa fa-file-alt fa-fw text-muted"></i> Documentos</legend>
+
+                    <section class="col col-6">
+                        <label class="control-label">Buscar Documento</label>
+                        <label class="input">
+                            <label for="Fotografia1" class="input input-file">
+                                <div class="button">
+                                    <input type="file" name="Fotografia1" id="Fotografia1" onchange="this.parentNode.nextSibling.value = this.value">Buscar
+                                </div><input type="text" placeholder="Buscar Documento" readonly="">
+                            </label>
+                        </label>
+                    </section>
+                    <section class="col col-2">
+                        <label class="control-label"></label>
+                        <label class="input">
+                            <button type="button" class="btn btn-primary btn-sm" id="btnAgregarDocumento">Agregar</button>
+                        </label>
+                    </section>
+
+                    <br />
+                    <section class="col col-lg12">
+                        <table class="table table-responsive table-bordered  table-hover" id="tablaDocumentacionPorIncapacidad" width="100%">
+                            <thead>
+                                <tr>
+                                    <th></th>
+                                    <th>Descripcion</th>
+                                    <th>Documento</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </section>
+                </fieldset>
+            </div>
+
+            @*<fieldset>
+                    <section class="col-lg-6">
+                        <section class="col-lg-12" style="display:none;">
+                            <div class="smart-form">
+                                <fieldset>
+
+                                        <div class="pull-left">
+                                            Pago Diario Lps: <label id="PagoDiarioTotal"></label>
+                                        </div>
+                                        <div class="pull-right">
+                                            Total a Pagar 100% Lps: <label id="PagoTotal100">@Model.TotalAPagar_Porcentaje100</label>
+                                        </div>
+
+                                </fieldset>
+                            </div>
+                        </section>
+                    </section>
+
+                </fieldset>*@
+
+            <div class="widget-footer">
+                <a href="@Url.Action("Index","Incapacidades")" class="btn btn-default btn-lg">
+                    <i class="fa fa-arrow-circle-o-left"></i>
+                    Cancelar
+                </a>
+                @if (Model.Vista == false)
+                {
+                    <button class="btn btn-primary btn-lg" type="button" id="CrearIncapacidad">
+                        <i class="fa fa-save" id=""></i>
+                        Guardar
+                    </button>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts{
+    <script>
+
+        @if (Model.Vista)
+        {
+            <text>
+        for (var a of $("input").toArray())
+        {
+            $(a).prop("disabled", true);
+        }
+
+        for (var a of $("select").toArray()) {
+            $(a).prop("disabled", true);
+        }
+
+            </text>
+        }
+
+        var informacion = @Html.Raw(Json.Encode(ViewBag.ListarPersonas as List<InfoPersonasIncapacidadViewModel>));
+        var personas = informacion.map(x => { return { id: x.IdPersona, text: x.ValueSelect } });
+
+        var modelDb = @Html.Raw(Json.Encode(Model));
+
+        $("#Personas").select2({ data: personas, width: "100%" });
+
+        var SalarioMinimo = @ViewBag.SalarioMinimo;
+        var DiasDeIncapacidad100 = parseInt($("#cantidadDias").val()) < @ViewBag.DiasDeIncapacidadAlCienPorciento ? $("#cantidadDias").val() : @ViewBag.DiasDeIncapacidadAlCienPorciento;
+        var PorcentajePagoEmpresa = @ViewBag.PorcentajePagoEmpresa;
+        var DiasRestantes = parseInt($("#cantidadDias").val()) < @ViewBag.DiasDeIncapacidadAlCienPorciento ? 0 : parseInt($("#cantidadDias").val()) - @ViewBag.DiasDeIncapacidadAlCienPorciento;
+
+
+        var model = informacion.find(i => i.IdPersona == parseInt($("#Personas").val()));
+        var cantidadPorCuota = () => (parseFloat($("#TotalAPagarPorCheque").val()) / parseFloat($("#CantidadDeCuotas").val())).toFixed(2);
+
+        $("#Personas").change(function () {
+            model = informacion.find(i => i.IdPersona == parseInt($("#Personas").val()));
+            CargarIncapacidades();
+            $("#cantidadDias").change();
+        });
+
+        $("#CuotaPorPlanilla").prop("readonly", "true");
+        function CargarIncapacidades()
+        {
+            $("#fechaIngreso").text(moment(model.FechaIngreso).format("DD/MM/YYYY"));
+            $("#fechaInicio").css("background", "white");
+            $("#FechaInicioPagoCuota").css("background", "white");
+            $("#puesto").text(model.Puesto);
+            $("#salarioBase").text(model.SalarioBase);
+            $("#CuotaPorPlanilla").val(parseFloat($("#CuotaPorPlanilla").val()).toFixed(2));
+            $("#chkPagadoPorCheque").change();
+            $("#cantidadDias").change();
+
+        }
+
+
+        $("#TipoInstitucionMedica").select2();
+        $("#TipoPresucionDeRiesgo").select2();
+
+        $("#fechaInicio").datepicker({
+            dateFormat: 'dd/mm/yy',
+            changeMonth: true,
+            changeYear: true,
+            prevText: '<i class="fa fa-chevron-left"></i>',
+            nextText: '<i class="fa fa-chevron-right"></i>',
+            onSelect: function (dateText) {
+                GetResultados(dateText);
+            }
+        });
+
+        $("#FechaInicioPagoCuota").datepicker({
+            dateFormat: 'dd/mm/yy',
+            changeMonth: true,
+            changeYear: true,
+            prevText: '<i class="fa fa-chevron-left"></i>',
+            nextText: '<i class="fa fa-chevron-right"></i>'
+        });
+
+        $("#cantidadDias").change(function () {
+            GetResultados($("#fechaInicio").val());
+            var DiasAl100 = $("#cantidadDias").val() <  @ViewBag.DiasDeIncapacidadAlCienPorciento ? $("#cantidadDias").val() :  @ViewBag.DiasDeIncapacidadAlCienPorciento;
+            DiasRestantes = (parseInt($("#cantidadDias").val()) -  @ViewBag.DiasDeIncapacidadAlCienPorciento) > 0 ? (parseInt($("#cantidadDias").val()) -  @ViewBag.DiasDeIncapacidadAlCienPorciento) : 0;
+
+            modelCalculoIncapacidades = [
+                {
+                    Index: 1,
+                    Descripcion: "Dias al 100%",
+                    SueldoMensual: (model.SalarioBase).toFixed(2),
+                    SueldoDiario: (model.SalarioBase / 30).toFixed(2),
+                    DiasDeIncapacidad: DiasAl100,
+                    TotalPago: ((model.SalarioBase / 30) * DiasAl100).toFixed(2),
+                    PorcionDeLaEmpresa: ((model.SalarioBase / 30) * DiasAl100).toFixed(2)
+                },
+                {
+                    Index: 2,
+                    Descripcion: "Sueldo cotizable segun ley",
+                    SueldoMensual: (SalarioMinimo).toFixed(2),
+                    SueldoDiario: (SalarioMinimo / 30).toFixed(2),
+                    DiasDeIncapacidad: DiasRestantes,
+                    TotalPago: ((SalarioMinimo / 30) * DiasRestantes).toFixed(2),
+                    PorcionDeLaEmpresa: (((SalarioMinimo / 30) * DiasRestantes) * PorcentajePagoEmpresa).toFixed(2)
+                },
+                //{
+                //    Index: 3,
+                //    Descripcion: "Excedente Salario",
+                //    SueldoMensual: (model.SalarioBase).toFixed(2),
+                //    SueldoDiario: (model.SalarioBase / 30).toFixed(2),
+                //    DiasDeIncapacidad: DiasRestantes,
+                //    TotalPago: ((model.SalarioBase / 30) * DiasRestantes).toFixed(2),
+                //    PorcionDeLaEmpresa: (((model.SalarioBase / 30) * DiasRestantes) - ((SalarioMinimo / 30) * DiasRestantes)).toFixed(2)
+                //}
+            ];
+
+            modelCalculoIHHSS = [
+                {
+                    Index: 1,
+                    Descripcion: "Sueldo cotizable segun ley",
+                    SueldoMensual: (SalarioMinimo).toFixed(2),
+                    SueldoDiario: (SalarioMinimo / 30).toFixed(2),
+                    DiasDeIncapacidad: DiasRestantes,
+                    TotalPago: ((SalarioMinimo / 30) * DiasRestantes).toFixed(2),
+                    PorcionDeLaEmpresa: (((SalarioMinimo / 30) * DiasRestantes) * (1 - PorcentajePagoEmpresa)).toFixed(2)
+                }
+            ];
+            var total34 = (modelCalculoIncapacidades.map(i => parseFloat(i.PorcionDeLaEmpresa)).reduce((a, b) => a + b)).toFixed(2);
+            var total66 = (modelCalculoIHHSS.map(i => parseFloat(i.PorcionDeLaEmpresa)).reduce((a, b) => parseFloat(a) + parseFloat(b))).toFixed(2);
+            $("#Total34").text(total34);
+            $("#Total66").text(total66);
+
+            $("#PagoTotal100").text((parseFloat(total34) + parseFloat(total66)).toFixed(2));
+            var tablaEmpresa = $.fn.dataTable.Api("#tablaPagoEmpresa");
+            tablaEmpresa.clear();
+            tablaEmpresa.rows.add(modelCalculoIncapacidades).draw(false);
+
+
+            var tablaIHSS = $.fn.dataTable.Api("#tablaPagoIHSS");
+            tablaIHSS.clear();
+            tablaIHSS.rows.add(modelCalculoIHHSS).draw(false);
+        });
+
+        function GetResultados(dateText) {
+            $.ajax({
+                url: "/Incapacidades/GetFechaFinalIncapacidades",
+                method: "Get",
+                data: { FechaInicial: moment(dateText, "DD/MM/YYYY").format("YYYY-MM-DD"), DiasATomar: ($("#cantidadDias").val() == "" ? 0 : $("#cantidadDias").val()) },
+                success: function (resp) {
+                    $("#fechaFinal").val(moment(resp.FechaFinal).format("DD/MM/YYYY"));
+                    $("#fechaRegreso").val(moment(resp.FechaRegreso).format("DD/MM/YYYY"));
+                }
+            });
+        }
+
+
+
+        $("#TipoInstitucionMedica").change(function () {
+            if ($(this).val() == '@ViewBag.IdInstitucionPrivada') {
+                $("#chkRefrendadaPorIHSS").prop("disabled", false);
+            } else {
+                $("#chkRefrendadaPorIHSS").prop("disabled", true);
+                $("#chkRefrendadaPorIHSS").prop("checked", false);
+            }
+        });
+
+        $("#tablaDocumentacionPorIncapacidad").dataTable({
+            "sDom": "<'dt-toolbar'<'col-xs-12 col-sm-6 hidden-xs'f><'col-sm-6 col-xs-12 hidden-xs'<'toolbar'>>>" +
+            "t" +
+            "<'dt-toolbar-footer'<'col-sm-6 col-xs-12 hidden-xs'i><'col-xs-12 col-sm-6'p>>",
+            "autoWidth": true,
+            "scrollX": true,
+            "language": {
+                "emptyTable": "No se encontraron resultados.",
+                "search": '<div class="icon-addon addon-md"><label for="search" class="glyphicon glyphicon-search"></label>',
+                "paginate": {
+                    first: "Primero",
+                    previous: "Anterior",
+                    next: "Siguiente",
+                    last: "Ultimo"
+                },
+                "lengthMenu": " _MENU_ ",
+                "info": "Mostrando registros del _START_ al _END_ de _TOTAL_ registros totales.",
+                "infoEmpty": "No hay registros para mostrar.",
+            },
+             ajax: {
+                url: '@Url.Action("ObtenerDocumentosPorIncapacidad","Incapacidades")',
+                data: {idIncapacidad : @Model.IdIncapacidades},
+                method: "Get",
+                dataSrc: function (data) {
+                    return data;
+                }
+            },
+            //data: modelDb.DocumentosPorIncapacidad,
+            columns: [
+                {
+                    data: null,
+                    render: function (data) {
+                        return "<button class='btn btn-primary btn-link center'  name='btnEliminar' style='width: 100%;'><i class='fa fa-trash text-danger'></i> </button>"
+                    }
+                },
+                {
+                    data: null,
+                    render: function (data) {
+                        var sourceData = data.Download;
+                        return '<a href= ' + sourceData +' " download="' + data.Descripcion + '">' + data.Descripcion + '</a>';
+                    }
+                },
+                {
+                    data: null,
+                    render: function (data) {
+                        return '<img style="width:20%;" href="#" id="preViewImg" src="' + data.SerieDocumento + '" class="img-responsive img-thumbnail" style="width:60px;" onclick="ShowBigImage(this)" type="'+ data.Type +'" />';
+                    }
+                }
+            ]
+        });
+
+        $("#btnAgregarDocumento").click(function () {
+            convertToBase64("Fotografia1");
+        });
+
+        $("#tablaDocumentacionPorIncapacidad tbody").on("click", "tr button[name=btnEliminar]", function () {
+            var tabla = $.fn.dataTable.Api("#tablaDocumentacionPorIncapacidad");
+            var row = $(this).closest("tr");
+            tabla.row(row).remove().draw(false);
+        });
+
+        function convertToBase64(id) {
+            var DocumentosPorIncapacidad = {
+                IdDocumentosPorIncapacidad: 0,
+                SerieDocumento: "",
+                Descripcion: "",
+                Documento: null,
+                Estado: false,
+                Download: null,
+                Type: "",
+                Base64:""
+            };
+            //Read File
+            var selectedFile = document.getElementById(id).files;
+
+            DocumentosPorIncapacidad.Descripcion = selectedFile[0].name;
+            DocumentosPorIncapacidad.Documento = selectedFile[0];
+
+            //Check File is not Empty
+            if (selectedFile.length > 0) {
+                // Select the very first file from list
+                var fileToLoad = selectedFile[0];
+                // FileReader function for read the file.
+                var fileReader = new FileReader();
+                //var base64;
+                // Onload of file read the file content
+                fileReader.onload = function (fileLoadedEvent) {
+                    DocumentosPorIncapacidad.SerieDocumento = fileLoadedEvent.target.result;
+                    var arreglo = DocumentosPorIncapacidad.SerieDocumento.split(";");
+                    DocumentosPorIncapacidad.Download = "data:application/octet-stream;" + arreglo[1];
+                    DocumentosPorIncapacidad.Base64 = arreglo[1].split(",")[1];
+                    DocumentosPorIncapacidad.Type = DocumentosPorIncapacidad.Documento.type;
+                    var tabla = $.fn.dataTable.Api("#tablaDocumentacionPorIncapacidad");
+                    tabla.rows.add([DocumentosPorIncapacidad]).draw(false);
+                    document.getElementById("Fotografia1").value = "";
+                };
+                // Convert data to base64
+                fileReader.readAsDataURL(fileToLoad);
+            }
+            return DocumentosPorIncapacidad;
+        }
+
+        var modelCalculoIncapacidades = [
+            {
+                Index : 1,
+                Descripcion: "Dias al 100%",
+                SueldoMensual: (model.SalarioBase).toFixed(2),
+                SueldoDiario: (model.SalarioBase / 30).toFixed(2),
+                DiasDeIncapacidad: DiasDeIncapacidad100,
+                TotalPago: ((model.SalarioBase / 30) * DiasDeIncapacidad100).toFixed(2),
+                PorcionDeLaEmpresa: ((model.SalarioBase / 30) * DiasDeIncapacidad100).toFixed(2)
+            },
+            {
+                Index: 2,
+                Descripcion: "Sueldo cotizable segun ley",
+                SueldoMensual: (SalarioMinimo).toFixed(2),
+                SueldoDiario: (SalarioMinimo / 30).toFixed(2),
+                DiasDeIncapacidad: DiasRestantes,
+                TotalPago: ((SalarioMinimo / 30) * DiasRestantes).toFixed(2),
+                PorcionDeLaEmpresa: (((SalarioMinimo / 30) * DiasRestantes) * PorcentajePagoEmpresa).toFixed(2)
+            },
+            //{
+            //    Index: 3,
+            //    Descripcion: "Excedente Salario",
+            //    SueldoMensual: (model.SalarioBase).toFixed(2),
+            //    SueldoDiario: (model.SalarioBase / 30).toFixed(2),
+            //    DiasDeIncapacidad: DiasRestantes,
+            //    TotalPago: ((model.SalarioBase / 30) * DiasRestantes).toFixed(2),
+            //    PorcionDeLaEmpresa: (((model.SalarioBase / 30) * DiasRestantes) - ((SalarioMinimo / 30) * DiasRestantes)).toFixed(2)
+            //}
+        ];
+
+        $("#tablaPagoEmpresa").dataTable({
+            "sDom": "<'dt-toolbar'<'col-xs-12 col-sm-6 hidden-xs'><'col-sm-6 col-xs-12 hidden-xs'<'toolbar'>>>" +
+                "t" +
+                "<'dt-toolbar-footer'<'col-sm-6 col-xs-12 hidden-xs'><'col-xs-12 col-sm-6'>>",
+            "autoWidth": true,
+            "scrollX": true,
+            "language": {
+                "emptyTable": "No se encontraron resultados.",
+                "search": '<div class="icon-addon addon-md"><label for="search" class="glyphicon glyphicon-search"></label>',
+                "paginate": {
+                    first: "Primero",
+                    previous: "Anterior",
+                    next: "Siguiente",
+                    last: "Ultimo"
+                },
+                "lengthMenu": " _MENU_ ",
+                "info": "Mostrando registros del _START_ al _END_ de _TOTAL_ registros totales.",
+                "infoEmpty": "No hay registros para mostrar.",
+            },
+            data: modelCalculoIncapacidades,
+            columns: [
+                {
+                    data: null,
+                    render: function (data) {
+                        return '<label style="display:none;">' + data.Index + '</label>' + data.Descripcion;
+                    }
+                },
+                { data: "SueldoMensual" },
+                { data: "SueldoDiario" },
+                { data: "DiasDeIncapacidad" },
+                { data: "TotalPago" },
+                { data: "PorcionDeLaEmpresa" }
+            ],
+            order:[[0,"asc"]]
+        });
+
+        //tablaPagoIHSS
+
+        var modelCalculoIHHSS = [{
+            Index: 1,
+            Descripcion: "Sueldo cotizable segun ley",
+            SueldoMensual: SalarioMinimo,
+            SueldoDiario: (SalarioMinimo / 30).toFixed(2),
+            DiasDeIncapacidad: DiasRestantes,
+            TotalPago: ((SalarioMinimo / 30) * DiasRestantes).toFixed(2),
+            PorcionDeLaEmpresa: (((SalarioMinimo / 30) * DiasRestantes) * (1 - PorcentajePagoEmpresa)).toFixed(2)
+        }];
+
+        $("#tablaPagoIHSS").dataTable({
+            "sDom": "<'dt-toolbar'<'col-xs-12 col-sm-6 hidden-xs'><'col-sm-6 col-xs-12 hidden-xs'<'toolbar'>>>" +
+                "t" +
+                "<'dt-toolbar-footer'<'col-sm-6 col-xs-12 hidden-xs'><'col-xs-12 col-sm-6'>>",
+            "autoWidth": true,
+            "scrollX": true,
+            "language": {
+                "emptyTable": "No se encontraron resultados.",
+                "search": '<div class="icon-addon addon-md"><label for="search" class="glyphicon glyphicon-search"></label>',
+                "paginate": {
+                    first: "Primero",
+                    previous: "Anterior",
+                    next: "Siguiente",
+                    last: "Ultimo"
+                },
+                "lengthMenu": " _MENU_ ",
+                "info": "Mostrando registros del _START_ al _END_ de _TOTAL_ registros totales.",
+                "infoEmpty": "No hay registros para mostrar.",
+            },
+            data: modelCalculoIHHSS,
+            columns: [
+                {
+                    data: null,
+                    render: function (data) {
+                        return '<label style="display:none;">' + data.Index + '</label>' + data.Descripcion;
+                    }
+                },
+                { data: "SueldoMensual" },
+                { data: "SueldoDiario" },
+                { data: "DiasDeIncapacidad" },
+                { data: "TotalPago" },
+                { data: "PorcionDeLaEmpresa" }
+            ],
+            order: [[0, "asc"]]
+        });
+
+        $("#CantidadDeCuotas").change(function(){
+            if ($("#TotalAPagarPorCheque").val() == 0 || $("#TotalAPagarPorCheque").val() == "") {
+                return false;
+            }
+            $("#CuotaPorPlanilla").val(cantidadPorCuota());
+        });
+
+        $("#TotalAPagarPorCheque").change(function () {
+            if ($("#CantidadDeCuotas").val() == 0 || $("#CantidadDeCuotas").val() == "") {
+                return false;
+            }
+            $("#CuotaPorPlanilla").val(cantidadPorCuota());
+        });
+
+        $("#chkPagadoPorCheque").change(function () {
+
+            if ($(this).prop("checked")) {
+                $("#chequeArea").css("display", "block");
+            } else {
+                $("#chequeArea").css("display", "none");
+            }
+        });
+
+        $("#CrearIncapacidad").click(function () {
+
+            if ($("#cantidadDias").val() == 0 || $("#cantidadDias").val() == "") {
+                ShowboxWarning("Coloque cantidad de Dias Validos", "Advertencia");
+                return false;
+            }
+
+            if ($("#TipoInstitucionMedica").val() == null) {
+                ShowboxWarning("Seleccione una institucion medica", "Advertencia");
+                return false;
+            }
+
+            if ($("#TipoPresucionDeRiesgo").val() == null) {
+                ShowboxWarning("Seleccione un tipo de presucion de riesgo", "Advertencia");
+                return false;
+            }
+
+            var modelo = @Html.Raw(Json.Encode(Model));
+            var formData = new FormData();
+
+            formData.append("IdIncapacidades",@Model.IdIncapacidades);
+            formData.append("IdPersona", $("#Personas").val());
+            formData.append("IdTipoPresuncionDeRiesgos", $("#TipoPresucionDeRiesgo").val());
+            formData.append("IdTipoInstitucionMedica", $("#TipoInstitucionMedica").val());
+            formData.append("CantidadDias", $("#cantidadDias").val());
+            formData.append("FechaInicio", getFechaFormato($("#fechaInicio").val()));
+            formData.append("FechaFinal", getFechaFormato($("#fechaFinal").val()));
+            formData.append("FechaRegreso", getFechaFormato($("#fechaRegreso").val()));
+            formData.append("Motivo", $("#motivo").val());
+            formData.append("EsDictamen", $("#chkEsDictamen").prop("checked"));
+            formData.append("RefrendadaPorIHSS", $("#chkRefrendadaPorIHSS").prop("checked"));
+            formData.append("EmpresaPaga_Porcentaje100", false);
+            formData.append("MontoDias_Porcentaje100", modelCalculoIncapacidades[0].PorcionDeLaEmpresa);
+            formData.append("MontoSueldoSegunLey_Porcentaje34", modelCalculoIncapacidades[1].PorcionDeLaEmpresa);
+            formData.append("MontoExcedenteDeSalario", modelCalculoIncapacidades[2].PorcionDeLaEmpresa);
+            formData.append("TotalAPagarEmpresa", parseFloat($("#Total34").text()));
+            formData.append("MontoSueldoSegunLey_Porcentaje66", parseFloat(modelCalculoIHHSS[0].PorcionDeLaEmpresa))
+            formData.append("TotalAPagar_Porcentaje100", parseFloat($("#PagoTotal100").text()));
+            formData.append("MontoPagoDiario", 0);
+            formData.append("PagoPorCheque", $("#chkPagadoPorCheque").prop("checked"));
+            formData.append("TotalAPagarPorCheque", $("#TotalAPagarPorCheque").val());
+            formData.append("FechaInicioPorCheque", getFechaFormato($("#FechaInicioPagoCuota").val()));
+            formData.append("CantidadDeCuotas", $("#CantidadDeCuotas").val());
+
+            var tablaDocumentos = $.fn.dataTable.Api("#tablaDocumentacionPorIncapacidad");
+            var listDocumentos = tablaDocumentos.rows().data().toArray();
+            //formData.append("DocumentosPorIncapacidad[]", listDocumentos);
+            for (let a = 0; a < listDocumentos.length; a++) {
+                formData.append(`DocumentosPorIncapacidad[${a}][IdDocumentosPorIncapacidad]`, listDocumentos[a].IdDocumentosPorIncapacidad);
+                formData.append(`DocumentosPorIncapacidad[${a}][File]`, null);
+                formData.append(`DocumentosPorIncapacidad[${a}][Estado]`, listDocumentos[a].Estado);
+                formData.append(`DocumentosPorIncapacidad[${a}][Descripcion]`, listDocumentos[a].Descripcion);
+                formData.append(`DocumentosPorIncapacidad[${a}][SerieDocumento]`, listDocumentos[a].Base64);
+            }
+
+            $.ajax({
+                url: "/Incapacidades/Crear",
+                method: "Post",
+                data: formData,
+                cache: false,
+                contentType: false,
+                processData: false,
+                enctype: "multipart/form-data",
+                success: function (data) {
+                    if (data.Estado) {
+                        ShowboxSuccess(data.Message, "Incapacidades");
+                        location.href = '/Incapacidades/Index';
+                    } else {
+                        ShowboxError(data.Message, "Error");
+                    }
+                }
+            });
+            //formData.append("IdIncapacidades")
+
+        });
+
+        var getFechaFormato = (fecha) => moment(fecha, "DD/MM/YYYY").format("YYYY-MM-DD");
+        CargarIncapacidades();
+
+
+    </script>
+}

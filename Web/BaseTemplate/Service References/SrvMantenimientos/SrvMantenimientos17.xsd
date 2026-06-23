@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.Mantenimientos.NivelEducativo" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/HonducafeServices.Clases.Mantenimientos.NivelEducativo" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:complexType name="CrearNivelEducativoWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Descripcion" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Usuario" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CrearNivelEducativoWs" nillable="true" type="tns:CrearNivelEducativoWs" />
+  <xs:complexType name="CrearNivelEducativoResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Creado" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Mensaje" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Titulo" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CrearNivelEducativoResponse" nillable="true" type="tns:CrearNivelEducativoResponse" />
+  <xs:complexType name="ArrayOfListarNivelEducativoWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="ListarNivelEducativoWs" nillable="true" type="tns:ListarNivelEducativoWs" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfListarNivelEducativoWs" nillable="true" type="tns:ArrayOfListarNivelEducativoWs" />
+  <xs:complexType name="ListarNivelEducativoWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Descripcion" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="EstadoNivelEducativo" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Pk_IdNivelEducativo" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ListarNivelEducativoWs" nillable="true" type="tns:ListarNivelEducativoWs" />
+  <xs:complexType name="CambiarEstadoNivelEducativoWs">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Cambiado" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Mensaje" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Titulo" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CambiarEstadoNivelEducativoWs" nillable="true" type="tns:CambiarEstadoNivelEducativoWs" />
+  <xs:complexType name="EditarNivelEducativoWs">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:CrearNivelEducativoWs">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="EstadoNivelEducativo" type="xs:boolean" />
+          <xs:element minOccurs="0" name="FechaModificacion" type="xs:dateTime" />
+          <xs:element minOccurs="0" name="ModificadoPor" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="Pk_IdNivelEducativo" type="xs:int" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="EditarNivelEducativoWs" nillable="true" type="tns:EditarNivelEducativoWs" />
+  <xs:complexType name="EditarNivelEducativoResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Editado" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Mensaje" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Titulo" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="EditarNivelEducativoResponse" nillable="true" type="tns:EditarNivelEducativoResponse" />
+</xs:schema>

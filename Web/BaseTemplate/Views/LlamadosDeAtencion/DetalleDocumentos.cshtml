@@ -1,0 +1,68 @@
+﻿@model BaseTemplate.Models.LlamadosDeAtencion.CrearLlamadosDeAtencionViewModel
+
+<table class="table table-bordered" style="width:100%;">
+    <tr>
+        <th style="width:3%; text-align:middle; vertical-align:middle; color:#a90329;" class="text-center shown"> <i class="fa fa-folder-open fa-lg"></i></th>
+        <th class="no-padding">
+            <table class="table table-hover table-responsive table-bordered" id="tblDetalleDocumentos-@Model.IdLlamadoDeAtencion" style="width:100%;">
+                <thead>
+                    <tr>
+                        <th>Descargar Archivo</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </th>
+    </tr>
+</table>
+
+<script>
+    var datos_@Model.IdLlamadoDeAtencion = @Html.Raw(Json.Encode(Model.DocumentosRpt));
+
+
+    $("#tblDetalleDocumentos-@Model.IdLlamadoDeAtencion").DataTable({
+        sDom: "<'dt-toolbar'<'col-xs-12 col-sm-6 toolboton'><'col-sm-6 col-xs-12 hidden-xs'f<'toolbar'>>r>" +
+            "t" +
+            "<'dt-toolbar-footer'<'col-sm-6 col-xs-12 hidden-xs'i><'col-xs-12 col-sm-6'p>>",
+        autoWidth: true,
+        "language": {
+            "emptyTable": "No se encontraron resultados.",
+            "search": '<div class="icon-addon addon-md"><label for="search" class="glyphicon glyphicon-search"></label>',
+            "paginate": {
+                first: "Primero",
+                previous: "Anterior",
+                next: "Siguiente",
+                last: "Ultimo"
+            },
+            "lengthMenu": " _MENU_ ",
+            "info": "Mostrando registros del _START_ al _END_ de _TOTAL_ registros totales.",
+            "infoEmpty": "No hay registros para mostrar.",
+        },
+        scrollX: true,
+        data: datos_@Model.IdLlamadoDeAtencion,
+        columns: [
+         
+            {
+                data: null,
+                render: function (data) {
+                    return `<a href="#" onclick="DownloadAttachment(${data.IdDocumento})" >${data.Descripcion} <i class="fa fa-download fa-fw"></i></a>`;
+                }
+            }
+
+        ]
+    });
+
+    function DownloadAttachment(Id) {
+        $.ajax({
+            url: '@Url.Action("DownloadAttachment", "LlamadosDeAtencion")',
+            type: "GET",
+            cache: false,
+            data: { id: Id },
+            success: function (data) {
+                if (data) {
+                    window.open("@Url.Action("ExportarArchivo", "Base")");
+                }
+            }
+        });
+    }
+</script>
